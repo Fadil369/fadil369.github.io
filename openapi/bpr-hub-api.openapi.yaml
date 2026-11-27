@@ -1,0 +1,1003 @@
+openapi: 3.1.0
+info:
+  title: BrainSAIT Provider Registry (BPR) Web Hub & Clinical ACP API
+  version: 1.0.0
+  summary: Public BPR trust, FHIR R4 metadata, Android suite release manifest, clinical plugin marketplace, and authenticated ACP Clinical Assistant HTTP API.
+  description: |
+    Authoritative HTTP contract for `fadil369.github.io` public BPR Hub endpoints and the self-hosted
+    BrainSAIT Agent Client Protocol (ACP) Clinical Assistant service (`acp/server.mjs`).
+
+    Healthcare & Privacy Boundary:
+    - Public Hub endpoints are read-only (`security: []`) and publish verified public clinician profile metadata,
+      X.509 trust anchors, FHIR R4 `CapabilityStatement`, clinical plugin catalog manifests, and SHA-256 verified
+      Android suite release metadata (`brainsait-clinical-android`).
+    - ACP Clinical Assistant endpoints accept **synthetic-only** clinical drafting and readiness prompts
+      (`"synthetic": true` enforced server-side) behind GitHub OAuth PKCE allowlist authentication (`__Host-bpr-acp`).
+      Never transmit real patient identifiers, Saudi National IDs, Iqama numbers, IBANs, or unredacted PHI.
+  contact:
+    name: BrainSAIT Provider Registry Engineering
+    url: https://fadil369.github.io/bpr/developers/
+  license:
+    name: Proprietary - BrainSAIT Public Registry Terms
+    url: https://fadil369.github.io/bpr/
+
+servers:
+  - url: https://fadil369.github.io
+    description: Production BPR Public Web Hub (GitHub Pages CDN, read-only public artifacts)
+  - url: https://acp.example.org
+    description: Self-hosted HTTPS reverse-proxied BrainSAIT ACP Clinical Assistant (`acp/server.mjs`)
+
+tags:
+  - name: BPR Releases & Marketplace
+    description: Signed/checksummed Android BPR suite release manifests and clinical agent plugin catalog.
+  - name: BPR Trust & FHIR R4
+    description: Public X.509 root CA certificates, BPR provider records, and FHIR R4 CapabilityStatement.
+  - name: ACP Clinical Assistant
+    description: Isolated, allowlisted clinical drafting and NPHIES readiness assistant (`acp/server.mjs`).
+
+paths:
+  /bpr-android-releases.json:
+    get:
+      operationId: getBprAndroidReleasesManifest
+      tags:
+        - BPR Releases & Marketplace
+      summary: Get latest BPR Android suite release metadata and APK SHA-256 checksums
+      description: |
+        Returns the canonical release manifest for the `brainsait-clinical-android` multi-module suite
+        (`:app-clinician` and `:app-patient`), including FHIR R4 (`4.0.1`) and NPHIES (`ksa/nphies-fs`)
+        compatibility metadata, latest Git tag and commit SHA, APK download URLs, and 64-character hex
+        SHA-256 digests synchronized via `.github/workflows/bpr-android-release-sync.yml`.
+        Agents should verify downloaded APKs against `apps.<appId>.artifact.sha256` before installation.
+      security: []
+      responses:
+        "200":
+          description: Current BPR Android suite release manifest and historical release ledger.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BprAndroidReleasesManifest"
+              examples:
+                currentRelease:
+                  summary: Synchronized v0.1.0 Android suite release manifest
+                  value:
+                    schemaVersion: "1.0.0"
+                    suite: brainsait-clinical-android
+                    repository: Fadil369/brainsait-clinical-android
+                    repositoryUrl: https://github.com/Fadil369/brainsait-clinical-android
+                    fhirVersion: "4.0.1"
+                    nphiesProfile: ksa/nphies-fs
+                    trustAnchorUrl: https://fadil369.github.io/trust/bpr-root.pem
+                    latest:
+                      tag: v0.1.0
+                      version: 0.1.0
+                      commitSha: 781e1d9000000000000000000000000000000000
+                      publishedAt: "2026-11-28T06:30:00Z"
+                      releaseUrl: https://github.com/Fadil369/brainsait-clinical-android/releases/tag/v0.1.0
+                      provenanceStatus: verified-manifest
+                    apps:
+                      app-clinician:
+                        id: app-clinician
+                        module: ":app-clinician"
+                        applicationId: com.brainsait.clinical.clinician
+                        titleEn: BrainSAIT Clinician & BPR Passport
+                        titleAr: برينسايت للممارس الصحي وجواز BPR
+                        minSdk: 26
+                        targetSdk: 35
+                        artifact:
+                          name: app-clinician-release.apk
+                          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+                          sizeBytes: 14582912
+                          downloadUrl: https://github.com/Fadil369/brainsait-clinical-android/releases/download/v0.1.0/app-clinician-release.apk
+                      app-patient:
+                        id: app-patient
+                        module: ":app-patient"
+                        applicationId: com.brainsait.clinical.patient
+                        titleEn: BrainSAIT Patient Health & NPHIES Desk
+                        titleAr: برينسايت للمستفيد ومكتب نفيس
+                        minSdk: 26
+                        targetSdk: 35
+                        artifact:
+                          name: app-patient-release.apk
+                          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+                          sizeBytes: 12910592
+                          downloadUrl: https://github.com/Fadil369/brainsait-clinical-android/releases/download/v0.1.0/app-patient-release.apk
+                    releases:
+                      - tag: v0.1.0
+                        version: 0.1.0
+                        commitSha: 781e1d9000000000000000000000000000000000
+                        publishedAt: "2026-11-28T06:30:00Z"
+                        releaseUrl: https://github.com/Fadil369/brainsait-clinical-android/releases/tag/v0.1.0
+                        provenanceStatus: verified-manifest
+                        checksums:
+                          app-clinician: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+                          app-patient: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+
+  /marketplace.json:
+    get:
+      operationId: getClinicalPluginMarketplace
+      tags:
+        - BPR Releases & Marketplace
+      summary: List BrainSAIT clinical agent plugins and versions
+      description: |
+        Retrieves the BrainSAIT clinical plugin catalog (`brainsait-clinical`), enumerating the five
+        supported synthetic-data clinical plugins (`clinical-copilot`, `clinical-research`,
+        `healthcare-fhir`, `nphies-readiness`, and `clinical-training`) accepted by `POST /api/prompt`.
+        Call this endpoint first when an agent needs to discover valid `plugin` identifiers.
+      security: []
+      responses:
+        "200":
+          description: Clinical plugin catalog manifest.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClinicalMarketplaceCatalog"
+              examples:
+                catalog:
+                  summary: BrainSAIT clinical marketplace catalog
+                  value:
+                    name: brainsait-clinical
+                    owner:
+                      name: BrainSAIT
+                    plugins:
+                      - name: clinical-copilot
+                        source: ./plugins/clinical-copilot
+                        version: 0.1.0
+                        description: Synthetic clinical workflow drafting, evidence summaries, and administrative process support.
+                      - name: nphies-readiness
+                        source: ./plugins/nphies-readiness
+                        version: 0.1.0
+                        description: Draft NPHIES administrative readiness plans from public reference material.
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+
+  /assets/bpr-data/fhir/metadata.json:
+    get:
+      operationId: getBprFhirCapabilityStatement
+      tags:
+        - BPR Trust & FHIR R4
+      summary: Get BPR FHIR R4 CapabilityStatement snapshot
+      description: |
+        Returns the published HL7 FHIR R4 (`4.0.1`) `CapabilityStatement` describing read-only BPR
+        `Practitioner`, `PractitionerRole`, and `Organization` resources, search parameters, and
+        public security posture. Licence numbers and private documents are never exposed.
+      security: []
+      responses:
+        "200":
+          description: FHIR R4 CapabilityStatement JSON document.
+          content:
+            application/fhir+json:
+              schema:
+                $ref: "#/components/schemas/FhirCapabilityStatement"
+              examples:
+                capabilityStatement:
+                  summary: BPR FHIR R4 CapabilityStatement
+                  value:
+                    resourceType: CapabilityStatement
+                    id: brainsait-bpr
+                    version: 2.1.0
+                    name: BrainSAITProviderRegistry
+                    status: active
+                    date: "2026-10-25"
+                    kind: instance
+                    fhirVersion: 4.0.1
+                    format:
+                      - application/fhir+json
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FhirCapabilityStatement"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+
+  /assets/bpr-data/providers/{spid}.json:
+    get:
+      operationId: getBprProviderRecordSnapshot
+      tags:
+        - BPR Trust & FHIR R4
+      summary: Get public BPR provider trust snapshot by SPID
+      description: |
+        Fetches the static BPR provider snapshot for a Saudi Provider Identifier (`SPID` matching
+        `^SA-[A-Z]{2,4}-\d{6}$`, such as `SA-PHY-000003`), with separated trust dimensions
+        (`identity`, `signature`, `membership`, `licence`, `qualifications`, `privileges`) where
+        unverified dimensions explicitly carry `"not_assessed"`.
+      security: []
+      parameters:
+        - name: spid
+          in: path
+          required: true
+          description: BrainSAIT Saudi Provider Identifier (`SA-<ROLE>-<6 digits>`).
+          schema:
+            type: string
+            pattern: "^SA-[A-Z]{2,4}-[0-9]{6}$"
+          example: SA-PHY-000003
+      responses:
+        "200":
+          description: Public BPR provider trust record.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BprProviderSnapshot"
+              examples:
+                providerRecord:
+                  summary: Published physician record SA-PHY-000003
+                  value:
+                    spid: SA-PHY-000003
+                    type: physician
+                    name_en: Dr. Mohamed El Fadil
+                    name_ar: د. محمد الفاضل
+                    orcid: https://orcid.org/0009-0003-7485-3575
+                    trust:
+                      identity: confirmed
+                      signature: current
+                      membership: active
+                      licence: not_assessed
+                      qualifications: not_assessed
+                      privileges: none
+                    membership: active
+                    updated_at: "2026-10-23T22:37:44Z"
+        "400":
+          description: "Malformed SPID format. Recovery: supply an uppercase identifier matching `^SA-[A-Z]{2,4}-[0-9]{6}$` (for example `SA-PHY-000003`)."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                invalidSpid:
+                  value:
+                    error: Invalid SPID format. Expected SA-<ROLE>-<6 digits>.
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+
+  /trust/bpr-root.pem:
+    get:
+      operationId: getBprRootCaPem
+      tags:
+        - BPR Trust & FHIR R4
+      summary: Download BPR Root CA X.509 trust anchor (PEM)
+      description: |
+        Downloads the PEM-encoded X.509 BPR Root CA certificate (`C=SA, O=BrainSAIT, OU=Provider Registry, CN=BPR Root CA`)
+        used to verify `trust/bpr-issuing.pem` and BPR signed provider credentials.
+      security: []
+      responses:
+        "200":
+          description: PEM-encoded X.509 Root CA certificate.
+          content:
+            application/x-pem-file:
+              schema:
+                type: string
+                description: ASCII-armored PEM X.509 certificate block (`-----BEGIN CERTIFICATE-----`).
+              example: |
+                -----BEGIN CERTIFICATE-----
+                MIIBszCCAVmgAwIBAgIUSyntheticExampleRootCaBlockOnly0000000000==
+                -----END CERTIFICATE-----
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+
+  /healthz:
+    get:
+      operationId: getAcpServiceHealth
+      tags:
+        - ACP Clinical Assistant
+      summary: Check ACP Clinical Assistant liveness without authentication
+      description: |
+        Lightweight unauthenticated readiness probe (`GET` or `HEAD`) on `acp/server.mjs`.
+        Returns `{"ok":true}` with strict `Cache-Control: no-store`, `Content-Security-Policy`,
+        and HSTS headers. Call this before attempting authenticated session or prompt operations.
+      security: []
+      responses:
+        "200":
+          description: ACP service is alive and accepting connections.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+              examples:
+                healthy:
+                  value:
+                    ok: true
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          description: "Reverse proxy or upstream ACP process is temporarily unavailable. Recovery: back off exponentially starting at 5 seconds and retry `GET /healthz`."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                unavailable:
+                  value:
+                    error: Service temporarily unavailable.
+
+  /api/session:
+    get:
+      operationId: getAcpSessionStatus
+      tags:
+        - ACP Clinical Assistant
+      summary: Inspect whether the current `__Host-bpr-acp` session cookie is authenticated
+      description: |
+        Returns `{"authenticated": true}` when a non-expired `__Host-bpr-acp` session cookie is
+        present, or `{"authenticated": false}` when signed out or expired (never 401).
+        Agents and browser clients should check this endpoint before calling `POST /api/prompt`;
+        if `authenticated` is `false`, direct the human operator to `/login` to complete GitHub OAuth PKCE.
+      security: []
+      responses:
+        "200":
+          description: Current session authentication boolean.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionStatusResponse"
+              examples:
+                signedIn:
+                  summary: Active authenticated session
+                  value:
+                    authenticated: true
+                signedOut:
+                  summary: Missing or expired session cookie
+                  value:
+                    authenticated: false
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+
+  /api/prompt:
+    post:
+      operationId: createSyntheticClinicalDraft
+      tags:
+        - ACP Clinical Assistant
+      summary: Run an isolated clinical plugin prompt on synthetic input
+      description: |
+        Executes a single-concurrency, isolated clinical drafting or readiness prompt via the selected
+        BrainSAIT plugin (`clinical-copilot`, `clinical-research`, `healthcare-fhir`, `nphies-readiness`,
+        or `clinical-training`).
+
+        Strict Preconditions:
+        1. Requires a valid `__Host-bpr-acp` session cookie from an allowlisted GitHub user.
+        2. Requires `Origin` header matching `ACP_PUBLIC_URL` (CSRF defense) and `Content-Type: application/json`.
+        3. Requires `"synthetic": true` in the JSON body confirming zero real patient data, and `prompt` length 1..8000 chars.
+        4. Enforces single-flight execution (`429` with `Retry-After: 30` when busy) and per-user hourly quota (`ACP_RATE_PER_HOUR`, default 20/hour).
+      security:
+        - bprAcpSessionCookie: []
+      parameters:
+        - name: Origin
+          in: header
+          required: true
+          description: Exact HTTPS origin of the ACP service (`ACP_PUBLIC_URL`), required for CSRF verification.
+          schema:
+            type: string
+            format: uri
+            pattern: "^https://[^/]+$"
+          example: https://acp.example.org
+      requestBody:
+        required: true
+        description: Synthetic clinical prompt payload (maximum 16,000 UTF-8 bytes).
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AcpPromptRequest"
+            examples:
+              nphiesReadinessPrompt:
+                summary: Synthetic NPHIES outpatient claim readiness check
+                value:
+                  synthetic: true
+                  plugin: nphies-readiness
+                  prompt: Draft a pre-submission checklist for synthetic outpatient professional claims using ICD-10-AM principal diagnoses under ksa/nphies-fs.
+              fhirMappingPrompt:
+                summary: Synthetic FHIR R4 PractitionerRole mapping
+                value:
+                  synthetic: true
+                  plugin: healthcare-fhir
+                  prompt: Map a synthetic BPR credential verification record (SA-PHY-000003) into an HL7 FHIR R4 PractitionerRole resource.
+      responses:
+        "200":
+          description: Draft generated successfully by the isolated clinical agent.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AcpPromptResponse"
+              examples:
+                completedDraft:
+                  summary: Completed synthetic readiness draft
+                  value:
+                    text: "1. Confirm MessageHeader eventCoding is claim-request.\n2. Verify principal diagnosis uses ICD-10-AM rather than ICD-10-CM.\n3. Reconcile line-item net totals with Claim.total in SAR."
+                    stopReason: end_turn
+        "400":
+          description: |
+            Invalid JSON, `synthetic` not set to `true`, empty/oversized `prompt` (>8000 chars), or unknown `plugin`.
+            Recovery: verify `"synthetic": true`, pick a `plugin` listed in `GET /marketplace.json`, trim `prompt` to 1..8000 characters, and remove any real identifiers.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                missingSyntheticAck:
+                  value:
+                    error: A synthetic prompt and known plugin are required.
+        "401":
+          description: |
+            Missing or expired `__Host-bpr-acp` session cookie.
+            Recovery: call `GET /api/session` to confirm session state and ask the operator to sign in via `GET /login`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                unauthenticated:
+                  value:
+                    error: Sign in first.
+        "403":
+          description: |
+            `Origin` header does not match `ACP_PUBLIC_URL` or `Content-Type` is not `application/json`.
+            Recovery: set `Origin` to the exact service origin and `Content-Type: application/json; charset=utf-8`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                invalidOrigin:
+                  value:
+                    error: Invalid request origin or content type.
+        "413":
+          description: |
+            Request body exceeds 16,000 bytes.
+            Recovery: shorten `prompt` and strip unnecessary whitespace so the serialized JSON body is under 16 KB.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                payloadTooLarge:
+                  value:
+                    error: Request too large.
+        "429":
+          $ref: "#/components/responses/RateLimitedError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "502":
+          description: |
+            Upstream isolated agent returned an empty draft.
+            Recovery: simplify or clarify the synthetic prompt and retry once after a short delay.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                emptyAgentDraft:
+                  value:
+                    error: The agent returned no draft. Check service logs.
+
+  /logout:
+    post:
+      operationId: signOutAcpSession
+      tags:
+        - ACP Clinical Assistant
+      summary: Revoke the current `__Host-bpr-acp` session cookie
+      description: |
+        Deletes the server-side session entry and clears the `__Host-bpr-acp` cookie with a `303 See Other`
+        redirect to `/`. Requires `Origin` header matching `ACP_PUBLIC_URL`.
+      security:
+        - bprAcpSessionCookie: []
+      parameters:
+        - name: Origin
+          in: header
+          required: true
+          description: Exact HTTPS origin of the ACP service (`ACP_PUBLIC_URL`).
+          schema:
+            type: string
+            format: uri
+          example: https://acp.example.org
+      responses:
+        "303":
+          description: Session cleared; redirects client to `/`.
+          headers:
+            Location:
+              description: Root UI path (`/`).
+              schema:
+                type: string
+                example: /
+        "403":
+          description: |
+            `Origin` header mismatch.
+            Recovery: send `Origin` matching the configured HTTPS origin (`ACP_PUBLIC_URL`).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                badOrigin:
+                  value:
+                    error: Invalid origin.
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+
+components:
+  securitySchemes:
+    bprAcpSessionCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-bpr-acp
+      description: |
+        `HttpOnly; Secure; SameSite=Lax` session cookie issued for 30 minutes after GitHub OAuth PKCE
+        sign-in (`GET /login` -> `GET /callback`) for GitHub numeric user IDs on `ACP_ALLOWED_GITHUB_IDS`.
+
+  responses:
+    NotFoundError:
+      description: |
+        Requested resource or SPID record was not found.
+        Recovery: verify the URL path or check listed providers before retrying; do not retry identical 404 requests.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            notFound:
+              value:
+                error: Not found.
+
+    RateLimitedError:
+      description: |
+        Single-flight prompt slot is busy or the caller exceeded the hourly rate limit.
+        Recovery: read the `Retry-After` response header (in seconds) and wait at least that duration before retrying.
+      headers:
+        Retry-After:
+          description: Number of seconds to wait before retrying the request.
+          schema:
+            type: integer
+            minimum: 1
+            example: 30
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            serviceBusy:
+              summary: Single-flight prompt slot is occupied
+              value:
+                error: The service is busy. Try again later.
+            hourlyQuotaReached:
+              summary: Per-user hourly prompt budget exhausted
+              value:
+                error: Hourly prompt limit reached. Try again later.
+
+    InternalServerError:
+      description: |
+        Unexpected server failure (logged internally as a redacted single line without PHI or prompts).
+        Recovery: wait 5-15 seconds, verify liveness via `GET /healthz`, and retry at most once.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            serverFailure:
+              value:
+                error: Request failed. Check service logs.
+
+  schemas:
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          description: Human- and agent-readable failure message containing zero PHI or internal stack traces.
+          example: Sign in first.
+
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - ok
+      properties:
+        ok:
+          type: boolean
+          const: true
+          description: True when the HTTP server is healthy.
+
+    SessionStatusResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - authenticated
+      properties:
+        authenticated:
+          type: boolean
+          description: True if `__Host-bpr-acp` maps to an active, non-expired allowlisted session.
+
+    AcpPromptRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - synthetic
+        - plugin
+        - prompt
+      properties:
+        synthetic:
+          type: boolean
+          const: true
+          description: Mandatory attestation that `prompt` contains synthetic or public reference text only (no PHI).
+        plugin:
+          type: string
+          enum:
+            - clinical-copilot
+            - clinical-research
+            - healthcare-fhir
+            - nphies-readiness
+            - clinical-training
+          description: Target BrainSAIT clinical plugin from `/marketplace.json`.
+        prompt:
+          type: string
+          minLength: 1
+          maxLength: 8000
+          description: Synthetic clinical drafting, mapping, or readiness instruction (1..8000 characters).
+
+    AcpPromptResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - text
+        - stopReason
+      properties:
+        text:
+          type: string
+          minLength: 1
+          description: Allowlisted draft text produced by the isolated clinical agent.
+        stopReason:
+          type: string
+          description: Agent completion stop reason (for example `end_turn`).
+          example: end_turn
+
+    AndroidArtifactMetadata:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - sha256
+        - sizeBytes
+        - downloadUrl
+      properties:
+        name:
+          type: string
+          pattern: "\\.(apk|aab)$"
+          example: app-clinician-release.apk
+        sha256:
+          type: string
+          pattern: "^[0-9a-f]{64}$"
+          description: Lowercase 64-character hex SHA-256 digest of the APK/AAB binary.
+        sizeBytes:
+          type: integer
+          minimum: 0
+          example: 14582912
+        downloadUrl:
+          type: string
+          format: uri
+          example: https://github.com/Fadil369/brainsait-clinical-android/releases/download/v0.1.0/app-clinician-release.apk
+
+    AndroidAppMetadata:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - module
+        - applicationId
+        - titleEn
+        - titleAr
+        - minSdk
+        - targetSdk
+        - artifact
+      properties:
+        id:
+          type: string
+          enum:
+            - app-clinician
+            - app-patient
+        module:
+          type: string
+          enum:
+            - ":app-clinician"
+            - ":app-patient"
+        applicationId:
+          type: string
+          example: com.brainsait.clinical.clinician
+        titleEn:
+          type: string
+          example: BrainSAIT Clinician & BPR Passport
+        titleAr:
+          type: string
+          example: برينسايت للممارس الصحي وجواز BPR
+        minSdk:
+          type: integer
+          minimum: 21
+          example: 26
+        targetSdk:
+          type: integer
+          minimum: 26
+          example: 35
+        artifact:
+          $ref: "#/components/schemas/AndroidArtifactMetadata"
+
+    BprAndroidReleasePointer:
+      type: object
+      additionalProperties: false
+      required:
+        - tag
+        - version
+        - commitSha
+        - publishedAt
+        - releaseUrl
+        - provenanceStatus
+      properties:
+        tag:
+          type: string
+          pattern: "^v[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+          example: v0.1.0
+        version:
+          type: string
+          pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+          example: 0.1.0
+        commitSha:
+          type: string
+          pattern: "^[0-9a-f]{7,40}$"
+          example: 781e1d9000000000000000000000000000000000
+        publishedAt:
+          type: string
+          format: date-time
+          example: "2026-11-28T06:30:00Z"
+        releaseUrl:
+          type: string
+          format: uri
+          example: https://github.com/Fadil369/brainsait-clinical-android/releases/tag/v0.1.0
+        provenanceStatus:
+          type: string
+          example: verified-manifest
+
+    BprAndroidReleaseHistoryEntry:
+      allOf:
+        - $ref: "#/components/schemas/BprAndroidReleasePointer"
+        - type: object
+          required:
+            - checksums
+          properties:
+            checksums:
+              type: object
+              additionalProperties: false
+              required:
+                - app-clinician
+                - app-patient
+              properties:
+                app-clinician:
+                  type: string
+                  pattern: "^[0-9a-f]{64}$"
+                app-patient:
+                  type: string
+                  pattern: "^[0-9a-f]{64}$"
+
+    BprAndroidReleasesManifest:
+      type: object
+      additionalProperties: false
+      required:
+        - schemaVersion
+        - suite
+        - repository
+        - repositoryUrl
+        - fhirVersion
+        - nphiesProfile
+        - trustAnchorUrl
+        - latest
+        - apps
+        - releases
+      properties:
+        schemaVersion:
+          type: string
+          const: "1.0.0"
+        suite:
+          type: string
+          const: brainsait-clinical-android
+        repository:
+          type: string
+          example: Fadil369/brainsait-clinical-android
+        repositoryUrl:
+          type: string
+          format: uri
+          example: https://github.com/Fadil369/brainsait-clinical-android
+        fhirVersion:
+          type: string
+          const: "4.0.1"
+        nphiesProfile:
+          type: string
+          const: ksa/nphies-fs
+        trustAnchorUrl:
+          type: string
+          format: uri
+          example: https://fadil369.github.io/trust/bpr-root.pem
+        latest:
+          $ref: "#/components/schemas/BprAndroidReleasePointer"
+        apps:
+          type: object
+          additionalProperties: false
+          required:
+            - app-clinician
+            - app-patient
+          properties:
+            app-clinician:
+              $ref: "#/components/schemas/AndroidAppMetadata"
+            app-patient:
+              $ref: "#/components/schemas/AndroidAppMetadata"
+        releases:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/BprAndroidReleaseHistoryEntry"
+
+    ClinicalMarketplaceCatalog:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - owner
+        - plugins
+      properties:
+        name:
+          type: string
+          const: brainsait-clinical
+        owner:
+          type: object
+          required:
+            - name
+          properties:
+            name:
+              type: string
+              example: BrainSAIT
+        plugins:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required:
+              - name
+              - source
+              - version
+              - description
+            properties:
+              name:
+                type: string
+                example: clinical-copilot
+              source:
+                type: string
+                example: ./plugins/clinical-copilot
+              version:
+                type: string
+                example: 0.1.0
+              description:
+                type: string
+                example: Synthetic clinical workflow drafting, evidence summaries, and administrative process support.
+
+    FhirCapabilityStatement:
+      type: object
+      required:
+        - resourceType
+        - id
+        - status
+        - kind
+        - fhirVersion
+        - format
+      properties:
+        resourceType:
+          type: string
+          const: CapabilityStatement
+        id:
+          type: string
+          example: brainsait-bpr
+        version:
+          type: string
+          example: 2.1.0
+        name:
+          type: string
+          example: BrainSAITProviderRegistry
+        status:
+          type: string
+          enum:
+            - draft
+            - active
+            - retired
+            - unknown
+        date:
+          type: string
+          example: "2026-10-25"
+        kind:
+          type: string
+          enum:
+            - instance
+            - capability
+            - requirements
+        fhirVersion:
+          type: string
+          const: "4.0.1"
+        format:
+          type: array
+          items:
+            type: string
+
+    BprProviderSnapshot:
+      type: object
+      required:
+        - spid
+        - type
+        - name_en
+        - name_ar
+        - trust
+        - membership
+        - updated_at
+      properties:
+        spid:
+          type: string
+          pattern: "^SA-[A-Z]{2,4}-[0-9]{6}$"
+          example: SA-PHY-000003
+        type:
+          type: string
+          example: physician
+        name_en:
+          type: string
+          example: Dr. Mohamed El Fadil
+        name_ar:
+          type: string
+          example: د. محمد الفاضل
+        orcid:
+          type: string
+          format: uri
+          nullable: true
+          example: https://orcid.org/0009-0003-7485-3575
+        trust:
+          type: object
+          required:
+            - identity
+            - signature
+            - membership
+            - licence
+            - qualifications
+            - privileges
+          properties:
+            identity:
+              type: string
+              enum: [confirmed, not_assessed]
+            signature:
+              type: string
+              enum: [current, expired, revoked, not_assessed]
+            membership:
+              type: string
+              enum: [active, expired, none, not_assessed]
+            licence:
+              type: string
+              enum: [verified, not_assessed]
+            qualifications:
+              type: string
+              enum: [verified, not_assessed]
+            privileges:
+              type: string
+              enum: [recorded, none, not_assessed]
+        membership:
+          type: string
+          example: active
+        updated_at:
+          type: string
+          format: date-time
+          example: "2026-10-23T22:37:44Z"

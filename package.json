@@ -21,6 +21,7 @@
     "verify:published": "node scripts/verify-published.mjs",
     "verify:experience": "node scripts/verify-experience.mjs",
     "verify:bpr-ux": "node scripts/verify-bpr-ux.mjs",
+    "verify:bpr-releases": "node --test scripts/bpr-android-release.test.mjs && node scripts/verify-bpr-releases.mjs",
     "verify:clinical-marketplace": "node --test scripts/clinical-marketplace.test.mjs",
     "acp:cli": "node acp/cli.mjs",
     "acp:desktop": "electron acp/desktop/main.mjs",

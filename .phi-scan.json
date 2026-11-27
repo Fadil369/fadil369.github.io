@@ -1,0 +1,22 @@
+{
+  "exclude_paths": [
+    "scripts/verify-bpr-ux.mjs",
+    "src/data/nphiesDemo.ts",
+    "src/pages/bpr/Nvidia.tsx",
+    "src/**/*.test.ts",
+    "acp/**/*.test.mjs",
+    "scripts/**/*.test.mjs",
+    "build-apply/tests/**"
+  ],
+  "synthetic_paths": [
+    "public/assets/bpr-data/**",
+    "standalone/**"
+  ],
+  "allow_values": [
+    "hello@brainsait.de",
+    "registry@brainsait.de",
+    "elfadil.work@gmail.com",
+    "+966543560672",
+    "+966 54 356 0672"
+  ]
+}

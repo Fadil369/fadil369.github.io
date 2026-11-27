@@ -1,4 +1,4 @@
-name: CodeQL
+name: Healthcare Security Scan
 on:
   push:
     branches: [main]
@@ -7,13 +7,22 @@ on:
   schedule:
     - cron: '33 12 * * 3'
   workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: healthcare-security-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
-  analyze:
+  security:
+    name: Healthcare Security Scan
     permissions:
-      security-events: write
-      packages: read
-      actions: read
       contents: read
-    uses: Fadil369/B.I.Lab/.github/workflows/codeql.yml@51ca213d45387a2fc21d24dd9e2436f5bcc5f2c4 # switch to @v1 once tagged
+      security-events: write
+      actions: read
+      packages: read
+    uses: Fadil369/B.I.Lab/.github/workflows/healthcare-security-scan.yml@v1
     with:
-      languages: '["javascript-typescript"]'
+      codeql-languages: '["javascript-typescript","actions"]'
+      phi-fail-on: high
+      phi-config: .phi-scan.json
+      tools-ref: v1

@@ -1,0 +1,700 @@
+{
+  "info": {
+    "_postman_id": "9c8d2f4e-51a4-4e39-9d6a-2b7a98f4c101",
+    "name": "BrainSAIT BPR Web Hub & Clinical ACP API",
+    "description": "Agent-ready Postman Collection for `fadil369.github.io` BPR Public Hub manifests (`/bpr-android-releases.json`, `/marketplace.json`, FHIR R4 `CapabilityStatement`, provider SPID snapshots, X.509 Root CA) and the self-hosted BrainSAIT ACP Clinical Assistant HTTP contract (`acp/server.mjs`).\n\nSafety rule: All requests and saved examples use synthetic or published registry data only — never send real PHI, Saudi National IDs, Iqamas, or IBANs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "hubBaseUrl",
+      "value": "https://fadil369.github.io",
+      "type": "string",
+      "description": "Base HTTPS origin for the public BrainSAIT Provider Registry Web Hub."
+    },
+    {
+      "key": "acpBaseUrl",
+      "value": "https://acp.example.org",
+      "type": "string",
+      "description": "Base HTTPS origin for a self-hosted BrainSAIT ACP Clinical Assistant instance."
+    },
+    {
+      "key": "sampleSpid",
+      "value": "SA-PHY-000003",
+      "type": "string",
+      "description": "Published BPR Saudi Provider Identifier used for deterministic read-only verification."
+    }
+  ],
+  "item": [
+    {
+      "name": "BPR Public Hub & Releases",
+      "description": "Unauthenticated (`security: []`) read-only endpoints served from `fadil369.github.io`.",
+      "item": [
+        {
+          "name": "Get BPR Android Suite Releases Manifest",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 JSON response', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.response.to.be.json;",
+                  "});",
+                  "pm.test('Manifest declares FHIR 4.0.1, NPHIES ksa/nphies-fs, and SHA-256 digests', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.suite).to.eql('brainsait-clinical-android');",
+                  "  pm.expect(body.fhirVersion).to.eql('4.0.1');",
+                  "  pm.expect(body.nphiesProfile).to.eql('ksa/nphies-fs');",
+                  "  pm.expect(body.apps['app-clinician'].artifact.sha256).to.match(/^[0-9a-f]{64}$/);",
+                  "  pm.expect(body.apps['app-patient'].artifact.sha256).to.match(/^[0-9a-f]{64}$/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{hubBaseUrl}}/bpr-android-releases.json",
+              "host": [
+                "{{hubBaseUrl}}"
+              ],
+              "path": [
+                "bpr-android-releases.json"
+              ]
+            },
+            "description": "Returns the canonical `brainsait-clinical-android` suite release manifest (`:app-clinician` & `:app-patient`), latest release tag/SHA, and 64-hex SHA-256 checksums."
+          },
+          "response": [
+            {
+              "name": "200 OK - BPR Android Releases Manifest",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{hubBaseUrl}}/bpr-android-releases.json",
+                  "host": [
+                    "{{hubBaseUrl}}"
+                  ],
+                  "path": [
+                    "bpr-android-releases.json"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"schemaVersion\": \"1.0.0\",\n  \"suite\": \"brainsait-clinical-android\",\n  \"repository\": \"Fadil369/brainsait-clinical-android\",\n  \"repositoryUrl\": \"https://github.com/Fadil369/brainsait-clinical-android\",\n  \"fhirVersion\": \"4.0.1\",\n  \"nphiesProfile\": \"ksa/nphies-fs\",\n  \"trustAnchorUrl\": \"https://fadil369.github.io/trust/bpr-root.pem\",\n  \"latest\": {\n    \"tag\": \"v0.1.0\",\n    \"version\": \"0.1.0\",\n    \"commitSha\": \"781e1d9000000000000000000000000000000000\",\n    \"publishedAt\": \"2026-11-28T06:30:00Z\",\n    \"releaseUrl\": \"https://github.com/Fadil369/brainsait-clinical-android/releases/tag/v0.1.0\",\n    \"provenanceStatus\": \"verified-manifest\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Clinical Plugin Marketplace Catalog",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 and lists 5 clinical plugins', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.name).to.eql('brainsait-clinical');",
+                  "  pm.expect(body.plugins.length).to.eql(5);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{hubBaseUrl}}/marketplace.json",
+              "host": [
+                "{{hubBaseUrl}}"
+              ],
+              "path": [
+                "marketplace.json"
+              ]
+            },
+            "description": "Lists the five supported BrainSAIT clinical plugins (`clinical-copilot`, `clinical-research`, `healthcare-fhir`, `nphies-readiness`, `clinical-training`) accepted by `POST /api/prompt`."
+          },
+          "response": [
+            {
+              "name": "200 OK - Marketplace Catalog",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{hubBaseUrl}}/marketplace.json",
+                  "host": [
+                    "{{hubBaseUrl}}"
+                  ],
+                  "path": [
+                    "marketplace.json"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"name\": \"brainsait-clinical\",\n  \"owner\": { \"name\": \"BrainSAIT\" },\n  \"plugins\": [\n    {\n      \"name\": \"clinical-copilot\",\n      \"source\": \"./plugins/clinical-copilot\",\n      \"version\": \"0.1.0\",\n      \"description\": \"Synthetic clinical workflow drafting, evidence summaries, and administrative process support.\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get BPR FHIR R4 CapabilityStatement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Valid FHIR R4 CapabilityStatement', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const cs = pm.response.json();",
+                  "  pm.expect(cs.resourceType).to.eql('CapabilityStatement');",
+                  "  pm.expect(cs.fhirVersion).to.eql('4.0.1');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/fhir+json"
+              }
+            ],
+            "url": {
+              "raw": "{{hubBaseUrl}}/assets/bpr-data/fhir/metadata.json",
+              "host": [
+                "{{hubBaseUrl}}"
+              ],
+              "path": [
+                "assets",
+                "bpr-data",
+                "fhir",
+                "metadata.json"
+              ]
+            },
+            "description": "Fetches the HL7 FHIR R4 (`4.0.1`) `CapabilityStatement` for the BrainSAIT Provider Registry."
+          },
+          "response": [
+            {
+              "name": "200 OK - FHIR R4 CapabilityStatement",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/fhir+json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{hubBaseUrl}}/assets/bpr-data/fhir/metadata.json",
+                  "host": [
+                    "{{hubBaseUrl}}"
+                  ],
+                  "path": [
+                    "assets",
+                    "bpr-data",
+                    "fhir",
+                    "metadata.json"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/fhir+json"
+                }
+              ],
+              "body": "{\n  \"resourceType\": \"CapabilityStatement\",\n  \"id\": \"brainsait-bpr\",\n  \"status\": \"active\",\n  \"kind\": \"instance\",\n  \"fhirVersion\": \"4.0.1\",\n  \"format\": [\"application/fhir+json\"]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get BPR Provider Trust Snapshot by SPID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Provider SPID record contains separated trust dimensions', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const p = pm.response.json();",
+                  "  pm.expect(p.spid).to.match(/^SA-[A-Z]{2,4}-[0-9]{6}$/);",
+                  "  pm.expect(p.trust).to.be.an('object');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{hubBaseUrl}}/assets/bpr-data/providers/{{sampleSpid}}.json",
+              "host": [
+                "{{hubBaseUrl}}"
+              ],
+              "path": [
+                "assets",
+                "bpr-data",
+                "providers",
+                "{{sampleSpid}}.json"
+              ]
+            },
+            "description": "Retrieves the published BPR provider record for `{{sampleSpid}}` (`SA-PHY-000003`), exposing neutral `not_assessed` enums for unverified credentials."
+          },
+          "response": [
+            {
+              "name": "200 OK - Provider Snapshot",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{hubBaseUrl}}/assets/bpr-data/providers/SA-PHY-000003.json",
+                  "host": [
+                    "{{hubBaseUrl}}"
+                  ],
+                  "path": [
+                    "assets",
+                    "bpr-data",
+                    "providers",
+                    "SA-PHY-000003.json"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"spid\": \"SA-PHY-000003\",\n  \"type\": \"physician\",\n  \"name_en\": \"Dr. Mohamed El Fadil\",\n  \"name_ar\": \"د. محمد الفاضل\",\n  \"trust\": {\n    \"identity\": \"confirmed\",\n    \"signature\": \"current\",\n    \"membership\": \"active\",\n    \"licence\": \"not_assessed\",\n    \"qualifications\": \"not_assessed\",\n    \"privileges\": \"none\"\n  },\n  \"membership\": \"active\",\n  \"updated_at\": \"2026-10-23T22:37:44Z\"\n}"
+            },
+            {
+              "name": "404 Not Found - Unknown SPID",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{hubBaseUrl}}/assets/bpr-data/providers/SA-PHY-999999.json",
+                  "host": [
+                    "{{hubBaseUrl}}"
+                  ],
+                  "path": [
+                    "assets",
+                    "bpr-data",
+                    "providers",
+                    "SA-PHY-999999.json"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Not found.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ACP Clinical Assistant API",
+      "description": "Endpoints implemented by `acp/server.mjs` behind GitHub OAuth PKCE allowlist authentication and synthetic-only guardrails.",
+      "item": [
+        {
+          "name": "Check ACP Liveness (/healthz)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ACP liveness returns ok: true with no-store header', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().ok).to.eql(true);",
+                  "  pm.expect(pm.response.headers.get('Cache-Control')).to.eql('no-store');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{acpBaseUrl}}/healthz",
+              "host": [
+                "{{acpBaseUrl}}"
+              ],
+              "path": [
+                "healthz"
+              ]
+            },
+            "description": "Unauthenticated liveness probe returning `{\"ok\":true}` and hardened security headers (`Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `Strict-Transport-Security`)."
+          },
+          "response": [
+            {
+              "name": "200 OK - Healthy",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{acpBaseUrl}}/healthz",
+                  "host": [
+                    "{{acpBaseUrl}}"
+                  ],
+                  "path": [
+                    "healthz"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                }
+              ],
+              "body": "{\"ok\":true}"
+            }
+          ]
+        },
+        {
+          "name": "Get ACP Session Status (/api/session)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Returns boolean authenticated state', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().authenticated).to.be.a('boolean');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{acpBaseUrl}}/api/session",
+              "host": [
+                "{{acpBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "session"
+              ]
+            },
+            "description": "Checks whether the caller holds a valid `__Host-bpr-acp` cookie without raising 401. If `authenticated` is `false`, direct the human user to `{{acpBaseUrl}}/login`."
+          },
+          "response": [
+            {
+              "name": "200 OK - Signed Out",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{acpBaseUrl}}/api/session",
+                  "host": [
+                    "{{acpBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "session"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\"authenticated\":false}"
+            }
+          ]
+        },
+        {
+          "name": "Create Synthetic Clinical Draft (/api/prompt)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Returns 200 draft or structured 401/429 error guidance', function () {",
+                  "  pm.expect([200, 401, 429]).to.include(pm.response.code);",
+                  "  const body = pm.response.json();",
+                  "  if (pm.response.code === 200) {",
+                  "    pm.expect(body.text).to.be.a('string').and.not.empty;",
+                  "    pm.expect(body.stopReason).to.be.a('string');",
+                  "  } else {",
+                  "    pm.expect(body.error).to.be.a('string').and.not.empty;",
+                  "  }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{acpBaseUrl}}",
+                "description": "Must match ACP_PUBLIC_URL exactly for CSRF validation."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"synthetic\": true,\n  \"plugin\": \"nphies-readiness\",\n  \"prompt\": \"Draft a pre-submission checklist for synthetic outpatient professional claims using ICD-10-AM principal diagnoses under ksa/nphies-fs.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{acpBaseUrl}}/api/prompt",
+              "host": [
+                "{{acpBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "prompt"
+              ]
+            },
+            "description": "Runs an isolated clinical plugin prompt on synthetic-only input (`\"synthetic\": true`). Requires `__Host-bpr-acp` cookie and matching `Origin` header. Respects `Retry-After` on HTTP 429."
+          },
+          "response": [
+            {
+              "name": "200 OK - Synthetic Draft Completed",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Origin",
+                    "value": "{{acpBaseUrl}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json; charset=utf-8"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"synthetic\": true,\n  \"plugin\": \"nphies-readiness\",\n  \"prompt\": \"Draft a pre-submission checklist for synthetic outpatient professional claims using ICD-10-AM principal diagnoses under ksa/nphies-fs.\"\n}"
+                },
+                "url": {
+                  "raw": "{{acpBaseUrl}}/api/prompt",
+                  "host": [
+                    "{{acpBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "prompt"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"text\": \"1. Confirm MessageHeader eventCoding is claim-request.\\n2. Verify principal diagnosis uses ICD-10-AM.\\n3. Reconcile line-item net totals with Claim.total in SAR.\",\n  \"stopReason\": \"end_turn\"\n}"
+            },
+            {
+              "name": "401 Unauthorized - Missing Session Cookie",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Origin",
+                    "value": "{{acpBaseUrl}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json; charset=utf-8"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"synthetic\": true,\n  \"plugin\": \"clinical-copilot\",\n  \"prompt\": \"Summarize synthetic outpatient workflow steps.\"\n}"
+                },
+                "url": {
+                  "raw": "{{acpBaseUrl}}/api/prompt",
+                  "host": [
+                    "{{acpBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "prompt"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Sign in first.\"\n}"
+            },
+            {
+              "name": "429 Too Many Requests - Busy or Rate Limited",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Origin",
+                    "value": "{{acpBaseUrl}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json; charset=utf-8"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"synthetic\": true,\n  \"plugin\": \"clinical-copilot\",\n  \"prompt\": \"Summarize synthetic outpatient workflow steps.\"\n}"
+                },
+                "url": {
+                  "raw": "{{acpBaseUrl}}/api/prompt",
+                  "host": [
+                    "{{acpBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "prompt"
+                  ]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Retry-After",
+                  "value": "30"
+                }
+              ],
+              "body": "{\n  \"error\": \"The service is busy. Try again later.\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
