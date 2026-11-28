@@ -35,6 +35,13 @@
       --accent-cyan: #22d3ee;
       --accent-gold: #e5b84b;
     }
+    .pnu-train{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+    .pnu-train-th{display:block;background:#0b1220;max-height:230px;overflow:hidden}
+    .pnu-train-th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+    .pnu-train-bd{padding:1rem}
+    @media (max-width:640px){.pnu-train{grid-template-columns:1fr}.pnu-train-th{max-height:200px}}
+    html[dir="rtl"] .pnu-th-en{display:none}
+    html[dir="ltr"] .pnu-th-ar{display:none}
     html[dir="rtl"] body {
       font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
     }
@@ -454,6 +461,22 @@
               </span>
               <span class="text-lg text-amber-200" aria-hidden="true">↗</span>
             </a>
+
+            <!-- Training one-pager (PNU) -->
+            <div class="glass-panel overflow-hidden rounded-2xl">
+              <div class="pnu-train">
+                <a href="/pnu/training-portfolio.pdf" target="_blank" rel="noopener" class="pnu-train-th" aria-label="Training portfolio PDF">
+                  <img class="pnu-th-en" src="/pnu/img/training-en.jpg" alt="Training portfolio, English page" width="620" height="877" loading="lazy" decoding="async" />
+                  <img class="pnu-th-ar" src="/pnu/img/training-ar.jpg" alt="الحقيبة التدريبية، الصفحة العربية" width="620" height="877" loading="lazy" decoding="async" />
+                </a>
+                <div class="pnu-train-bd">
+                  <span class="text-xs font-bold text-teal-300" data-i18n="pnu_train_tag">الحقيبة التدريبية · صفحتان</span>
+                  <h3 class="mt-1.5 text-sm font-bold text-white" data-i18n="pnu_train_t">ثماني دورات، ثلاثة مسارات، وجهة واحدة: الحاضنة</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-slate-400" data-i18n="pnu_train_d">مسار للأطباء والقيادات، وآخر للمطورين وعلماء البيانات، وثالث لرواد الأعمال والفرق الطلابية، مع تجربة مقترحة لدورة واحدة لطلبة المركز. مخططات مناهج بالعربية والإنجليزية.</p>
+                  <a href="/pnu/training-portfolio.pdf" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/20"><span data-i18n="pnu_train_cta">افتح الملف (PDF)</span><span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
 
             <!-- Interactive Incubation Tracks -->
             <div class="glass-panel rounded-2xl p-5">
@@ -1041,6 +1064,10 @@ await bridge.connect(transport);</code></pre>
         pnu_fac_3_d: 'مختبر الروبوتات والذكاء الاصطناعي، ومختبر تحليل البيانات، ومختبر الأمن السيبراني.',
         pnu_docs_t: 'وثائق المقترح والحقيبة التدريبية',
         pnu_docs_d: 'ملخص الشراكة، وثمان دورات في ثلاثة مسارات، ونماذج معبأة مبدئياً (عربي/إنجليزي).',
+        pnu_train_tag: 'الحقيبة التدريبية · صفحتان',
+        pnu_train_t: 'ثماني دورات، ثلاثة مسارات، وجهة واحدة: الحاضنة',
+        pnu_train_d: 'مسار للأطباء والقيادات، وآخر للمطورين وعلماء البيانات، وثالث لرواد الأعمال والفرق الطلابية، مع تجربة مقترحة لدورة واحدة لطلبة المركز. مخططات مناهج بالعربية والإنجليزية.',
+        pnu_train_cta: 'افتح الملف (PDF)',
         tracks_label: 'مسارات الاحتضان في B.I.Lab',
         doc_badge: 'بيت الأطباء • Apple Vision Pro & visionOS',
         doc_title: 'بيت الأطباء: مختبر المحاكاة والتدريب المكاني بـ Apple Vision Pro',
@@ -1161,6 +1188,10 @@ await bridge.connect(transport);</code></pre>
         pnu_fac_3_d: 'Robotics & AI Lab, Data Analytics Lab, and Cybersecurity Lab at the College of Computer & Information Sciences.',
         pnu_docs_t: 'Proposal documents and training portfolio',
         pnu_docs_d: 'Partnership summary, eight courses on three tracks, and pre-filled forms (Arabic/English).',
+        pnu_train_tag: 'Training portfolio · 2 pages',
+        pnu_train_t: 'Eight courses, three tracks, one destination: the incubator',
+        pnu_train_d: 'One track for clinicians and leaders, one for developers and data scientists, one for founders and student teams, with a proposed pilot course for the Center\'s students. Curriculum outlines in Arabic and English.',
+        pnu_train_cta: 'Open the PDF',
         tracks_label: 'B.I.Lab Incubation Tracks',
         doc_badge: 'House for Doctors • Apple Vision Pro & visionOS',
         doc_title: 'House for Doctors: Apple Vision Pro Spatial Training & Simulator Lab',
