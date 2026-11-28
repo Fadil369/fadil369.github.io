@@ -4,8 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#00626A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23003D42'/%3E%3Cg stroke='%235ED0D6' stroke-width='2.2' stroke-linecap='round' fill='none'%3E%3Cpath d='M10 28 L18 14 L30 20 L26 31 Z'/%3E%3Cpath d='M18 14 L26 31'/%3E%3C/g%3E%3Cg fill='%23F2B84B'%3E%3Ccircle cx='10' cy='28' r='2.6'/%3E%3Ccircle cx='18' cy='14' r='2.6'/%3E%3Ccircle cx='30' cy='20' r='2.6'/%3E%3Ccircle cx='26' cy='31' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
 <title>BrainSAIT incubator proposal</title>
 <meta name="description" content="A proposal by BrainSAIT for a joint health-AI incubator, aligned with the objectives of the Center for Innovation and Entrepreneurship at Princess Nourah University. No agreement signed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BrainSAIT incubator proposal · مقترح برينسايت للحاضنة المشتركة">
+<meta property="og:description" content="Eight courses, three tracks, one joint incubator. A proposal only, no agreement signed. · مقترح فقط، لم يُبرم أي اتفاق.">
+<meta property="og:url" content="https://fadil369.github.io/pnu/v2/">
+<meta property="og:image" content="https://fadil369.github.io/pnu/v2/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BrainSAIT proposal: eight courses, three tracks, one joint incubator">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
@@ -73,7 +84,7 @@ html[lang=ar] .hero h1{line-height:1.45;letter-spacing:0}
 .btn.t{background:var(--teal);color:#fff}.btn.t:hover{background:var(--deep)}
 
 .map{position:relative;margin-top:28px}
-.map svg{display:block;width:100%;height:auto;overflow:visible}
+#mapsvg svg{display:block;width:100%;height:auto;overflow:visible}
 .map text{font-family:var(--f)}
 .map .pause{position:absolute;inset-inline-end:0;top:-6px;font:inherit;font-size:.82rem;font-weight:600;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:.2rem .9rem;cursor:pointer;min-height:32px}
 .map .pause:hover{background:rgba(255,255,255,.22)}
@@ -189,7 +200,7 @@ html[dir=rtl] .out.flash .big{animation-name:inr}
 .split h3,.trio h3{font-size:1.15rem;color:var(--deep);margin-bottom:10px}
 .bar{display:flex;height:54px;border-radius:8px;overflow:hidden;font-weight:800}
 .bar div{display:flex;align-items:center;padding:0 16px;color:#fff}
-.b75{width:75%;background:var(--teal)}.b25{width:25%;background:var(--gold);color:#1a1200;justify-content:center}
+.b75{width:75%;background:var(--teal)}.bar .b25{width:25%;background:var(--gold);color:#1a1200;justify-content:center}
 .trio{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .tc{background:#fff;border-radius:8px;border-top:5px solid var(--mid);padding:18px;font-size:.95rem}
 .tc b{display:block;color:var(--deep);margin-bottom:4px}
@@ -214,6 +225,33 @@ html[dir=rtl] .out.flash .big{animation-name:inr}
 .disc li:before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .copy{background:var(--mid);color:#fff;text-align:center;padding:12px 20px;font-size:.84rem;font-weight:600}
 
+/* map interaction */
+.map svg [data-k]{transition:opacity .25s}
+.map svg[data-hl=a] [data-k]:not([data-k=a]),.map svg[data-hl=b] [data-k]:not([data-k=b]),.map svg[data-hl=c] [data-k]:not([data-k=c]){opacity:.25}
+.stn{cursor:pointer;outline:none}
+.stn .halo{fill:none;stroke:var(--gold);stroke-width:4;opacity:0;transition:opacity .15s}
+.stn:hover .halo,.stn:focus-visible .halo{opacity:1}
+.stn:hover .ring,.stn:focus-visible .ring{fill:#14323b}
+.maphint{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:.9rem;font-weight:600;color:var(--gold)}
+.maphint svg{flex:none;width:18px;height:18px}
+
+/* picker route + selection */
+.route{display:flex;align-items:center;gap:6px;margin-bottom:16px}
+.route i{flex:1;min-width:8px;height:4px;border-radius:2px;background:var(--c)}
+.route .n,.route svg{flex:none}
+.sel{box-shadow:0 0 0 3px var(--gold)}
+.mc.sel{background:#fffaf0}
+
+/* licence card + small links */
+.doc.lic{grid-column:1/-1;grid-template-columns:minmax(220px,34%) 1fr}
+.doc.lic .th{min-height:0;display:grid;place-items:center;background:#e6ecee}
+.doc.lic .th img{height:auto;object-fit:contain}
+.go-row{display:flex;gap:6px 22px;flex-wrap:wrap}
+.go.ext:after{content:" \2197"}
+html[dir=rtl] .go.ext:after{content:" \2196"}
+.fact .lnk{color:var(--gold);font-size:.85rem;font-weight:700}
+.top-link{display:inline-block;margin-top:10px}
+
 /* reveal */
 html.rvon:not(.static) .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0s)}
 html.rvon:not(.static) .rv.in{opacity:1;transform:none}
@@ -227,7 +265,7 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
  section{padding:52px 0}
 }
 @media(max-width:560px){
- .doc{grid-template-columns:1fr}.doc .th{min-height:0;height:230px}
+ .doc,.doc.lic{grid-template-columns:1fr}.doc .th{min-height:0;height:230px}.doc.lic .th{height:auto}
  .tel{display:none}
  .brand small{display:none}
  .hero .w{padding-top:36px}
@@ -236,7 +274,7 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  .glow{animation:none}
- .card,.doc .th img,.opt label{transition:none}
+ .card,.doc .th img,.opt label,.map svg [data-k]{transition:none}
  html.rvon .rv{opacity:1!important;transform:none!important;transition:none!important}
  .out.flash .big{animation:none}
 }
@@ -254,7 +292,7 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
   </a>
   <div class="tools">
    <a class="tel" href="tel:+966543560672"><bdi dir="ltr">+966 543 560 672</bdi></a>
-   <button class="lang" id="lang" type="button"><span class="en">العربية</span><span class="ar">English</span></button>
+   <button class="lang" id="lang" type="button"><span class="en" lang="ar">العربية</span><span class="ar" lang="en">English</span></button>
   </div>
  </div></div>
  <nav class="nav" aria-label="Sections"><div class="w"><ul id="navlist">
@@ -285,6 +323,7 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
    <button class="pause" id="pause" type="button" aria-pressed="false"><span class="en">Pause animation</span><span class="ar">إيقاف الحركة</span></button>
    <div id="mapsvg"></div>
    <noscript><p>Course 01, then three tracks (02, 06, 05 / 04, 07 / 03, 08), then the joint incubator.</p></noscript>
+   <p class="maphint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"/></svg><span class="en">Select any course on the map to see its outline.</span><span class="ar">اختر أي دورة على الخريطة لترى مخططها.</span></p>
    <div class="legend" aria-hidden="true">
     <span><i style="background:var(--aqua)"></i><span class="en">Clinicians &amp; leaders</span><span class="ar">الأطباء والقيادات</span></span>
     <span><i style="background:var(--blue)"></i><span class="en">Developers &amp; data scientists</span><span class="ar">المطورون وعلماء البيانات</span></span>
@@ -302,7 +341,7 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
  </div>
  <aside class="fact rv" style="--d:.1s" aria-label="Key facts">
   <dl>
-   <div><dt><span class="en">Incubator licence</span><span class="ar">ترخيص الحاضنة</span></dt><dd class="lic"><bdi dir="ltr">1170</bdi></dd></div>
+   <div><dt><span class="en">Incubator licence</span><span class="ar">ترخيص الحاضنة</span></dt><dd class="lic"><bdi dir="ltr">1170</bdi><a class="lnk" href="../licence-1170.pdf"><span class="en">View the licence</span><span class="ar">عرض الرخصة</span></a></dd></div>
    <div><dt><span class="en">Portfolio</span><span class="ar">الحقيبة</span></dt><dd><span class="en">8 courses on 3 tracks</span><span class="ar">8 دورات في 3 مسارات</span></dd></div>
    <div><dt><span class="en">Incubation</span><span class="ar">الاحتضان</span></dt><dd><span class="en"><bdi dir="ltr">12–18</bdi> months, 3 stages</span><span class="ar"><bdi dir="ltr">12–18</bdi> شهراً في 3 مراحل</span></dd></div>
    <div><dt><span class="en">Selection</span><span class="ar">الاختيار</span></dt><dd><span class="en"><bdi dir="ltr">75%</bdi> technical, <bdi dir="ltr">25%</bdi> commercial</span><span class="ar"><bdi dir="ltr">75%</bdi> تقني و<bdi dir="ltr">25%</bdi> تجاري</span></dd></div>
@@ -379,22 +418,29 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
 </div></section>
 
 <section id="docs"><div class="w">
- <div class="head rv"><h2><span class="en">Two briefs and two pre-filled forms</span><span class="ar">ملخصان ونموذجان معبآن مبدئياً</span></h2>
-  <p class="lede"><span class="en">Each brief has an Arabic page and an English page. The preview follows your language.</span><span class="ar">لكل ملخص صفحة بالعربية وأخرى بالإنجليزية. تتبع المعاينة لغتك.</span></p></div>
+ <div class="head rv"><h2><span class="en">Two briefs, two pre-filled forms, and our licence</span><span class="ar">ملخصان، ونموذجان معبآن مبدئياً، ورخصة الحاضنة</span></h2>
+  <p class="lede"><span class="en">Each brief has an Arabic page and an English page, and its preview follows your language. The licence is the Arabic original.</span><span class="ar">لكل ملخص صفحة بالعربية وأخرى بالإنجليزية، وتتبع معاينته لغتك. أما الرخصة فهي النسخة العربية الأصلية.</span></p></div>
  <div class="docs">
   <article class="doc rv">
-   <a class="th" href="../partnership-summary.pdf" tabindex="-1" aria-hidden="true"><img class="en" src="img/summary-en.jpg" alt="" loading="lazy" width="620" height="877"><img class="ar" src="img/summary-ar.jpg" alt="" loading="lazy" width="620" height="877"></a>
+   <a class="th" href="../partnership-summary.pdf" tabindex="-1" aria-hidden="true"><img class="en" src="img/summary-en.jpg" alt="" loading="lazy" decoding="async" width="620" height="877"><img class="ar" src="img/summary-ar.jpg" alt="" loading="lazy" decoding="async" width="620" height="877"></a>
    <div class="bd"><h3><span class="en">Partnership summary</span><span class="ar">ملخص الشراكة</span></h3>
     <p><span class="en">The joint incubator model, the <bdi dir="ltr">12–18</bdi> month path, and three commitments: scored selection, compliance and ethics, and clear intellectual property.</span><span class="ar">نموذج الحاضنة المشتركة، ومسار <bdi dir="ltr">12–18</bdi> شهراً، وثلاثة التزامات: اختيار بمعايير معلنة، والامتثال والأخلاقيات، وملكية فكرية واضحة.</span></p>
     <div class="chips"><span class="chip">PDF</span><span class="chip"><span class="en">Arabic and English</span><span class="ar">عربي وإنجليزي</span></span></div>
-    <a class="go" href="../partnership-summary.pdf"><span class="en">Open the summary (PDF)</span><span class="ar">افتح الملخص (PDF)</span></a></div>
+    <a class="go" href="../partnership-summary.pdf"><span class="en">Open the summary (PDF)</span><span class="ar">افتح الملخص (<bdi dir="ltr">PDF</bdi>)</span></a></div>
   </article>
   <article class="doc rv" style="--d:.1s">
-   <a class="th" href="../training-portfolio.pdf" tabindex="-1" aria-hidden="true"><img class="en" src="img/training-en.jpg" alt="" loading="lazy" width="620" height="877"><img class="ar" src="img/training-ar.jpg" alt="" loading="lazy" width="620" height="877"></a>
+   <a class="th" href="../training-portfolio.pdf" tabindex="-1" aria-hidden="true"><img class="en" src="img/training-en.jpg" alt="" loading="lazy" decoding="async" width="620" height="877"><img class="ar" src="img/training-ar.jpg" alt="" loading="lazy" decoding="async" width="620" height="877"></a>
    <div class="bd"><h3><span class="en">Training portfolio</span><span class="ar">الحقيبة التدريبية</span></h3>
     <p><span class="en">Eight courses on three tracks from the Digital Health Academy, with a proposed pilot course for the Center's students. Curriculum outlines dated 30 Nov 2025.</span><span class="ar">ثماني دورات في ثلاثة مسارات من أكاديمية الصحة الرقمية، مع دورة تجريبية مقترحة لطلبة المركز. مخططات مناهج بتاريخ 30 نوفمبر 2025.</span></p>
     <div class="chips"><span class="chip">PDF</span><span class="chip"><span class="en">Arabic and English</span><span class="ar">عربي وإنجليزي</span></span></div>
-    <a class="go" href="../training-portfolio.pdf"><span class="en">Open the portfolio (PDF)</span><span class="ar">افتح الحقيبة (PDF)</span></a></div>
+    <a class="go" href="../training-portfolio.pdf"><span class="en">Open the portfolio (PDF)</span><span class="ar">افتح الحقيبة (<bdi dir="ltr">PDF</bdi>)</span></a></div>
+  </article>
+  <article class="doc lic rv" style="--d:.2s">
+   <a class="th" href="../licence-1170.pdf" tabindex="-1" aria-hidden="true"><img src="img/licence.jpg" alt="" loading="lazy" decoding="async" width="900" height="696"></a>
+   <div class="bd"><h3><span class="en">Incubator licence no. <bdi dir="ltr">1170</bdi></span><span class="ar">ترخيص الحاضنة رقم <bdi dir="ltr">1170</bdi></span></h3>
+    <p><span class="en">The business-incubator licence of BrainSAIT, issued by the Small and Medium Enterprises General Authority (Monsha'at). One page, in the Arabic original. Its status can be checked on the authority's own validation page.</span><span class="ar">رخصة حاضنة الأعمال الخاصة ببرينسايت، الصادرة عن الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت). صفحة واحدة بالعربية، ويمكن مراجعة حالتها في صفحة التحقق الخاصة بالهيئة.</span></p>
+    <div class="chips"><span class="chip">PDF</span><span class="chip"><span class="en">Arabic original</span><span class="ar">النسخة العربية</span></span></div>
+    <div class="go-row"><a class="go" href="../licence-1170.pdf"><span class="en">Open the licence (PDF)</span><span class="ar">افتح الرخصة (<bdi dir="ltr">PDF</bdi>)</span></a><a class="go ext" href="https://ep.monshaat.gov.sa/ar/validate" target="_blank" rel="noopener"><span class="en">Check on the Monsha'at site</span><span class="ar">تحقق عبر موقع منشآت</span></a></div></div>
   </article>
  </div>
  <div class="forms">
@@ -449,7 +495,8 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
   </ul></div>
  <div><h3><span class="en">BrainSAIT</span><span class="ar">برينسايت</span></h3>
   <p><span class="en">Licensed business incubator, licence no. <bdi dir="ltr">1170</bdi>, Riyadh.</span><span class="ar">حاضنة أعمال مرخصة، رخصة رقم <bdi dir="ltr">1170</bdi>، الرياض.</span></p>
-  <p style="margin-top:8px"><a href="mailto:elfadil369@icloud.com"><bdi dir="ltr">elfadil369@icloud.com</bdi></a> · <a href="tel:+966543560672"><bdi dir="ltr">+966 543 560 672</bdi></a></p></div>
+  <p style="margin-top:8px"><a href="mailto:elfadil369@icloud.com"><bdi dir="ltr">elfadil369@icloud.com</bdi></a> · <a href="tel:+966543560672"><bdi dir="ltr">+966 543 560 672</bdi></a></p>
+  <p><a class="top-link" href="#home"><span class="en">Back to top</span><span class="ar">العودة إلى الأعلى</span></a></p></div>
 </div></footer>
 <div class="copy"><span class="en">BrainSAIT proposal page. Design is independent of the university's own site.</span><span class="ar">صفحة مقترح برينسايت. التصميم مستقل عن موقع الجامعة.</span></div>
 
@@ -486,7 +533,7 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
   '04':{t:{en:'Clinical Thinking for AI Builders',ar:'التفكير السريري للمبرمجين'},m:{en:'Advanced technical · <bdi dir="ltr">2</bdi> hours · developers and data scientists',ar:'تقني متقدم · ساعتان · مطورون وعلماء بيانات'},d:{en:'Why accuracy alone is not enough, sensitivity versus specificity, alert fatigue, and turning a hypertension guideline into code.',ar:'لماذا لا تكفي الدقة وحدها، والحساسية مقابل النوعية، وإرهاق التنبيهات، وتحويل إرشاد سريري لارتفاع ضغط الدم إلى كود.'}},
   '05':{t:{en:'Hyper-Automation in Healthcare Ops',ar:'الأتمتة الذكية في العمليات الصحية'},m:{en:'Outline · duration to be agreed',ar:'مخطط · المدة بالاتفاق'},d:{en:'RPA plus AI: digital workers that run around the clock, nurse shift scheduling, and invoice processing with OCR.',ar:'الأتمتة الروبوتية مع الذكاء الاصطناعي: موظفون رقميون على مدار الساعة، وجدولة نوبات التمريض، ومعالجة الفواتير بالتعرف الضوئي.'}},
   '06':{t:{en:'Patient Journey × AI',ar:'تجربة المريض والذكاء الاصطناعي'},m:{en:'Outline · duration to be agreed',ar:'مخطط · المدة بالاتفاق'},d:{en:'Before the visit (smart triage), during it (an ambient medical scribe), and after it (automated follow-up and medication reminders).',ar:'قبل الزيارة (فرز ذكي)، وأثناءها (كاتب طبي محيطي)، وبعدها (متابعة آلية وتذكير بالأدوية).'}},
-  '07':{t:{en:'RAG Systems & Medical Knowledge',ar:'أنظمة RAG المعرفية في الطب'},m:{en:'Advanced technical · intensive <bdi dir="ltr">4–6</bdi> hour workshop',ar:'تقني متقدم · ورشة مكثفة <bdi dir="ltr">4–6</bdi> ساعات'},d:{en:'LLM hallucination and missing sources, then building a guideline search system that answers with citations.',ar:'هلوسة النماذج اللغوية وغياب المصادر، ثم بناء نظام بحث في الإرشادات يجيب مع الاستشهاد بالمصدر.'}},
+  '07':{t:{en:'RAG Systems & Medical Knowledge',ar:'أنظمة <bdi dir="ltr">RAG</bdi> المعرفية في الطب'},m:{en:'Advanced technical · intensive <bdi dir="ltr">4–6</bdi> hour workshop',ar:'تقني متقدم · ورشة مكثفة <bdi dir="ltr">4–6</bdi> ساعات'},d:{en:'LLM hallucination and missing sources, then building a guideline search system that answers with citations.',ar:'هلوسة النماذج اللغوية وغياب المصادر، ثم بناء نظام بحث في الإرشادات يجيب مع الاستشهاد بالمصدر.'}},
   '08':{t:{en:'Health AI Entrepreneurship',ar:'ريادة الأعمال في الذكاء الاصطناعي الصحي'},m:{en:'Outline · duration to be agreed',ar:'مخطط · المدة بالاتفاق'},d:{en:'Market size and Vision 2030, regulators (SDAIA, MOH, SFDA), a medical and a technical co-founder, and funding stages.',ar:'حجم السوق ورؤية 2030، والجهات التنظيمية (سدايا، وزارة الصحة، هيئة الغذاء والدواء)، وشريك مؤسس طبي وآخر تقني، ومراحل التمويل.'}}
  };
 
@@ -494,6 +541,7 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
  function setLang(l){
   lang=l;H.lang=l;H.dir=l==='ar'?'rtl':'ltr';
   try{localStorage.setItem('bs-lang',l)}catch(e){}
+  try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u.toString())}catch(e){}
   document.title=l==='ar'?'مقترح برينسايت للحاضنة المشتركة':'BrainSAIT incubator proposal';
   drawMap();renderPick();
  }
@@ -501,7 +549,11 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
 
  /* ---------- metro map ---------- */
  var mapDiv=document.getElementById('mapsvg'),dots=[],paused=false,lastW=0;
- function esc(s){return s}
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+ /* distance along a path at which each station sits, found by scanning the path */
+ function stLens(path,len,pts){
+  return pts.map(function(p){var best=0,bd=1e12;for(var l=0;l<=len;l+=2){var q=path.getPointAtLength(l),d=(q.x-p[0])*(q.x-p[0])+(q.y-p[1])*(q.y-p[1]);if(d<bd){bd=d;best=l}}return best});
+ }
  function drawMap(){
   var rtl=lang==='ar',mob=window.innerWidth<760;
   var W=mob?360:1000,H2=mob?725:450;
@@ -510,7 +562,6 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
   var anc='start',mid='middle';
   var paths={},st={},inc,hdr={},n1;
   if(mob){
-   var cx=[60,180,300];
    paths.a=[[180,70],[180,88],[60,134],[60,540],[180,606],[180,596]];
    paths.b=[[180,70],[180,598]];
    paths.c=[[180,70],[180,88],[300,134],[300,540],[180,606],[180,596]];
@@ -525,12 +576,14 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
    hdr={a:[240,56],b:[240,190],c:[240,320]};
    inc=[890,225,46];n1=[10,195,120,60];
   }
-  var s='<svg viewBox="0 0 '+W+' '+H2+'" role="img" aria-label="'+(rtl?'خريطة مسارات: الدورة 01 ثم ثلاثة مسارات تنتهي بحاضنة مشتركة':'Route map: course 01, then three tracks that end at one joint incubator')+'">';
+  var s='<svg viewBox="0 0 '+W+' '+H2+'" role="group" aria-label="'+(rtl?'خريطة مسارات: الدورة 01 ثم ثلاثة مسارات تنتهي بحاضنة مشتركة':'Route map: course 01, then three tracks that end at one joint incubator')+'">';
   s+='<defs><radialGradient id="gl"><stop offset="0" stop-color="#F2B84B" stop-opacity=".75"/><stop offset=".55" stop-color="#F2B84B" stop-opacity=".18"/><stop offset="1" stop-color="#F2B84B" stop-opacity="0"/></radialGradient></defs>';
   /* lines */
   ['a','b','c'].forEach(function(k){
-   s+='<path id="p-'+k+'" d="'+P(paths[k])+'" fill="none" stroke="'+TR[k].c+'" stroke-width="'+(mob?6:7)+'" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>';
+   s+='<path id="p-'+k+'" data-k="'+k+'" d="'+P(paths[k])+'" fill="none" stroke="'+TR[k].c+'" stroke-width="'+(mob?6:7)+'" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>';
   });
+  /* the dots sit above the lines but below every station, so a dot always passes under a course node */
+  s+='<g id="dots"><g id="dg-a" data-k="a"></g><g id="dg-b" data-k="b"></g><g id="dg-c" data-k="c"></g></g>';
   /* incubator */
   var ix=X(inc[0]),iy=inc[1],ir=inc[2];
   s+='<circle class="glow" cx="'+ix+'" cy="'+iy+'" r="'+(ir*2.3)+'" fill="url(#gl)"/>';
@@ -545,34 +598,44 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
   s+='<text x="'+(rx+n1[2]/2)+'" y="'+(n1[1]+22)+'" text-anchor="middle" font-weight="900" font-size="15" fill="#003D42">01</text>';
   s+='<text x="'+(rx+n1[2]/2)+'" y="'+(n1[1]+38)+'" text-anchor="middle" font-weight="700" font-size="'+(mob?11:12)+'" fill="#003D42">'+nl[0]+'</text>';
   s+='<text x="'+(rx+n1[2]/2)+'" y="'+(n1[1]+51)+'" text-anchor="middle" font-weight="700" font-size="'+(mob?11:12)+'" fill="#003D42">'+nl[1]+'</text>';
-  /* headers + stations */
+  /* headers + stations (each station is a keyboard-reachable link into the picker) */
   ['a','b','c'].forEach(function(k){
    var h=hdr[k],hx=X(h[0]);
    var t=TR[k].n[lang];
    if(mob){var short={a:['Clinicians','الأطباء'],b:['Developers','المطورون'],c:['Founders','الرواد']}[k];t=short[rtl?1:0]}
-   s+='<text x="'+hx+'" y="'+h[1]+'" text-anchor="'+(mob?mid:anc)+'" fill="'+TR[k].c+'" font-weight="800" font-size="'+(mob?13:15)+'" stroke="#0b1219" stroke-width="6" paint-order="stroke" stroke-linejoin="round">'+t+'</text>';
+   s+='<text data-k="'+k+'" x="'+hx+'" y="'+h[1]+'" text-anchor="'+(mob?mid:anc)+'" fill="'+TR[k].c+'" font-weight="800" font-size="'+(mob?13:15)+'" stroke="#0b1219" stroke-width="6" paint-order="stroke" stroke-linejoin="round">'+esc(t)+'</text>';
    st[k].forEach(function(p,i){
-    var id=TR[k].cs[i],sx=X(p[0]),sy=p[1];
-    s+='<circle cx="'+sx+'" cy="'+sy+'" r="'+(mob?16:18)+'" fill="#0b1219" stroke="'+TR[k].c+'" stroke-width="4"/>';
+    var id=TR[k].cs[i],sx=X(p[0]),sy=p[1],lines=NM[id][lang],nm=lines.join(' ');
+    var lab=(rtl?'الدورة ':'Course ')+id+': '+nm+(rtl?'. مسار ':'. Track: ')+TR[k].n[lang]+(rtl?'. اضغط لعرض المخطط.':'. Select to see the outline.');
+    s+='<g class="stn" data-k="'+k+'" data-id="'+id+'" tabindex="0" role="link" aria-label="'+esc(lab)+'"><title>'+esc(id+' · '+nm)+'</title>';
+    s+='<circle cx="'+sx+'" cy="'+sy+'" r="26" fill="transparent"/>';
+    s+='<circle class="halo" cx="'+sx+'" cy="'+sy+'" r="'+(mob?23:25)+'"/>';
+    s+='<circle class="ring" cx="'+sx+'" cy="'+sy+'" r="'+(mob?16:18)+'" fill="#0b1219" stroke="'+TR[k].c+'" stroke-width="4"/>';
     s+='<text x="'+sx+'" y="'+(sy+5)+'" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">'+id+'</text>';
-    var lines=NM[id][lang];
     lines.forEach(function(ln,j){
      s+='<text x="'+sx+'" y="'+(sy+(mob?34:36)+j*(mob?14:16))+'" text-anchor="middle" fill="#e7f2f2" stroke="#0b1219" stroke-width="5" paint-order="stroke" stroke-linejoin="round" font-weight="600" font-size="'+(mob?12:14)+'">'+ln+'</text>';
     });
+    s+='</g>';
    });
   });
-  s+='<g id="dots"></g></svg>';
+  s+='</svg>';
   mapDiv.innerHTML=s;
-  /* dots */
-  var g=mapDiv.querySelector('#dots');dots=[];
-  var ns='http://www.w3.org/2000/svg';
+  /* dots: flowing when motion is allowed; otherwise parked midway between stations, never on one */
+  dots=[];
+  var ns='http://www.w3.org/2000/svg',calm=STATIC||RM;
   ['a','b','c'].forEach(function(k,ki){
-   var path=mapDiv.querySelector('#p-'+k),len=path.getTotalLength();
-   for(var i=0;i<3;i++){
+   var path=mapDiv.querySelector('#p-'+k),len=path.getTotalLength(),g=mapDiv.querySelector('#dg-'+k);
+   var fixed=null;
+   if(calm){
+    var sl=stLens(path,len,st[k].map(function(p){return[X(p[0]),p[1]]})),bd=[0].concat(sl,[len]);
+    fixed=[];for(var j=0;j<bd.length-1;j++)fixed.push((bd[j]+bd[j+1])/2/len);
+   }
+   var n=calm?fixed.length:3;
+   for(var i=0;i<n;i++){
     var c=document.createElementNS(ns,'circle');
     c.setAttribute('r',mob?6:7);c.setAttribute('fill','#fff');c.setAttribute('stroke',TR[k].c);c.setAttribute('stroke-width',3);
     g.appendChild(c);
-    dots.push({el:c,path:path,len:len,off:i/3+ki*.11,sp:.055+ki*.006});
+    dots.push({el:c,path:path,len:len,off:i/3+ki*.11,sp:.055+ki*.006,fixed:calm?fixed[i]:null,t:null});
    }
   });
   placeDots(performance.now());
@@ -580,12 +643,32 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
  function placeDots(now){
   var tt=now/1000;
   dots.forEach(function(d){
-   var t=(STATIC||RM||paused)?d.off:((tt*d.sp+d.off)%1);
-   if(STATIC||RM)t=.18+d.off*.7;
+   var t;
+   if(d.fixed!==null)t=d.fixed;
+   else if(paused&&d.t!==null)t=d.t;
+   else t=(tt*d.sp+d.off)%1;
+   d.t=t;
    var p=d.path.getPointAtLength(d.len*t);
    d.el.setAttribute('cx',p.x);d.el.setAttribute('cy',p.y);
-   d.el.setAttribute('opacity',t>.93?Math.max(0,(1-t)/.07):1);
+   d.el.setAttribute('opacity',(d.fixed===null&&t>.93)?Math.max(0,(1-t)/.07):1);
   });
+ }
+ /* map interaction: hover or focus highlights a track; select or Enter opens that course in the picker */
+ function stnOf(e){return e.target.closest?e.target.closest('.stn'):null}
+ function hl(k){var sv=mapDiv.querySelector('svg');if(!sv)return;if(k)sv.setAttribute('data-hl',k);else sv.removeAttribute('data-hl')}
+ mapDiv.addEventListener('mouseover',function(e){var s=stnOf(e);hl(s?s.getAttribute('data-k'):null)});
+ mapDiv.addEventListener('mouseleave',function(){hl(null)});
+ mapDiv.addEventListener('focusin',function(e){var s=stnOf(e);if(s)hl(s.getAttribute('data-k'))});
+ mapDiv.addEventListener('focusout',function(){hl(null)});
+ mapDiv.addEventListener('click',function(e){var s=stnOf(e);if(s)goCourse(s.getAttribute('data-k'),s.getAttribute('data-id'))});
+ mapDiv.addEventListener('keydown',function(e){var s=stnOf(e);if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goCourse(s.getAttribute('data-k'),s.getAttribute('data-id'))}});
+ function goCourse(k,id){
+  var r=document.getElementById('t-'+k);if(!r)return;
+  r.checked=true;renderPick(true,id);
+  /* stacked layout (phones): land on the outline itself, not on the three track buttons above it */
+  (window.innerWidth<=900?out:document.getElementById('picker')).scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+  try{history.replaceState(null,'','#picker')}catch(e){}
+  setTimeout(function(){try{r.focus({preventScroll:true})}catch(e){}},RM?0:650);
  }
  var pt0=0,acc=0,last=performance.now();
  function loop(now){
@@ -608,14 +691,19 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
  /* ---------- picker ---------- */
  var out=document.getElementById('out');
  function cur(){var r=document.querySelector('input[name=trk]:checked');return r?r.value:'c'}
- function renderPick(flash){
+ function routeHtml(T,L2){
+  var bar='<i style="--c:'+T.c+'"></i>',h='<div class="route" aria-hidden="true"><span class="n">01</span>';
+  T.cs.forEach(function(id){h+=bar+'<span class="n dark" style="--c:'+T.c+'">'+id+'</span>'});
+  return h+bar+'<svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="#003D42" stroke="#F2B84B" stroke-width="4"/></svg></div>';
+ }
+ function renderPick(flash,selId){
   var k=cur(),T=TR[k],L2=lang,first=T.cs[0],rest=T.cs.slice(1);
   var c0=C[first];
-  var h='<div class="start" style="--c:#003D42"><span class="n">01</span><span>'+(L2==='ar'?'الجميع يبدأون بـ <b>'+C['01'].t.ar+'</b> · <bdi dir="ltr">3</bdi> ساعات':'Everyone starts with <b>'+C['01'].t.en+'</b> · <bdi dir="ltr">3</bdi> hours')+'</span></div>';
-  h+='<div class="big" style="--c:'+T.c+'"><div class="lbl">'+(L2==='ar'?'يبدأ هذا المسار بـ':'This track begins with')+'</div><h3><span class="n dark" style="--c:'+T.c+'">'+first+'</span><span>'+c0.t[L2]+'</span></h3><div class="meta">'+c0.m[L2]+'</div><p>'+c0.d[L2]+'</p><div class="cov">'+(L2==='ar'?'ما يغطيه المخطط (بتاريخ 30 نوفمبر 2025)':'What the outline covers (dated 30 Nov 2025)')+'</div></div>';
+  var h=routeHtml(T,L2)+'<div class="start" style="--c:#003D42"><span class="n">01</span><span>'+(L2==='ar'?'الجميع يبدأون بـ <b>'+C['01'].t.ar+'</b> · <bdi dir="ltr">3</bdi> ساعات':'Everyone starts with <b>'+C['01'].t.en+'</b> · <bdi dir="ltr">3</bdi> hours')+'</span></div>';
+  h+='<div class="big'+(selId===first?' sel':'')+'" style="--c:'+T.c+'"><div class="lbl">'+(L2==='ar'?'يبدأ هذا المسار بـ':'This track begins with')+'</div><h3><span class="n dark" style="--c:'+T.c+'">'+first+'</span><span>'+c0.t[L2]+'</span></h3><div class="meta">'+c0.m[L2]+'</div><p>'+c0.d[L2]+'</p><div class="cov">'+(L2==='ar'?'ما يغطيه المخطط (بتاريخ 30 نوفمبر 2025)':'What the outline covers (dated 30 Nov 2025)')+'</div></div>';
   if(rest.length){
    h+='<div class="more">';
-   rest.forEach(function(id){var c=C[id];h+='<div class="mc"><span class="n dark" style="--c:'+T.c+'">'+id+'</span><div><h4>'+c.t[L2]+'</h4><div class="meta">'+c.m[L2]+'</div><p>'+c.d[L2]+'</p></div></div>'});
+   rest.forEach(function(id){var c=C[id];h+='<div class="mc'+(selId===id?' sel':'')+'"><span class="n dark" style="--c:'+T.c+'">'+id+'</span><div><h4>'+c.t[L2]+'</h4><div class="meta">'+c.m[L2]+'</div><p>'+c.d[L2]+'</p></div></div>'});
    h+='</div>';
   }
   h+='<div class="pilot">';
@@ -641,9 +729,10 @@ html.rvon:not(.static) .rv.in{opacity:1;transform:none}
 
  /* ---------- nav current ---------- */
  var links=[].slice.call(document.querySelectorAll('#navlist a'));
+ function centerNav(a){var u=a.parentNode.parentNode,ar=a.getBoundingClientRect(),ur=u.getBoundingClientRect();u.scrollBy({left:(ar.left+ar.width/2)-(ur.left+ur.width/2),behavior:RM?'auto':'smooth'})}
  if('IntersectionObserver' in window){
   var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
-  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.removeAttribute('aria-current')});var i=secs.indexOf(e.target);if(i>-1)links[i].setAttribute('aria-current','true')}})},{rootMargin:'-40% 0px -55% 0px'});
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.removeAttribute('aria-current')});var i=secs.indexOf(e.target);if(i>-1){links[i].setAttribute('aria-current','true');centerNav(links[i])}}})},{rootMargin:'-40% 0px -55% 0px'});
   secs.forEach(function(s){if(s)so.observe(s)});
  }
 
