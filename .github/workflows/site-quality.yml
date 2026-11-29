@@ -8,16 +8,18 @@ permissions:
   contents: read
 concurrency:
   group: site-quality-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   verify:
-    uses: Fadil369/B.I.Lab/.github/workflows/node-site.yml@51ca213d45387a2fc21d24dd9e2436f5bcc5f2c4 # switch to @v1 once tagged
+    name: Node Site Quality
+    uses: Fadil369/B.I.Lab/.github/workflows/node-site.yml@v1
     with:
       node-version: '24'
       pre-browser-commands: |
         npm test
         npm run verify:clinical-marketplace
         npm run test:acp
+        npm run verify:bpr-releases
         npm run landing && git diff --exit-code -- index.html ar/index.html
         npm run build
         npm run verify:published
@@ -28,3 +30,15 @@ jobs:
         npm run verify:bpr-ux
         npm run verify:experience
       audit-level: high
+      timeout-minutes: 25
+
+  bpr-trust:
+    name: BPR Trust/FHIR Verify
+    uses: Fadil369/B.I.Lab/.github/workflows/bpr-trust-fhir-verify.yml@v1
+    with:
+      trust-dir: trust
+      fhir-paths: public/assets/bpr-data
+      min-days: 30
+      require-trust: true
+      require-fhir: true
+      tools-ref: v1

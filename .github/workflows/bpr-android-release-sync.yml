@@ -1,0 +1,108 @@
+name: BPR Android Release Sync
+
+on:
+  repository_dispatch:
+    types: [bpr-android-release]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version or tag (e.g. v0.1.0 or 0.1.0)
+        required: true
+        type: string
+      commit_sha:
+        description: Git commit SHA of the Fadil369/brainsait-clinical-android release
+        required: true
+        type: string
+      release_url:
+        description: Optional GitHub Release URL (defaults to tag release URL)
+        required: false
+        type: string
+        default: ""
+      manifest_json:
+        description: Optional JSON string from bpr-release-manifest.json
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bpr-android-release-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync BPR Android release metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --include=dev
+
+      - name: Update and verify BPR Android release metadata
+        id: update
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_COMMIT_SHA: ${{ inputs.commit_sha }}
+          INPUT_RELEASE_URL: ${{ inputs.release_url }}
+          INPUT_MANIFEST_JSON: ${{ inputs.manifest_json }}
+          DISPATCH_PAYLOAD_JSON: ${{ toJSON(github.event.client_payload) }}
+        run: |
+          set -euo pipefail
+          node scripts/update-bpr-android-release.mjs
+          npm run verify:bpr-releases
+          tag="$(node -p "JSON.parse(require('node:fs').readFileSync('public/bpr-android-releases.json','utf8')).latest.tag")"
+          sha="$(node -p "JSON.parse(require('node:fs').readFileSync('public/bpr-android-releases.json','utf8')).latest.commitSha")"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update release sync pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SYNC_TAG: ${{ steps.update.outputs.tag }}
+          SYNC_SHA: ${{ steps.update.outputs.sha }}
+          BASE_BRANCH: main
+          SYNC_BRANCH: chore/bpr-android-release-sync
+        run: |
+          set -euo pipefail
+          if [[ -z "$(git status --porcelain -- public/bpr-android-releases.json bpr-android-releases.json)" ]]; then
+            echo "No metadata changes to commit for ${SYNC_TAG}."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$SYNC_BRANCH"
+          git add public/bpr-android-releases.json bpr-android-releases.json
+          git commit -m "chore(bpr): sync Android suite release ${SYNC_TAG}"
+
+          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          git -c "http.https://github.com/.extraheader=${auth_header}" push --force origin "$SYNC_BRANCH"
+
+          title="chore(bpr): sync Android suite release ${SYNC_TAG}"
+          body="Automated BPR Android suite metadata sync for \`${SYNC_TAG}\` (\`${SYNC_SHA}\`)."
+
+          existing_pr="$(gh pr list --head "$SYNC_BRANCH" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [[ -n "$existing_pr" ]]; then
+            gh pr edit "$existing_pr" --title "$title" --body "$body"
+            echo "Updated PR #${existing_pr} for ${SYNC_TAG}"
+          else
+            pr_url="$(gh pr create --base "$BASE_BRANCH" --head "$SYNC_BRANCH" --title "$title" --body "$body")"
+            echo "Created ${pr_url}"
+          fi

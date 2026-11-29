@@ -138,7 +138,7 @@ for (const [route, [title, description, image]] of Object.entries(ROUTE_META)) {
 console.log(`Wrote share tags for ${Object.keys(ROUTE_META).length} static route(s).`);
 
 
-for (const f of ['manifest.webmanifest', 'llms.txt']) {
+for (const f of ['manifest.webmanifest', 'llms.txt', 'bpr-android-releases.json']) {
   const src = join(dist, f);
   if (existsSync(src)) cpSync(src, join(root, f));
 }

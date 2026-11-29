@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "suite": "brainsait-clinical-android",
+  "repository": "Fadil369/brainsait-clinical-android",
+  "repositoryUrl": "https://github.com/Fadil369/brainsait-clinical-android",
+  "fhirVersion": "4.0.1",
+  "nphiesProfile": "ksa/nphies-fs",
+  "trustAnchorUrl": "https://fadil369.github.io/trust/bpr-root.pem",
+  "latest": {
+    "tag": "v0.1.0",
+    "version": "0.1.0",
+    "commitSha": "0000000000000000000000000000000000000000",
+    "publishedAt": "2026-11-27T00:00:00Z",
+    "releaseUrl": "https://github.com/Fadil369/brainsait-clinical-android/releases/tag/v0.1.0",
+    "provenanceStatus": "bootstrap"
+  },
+  "apps": {
+    "app-clinician": {
+      "id": "app-clinician",
+      "module": ":app-clinician",
+      "applicationId": "com.brainsait.clinical.clinician",
+      "titleEn": "BrainSAIT Clinician & BPR Passport",
+      "titleAr": "برينسايت للممارس الصحي وجواز BPR",
+      "minSdk": 26,
+      "targetSdk": 35,
+      "artifact": {
+        "name": "app-clinician-release.apk",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sizeBytes": 0,
+        "downloadUrl": "https://github.com/Fadil369/brainsait-clinical-android/releases/download/v0.1.0/app-clinician-release.apk"
+      }
+    },
+    "app-patient": {
+      "id": "app-patient",
+      "module": ":app-patient",
+      "applicationId": "com.brainsait.clinical.patient",
+      "titleEn": "BrainSAIT Patient Health & NPHIES Desk",
+      "titleAr": "برينسايت للمستفيد ومكتب نفيس",
+      "minSdk": 26,
+      "targetSdk": 35,
+      "artifact": {
+        "name": "app-patient-release.apk",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sizeBytes": 0,
+        "downloadUrl": "https://github.com/Fadil369/brainsait-clinical-android/releases/download/v0.1.0/app-patient-release.apk"
+      }
+    }
+  },
+  "releases": [
+    {
+      "tag": "v0.1.0",
+      "version": "0.1.0",
+      "commitSha": "0000000000000000000000000000000000000000",
+      "publishedAt": "2026-11-27T00:00:00Z",
+      "releaseUrl": "https://github.com/Fadil369/brainsait-clinical-android/releases/tag/v0.1.0",
+      "provenanceStatus": "bootstrap",
+      "checksums": {
+        "app-clinician": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "app-patient": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}
