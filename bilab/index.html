@@ -185,6 +185,7 @@
           <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></svg>
           <span data-i18n="nav_apply">احتضن مشروعك</span>
         </button>
+        <a href="/ar/" data-bsnet="home" class="rounded-lg px-3 py-2 text-teal-200 hover:bg-white/5" style="display:flex;align-items:center;min-height:44px;margin-top:4px;border-top:1px solid rgba(255,255,255,.1)" data-i18n="nav_home_site">موقع برينسايت الرئيسي</a>
       </div>
     </div>
   </header>
@@ -354,7 +355,7 @@
         <h2 id="seasonTitle" class="mt-3 text-2xl font-bold text-white sm:text-3xl" data-i18n="season_title">خريطة الموسم</h2>
         <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300" data-i18n="season_desc">كل تحدٍّ له نافذة تسجيل وتقديم وإعلان نتائج.</p>
         <div class="mt-6 glass-panel rounded-2xl p-4 sm:p-5">
-          <div class="code-scroll overflow-x-auto" tabindex="0" role="region" aria-labelledby="seasonTitle">
+          <div class="code-scroll overflow-x-auto" tabindex="0" role="group" aria-labelledby="seasonTitle">
             <div id="seasonGantt" class="min-w-[760px]"></div>
           </div>
           <div class="mt-4 flex flex-wrap items-center gap-4 text-[11px] text-slate-400">
@@ -376,7 +377,7 @@
             <div class="mt-5 glass-panel rounded-2xl p-4 sm:p-5">
               <label for="lbSelect" class="block text-xs font-semibold text-slate-300 mb-1.5" data-i18n="lb_select">اختر التحدي</label>
               <select id="lbSelect" class="w-full rounded-xl border border-white/15 bg-slate-950/80 px-3 py-2.5 text-sm text-white outline-none focus:border-teal-400"></select>
-              <div class="mt-4 overflow-x-auto">
+              <div class="mt-4 overflow-x-auto" tabindex="0" role="group" aria-labelledby="lbCaption">
                 <table class="w-full min-w-[480px] text-sm">
                   <caption id="lbCaption" class="sr-only"></caption>
                   <thead>
@@ -815,7 +816,7 @@
                 <span data-i18n="dev_copy">نسخ</span>
               </button>
             </div>
-            <pre dir="ltr" class="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/80 p-3 text-left font-mono text-[12px] leading-relaxed text-teal-200"><code id="dev_s1-cmd">git clone --recurse-submodules https://github.com/Fadil369/B.I.Lab.git</code></pre>
+            <pre tabindex="0" dir="ltr" class="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/80 p-3 text-left font-mono text-[12px] leading-relaxed text-teal-200"><code id="dev_s1-cmd">git clone --recurse-submodules https://github.com/Fadil369/B.I.Lab.git</code></pre>
           </li>
           <li class="glass-panel min-w-0 rounded-2xl p-4">
             <div class="flex items-start justify-between gap-3">
@@ -828,7 +829,7 @@
                 <span data-i18n="dev_copy">نسخ</span>
               </button>
             </div>
-            <pre dir="ltr" class="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/80 p-3 text-left font-mono text-[12px] leading-relaxed text-teal-200"><code id="dev_s2-cmd">git submodule update --init --recursive</code></pre>
+            <pre tabindex="0" dir="ltr" class="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/80 p-3 text-left font-mono text-[12px] leading-relaxed text-teal-200"><code id="dev_s2-cmd">git submodule update --init --recursive</code></pre>
           </li>
           <li class="glass-panel min-w-0 rounded-2xl p-4">
             <div class="flex items-start justify-between gap-3">
@@ -841,7 +842,7 @@
                 <span data-i18n="dev_copy">نسخ</span>
               </button>
             </div>
-            <pre dir="ltr" class="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/80 p-3 text-left font-mono text-[12px] leading-relaxed text-teal-200"><code id="dev_s3-cmd">git submodule update --remote projects/agent-visibility
+            <pre tabindex="0" dir="ltr" class="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/80 p-3 text-left font-mono text-[12px] leading-relaxed text-teal-200"><code id="dev_s3-cmd">git submodule update --remote projects/agent-visibility
 git add projects/agent-visibility
 git commit -m "chore: bump agent-visibility"</code></pre>
           </li>
@@ -856,7 +857,7 @@ git commit -m "chore: bump agent-visibility"</code></pre>
                 <span data-i18n="dev_copy">نسخ</span>
               </button>
             </div>
-            <pre dir="ltr" class="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/80 p-3 text-left font-mono text-[12px] leading-relaxed text-teal-200"><code id="dev_s4-cmd">git submodule status</code></pre>
+            <pre tabindex="0" dir="ltr" class="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/80 p-3 text-left font-mono text-[12px] leading-relaxed text-teal-200"><code id="dev_s4-cmd">git submodule status</code></pre>
           </li>
         </ol>
 
@@ -885,7 +886,7 @@ git commit -m "chore: bump agent-visibility"</code></pre>
                   <span data-i18n="dev_copy">نسخ</span>
                 </button>
               </div>
-              <pre dir="ltr" class="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/80 p-3 text-left font-mono text-[12px] leading-relaxed text-teal-200"><code id="mcp-install-cmd">npm install @modelcontextprotocol/ext-apps \
+              <pre tabindex="0" dir="ltr" class="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/80 p-3 text-left font-mono text-[12px] leading-relaxed text-teal-200"><code id="mcp-install-cmd">npm install @modelcontextprotocol/ext-apps \
   @modelcontextprotocol/client@^2.0.0 zod@^4.2.0</code></pre>
             </div>
             <div class="glass-panel min-w-0 rounded-2xl p-4">
@@ -899,7 +900,7 @@ git commit -m "chore: bump agent-visibility"</code></pre>
                   <span data-i18n="dev_copy">نسخ</span>
                 </button>
               </div>
-              <pre dir="ltr" class="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/80 p-3 text-left font-mono text-[12px] leading-relaxed text-teal-200"><code id="mcp-usage-cmd">import { AppBridge } from "@modelcontextprotocol/ext-apps/app-bridge";
+              <pre tabindex="0" dir="ltr" class="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/80 p-3 text-left font-mono text-[12px] leading-relaxed text-teal-200"><code id="mcp-usage-cmd">import { AppBridge } from "@modelcontextprotocol/ext-apps/app-bridge";
 
 // client: your connected MCP client, transport: PostMessageTransport to the iframe
 const bridge = new AppBridge(
@@ -928,7 +929,7 @@ await bridge.connect(transport);</code></pre>
             <span data-i18n="dev_mcp">مرجع MCP Apps: وحدة App Bridge</span>
           </a>
           </div>
-          <p class="text-[11px] text-slate-500" data-i18n="dev_guide_note">المرجعان باللغة الإنجليزية: كتاب Pro Git المجاني، وتوثيق واجهة MCP Apps لدمج التطبيقات التفاعلية.</p>
+          <p class="text-[11px] text-slate-400" data-i18n="dev_guide_note">المرجعان باللغة الإنجليزية: كتاب Pro Git المجاني، وتوثيق واجهة MCP Apps لدمج التطبيقات التفاعلية.</p>
         </div>
       </div>
     </section>
@@ -1131,6 +1132,7 @@ await bridge.connect(transport);</code></pre>
         dev_s4: '٤. فحص حالة المؤشرات',
         dev_s4_d: 'يعرض الـ commit المثبّت لكل مشروع.',
         nav_dev: 'للمطورين',
+        nav_home_site: 'موقع برينسايت الرئيسي',
         dev_badge: 'للمطورين',
         dev_title: 'مشاريع المختبر كوحدات Git فرعية',
         dev_desc: 'يجمع مستودع B.I.Lab مشاريع BrainSAIT العامة كـ submodules: كل مشروع يبقى في مستودعه، والمختبر يثبّت إصداراً محدداً منه. هذه الأوامر تكفي للبدء.',
@@ -1258,6 +1260,7 @@ await bridge.connect(transport);</code></pre>
         dev_s4: '4. Check pointer status',
         dev_s4_d: 'Shows the pinned commit for each project.',
         nav_dev: 'Developers',
+        nav_home_site: 'BrainSAIT home',
         dev_badge: 'For developers',
         dev_title: 'Lab projects as Git submodules',
         dev_desc: 'The B.I.Lab repository gathers public BrainSAIT projects as submodules: each project lives in its own repo, and the lab pins an exact version of it. These commands are all you need to start.',
