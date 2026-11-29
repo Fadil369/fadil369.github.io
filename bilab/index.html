@@ -1591,6 +1591,9 @@ await bridge.connect(transport);</code></pre>
         const k = el.getAttribute('data-i18n-alt');
         if (dict[k]) el.alt = dict[k];
       });
+      // Keep the visitor's language when they open the proposal page.
+      const cta = document.querySelector('.pnu-cta');
+      if (cta) cta.setAttribute('href', '/pnu/v2/?lang=' + state.lang);
     }
 
     function renderTracks() {
