@@ -5,6 +5,9 @@
     "description": "Agent-ready Postman Collection for `fadil369.github.io` BPR Public Hub manifests (`/bpr-android-releases.json`, `/marketplace.json`, FHIR R4 `CapabilityStatement`, provider SPID snapshots, X.509 Root CA) and the self-hosted BrainSAIT ACP Clinical Assistant HTTP contract (`acp/server.mjs`).\n\nSafety rule: All requests and saved examples use synthetic or published registry data only — never send real PHI, Saudi National IDs, Iqamas, or IBANs.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "auth": {
+    "type": "noauth"
+  },
   "variable": [
     {
       "key": "hubBaseUrl",
@@ -530,6 +533,26 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "Cookie",
+                  "type": "string"
+                },
+                {
+                  "key": "value",
+                  "value": "__Host-bpr-acp={{acpSessionToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "in",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [
               {

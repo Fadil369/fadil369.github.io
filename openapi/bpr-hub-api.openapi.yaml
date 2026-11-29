@@ -314,6 +314,8 @@ paths:
                 healthy:
                   value:
                     ok: true
+        "404":
+          $ref: "#/components/responses/NotFoundError"
         "500":
           $ref: "#/components/responses/InternalServerError"
         "503":
@@ -355,6 +357,8 @@ paths:
                   summary: Missing or expired session cookie
                   value:
                     authenticated: false
+        "404":
+          $ref: "#/components/responses/NotFoundError"
         "500":
           $ref: "#/components/responses/InternalServerError"
 
