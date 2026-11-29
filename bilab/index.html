@@ -42,6 +42,22 @@
     @media (max-width:640px){.pnu-train{grid-template-columns:1fr}.pnu-train-th{max-height:200px}}
     html[dir="rtl"] .pnu-th-en{display:none}
     html[dir="ltr"] .pnu-th-ar{display:none}
+
+    /* PNU hub + navigation polish */
+    #pnu-hub,#doctors-house,#bpr-portal,#ai-concierge,#dev-hub{scroll-margin-top:5rem}
+    .pnu-cta{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.1rem;border-radius:1rem;border:1px solid rgba(229,184,75,.5);background:linear-gradient(135deg,rgba(229,184,75,.16),rgba(8,15,32,.9));box-shadow:0 20px 50px -22px rgba(0,0,0,.8);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+    .pnu-cta:hover{transform:translateY(-2px);border-color:rgba(243,210,122,.9);box-shadow:0 24px 56px -20px rgba(229,184,75,.28)}
+    .pnu-cta-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:40px;padding:.5rem .95rem;border-radius:.65rem;background:#e5b84b;color:#1a1200;font-size:.8rem;font-weight:700}
+    .pnu-cta:hover .pnu-cta-btn{background:#f3d27a}
+    nav a[aria-current="location"],.mobile-nav-link[aria-current="location"]{color:#99f6e4;font-weight:600}
+    @media (max-width:1023px){#pnu-hub .pnu-visual img{aspect-ratio:21/9!important}}
+    @media (min-width:1024px){#pnu-hub .pnu-visual{align-self:start;position:sticky;top:6rem}}
+    @media (max-width:639px){#pnu-hub{padding-block:2.5rem}}
+    @media (max-width:520px){.pnu-cta{flex-direction:column;align-items:stretch}.pnu-cta-btn{min-height:44px}}
+    @media (max-width:480px){header .brand-sub{display:none}}
+    header nav a{white-space:nowrap}
+    @media (max-width:1199px){header nav{display:none!important}#mobileMenuBtn{display:inline-flex!important}#mobileMenu:not(.hidden){display:block!important}}
+    @media (pointer:coarse){#pnu-hub .track-btn,#pnu-hub a.inline-flex,#langToggleBtn,#mobileMenuBtn{min-height:44px}#mobileMenuBtn{min-width:44px}}
     html[dir="rtl"] body {
       font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
     }
@@ -124,7 +140,7 @@
             <span class="text-base font-bold tracking-tight text-white" data-i18n="brand_name">مختبر برينسايت للابتكار</span>
             <span class="rounded-md border border-teal-400/30 bg-teal-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-teal-300">B.I.Lab</span>
           </div>
-          <p class="text-[11px] text-slate-400" data-i18n="brand_sub">حاضنة الذكاء الاصطناعي الصحي • الرياض</p>
+          <p class="brand-sub text-[11px] text-slate-400" data-i18n="brand_sub">حاضنة الذكاء الاصطناعي الصحي • الرياض</p>
         </div>
       </a>
 
@@ -132,7 +148,8 @@
         <a href="#challenges" class="font-semibold text-teal-200 transition hover:text-teal-300" data-i18n="nav_challenges">التحديات</a>
         <a href="#season" class="transition hover:text-teal-300" data-i18n="nav_season">الجدول الزمني</a>
         <a href="#leaderboard" class="transition hover:text-teal-300" data-i18n="nav_leaderboard">لوحة الصدارة</a>
-        <a href="#doctors-house" class="transition hover:text-teal-300" data-i18n="nav_doctors">بيت الأطباء (VisionOS)</a>
+        <a href="#pnu-hub" class="transition hover:text-teal-300" data-i18n="nav_pnu_s">مقترح PNU</a>
+        <a href="#doctors-house" class="transition hover:text-teal-300" data-i18n="nav_doctors_s">بيت الأطباء</a>
         <a href="#dev-hub" class="transition hover:text-teal-300" data-i18n="nav_dev">للمطورين</a>
       </nav>
 
@@ -394,11 +411,11 @@
     </section>
 
     <!-- Section 1: Proposed PNU collaboration & innovation incubation hub -->
-    <section id="pnu-hub" class="relative py-16 lg:py-24">
+    <section id="pnu-hub" class="relative py-16 lg:py-24" aria-labelledby="pnuTitle">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid items-center gap-10 lg:grid-cols-12">
           <!-- Visual -->
-          <div class="lg:col-span-5">
+          <div class="pnu-visual lg:col-span-5">
             <div class="relative overflow-hidden rounded-3xl border border-amber-400/25 bg-slate-900/60 p-2 shadow-2xl">
               <picture>
                 <source type="image/webp" srcset="img/pnu-incubation-studio-sm.webp 600w, img/pnu-incubation-studio.webp 1200w" sizes="(min-width: 1024px) 40vw, 100vw" />
@@ -426,13 +443,22 @@
                 <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" /></svg>
                 <span data-i18n="pnu_badge">تعاون أكاديمي وبحثي مقترح</span>
               </span>
-              <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl" data-i18n="pnu_title">احتضان الإبداع الصحي: تعاون مقترح مع جامعة الأميرة نورة (PNU)</h2>
+              <h2 id="pnuTitle" class="mt-3 text-2xl font-bold text-white sm:text-3xl" data-i18n="pnu_title">احتضان الإبداع الصحي: تعاون مقترح مع جامعة الأميرة نورة (PNU)</h2>
               <p class="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base" data-i18n="pnu_desc">
                 يسعى مختبر B.I.Lab إلى ربط منظومة وكلاء برينسايت الذكية بالبنية التحتية البحثية والسريرية الرائدة في جامعة الأميرة نورة بنت عبدالرحمن؛ لتحويل الأفكار البحثية والسريرية إلى تطبيقات طبية جاهزة للإطلاق.
               </p>
             </div>
 
             <p class="rounded-xl border border-amber-400/25 bg-amber-500/5 px-3.5 py-2.5 text-xs leading-relaxed text-amber-100" data-i18n="pnu_disclaimer">تنويه: هذا التعاون مقترح ولم يُبرم بعد اتفاق رسمي مع جامعة الأميرة نورة؛ ويُذكر اسم الجامعة ومرافقها للتعريف فقط.</p>
+
+            <!-- Proposal page: the primary action of this section -->
+            <a href="/pnu/v2/" class="pnu-cta">
+              <span>
+                <span class="block text-sm font-bold text-amber-200" data-i18n="pnu_docs_t">وثائق المقترح والحقيبة التدريبية</span>
+                <span class="mt-0.5 block text-xs leading-relaxed text-slate-300" data-i18n="pnu_docs_d">صفحة المقترح التفاعلية، وملخص الشراكة، وثمان دورات في ثلاثة مسارات، ونماذج معبأة مبدئياً (عربي/إنجليزي).</span>
+              </span>
+              <span class="pnu-cta-btn"><span data-i18n="pnu_docs_cta">افتح صفحة المقترح</span><span aria-hidden="true">↗</span></span>
+            </a>
 
             <!-- PNU facilities referenced for the proposed collaboration -->
             <div class="grid gap-3 sm:grid-cols-3">
@@ -453,19 +479,10 @@
               </div>
             </div>
 
-            <!-- Proposal documents (PNU) -->
-            <a href="/pnu/v2/" class="glass-panel flex items-center justify-between gap-3 rounded-2xl p-4 transition hover:border-amber-400/40">
-              <span>
-                <span class="block text-sm font-bold text-amber-200" data-i18n="pnu_docs_t">وثائق المقترح والحقيبة التدريبية</span>
-                <span class="mt-0.5 block text-xs leading-relaxed text-slate-400" data-i18n="pnu_docs_d">صفحة المقترح التفاعلية، وملخص الشراكة، وثمان دورات في ثلاثة مسارات، ونماذج معبأة مبدئياً (عربي/إنجليزي).</span>
-              </span>
-              <span class="text-lg text-amber-200" aria-hidden="true">↗</span>
-            </a>
-
             <!-- Training one-pager (PNU) -->
             <div class="glass-panel overflow-hidden rounded-2xl">
               <div class="pnu-train">
-                <a href="/pnu/training-portfolio.pdf" target="_blank" rel="noopener" class="pnu-train-th" aria-label="Training portfolio PDF">
+                <a href="/pnu/training-portfolio.pdf" target="_blank" rel="noopener" class="pnu-train-th" aria-label="Training portfolio PDF / الحقيبة التدريبية (PDF)">
                   <img class="pnu-th-en" src="/pnu/img/training-en.jpg" alt="Training portfolio, English page" width="620" height="877" loading="lazy" decoding="async" />
                   <img class="pnu-th-ar" src="/pnu/img/training-ar.jpg" alt="الحقيبة التدريبية، الصفحة العربية" width="620" height="877" loading="lazy" decoding="async" />
                 </a>
@@ -1032,6 +1049,8 @@ await bridge.connect(transport);</code></pre>
         brand_name: 'مختبر برينسايت للابتكار',
         brand_sub: 'حاضنة الذكاء الاصطناعي الصحي • الرياض',
         nav_pnu: 'التعاون المقترح مع PNU',
+        nav_pnu_s: 'مقترح PNU',
+        nav_doctors_s: 'بيت الأطباء',
         nav_doctors: 'بيت الأطباء (VisionOS)',
         nav_bpr: 'جاهزية BPR',
         nav_ai: 'المستشار الذكي',
@@ -1064,6 +1083,7 @@ await bridge.connect(transport);</code></pre>
         pnu_fac_3_d: 'مختبر الروبوتات والذكاء الاصطناعي، ومختبر تحليل البيانات، ومختبر الأمن السيبراني.',
         pnu_docs_t: 'وثائق المقترح والحقيبة التدريبية',
         pnu_docs_d: 'صفحة المقترح التفاعلية، وملخص الشراكة، وثمان دورات في ثلاثة مسارات، ونماذج معبأة مبدئياً (عربي/إنجليزي).',
+        pnu_docs_cta: 'افتح صفحة المقترح',
         pnu_train_tag: 'الحقيبة التدريبية · صفحتان',
         pnu_train_t: 'ثماني دورات، ثلاثة مسارات، وجهة واحدة: الحاضنة',
         pnu_train_d: 'مسار للأطباء والقيادات، وآخر للمطورين وعلماء البيانات، وثالث لرواد الأعمال والفرق الطلابية، مع تجربة مقترحة لدورة واحدة لطلبة المركز. مخططات مناهج بالعربية والإنجليزية.',
@@ -1156,6 +1176,8 @@ await bridge.connect(transport);</code></pre>
         brand_name: 'BrainSAIT Innovation Lab',
         brand_sub: 'Healthcare AI Incubator • Riyadh',
         nav_pnu: 'Proposed PNU Collaboration',
+        nav_pnu_s: 'PNU Proposal',
+        nav_doctors_s: 'Doctors’ House',
         nav_doctors: 'House for Doctors (VisionOS)',
         nav_bpr: 'BPR Readiness',
         nav_ai: 'AI Concierge',
@@ -1188,6 +1210,7 @@ await bridge.connect(transport);</code></pre>
         pnu_fac_3_d: 'Robotics & AI Lab, Data Analytics Lab, and Cybersecurity Lab at the College of Computer & Information Sciences.',
         pnu_docs_t: 'Proposal documents and training portfolio',
         pnu_docs_d: 'Interactive proposal page, partnership summary, eight courses on three tracks, and pre-filled forms (Arabic/English).',
+        pnu_docs_cta: 'Open the proposal page',
         pnu_train_tag: 'Training portfolio · 2 pages',
         pnu_train_t: 'Eight courses, three tracks, one destination: the incubator',
         pnu_train_d: 'One track for clinicians and leaders, one for developers and data scientists, one for founders and student teams, with a proposed pilot course for the Center\'s students. Curriculum outlines in Arabic and English.',
@@ -2630,6 +2653,40 @@ await bridge.connect(transport);</code></pre>
         setMobileMenu(false);
       });
     });
+
+    // NAV: highlight the section being read, and let Escape close the phone menu.
+    (() => {
+      const links = [...document.querySelectorAll('header nav a[href^="#"], #mobileMenu a[href^="#"]')];
+      const ids = [...new Set(links.map((a) => a.getAttribute('href').slice(1)))];
+      let queued = false;
+      function spy() {
+        queued = false;
+        const hdr = document.querySelector('header');
+        const line = (hdr ? hdr.offsetHeight : 80) + 40;
+        let current = '';
+        ids.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= line) current = id;
+        });
+        links.forEach((a) => {
+          const on = a.getAttribute('href') === '#' + current;
+          if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+          a.classList.toggle('text-teal-200', on);
+          a.classList.toggle('font-semibold', on);
+        });
+      }
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(spy); } };
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      document.addEventListener('keydown', (e) => {
+        const menu = document.getElementById('mobileMenu');
+        if (e.key === 'Escape' && menu && !menu.classList.contains('hidden')) {
+          setMobileMenu(false);
+          document.getElementById('mobileMenuBtn').focus();
+        }
+      });
+      spy();
+    })();
 
     document.getElementById('trackTabs').addEventListener('click', (e) => {
       const btn = e.target.closest('.track-btn');
