@@ -1,0 +1,14 @@
+/* BrainSAIT sites bar: one slim, language-aware strip shared by the home page,
+   the Innovation Lab and the PNU proposal pages. Self-contained on purpose:
+   those pages use three different design systems. */
+.bsnet{display:flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:0 12px;background:#060b18;border-bottom:1px solid rgba(255,255,255,.1);font:600 13px/1.2 system-ui,-apple-system,"Segoe UI","Geeza Pro","Noto Sans Arabic",Arial,sans-serif;color:#cbd5e1;overflow-x:auto;scrollbar-width:none;-webkit-text-size-adjust:100%;position:relative;z-index:30}
+.bsnet::-webkit-scrollbar{display:none}
+.bsnet a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;color:#cbd5e1;text-decoration:none;white-space:nowrap;letter-spacing:0}
+.bsnet a:hover{background:rgba(255,255,255,.09);color:#fff}
+.bsnet a:focus-visible{outline:2px solid #5eead4;outline-offset:1px}
+.bsnet a[aria-current="page"]{background:rgba(94,234,212,.15);color:#5eead4}
+.bsnet a+a{margin-inline-start:2px}
+html[lang="ar"] .bsnet [lang="en"],html[lang="en"] .bsnet [lang="ar"]{display:none}
+@media (pointer:coarse){.bsnet{min-height:45px}.bsnet a{min-height:44px}}
+@media (max-width:420px){.bsnet{padding-inline:6px;font-size:12.5px}.bsnet a{padding-inline:9px}}
+@media print{.bsnet{display:none}}
