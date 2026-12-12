@@ -6,7 +6,7 @@ import { serve } from './lib-serve.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const server = await serve(root);
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 try {
   for (const ar of [false, true]) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
