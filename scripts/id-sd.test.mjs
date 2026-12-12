@@ -106,7 +106,9 @@ test('every translatable string has an Arabic rendering (English lives in the DO
   assert.ok(keys.length >= 60, `expected a fully translated page, found ${keys.length} keys`);
   for (const k of new Set(keys)) {
     assert.ok(typeof d.ar[k] === 'string' && d.ar[k].trim(), `ar.${k} missing`);
-    assert.match(d.ar[k], /[\u0600-\u06FF]/, `ar.${k} is Arabic`);
+    // Product/standard names (e.g. "DV-Single") are intentionally the same in both languages.
+    const productName = /^[A-Za-z0-9][A-Za-z0-9._\-\/+]*$/.test(d.ar[k].trim());
+    assert.ok(productName || /[\u0600-\u06FF]/.test(d.ar[k]), `ar.${k} is Arabic`);
   }
   const unused = Object.keys(d.ar).filter((k) => !keys.includes(k));
   assert.deepEqual(unused, [], 'no orphaned Arabic strings');
@@ -130,4 +132,9 @@ test('static, dependency-free and safe to host on GitHub Pages', () => {
 
 test('sitemap lists /id/', () => {
   assert.match(readFileSync(join(root, 'sitemap.xml'), 'utf8'), /<loc>https:\/\/fadil369\.github\.io\/id\/<\/loc>/);
+});
+
+test('ARIA attribute values are well-formed (no stray whitespace)', () => {
+  assert.doesNotMatch(html, /aria-[a-z]+="\s[^"]*"/, 'aria-* value starts with whitespace');
+  assert.doesNotMatch(html, /aria-[a-z]+="[^"]*\s"/, 'aria-* value ends with whitespace');
 });
