@@ -133,7 +133,7 @@ function AppShell() {
           <Route path="/bpr/nvidia" element={<Navigate to="/bpr/ai" replace />} />
           <Route path="/slots" element={<Slots />} />
           <Route path="/intake" element={<IntakeForm />} />
-          <Route path="/id" element={<Navigate to="/bpr/record" replace />} />
+          {/* /id/ is the static ID.SD showcase (id/index.html), no longer an alias for /bpr/record. */}
           <Route path="/doctors/:spid" element={<SpidRedirect />} />
           {['/catalogue', '/store', '/oid', '/learn', '/solutions', '/templates', '/products/bpr', '/doctors'].map((p) => <Route key={p} path={p} element={<Navigate to="/bpr" replace />} />)}
           <Route path="*" element={<NotFound />} />

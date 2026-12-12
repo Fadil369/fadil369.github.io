@@ -17,6 +17,7 @@ jobs:
       pre-browser-commands: |
         npm test
         npm run verify:clinical-marketplace
+        npm run verify:id
         npm run test:acp
         npm run landing && git diff --exit-code -- index.html ar/index.html
         npm run build

@@ -205,7 +205,8 @@ console.log(`Wrote ${arWritten} Arabic page(s) under /ar/.`);
 
 // ── legacy store routes → static redirect stubs ────────────────────────────
 // Old storefront URLs keep working for people with bookmarks, but are not indexable duplicates.
-const LEGACY = { 'bpr/nvidia': '/bpr/ai/', id: '/bpr/record/', learn: '/bpr/', build: '/bpr/', solutions: '/bpr/', templates: '/bpr/', oid: '/bpr/', catalogue: '/bpr/', store: '/bpr/', 'products/bpr': '/bpr/',
+// /id/ was a legacy alias for /bpr/record/; it now hosts the ID.SD showcase (hand-written, not generated).
+const LEGACY = { 'bpr/nvidia': '/bpr/ai/', learn: '/bpr/', build: '/bpr/', solutions: '/bpr/', templates: '/bpr/', oid: '/bpr/', catalogue: '/bpr/', store: '/bpr/', 'products/bpr': '/bpr/',
   doctors: '/bpr/providers/', sprint: '/bpr/workspace/', benefits: '/bpr/join/', account: '/', track: '/', faq: '/', terms: '/', support: '/#contact', contact: '/#contact' };
 for (const [route, to] of Object.entries(LEGACY)) {
   const dir = join(root, route);
