@@ -247,6 +247,25 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
 footer a{color:var(--mut);text-decoration:none}
 footer a:hover{color:var(--fg);text-decoration:underline}
 
+/* ── services ────────────────────────────────────────── */
+.svc-groups{display:grid;gap:52px}
+.svc-group-head{display:grid;gap:10px;max-width:64ch;margin-bottom:26px}
+.badge{display:inline-flex;align-items:center;gap:8px;font:700 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:6px 12px}
+.badge--local{background:rgba(18,158,90,.12);color:var(--green2);border:1px solid rgba(18,158,90,.35)}
+.badge--global{background:rgba(56,182,201,.12);color:var(--nile);border:1px solid rgba(56,182,201,.35)}
+.svc-group-head h3{font-size:20px}
+.svc-group-head p{color:var(--mut);margin:0;font-size:15.5px}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.svc-card{background:linear-gradient(180deg,var(--surf),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative;transition:border-color .25s}
+.svc-card:hover{border-color:var(--line2)}
+.svc-ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(18,158,90,.10);color:var(--green2);margin-bottom:14px}
+.svc-ico svg{width:20px;height:20px}
+.svc-card h4{font-size:16px;margin:0 0 8px}
+.svc-card p{margin:0;color:var(--mut);font-size:14.5px}
+html[lang="ar"] .svc-card{text-align:right}
+html[lang="ar"] .svc-grid{text-align:right}
+@media (max-width:720px){.svc-grid{grid-template-columns:1fr}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -268,6 +287,7 @@ footer a:hover{color:var(--fg);text-decoration:underline}
     <nav class="nav" id="nav" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
       <a href="#why" data-i18n="nav.why">Why ID.SD</a>
       <a href="#ecosystem" data-i18n="nav.eco">Ecosystem</a>
+      <a href="#services" data-i18n="nav.svc">Services</a>
       <a href="#architecture" data-i18n="nav.arch">Architecture</a>
       <a href="#governance" data-i18n="nav.gov">Governance</a>
       <a href="#roadmap" data-i18n="nav.road">Roadmap</a>
@@ -432,10 +452,81 @@ footer a:hover{color:var(--fg);text-decoration:underline}
   </div>
 </section>
 
+<!-- ═══ SERVICES ═══ -->
+<section id="services" aria-labelledby="svc-title">
+  <div class="wrap">
+    <span class="kicker reveal"><b class="mono">03</b><span data-i18n="nav.svc">Services</span></span>
+    <h2 id="svc-title" class="reveal" data-i18n="svc.title">Electronic authentication services</h2>
+    <p class="lead reveal" data-i18n="svc.lead">ID.SD would draw on the National Authority for Electronic Authentication, established under Sudan's Electronic Transactions Law of 2007 (amended 2015), to offer electronic-authentication services and global certificate products — innovatively: practically, professionally. for real.</p>
+
+    <div class="svc-groups reveal">
+      <div class="svc-group">
+        <div class="svc-group-head">
+          <span class="badge badge--local" data-i18n="svc.local">Local</span>
+          <h3 data-i18n="svc.local.title">Local electronic-authentication services</h3>
+          <p data-i18n="svc.local.desc">Issued and operated under the National Authority for Electronic Authentication, within Sudan.</p>
+        </div>
+        <div class="svc-grid">
+          <article class="svc-card">
+            <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 7l5 5 9-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h4 data-i18n="svc.sig.title">Electronic Signature</h4>
+            <p data-i18n="svc.sig.desc">Legally recognised electronic signatures for documents and transactions, issued under the National Authority.</p>
+          </article>
+          <article class="svc-card">
+            <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.21 13.82 7 23m-5-9 11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h4 data-i18n="svc.seal.title">Electronic Seal</h4>
+            <p data-i18n="svc.seal.desc">Organisational seals for institutions to authenticate bulk documents and official records.</p>
+          </article>
+          <article class="svc-card">
+            <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h4 data-i18n="svc.enc.title">Electronic Encryption</h4>
+            <p data-i18n="svc.enc.desc">Encryption services to protect data at rest and in transit across Sudanese digital channels.</p>
+          </article>
+          <article class="svc-card">
+            <div class="svc-ico" aria-hidden=" true"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+            <h4 data-i18n="svc.eid.title">Electronic Identity</h4>
+            <p data-i18n="svc.eid.desc">Electronic identity credentials enabling citizens and residents to prove who they are online.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="svc-group">
+        <div class="svc-group-head">
+          <span class="badge badge--global" data-i18n="svc.global">Global</span>
+          <h3 data-i18n="svc.global.title">Global certificate products</h3>
+          <p data-i18n="svc.global.desc">Internationally recognised certificate products for cross-border trust and encryption.</p>
+        </div>
+        <div class="svc-grid">
+          <article class="svc-card">
+            <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3v5m0 0l-4 4m4-4 4 4M3 3l15 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h4 data-i18n="svc.dvs.title">DV-Single</h4>
+            <p data-i18n="svc.dvs.desc">Domain-validated certificate for a single domain — basic website encryption.</p>
+          </article>
+          <article class="svc-card">
+            <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3v5m0 0l-4 4m4-4 4 4M3 3l15 15M9 21l4-4m4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h4 data-i18n="svc.dvw.title">DV-Wildcard</h4>
+            <p data-i18n="svc.dvw.desc">Domain-validated wildcard certificate covering a domain and all its subdomains.</p>
+          </article>
+          <article class="svc-card">
+            <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3v5m0 0l-4 4m4-4 4 4M3 3l15 15M9 21l4-4m4 4 4-4M12 17v4M7 17l5-5m0 0 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h4 data-i18n="svc.ovs.title">OV-Single</h4>
+            <p data-i18n="svc.ovs.desc">Organisation-validated certificate for a single domain, verifying the legal entity behind it.</p>
+          </article>
+          <article class="svc-card">
+            <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3v5m0 0l-4 4m4-4 4 4M3 3l15 15M9 21l4-4m4 4 4-4M12 17v4M7 17l5-5m0 0 5 5M12 3v4M19 17l-5-5m0 0-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h4 data-i18n="svc.ovw.title">OV-Wildcard</h4>
+            <p data-i18n="svc.ovw.desc">Organisation-validated wildcard certificate covering a domain and all its subdomains.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ ARCHITECTURE ═══ -->
 <section id="architecture" aria-labelledby="arch-title">
   <div class="wrap">
-    <span class="kicker reveal"><b class="mono">03</b><span data-i18n="nav.arch">Architecture</span></span>
+    <span class="kicker reveal"><b class="mono">04</b><span data-i18n="nav.arch">Architecture</span></span>
     <h2 id="arch-title" class="reveal" data-i18n="arch.title">Open standards, clear namespaces</h2>
     <p class="lead reveal" data-i18n="arch.lead">ID.SD is designed as a layered architecture on internationally recognised standards, so any component can be replaced and any partner can interoperate.</p>
     <div class="arch">
@@ -505,7 +596,7 @@ footer a:hover{color:var(--fg);text-decoration:underline}
 <!-- ═══ GOVERNANCE ═══ -->
 <section id="governance" aria-labelledby="gov-title">
   <div class="wrap">
-    <span class="kicker reveal"><b class="mono">04</b><span data-i18n="nav.gov">Governance</span></span>
+    <span class="kicker reveal"><b class="mono">05</b><span data-i18n="nav.gov">Governance</span></span>
     <h2 id="gov-title" class="reveal" data-i18n="gov.title">Nationally owned. Private by design. Accountable.</h2>
     <p class="lead reveal" data-i18n="gov.lead">Technology is the easy part. ID.SD puts governance first: who decides, who is protected, and who answers when something goes wrong.</p>
     <div class="grid">
@@ -522,7 +613,7 @@ footer a:hover{color:var(--fg);text-decoration:underline}
 <!-- ═══ ROADMAP ═══ -->
 <section id="roadmap" aria-labelledby="road-title">
   <div class="wrap">
-    <span class="kicker reveal"><b class="mono">05</b><span data-i18n="nav.road">Roadmap</span></span>
+    <span class="kicker reveal"><b class="mono">06</b><span data-i18n="nav.road">Roadmap</span></span>
     <h2 id="road-title" class="reveal" data-i18n="road.title">From research to a responsible pilot</h2>
     <p class="lead reveal" data-i18n="road.lead">Each stage has to earn the next. Nothing moves to a live pilot without the authorization of the appropriate institutions.</p>
     <ol class="road">
@@ -538,7 +629,7 @@ footer a:hover{color:var(--fg);text-decoration:underline}
 <section id="participate" aria-labelledby="join-title">
   <div class="wrap">
     <div class="join reveal">
-      <span class="kicker"><b class="mono">06</b><span data-i18n="nav.join">Participate</span></span>
+      <span class="kicker"><b class="mono">07</b><span data-i18n="nav.join">Participate</span></span>
       <h2 id="join-title" data-i18n="join.title">Help shape ID.SD</h2>
       <p class="lead" data-i18n="join.lead">We are looking for institutions, technical partners and researchers who want Sudan’s digital trust to be built openly, responsibly and in Sudanese hands.</p>
       <div class="grid">
@@ -578,6 +669,7 @@ footer a:hover{color:var(--fg);text-decoration:underline}
 "nav.label":"أقسام الصفحة",
 "nav.why":"لماذا ID.SD",
 "nav.eco":"المنظومة",
+"nav.svc":"الخدمات",
 "nav.arch":"البنية",
 "nav.gov":"الحوكمة",
 "nav.road":"خارطة الطريق",
@@ -624,6 +716,31 @@ footer a:hover{color:var(--fg);text-decoration:underline}
 "d.verifier":"المُتحقِّق",
 "d.verifier.s":"جهة عمل · خدمة · منفذ حدودي",
 "d.registry":"سجل الثقة",
+"nav.svc":"الخدمات",
+"svc.title":"الخدمات الرقمية",
+"svc.lead":"ستستفيد ID.SD من الهيئة الوطنية للمصادقة الإلكترونية، المنشأة بموجب قانون المعاملات الإلكترونية السوداني لعام 2007 (المعدل 2015)، لتقديم خدمات المصادقة الإلكترونية ومنتجات الشهادات العالمية — بشكل مبتكر: عمليًا، بشكل احترافي. على أرض الواقع.",
+"svc.local":"محلية",
+"svc.local.title":"الخدمات المحلية",
+"svc.local.desc":"تعتمد على الهيئة الوطنية للمصادقة الإلكترونية الصادرة عن قانون المعاملات الإلكترونية لعام 2007 (المعدل 2015).",
+"svc.sig.title":"التوقيع الإلكتروني",
+"svc.sig.desc":"يعادل التوقيع اليدوي عند استيفاء الشروط القانونية.",
+"svc.seal.title":"الختم الإلكتروني",
+"svc.seal.desc":"يثبت مصدر الوثيقة وسلامتها للمؤسسات والجهات.",
+"svc.enc.title":"التشفير الإلكتروني",
+"svc.enc.desc":"يحمي البيانات والاتصالات بوسائل تشفير معتمدة.",
+"svc.eid.title":"الهوية الإلكترونية",
+"svc.eid.desc":"إثبات الهوية رقميًا عبر الإنترنت بأمان وموثوقية.",
+"svc.global":"عالمية",
+"svc.global.title":"الشهادات العالمية",
+"svc.global.desc":"شهادات SSL/TLS عالمية لمواقع الإنترنت والخدمات الرقمية.",
+"svc.dvs.title":"DV-Single",
+"svc.dvs.desc":"شهادة تحقق من النطاق لنطاق واحد.",
+"svc.dvw.title":"DV-Wildcard",
+"svc.dvw.desc":"شهادة تحقق من النطاق للنطاقات الفرعية.",
+"svc.ovs.title":"OV-Single",
+"svc.ovs.desc":"شهادة التحقق من المؤسسة لنطاق واحد.",
+"svc.ovw.title":"OV-Wildcard",
+"svc.ovw.desc":"شهادة التحقق من المؤسسة للنطاقات الفرعية.",
 "arch.title":"معايير مفتوحة ونطاقات تسمية واضحة",
 "arch.lead":"صُممت ID.SD كبنية متعددة الطبقات قائمة على معايير معترف بها دوليًا، بحيث يمكن استبدال أي مكوّن ويمكن لأي شريك التشغيل البيني معها.",
 "arch.l1.t":"الحوكمة والسياسات",
