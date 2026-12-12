@@ -8,23 +8,23 @@
   // ── route table (door order) ──────────────────────────────────────────────
   // Keep in sync with the door list rendered by the page shell.
   var ROUTES = [
-    { path: '/', en: 'The house', ar: 'البيت', door: 'home', desc: { en: 'BrainSAIT home — six doors, one verifiable house.', ar: 'الصفحة الرئيسية — ستة أبواب، بيت واحد.' } },
-    { path: '/me/', en: 'The person', ar: 'الشخص', door: 'me', desc: { en: 'Profile, CV, card and the signed BPR record.', ar: 'الملف المهني، السيرة، البطاقة والسجل الموقّع.' } },
-    { path: '/rnd/', en: 'Research & Development', ar: 'البحث والتطوير', door: 'rnd', desc: { en: 'DOI-registered works, open-source packages and FHIR labs.', ar: 'أعمال مسجّلة، حزم مفتوحة المصدر ومختبرات FHIR.' } },
-    { path: '/inn/', en: 'Innovation', ar: 'الابتكار', door: 'inn', desc: { en: 'Healthcare innovation and identity technology.', ar: 'ابتكار الرعاية الصحية وتقنية الهوية.' } },
-    { path: '/inn/hc/', en: 'Innovation · Healthcare', ar: 'الابتكار · الرعاية الصحية', door: 'inn', desc: { en: 'B.I.Lab healthcare challenges and the PNU proposal.', ar: 'تحديات B.I.Lab الصحية ومقترح PNU.' } },
-    { path: '/inn/bpr/', en: 'Innovation · BPR', ar: 'الابتكار · BPR', door: 'inn', desc: { en: 'BPR identity technology inside the lab.', ar: 'تقنية هوية BPR داخل المختبر.' } },
-    { path: '/inn/bilab/', en: 'Innovation · B.I.Lab', ar: 'الابتكار · مختبر B.I.Lab', door: 'inn', desc: { en: 'The B.I.Lab innovation lab.', ar: 'مختبر B.I.Lab للابتكار.' } },
-    { path: '/inn/incubator/', en: 'Innovation · Incubator', ar: 'الابتكار · الحاضنة', door: 'inn', desc: { en: 'Joint incubator and training route.', ar: 'الحاضنة المشتركة والمسار التدريبي.' } },
-    { path: '/gov/', en: 'Governance', ar: 'الحوكمة', door: 'gov', desc: { en: 'Governance policy briefs and civic oversight.', ar: 'موجزات الحوكمة والرقابة المدنية.' } },
-    { path: '/gov/sudan/', en: 'Governance · Sudan', ar: 'الحوكمة · السودان', door: 'gov', desc: { en: 'Sudan sovereign reconstruction and Nile AI.', ar: 'الإعمار السيادي للسودان وذكاء النيل.' } },
-    { path: '/gov/nmbd/', en: 'Governance · NMBD', ar: 'الحوكمة · NMBD', door: 'gov', desc: { en: 'NMBD civic modernization audit.', ar: 'التحديث الرقمي للحركة الوطنية.' } },
-    { path: '/gov/projects/', en: 'Governance · Projects', ar: 'الحوكمة · المشاريع', door: 'gov', desc: { en: 'Portfolio of sovereign systems and ventures.', ar: 'محفظة الأنظمة السيادية والمشاريع.' } },
-    { path: '/books/', en: 'Books', ar: 'الكتب', door: 'books', desc: { en: 'Bilingual library of original works.', ar: 'مكتبة ثنائية اللغة من المؤلفات الأصلية.' } },
-    { path: '/projects/', en: 'Projects', ar: 'المشاريع', door: 'projects', desc: { en: 'Master portfolio index of flagship initiatives.', ar: 'فهرس المحفظة الرئيسية للمبادرات الرائدة.' } },
-    { path: '/id/', en: 'Digital identity', ar: 'الهوية الرقمية', door: 'id', desc: { en: 'Sovereign identity, BPR verification and USSD.', ar: 'الهوية السيادية والتحقق عبر BPR ونظام USSD.' } },
-    { path: '/sudan/', en: 'Sudan', ar: 'السودان', door: 'sudan', desc: { en: 'The Virtuous State and 500-Day Command Hub.', ar: 'الدولة الفاضلة ومركز قيادة الخمسمائة يوم.' } },
-    { path: '/nmbd/', en: 'NMBD', ar: 'NMBD', door: 'nmbd', desc: { en: 'National Movement for Building & Development.', ar: 'الحركة الوطنية للبناء والتنمية.' } }
+    { path: '/', en: 'BrainSAIT home', ar: 'الصفحة الرئيسية', desc: { en: 'Healthcare, connected by trust.', ar: 'رعاية صحية، تربطها الثقة.' } },
+    { path: '/profile/', en: 'Profile', ar: 'الملف المهني', desc: { en: 'Physician profile, credentials and verifiable record.', ar: 'ملف الممارس الطبيب، المؤهلات والسجل القابل للتحقق.' } },
+    { path: '/cv/', en: 'CV', ar: 'السيرة الذاتية', desc: { en: 'Curriculum vitae and professional history.', ar: 'السيرة الذاتية والمسار المهني.' } },
+    { path: '/card/', en: 'Contact card', ar: 'بطاقة التواصل', desc: { en: 'Digital contact card and printable two-sided card.', ar: 'بطاقة تواصل رقمية قابلة للطباعة.' } },
+    { path: '/bpr/', en: 'BPR Registry', ar: 'سجل BPR', desc: { en: 'Provider identity, verification, transparency and FHIR infrastructure.', ar: 'هوية الممارسين، التحقق، الشفافية وبنية FHIR.' } },
+    { path: '/bpr/verify/', en: 'Verify a credential', ar: 'تحقق من اعتماد', desc: { en: 'Check the signature, validity window and registry status on your device.', ar: 'افحص التوقيع ومدة الصلاحية وحالة السجل على جهازك.' } },
+    { path: '/bpr/providers/', en: 'Find a provider', ar: 'ابحث عن مقدم رعاية', desc: { en: 'Explore public records with identity, membership and professional checks shown separately.', ar: 'استكشف السجلات العامة مع فصل الهوية والعضوية والفحوص المهنية.' } },
+    { path: '/bpr/workspace/', en: 'Provider workspace', ar: 'مساحة الممارس', desc: { en: 'Explore a synthetic-data EMR demo and specialty tools. Availability is stated per feature.', ar: 'استكشف عرض سجل طبي ببيانات مصطنعة وأدوات التخصص، مع حالة كل ميزة.' } },
+    { path: '/bpr/ai/', en: 'AI gateway & models', ar: 'بوابة الذكاء الاصطناعي والنماذج', desc: { en: 'Inspect the dated private model catalog and registry health checks. This public page never sends prompts.', ar: 'استعرض قائمة النماذج الخاصة المؤرخة وفحوص السجل. هذه الصفحة العامة لا ترسل أي مطالبات للنماذج.' } },
+    { path: '/bpr/clinic/', en: 'Clinic reception', ar: 'استقبال العيادات', desc: { en: 'Try a reception workflow with synthetic requests, appointment steps and approved answers.', ar: 'جرّب سير الاستقبال بطلبات اصطناعية وخطوات المواعيد والإجابات المعتمدة.' } },
+    { path: '/bpr/nphies/', en: 'NPHIES desk', ar: 'مكتب نفيس', desc: { en: 'Look up rejection codes and pre-check a synthetic message locally before integration.', ar: 'ابحث عن رموز الرفض وافحص رسالة اصطناعية محليًا قبل التكامل.' } },
+    { path: '/bpr/developers/', en: 'FHIR & public API', ar: 'FHIR والواجهة العامة', desc: { en: 'Read the integration guide and inspect public FHIR resources and registry endpoints.', ar: 'اقرأ دليل التكامل واستكشف موارد FHIR العامة ونقاط اتصال السجل.' } },
+    { path: '/bpr/research/', en: 'Research footprint', ar: 'البصمة البحثية', desc: { en: 'Trace works across ORCID, DOI records, Zenodo and Hugging Face with source provenance.', ar: 'تتبّع الأعمال عبر ORCID وسجلات DOI وZenodo وHugging Face مع مصادرها.' } },
+    { path: '/bpr/ledger/', en: 'Transparency log', ar: 'السجل الشفاف', desc: { en: 'Replay the credential hash chain and check its signed head in your browser.', ar: 'أعد حساب سلسلة تجزئة الاعتمادات وتحقق من توقيع رأسها في متصفحك.' } },
+    { path: '/bpr/status/', en: 'Operations status', ar: 'حالة التشغيل', desc: { en: 'See the registry’s actual monitoring results, including failures and snapshot timestamps.', ar: 'اطّلع على نتائج مراقبة السجل الفعلية، بما فيها الإخفاقات وأوقات اللقطات.' } },
+    { path: '/bpr/record/', en: 'Inspect the founder’s record', ar: 'افحص سجل المؤسس', desc: { en: 'Founder’s BPR record with separated identity, signature, membership and professional checks.', ar: 'سجل BPR للمؤسس مع فصل الهوية والتوقيع والعضوية والفحوص المهنية.' } },
+    { path: '/bos/', en: 'BOS — BrainSAIT & Doctor OS', ar: 'BOS — برينسايت وطبيب نظام', desc: { en: 'Deterministic calculators, PHI firewall, audit provenance and hash-chained records.', ar: 'حاسبات حتمية، حماية PHI، إثبات تدقيق وسجلات بسلسلة تجزئة.' } }
   ];
 
   var ar = document.documentElement.lang === 'ar';
@@ -144,16 +144,17 @@
     paletteActive = Math.min(paletteActive, Math.max(paletteItems.length - 1, 0));
     paletteList.innerHTML = paletteItems.map(function (r, i) {
       var active = i === paletteActive ? ' aria-selected="true"' : '';
-      return '<li' + active + '><a href="' + r.path + (isEmbed ? '?gs=1' : '') + '" tabindex="-1"><span class="palette-name">' + label(r) + '</span><code>' + r.path + '</code><span class="palette-desc">' + descOf(r) + '</span></a></li>';
+      return '<li' + active + '><a href="' + (ar ? '/ar' : '') + r.path + (isEmbed ? '?gs=1' : '') + '" tabindex="-1"><span class="palette-name">' + label(r) + '</span><code>' + r.path + '</code><span class="palette-desc">' + descOf(r) + '</span></a></li>';
     }).join('') || '<li class="palette-empty">' + (ar ? 'لا توجد نتائج' : 'No matching page') + '</li>';
     var active = paletteList.children[paletteActive];
     if (active) active.scrollIntoView({ block: 'nearest' });
   }
   document.addEventListener('keydown', function (e) {
-    if (!((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) return;
+    var key = (e.key || '').toLowerCase();
+    if (key !== 'k' || !(e.metaKey || e.ctrlKey)) return;
     if (isEmbed) return;
-    // The landing tool-finder (landing.js) owns Ctrl+K where present; never steal it.
-    if (document.getElementById('tool-search')) return;
+    // Ctrl+Shift+K opens the route palette; plain Ctrl+K stays with the landing tool-finder.
+    if (!e.shiftKey && document.getElementById('tool-search')) return;
     e.preventDefault();
     if (!palette) buildPalette();
     if (palette.open) { palette.close(); return; }

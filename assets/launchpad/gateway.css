@@ -107,3 +107,23 @@ html[data-embed="gs"] .door-wipe { background: var(--accent) }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none }
 }
+
+.six-doors-section { padding-block: 64px }
+.doors-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+.door-card {
+  display: flex; flex-direction: column; gap: 10px; padding: 24px;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--paper); color: var(--ink);
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.door-card:hover { background: var(--paper2); border-color: var(--accent); color: var(--ink); transform: translateY(-3px) }
+.door-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px }
+.door-num { font: 11px/1 var(--mono); letter-spacing: .12em; color: var(--accent) }
+.door-card h3 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: -.4px }
+.door-card p { margin: 0; flex: 1; font-size: 12px; line-height: 1.9; color: var(--muted) }
+.door-go { margin-top: 6px; font-size: 15px; color: var(--accent) }
+@media(max-width:800px){ .doors-grid { grid-template-columns: 1fr } }
+@media (prefers-reduced-motion: reduce) {
+  .door-card { transition: none }
+  .door-card:hover { transform: none }
+}
