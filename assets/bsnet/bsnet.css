@@ -60,6 +60,8 @@ html[dir="rtl"] .bsj-card:hover .bsj-go i{transform:scaleX(-1) translateX(4px)}
 /* ---- root hero pill ---- */
 .bs-pill{display:inline-flex;align-items:center;gap:10px;min-height:40px;margin-top:20px;padding:8px 16px;border:1px solid rgba(94,234,212,.45);border-radius:20px;background:rgba(94,234,212,.08);color:#5eead4;font-family:inherit;font-weight:600;font-size:14px;line-height:1.45;text-decoration:none}
 .bs-pill:hover{background:rgba(94,234,212,.16)}
+:root[data-theme=light] .bs-pill{background:rgba(11,107,94,.10);border-color:rgba(11,107,94,.40);color:#0b6b5e}
+:root[data-theme=light] .bs-pill:hover{background:rgba(11,107,94,.18)}
 .bs-pill::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#e7ef88,#5eead4,#f2b84b)}
 .bs-pill i{font-style:normal}
 html[dir="rtl"] .bs-pill i{display:inline-block;transform:scaleX(-1)}

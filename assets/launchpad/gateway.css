@@ -1,88 +1,14 @@
-/* gateway.css — six-doors landing chrome (progressive enhancement) */
-:root {
-  color-scheme: dark;
-  --bg: #090a08;
-  --bg-raise: #0e110d;
-  --surface: #121512;
-  --surface2: #181d17;
-  --line: #2a3229;
-  --line-soft: rgba(242, 246, 243, .09);
-  --text: #f2f6f3;
-  --muted: #9caba0;
-  --muted2: #85938a;
-  --accent: #edf34a;
-  --on-accent: #10130f;
-  --mint: #64d8c5;
-  --gold: #c4a030;
-  --danger: #ef7c6b;
-  --radius: 22px;
-  --radius-sm: 14px;
-  --radius-xs: 9px;
-  --mono: 'IBM Plex Mono', 'Fira Code', ui-monospace, monospace;
-  --font: 'Manrope', system-ui, -apple-system, sans-serif;
-  --serif: 'Playfair Display', Georgia, serif;
-  --ar: 'Almarai', 'Amiri', var(--font);
-  --shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
-}
-html[lang=ar] { --font: var(--ar); }
-html[lang=ar] h1, html[lang=ar] h2, html[lang=ar] h3 { letter-spacing: 0; line-height: 1.55; }
-
-* { box-sizing: border-box }
-html { scroll-behavior: smooth; scroll-padding-top: 88px }
-body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.75 var(--font); -webkit-font-smoothing: antialiased }
-a { color: inherit; text-decoration: none }
-button, input { font: inherit }
-button { cursor: pointer }
-a:hover { color: var(--accent) }
-[hidden] { display: none !important }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px }
-::selection { background: var(--accent); color: var(--on-accent) }
-
-.wrap { width: min(1240px, calc(100% - 80px)); margin-inline: auto }
-.skip-link { position: fixed; z-index: 100; inset-block-start: 8px; inset-inline-start: 16px; padding: 12px 20px; background: var(--accent); color: var(--on-accent); transform: translateY(-180%); border-radius: var(--radius-xs) }
-.skip-link:focus { transform: none }
-
-/* ── header / door-nav ───────────────────────────────────────────────────── */
-.site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(9, 10, 8, .92); backdrop-filter: blur(16px) }
-.header-inner { width: min(1380px, calc(100% - 64px)); min-height: 88px; margin: auto; display: flex; align-items: center; gap: 32px }
-.brand { display: flex; align-items: center; gap: 12px; line-height: 1.2; font-size: 22px; font-weight: 800; letter-spacing: -.8px }
-.brand small { display: block; font: 8px/1.6 var(--mono); letter-spacing: 1.5px; margin-top: 6px; color: var(--muted) }
-.brand-mark { position: relative; display: grid; place-items: center; border: 1px solid var(--accent); color: var(--accent); width: 40px; height: 44px; font-weight: 500; font-size: 30px }
-.site-header nav { display: flex; gap: 28px; margin-inline-start: auto; font-size: 12px; font-weight: 600 }
-#door-nav { position: relative }
-.header-controls { display: flex; align-items: center; gap: 10px }
-.header-controls button, .lang-link { border: 1px solid var(--line); background: none; color: var(--text); min-width: 42px; min-height: 42px; display: grid; place-items: center; border-radius: 50%; font-size: 14px }
-.header-controls button:hover, .lang-link:hover { border-color: var(--accent); color: var(--accent) }
-#menu-toggle { display: none }
-
-/* ── hero ────────────────────────────────────────────────────────────────── */
-.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 100px); padding-block: 88px 64px; align-items: center }
-.eyebrow { display: flex; align-items: center; gap: 10px; color: var(--accent); font: 10px/1.8 var(--mono); letter-spacing: 1.6px; text-transform: uppercase; margin: 0 0 24px }
-.eyebrow > span { width: 6px; height: 6px; background: var(--accent); border-radius: 50% }
-h1 { font-size: clamp(56px, 6.7vw, 94px); font-weight: 500; line-height: 1.04; letter-spacing: -5px; margin-bottom: 26px }
-h1 em { font-style: normal; color: var(--accent) }
-.hero-lead { font-size: 16px; line-height: 1.85; color: var(--muted); max-width: 510px; margin-bottom: 30px }
-.actions { display: flex; align-items: center; gap: 26px; flex-wrap: wrap }
-.button { min-height: 48px; display: inline-flex; gap: 24px; align-items: center; justify-content: center; padding: 12px 24px; border: 1px solid transparent; border-radius: 3px; font-size: 13px; font-weight: 700; line-height: 1.5 }
-.button.primary { background: var(--accent); color: var(--on-accent) }
-.button:hover { filter: brightness(1.08) }
-.text-link { font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 7px; text-decoration-color: var(--line) }
-
-/* ── door carousel / focus rings ─────────────────────────────────────────── */
-a[data-door-path] { position: relative; transition: color .2s, filter .2s }
-a[data-door-path]:hover { color: var(--accent) }
-a[data-door-path]:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: var(--radius-xs) }
-.door-hint { font: 10px/1 var(--mono); color: var(--muted2); letter-spacing: .12em; }
-.door-hint kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: .06rem .38rem; margin-inline: .12rem; font-size: .72rem }
-
-/* ── footer keys ─────────────────────────────────────────────────────────── */
-.footer-keys { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; color: var(--muted2); }
-.footer-keys kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: .06rem .38rem; margin-inline: .12rem; font-size: .72rem }
+/* gateway.css — six-doors progressive enhancement.
+   Scoped to gateway-only components (door wipe, ?gs=1 embed, Ctrl+K palette).
+   The landing theme (:root tokens, body, type, header, hero, buttons) is owned
+   by landing.css — this file must never re-declare it, or it clobbers the light
+   theme. Palette + embed bar are intentionally dark surfaces and carry their own
+   local tokens so they read correctly in either theme. */
 
 /* ── door-open wipe transition ───────────────────────────────────────────── */
 .door-wipe {
   position: fixed; inset: 0; z-index: 9999; display: none;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--mint) 100%);
+  background: linear-gradient(135deg, var(--accent) 0%, #64d8c5 100%);
 }
 .door-wipe.active {
   display: block;
@@ -93,33 +19,72 @@ a[data-door-path]:focus-visible { outline: 3px solid var(--accent); outline-offs
   to { transform: scaleY(1); transform-origin: top; }
 }
 
-/* ── Ctrl+K quick-jump palette (glow command center) ─────────────────────── */
+/* ── Ctrl+K quick-jump palette (dark command center, self-themed) ─────────── */
 .palette-shell {
+  --p-bg: #121512;
+  --p-bg2: #181d17;
+  --p-line: #2a3229;
+  --p-text: #f2f6f3;
+  --p-muted: #9caba0;
+  --p-muted2: #85938a;
+  --p-accent: #edf34a;
   position: fixed; inset: 0; z-index: 10000; display: none;
   background: rgba(9, 10, 8, .78);
   backdrop-filter: blur(18px);
   align-items: center; justify-content: center;
-  color: var(--text);
+  color: var(--p-text);
 }
 .palette-shell[open] { display: grid }
-.palette-form { width: min(720px, 92vw); max-height: 82vh; display: flex; flex-direction: column; gap: 14px; background: var(--surface2); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 30px; box-shadow: 0 24px 60px color-mix(in srgb, #000 55%, transparent) }
-.palette-label { font: 11px/1 var(--mono); letter-spacing: 1.4px; color: var(--muted2); text-transform: uppercase }
-#route-filter { width: 100%; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); padding: 12px 16px; font-size: 15px; outline: none }
-#route-filter:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent) }
-.palette-list { role: listbox; overflow-y: auto; max-height: 44vh; border: 1px solid var(--line); border-radius: var(--radius-sm); margin: 0; padding: 0; list-style: none }
-.palette-list > li { border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent) }
+.palette-form {
+  width: min(720px, 92vw); max-height: 82vh; display: flex; flex-direction: column;
+  gap: 14px; background: var(--p-bg2); border: 1px solid var(--p-line);
+  border-radius: 22px; padding: 26px 30px;
+  box-shadow: 0 24px 60px color-mix(in srgb, #000 55%, transparent);
+}
+.palette-label { font: 11px/1 var(--mono); letter-spacing: 1.4px; color: var(--p-muted2); text-transform: uppercase }
+#route-filter {
+  width: 100%; border: 1px solid var(--p-line); border-radius: 14px;
+  background: var(--p-bg); color: var(--p-text); padding: 12px 16px;
+  font-size: 15px; outline: none;
+}
+#route-filter:focus { border-color: var(--p-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--p-accent) 18%, transparent) }
+.palette-list {
+  overflow-y: auto; max-height: 44vh; border: 1px solid var(--p-line);
+  border-radius: 14px; margin: 0; padding: 0; list-style: none;
+}
+.palette-list > li { border-bottom: 1px solid color-mix(in srgb, var(--p-line) 60%, transparent) }
 .palette-list > li:last-child { border-bottom: none }
-.palette-list > li[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 14%, transparent) }
-.palette-list a { display: flex; align-items: center; gap: 16px; padding: 12px 16px; color: var(--text); cursor: pointer; transition: background .15s }
-.palette-list a:hover { background: color-mix(in srgb, var(--accent) 9%, transparent) }
+.palette-list > li[aria-selected="true"] { background: color-mix(in srgb, var(--p-accent) 14%, transparent) }
+.palette-list a {
+  display: flex; align-items: center; gap: 16px; padding: 12px 16px;
+  color: var(--p-text); cursor: pointer; transition: background .15s;
+}
+.palette-list a:hover { background: color-mix(in srgb, var(--p-accent) 9%, transparent) }
 .palette-name { font-weight: 700; letter-spacing: -.2px }
-.palette-name + code { margin-inline-start: auto; font: 12px/1 var(--mono); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-xs); padding: 2px 10px }
-.palette-desc { font-size: 12px; color: var(--muted); font-style: italic }
-.palette-empty { padding: 14px 16px; color: var(--muted2); text-align: center }
-.palette-hint { margin: 0; font: 11px/1 var(--mono); color: var(--muted2); letter-spacing: .12em; text-align: center }
-.palette-hint kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: .06rem .38rem; margin-inline: .12rem; font-size: .72rem }
+.palette-name + code {
+  margin-inline-start: auto; font: 12px/1 var(--mono); color: var(--p-muted);
+  background: var(--p-bg); border: 1px solid var(--p-line); border-radius: 9px; padding: 2px 10px;
+}
+.palette-desc { font-size: 12px; color: var(--p-muted); font-style: italic }
+.palette-empty { padding: 14px 16px; color: var(--p-muted2); text-align: center }
+.palette-hint { margin: 0; font: 11px/1 var(--mono); color: var(--p-muted2); letter-spacing: .12em; text-align: center }
+.palette-hint kbd,
+.door-hint kbd,
+.footer-keys kbd {
+  border: 1px solid var(--line, #2a3229); border-bottom-width: 2px; border-radius: 5px;
+  padding: .06rem .38rem; margin-inline: .12rem; font-size: .72rem;
+}
 
-/* ── embed mode (?gs=1) ──────────────────────────────────────────────────── */
+/* ── door hint / footer keys (only present when a six-doors shell renders them) ── */
+.door-hint,
+.footer-keys { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; color: var(--muted) }
+
+/* ── a[data-door-path] door affordance ───────────────────────────────────── */
+a[data-door-path] { position: relative; transition: color .2s, filter .2s }
+a[data-door-path]:hover { color: var(--accent) }
+a[data-door-path]:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 9px }
+
+/* ── embed mode (?gs=1 for nmbdsd.org Google Sites) ──────────────────────── */
 html[data-embed="gs"] header,
 html[data-embed="gs"] footer,
 html[data-embed="gs"] .bsnet,
@@ -130,28 +95,15 @@ html[data-embed="gs"] .door-wipe { background: var(--accent) }
 .embed-bar {
   position: fixed; inset-inline: 0; inset-block-start: 0; z-index: 10001;
   display: flex; align-items: center; gap: 14px; padding: 10px 20px;
-  background: var(--surface2); border-bottom: 1px solid var(--line);
-  color: var(--muted); font: 12px/1 var(--mono); letter-spacing: .1px
+  background: #181d17; border-bottom: 1px solid #2a3229;
+  color: #9caba0; font: 12px/1 var(--mono); letter-spacing: .1px;
 }
-.embed-tag { color: var(--accent); font-weight: 700 }
+.embed-tag { color: #edf34a; font-weight: 700 }
 .embed-host { margin-inline-start: auto }
 
-/* ── reveal ──────────────────────────────────────────────────────────────── */
+/* ── reveal-on-scroll (only affects elements that opt in with .reveal) ────── */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease }
 .reveal.is-visible { opacity: 1; transform: none }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto }
-  *, *::before, *::after { animation: none !important; transition: none !important }
   .reveal { opacity: 1; transform: none }
 }
-
-/* ── responsive ──────────────────────────────────────────────────────────── */
-@media (max-width: 800px) {
-  body.has-js #menu-toggle { display: grid }
-  body.has-js #door-nav { display: none; position: absolute; inset-block-start: 88px; inset-inline: 0; background: var(--bg-raise); border-bottom: 1px solid var(--line); padding: 20px; z-index: 25 }
-  body.has-js #door-nav.open { display: block }
-  .header-inner { width: calc(100% - 32px); gap: 12px }
-  .hero { grid-template-columns: 1fr; gap: 40px; padding-block: 48px }
-  .wrap { width: calc(100% - 40px) }
-}
-html[lang=ar] .hero { padding-top: 64px }

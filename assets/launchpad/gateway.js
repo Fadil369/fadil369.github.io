@@ -152,6 +152,8 @@
   document.addEventListener('keydown', function (e) {
     if (!((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) return;
     if (isEmbed) return;
+    // The landing tool-finder (landing.js) owns Ctrl+K where present; never steal it.
+    if (document.getElementById('tool-search')) return;
     e.preventDefault();
     if (!palette) buildPalette();
     if (palette.open) { palette.close(); return; }
