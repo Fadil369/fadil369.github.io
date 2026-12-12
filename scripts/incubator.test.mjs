@@ -21,3 +21,7 @@ test('single h1, canonical, sitemap entry, no third-party scripts', () => {
   assert.match(sitemap, /fadil369\.github\.io\/incubator\//);
   assert.doesNotMatch(html, /<script[^>]+src=/);
 });
+
+test('page stays general: no partner-specific (PNU) references', () => {
+  assert.doesNotMatch(html, /pnu|princess nourah/i);
+});

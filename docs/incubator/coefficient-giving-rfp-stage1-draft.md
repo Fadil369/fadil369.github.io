@@ -10,7 +10,7 @@ Source RFP: https://coefficientgiving.org/funds/effective-giving-and-careers/req
 
 | RFP signal | Our position | Verdict |
 |---|---|---|
-| Stream 2: new incubator, full-time team for several years | BrainSAIT holds a licence (no. 1170) and runs a training portfolio and a proposed joint incubator with PNU. No cohort of launched organisations yet. | Stream 2, not Stream 1 |
+| Stream 2: new incubator, full-time team for several years | BrainSAIT holds a licence (no. 1170) and a training portfolio. No cohort of launched organisations yet. | Stream 2, not Stream 1 |
 | Priority areas: global health, aid policy, growth, farm animals, catastrophic risk | Health, aid effectiveness and digital public infrastructure for crisis settings | Partial: strong on health and aid, none on the rest |
 | Geographies with few incubators, locally headquartered, locally staffed | Sudan-focused ventures; founder is Saudi-based and Sudanese diaspora-connected `[CONFIRM]` | Strong *if* the incubator is anchored with Sudanese founders and staff |
 | Cost-effectiveness is the top criterion | We have no measured impact data yet | **Weakest point.** Needs a credible method, not claims |
@@ -26,7 +26,7 @@ Recommendation: apply to Stream 2, lead with the Sudan-first angle, state plainl
 - Requested duration: 3 years
 
 ## 2. What we would do, and what funding would enable
-**Working name:** *Sudan Impact Incubator* (placeholder).
+**Working name:** *Frontier Impact Incubator* (placeholder; Sudan is cohort 1, the playbook is built to be copied to other crisis-affected regions).
 
 An incubator that launches a small number of Sudanese-led, evidence-backed organisations for people affected by conflict and displacement, starting from health and humanitarian systems. It differs from a standard incubator in four ways:
 
@@ -52,7 +52,7 @@ Method: (a) start from published cost-effectiveness evidence and funder priority
 Every number for these (beneficiaries, cost per outcome) is `[TO BE ESTIMATED]` in Phase 0 research; none are claimed here.
 
 ## 4. Finding and selecting founders
-- Sourcing: Sudanese health professionals and engineers in-country and in the diaspora, university networks `[CONFIRM partners]`, humanitarian NGO staff, and the PNU innovation centre pipeline if the joint incubator proceeds.
+- Sourcing: Sudanese health professionals and engineers in-country and in the diaspora, university networks `[CONFIRM partners]`, humanitarian NGO staff,and university innovation centres `[CONFIRM partners]`.
 - Selection: written problem brief, structured interview, a two-week paid trial sprint, reference checks. Scored on judgment, drive and local knowledge, with the rubric published.
 - Support: pre-launch research, cost-effectiveness training, fundraising help, mentors from health and humanitarian practice, and 12 months of post-launch check-ins.
 
