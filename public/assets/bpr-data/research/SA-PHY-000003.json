@@ -3,6 +3,36 @@
  "orcid": "https://orcid.org/0009-0003-7485-3575",
  "works": [
   {
+   "title": "The Arrested Knowledge Paradox: Why Spending Alone Is Not Enough to Build Innovation in the Arab World (STCL)",
+   "kind": "publication",
+   "year": "2026",
+   "url": "https://zenodo.org/records/25166005",
+   "doi": "10.5281/zenodo.25166005",
+   "sources": {
+    "zenodo": "https://zenodo.org/records/25166005",
+    "hf": "https://huggingface.co/datasets/Fadil369/arrested-knowledge-paradox"
+   },
+   "metrics": {
+    "zenodo": {
+     "views": 1,
+     "downloads": 1,
+     "bpr_community": 1
+    },
+    "hf": {
+     "downloads": 0,
+     "likes": 0
+    }
+   },
+   "authorship": {
+    "status": "confirmed",
+    "publisher_orcids": [
+     "0009-0003-7485-3575"
+    ],
+    "checked_at": "2026-12-13T20:27:00+00:00"
+   },
+   "in_community": true
+  },
+  {
    "title": "Augmented Clinical Notes (30K)",
    "kind": "dataset",
    "year": "2026",
@@ -460,22 +490,23 @@
  "community_url": "https://zenodo.org/communities/bpr-doctors/",
  "counts": {
   "orcid": 15,
-  "zenodo": 13,
-  "hf": 8,
-  "in_community": 13,
-  "dois": 18,
+  "zenodo": 14,
+  "hf": 9,
+  "in_community": 14,
+  "dois": 19,
   "dois_on_orcid": 15,
-  "publisher_confirmed": 14,
+  "publisher_confirmed": 15,
   "not_confirmed": 4,
   "attributed_elsewhere": 6
  },
  "authorship_rule": "A work counts as authored only when the publisher record (Crossref/DataCite) names this ORCID iD. Works the publisher attributes to a different ORCID iD are not shown.",
  "metrics": {
-  "zenodo_views": 184,
-  "zenodo_downloads": 537,
+  "zenodo_views": 185,
+  "zenodo_downloads": 538,
   "hf_downloads": 697
  },
  "not_on_orcid": [
+  "10.5281/zenodo.25166005",
   "10.5281/zenodo.23609100",
   "10.5281/zenodo.23610258",
   "10.5281/zenodo.23609088"
@@ -484,17 +515,17 @@
   "orcid": {
    "ok": 1,
    "note": "21 items",
-   "at": "2026-11-16T07:00:12+00:00"
+   "at": "2026-12-13T20:27:00+00:00"
   },
   "zenodo": {
    "ok": 1,
-   "note": "13 items",
-   "at": "2026-11-16T07:00:12+00:00"
+   "note": "14 items",
+   "at": "2026-12-13T20:27:00+00:00"
   },
   "hf": {
    "ok": 1,
-   "note": "8 items",
-   "at": "2026-11-16T07:00:12+00:00"
+   "note": "9 items",
+   "at": "2026-12-13T20:27:00+00:00"
   }
  },
  "note": "Public ORCID, Zenodo and Hugging Face data matched by DOI. Hugging Face repos count only when their card cites this ORCID iD."

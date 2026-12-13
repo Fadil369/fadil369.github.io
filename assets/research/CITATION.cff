@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this research release, white paper, or dataset, please cite it using these metadata."
+title: "The Arrested Knowledge Paradox: Why Spending Alone Is Not Enough to Build Innovation in the Arab World (مفارقة المعرفة المُعطَّلة ونموذج التحول السيادي STCL)"
+type: dataset
+version: "1.0.0"
+date-released: 2026-12-13
+doi: "10.5281/zenodo.25166005"
+authors:
+  - family-names: Elfadil
+    given-names: Mohamed
+    affiliation: "BrainSAIT Ltd."
+    orcid: "https://orcid.org/0009-0003-7485-3575"
+repository-artifact: "https://huggingface.co/datasets/Fadil369/arrested-knowledge-paradox"
+url: "https://doi.org/10.5281/zenodo.25166005"
+license: CC-BY-4.0
+keywords:
+  - "Arab World R&D"
+  - "Global Innovation Index"
+  - "Sovereign Translation and Compliance Layer"
+  - "STCL"
+  - "PDPL"
+  - "HL7 FHIR"
+  - "NPHIES"
+  - "BrainSAIT"

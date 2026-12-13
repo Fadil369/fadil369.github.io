@@ -1,0 +1,117 @@
+{
+  "id": "arrested-knowledge-paradox-stcl-2026",
+  "version": "1.0.0",
+  "releaseDate": "2026-12-13",
+  "license": "CC-BY-4.0",
+  "author": {
+    "nameEn": "Dr. Mohamed El Fadil",
+    "nameAr": "د. محمد الفاضل",
+    "citationName": "Elfadil, Mohamed",
+    "affiliation": "BrainSAIT Ltd.",
+    "location": "Riyadh, Saudi Arabia",
+    "orcid": "0009-0003-7485-3575",
+    "orcidUrl": "https://orcid.org/0009-0003-7485-3575"
+  },
+  "titles": {
+    "ar": "مفارقة المعرفة المُعطَّلة: لماذا لا يكفي الإنفاق وحده لصناعة الابتكار في الوطن العربي؟",
+    "en": "The Arrested Knowledge Paradox: Why Spending Alone Is Not Enough to Build Innovation in the Arab World",
+    "am": "የተገታው ዕውቀት ተቃርኖ — ወጪ ብቻ በዓረብ ዓለም ፈጠራን ለመገንባት ለምን በቂ አይሆንም?"
+  },
+  "framework": {
+    "ar": "طبقة الترجمة السيادية والامتثال (STCL)",
+    "en": "Sovereign Translation & Compliance Layer (STCL)",
+    "am": "ሉዓላዊ የትርጉም እና የሕግ ተገዢነት ንብርብር (STCL)"
+  },
+  "links": {
+    "huggingface": "https://huggingface.co/datasets/Fadil369/arrested-knowledge-paradox",
+    "zenodoDoi": "10.5281/zenodo.25166005",
+    "zenodoUrl": "https://doi.org/10.5281/zenodo.25166005",
+    "zenodoRecordUrl": "https://zenodo.org/records/25166005",
+    "orcid": "https://orcid.org/0009-0003-7485-3575",
+    "bilabStudio": "https://fadil369.github.io/bilab/#research-stcl"
+  },
+  "editions": [
+    {
+      "id": "paper",
+      "titleAr": "الورقة العلمية الكاملة",
+      "titleEn": "Full Scientific Paper",
+      "titleAm": "ሙሉ ሳይንሳዊ ጥናታዊ ወረቀት",
+      "pages": 12,
+      "pdfUrl": "/assets/research/arrested-knowledge-paradox-paper-ar.pdf",
+      "mdPath": "paper/arrested-knowledge-paradox-paper-ar.md"
+    },
+    {
+      "id": "whitepaper",
+      "titleAr": "الورقة البيضاء التنفيذية",
+      "titleEn": "Executive White Paper",
+      "titleAm": "የሥራ አስፈጻሚ ነጭ ወረቀት",
+      "pages": 5,
+      "pdfUrl": "/assets/research/sovereign-transformation-whitepaper-ar.pdf",
+      "mdPath": "whitepaper/sovereign-transformation-whitepaper-ar.md"
+    },
+    {
+      "id": "chapter",
+      "titleAr": "مسودة فصل الكتاب الكاملة",
+      "titleEn": "Full Book Chapter Draft",
+      "titleAm": "ሙሉ የመጽሐፍ ምዕራፍ ረቂቅ",
+      "pages": 5,
+      "pdfUrl": "/assets/research/arrested-knowledge-paradox-chapter-ar.pdf",
+      "mdPath": "chapter/arrested-knowledge-paradox-chapter-ar.md"
+    }
+  ],
+  "metrics": {
+    "gii2026": {
+      "overallRank": 42,
+      "totalEconomies": 139,
+      "inputsRank": 30,
+      "outputsRank": 62,
+      "knowledgeTechRank": 67,
+      "gapRanks": 32,
+      "ictUseRank": 1,
+      "startupFinanceRank": 2,
+      "marketSophisticationRank": 24,
+      "institutionsRank": 25,
+      "businessSophisticationRank": 47
+    },
+    "saudiRnd2024": {
+      "spendSarBillions": 29.5,
+      "spendGrowthPct": 30.7,
+      "activeResearchers": "41,000+",
+      "workforce": "56,000+",
+      "vcDealsGrowthPct": 47.9,
+      "pubGrowthPctYr": 15.2
+    },
+    "regional": {
+      "arabGerdGdpPct": "0.3-0.6%",
+      "israelGerdGdpPct": 6.33,
+      "israelPrivatePct": 92,
+      "southKoreaGerdGdpPct": 5.32,
+      "southKoreaPrivatePct": 79,
+      "chinaGerdGdpPct": 2.58,
+      "singaporeGerdGdpPct": 1.85,
+      "academicCorporateCollabPct": 1.5,
+      "arabScopusJournalsPct": "<1% (~280/29553)",
+      "menaCeosSkillsThreatPct": 70
+    },
+    "riyadhLivingLab": {
+      "totalAuditedInstitutions": 23,
+      "clusters": 4,
+      "rdiaSigpMaxSarMillions": 4
+    },
+    "healthcareEvidence": {
+      "clinicalTrialBarriersN35": {
+        "resourceConstraintsPct": 82,
+        "weakInfrastructurePct": 82,
+        "timePressurePct": 80,
+        "fundingGapsPct": 80,
+        "ref": "PubMed 39517393"
+      },
+      "healthAiPdpl2025": {
+        "unfamiliarPdplAiPct": 58.5,
+        "lowTrustForeignCloudPct": 64.7,
+        "receivedAiLegalTrainingPct": 11,
+        "ref": "PMC12249247"
+      }
+    }
+  }
+}

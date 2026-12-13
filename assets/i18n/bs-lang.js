@@ -64,6 +64,19 @@
     'Open the status page for monitoring results.': 'የክትትል ውጤቶችን ለማየት የሁኔታ ገጹን ይክፈቱ።',
     'View all checks': 'ሁሉንም ፍተሻዎች ይመልከቱ',
 
+    // Research release banner (/home/ and /ar/)
+    'JUST RELEASED · DEC 2026': 'አዲስ እትም · ዲሴምበር 2026',
+    'The Arrested Knowledge Paradox & Sovereign Transformation (STCL)': 'የተገታው ዕውቀት ተቃርኖ እና ሉዓላዊ የትርጉም ንብርብር (STCL)',
+    'Three open-science editions, WIPO GII 2020–2026 data (#30 inputs vs #62 outputs · 32-rank gap), SAR 29.5B R&D evidence, a 23-institution Riyadh Living Lab audit, and the Sovereign Translation & Compliance Layer.': 'ሦስት ክፍት-ሳይንስ እትሞች፣ የWIPO GII 2020–2026 መረጃ (#30 ግብዓት ከ#62 ውጤት ጋር · የ32 ደረጃ ልዩነት)፣ 29.5 ቢሊዮን ሪያል R&D ማስረጃ፣ 23 የሪያድ ተቋማት ጥናት እና ሉዓላዊ የትርጉም እና የተገዢነት ንብርብር (STCL)።',
+    'GII 2026 Gap: 32 Ranks': 'የGII 2026 ልዩነት፦ 32 ደረጃ',
+    'SAR 29.5B R&D (+30.7%)': '29.5 ቢሊዮን ሪያል R&D (+30.7%)',
+    '23 Riyadh Institutions': '23 የሪያድ ተቋማት',
+    '3 Editions · CC-BY-4.0': '3 እትሞች · CC-BY-4.0',
+    'Open Research Studio in B.I.Lab': 'በB.I.Lab የምርምር ስቱዲዮን ይክፈቱ',
+    'Hugging Face Dataset': 'የHugging Face መረጃ ስብስብ',
+    'Zenodo DOI 10.5281/zenodo.25166005': 'Zenodo DOI 10.5281/zenodo.25166005',
+    'ORCID 0009-0003-7485-3575': 'ORCID 0009-0003-7485-3575',
+
     // Flagships section
     '00 / THREE SUPER FLAGSHIPS · AGENTIC CONTROL PLANE': '00 / ሦስት ዋና ዋና ፕሮጀክቶች · የቁጥጥር ማዕከል',
     'Three connected pillars. One verifiable ecosystem.': 'ሦስት የተገናኙ ምሰሶዎች። አንድ ሊረጋገጥ የሚችል ሥነ-ምህዳር።',

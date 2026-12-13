@@ -357,6 +357,98 @@ html[lang="ar"] .dossier-meta, html[lang="am"] .dossier-meta { font-family: inhe
 .dossier-grid .dossier-chip:nth-child(2) { transition-delay: 0.06s; }
 .dossier-grid .dossier-chip:nth-child(3) { transition-delay: 0.12s; }
 
+/* ========== RESEARCH RELEASE SPOTLIGHT ========== */
+.release-pill {
+  display: inline-flex; align-items: center; gap: 10px; max-width: 100%;
+  margin: 0 auto 22px; padding: 8px 16px; border-radius: 999px;
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  background: linear-gradient(135deg, rgba(94, 234, 212, 0.12), rgba(232, 197, 106, 0.1));
+  color: var(--text); font-size: 0.82rem; font-weight: 700;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.release-pill:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(94, 234, 212, 0.16); }
+.release-pill .icon-svg { width: 15px; height: 15px; color: var(--teal); flex-shrink: 0; }
+.release-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  background: var(--teal); box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.2);
+}
+.release-spotlight { padding: 28px 0 40px; }
+.release-card {
+  position: relative; overflow: hidden; padding: 36px 34px; border-radius: 26px;
+  border: 1px solid rgba(94, 234, 212, 0.24);
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(232, 197, 106, 0.12), transparent 46%),
+    radial-gradient(ellipse at 8% 90%, rgba(94, 234, 212, 0.11), transparent 48%),
+    rgba(10, 14, 24, 0.86);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+}
+.release-card::before {
+  content: ""; position: absolute; inset-block-start: 0; inset-inline: 0; height: 2px;
+  background: linear-gradient(90deg, var(--teal), var(--gold), var(--violet));
+}
+.release-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: start; }
+.release-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--teal); margin-bottom: 14px; }
+.release-card h2 {
+  margin: 0 0 14px; font-size: clamp(1.75rem, 3.2vw, 2.55rem); line-height: 1.2; font-weight: 800; letter-spacing: -0.02em;
+  background: linear-gradient(120deg, #fff 15%, var(--teal) 60%, var(--gold) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html[lang="ar"] .release-card h2, html[lang="am"] .release-card h2 { letter-spacing: 0; line-height: 1.38; }
+.release-sub { margin: 0 0 22px; color: #cbd5e1; font-size: 0.96rem; line-height: 1.75; }
+.release-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+.release-kpi {
+  padding: 12px 13px; border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+.release-kpi strong { display: block; font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700; color: var(--gold); }
+.release-kpi[data-tone="teal"] strong { color: var(--teal); }
+.release-kpi span { display: block; margin-top: 4px; font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
+.release-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.release-ext-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.release-ext {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0; font-size: 0.78rem; font-weight: 600; transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.release-ext:hover { border-color: var(--teal); color: var(--teal); background: rgba(94, 234, 212, 0.08); }
+.release-ext .icon-svg { width: 14px; height: 14px; flex-shrink: 0; }
+.release-ext code { font-family: var(--font-mono); font-size: 0.73rem; color: var(--gold); }
+
+.release-visual { display: flex; flex-direction: column; gap: 14px; }
+.gii-card {
+  padding: 16px; border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(5, 7, 13, 0.75);
+}
+.gii-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 0.78rem; }
+.gii-card-head strong { color: var(--text); }
+.gii-gap-badge {
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+  padding: 3px 9px; border-radius: 999px; color: #080b12; background: var(--gold); white-space: nowrap;
+}
+.gii-svg { width: 100%; height: auto; display: block; }
+.gii-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 0.72rem; color: var(--muted); }
+.gii-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.gii-swatch { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+
+.release-editions { display: flex; flex-direction: column; gap: 8px; }
+.edition-link {
+  display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.edition-link:hover { border-color: rgba(232, 197, 106, 0.45); background: rgba(232, 197, 106, 0.07); transform: translateY(-1px); }
+.edition-ico {
+  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0;
+  color: var(--teal); border: 1px solid rgba(94, 234, 212, 0.28); background: rgba(94, 234, 212, 0.1);
+}
+.edition-ico .icon-svg { width: 16px; height: 16px; }
+.edition-copy { min-width: 0; flex: 1; }
+.edition-copy strong { display: block; font-size: 0.85rem; color: var(--text); line-height: 1.35; }
+.edition-copy small { display: block; font-size: 0.73rem; color: var(--muted); }
+.edition-go { color: var(--gold); flex-shrink: 0; }
+.edition-go .icon-svg { width: 15px; height: 15px; }
+
 /* ========== RESPONSIVE ========== */
 @media (max-width: 960px) {
   .atlas-grid { grid-template-columns: 1fr; }
@@ -366,6 +458,8 @@ html[lang="ar"] .dossier-meta, html[lang="am"] .dossier-meta { font-family: inhe
   .linc-name { font-size: 0.8rem; }
   .dossier-grid { grid-template-columns: 1fr; }
   .dossier-head { align-items: start; flex-direction: column; gap: 10px; }
+  .release-grid { grid-template-columns: 1fr; }
+  .release-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
   .header-link { display: none; }
@@ -386,6 +480,9 @@ html[lang="ar"] .dossier-meta, html[lang="am"] .dossier-meta { font-family: inhe
   .linc-sigil::before { inset: -6px; }
   .linc-copy { margin-top: 0; align-items: flex-start; }
   .linc-name { font-size: 0.88rem; }
+  .release-card { padding: 22px 18px; }
+  .release-kpis { grid-template-columns: 1fr; }
+  .release-actions { flex-direction: column; align-items: stretch; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -427,6 +524,13 @@ html[lang="ar"] .dossier-meta, html[lang="am"] .dossier-meta { font-family: inhe
 <main id="top">
   <section class="hero">
     <div class="wrap hero-inner">
+      <a class="release-pill reveal" href="#research-release">
+        <span class="release-dot" aria-hidden="true"></span>
+        <span class="ar">إصدار بحثي جديد · ديسمبر 2026 — مفارقة المعرفة المُعطَّلة (STCL)</span>
+        <span class="en">JUST RELEASED · DEC 2026 — The Arrested Knowledge Paradox (STCL)</span>
+        <span class="am">አዲስ ክፍት ምርምር · ዲሴምበር 2026 — የተገታው ዕውቀት ተቃርኖ (STCL)</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down icon-svg" aria-hidden="true" focusable="false"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+      </a>
       <p class="eyebrow reveal">BRAINSAIT / <span class="ar">الكوكبة</span><span class="en">THE CONSTELLATION</span><span class="am">ኮከበ-መረብ</span></p>
       <h1 class="reveal">
         <span class="ar">كل مواقع برينسايت<br />في خريطة واحدة.</span>
@@ -559,6 +663,158 @@ html[lang="ar"] .dossier-meta, html[lang="am"] .dossier-meta { font-family: inhe
           <g class="node-label"><text class="ar" y="28" text-anchor="middle">NMBD</text><text class="en" y="28" text-anchor="middle">NMBD</text><text class="am" y="28" text-anchor="middle">NMBD</text></g>
         </a>
       </svg>
+    </div>
+  </section>
+
+  <section class="release-spotlight" id="research-release" aria-labelledby="release-title">
+    <div class="wrap">
+      <div class="release-card reveal">
+        <div class="release-grid">
+          <div class="release-main">
+            <p class="eyebrow release-eyebrow">
+              <span class="release-dot" aria-hidden="true"></span>
+              <span>00 / <span class="ar">صدر حديثًا · علم مفتوح</span><span class="en">JUST RELEASED · OPEN SCIENCE</span><span class="am">አዲስ እትም · ክፍት ሳይንስ</span></span>
+            </p>
+            <h2 id="release-title">
+              <span class="ar">مفارقة المعرفة المُعطَّلة ونموذج التحول السيادي</span>
+              <span class="en">The Arrested Knowledge Paradox &amp; Sovereign Transformation (STCL)</span>
+              <span class="am">የተገታው ዕውቀት ተቃርኖ እና ሉዓላዊ የትርጉም ንብርብር (STCL)</span>
+            </h2>
+            <p class="release-sub">
+              <span class="ar">لماذا لا يكفي الإنفاق وحده لصناعة الابتكار في الوطن العربي؟ قراءة تحليلية عبر 7 سنوات من مؤشر الابتكار العالمي (المرتبة 30 في المدخلات مقابل 62 في المخرجات)، ومسح ميداني لـ 23 جهة نشطة في الرياض، تطرح إطار طبقة الترجمة السيادية والامتثال (STCL) كجسرٍ بين المختبر والسوق.</span>
+              <span class="en">Why spending alone is not enough to build innovation in the Arab world. Spanning seven years of WIPO GII data (#30 inputs vs #62 outputs — a 32-rank gap), SAR 29.5B in R&amp;D, and 23 audited Riyadh institutions, this three-edition release introduces the Sovereign Translation &amp; Compliance Layer (STCL).</span>
+              <span class="am">ወጪ ብቻ በዓረብ ዓለም ፈጠራን ለመገንባት ለምን በቂ አይሆንም? የሰባት ዓመት የWIPO GII መረጃን (#30 ግብዓት ከ#62 ውጤት ጋር — የ32 ደረጃ ልዩነት) እና የ23 የሪያድ ተቋማትን ጥናት በመዳሰስ ሉዓላዊ የትርጉም እና የተገዢነት ንብርብርን (STCL) ያቀርባል።</span>
+            </p>
+
+            <div class="release-kpis">
+              <div class="release-kpi" data-tone="teal">
+                <strong dir="ltr">32 <span style="font-size:0.75rem;font-weight:500;color:var(--muted)">(#30 → #62)</span></strong>
+                <span><span class="ar">فجوة GII 2026 بين المدخلات والمخرجات</span><span class="en">GII 2026 input-output gap</span><span class="am">የGII 2026 ግብዓት-ውጤት ልዩነት</span></span>
+              </div>
+              <div class="release-kpi">
+                <strong dir="ltr">SAR 29.5B</strong>
+                <span><span class="ar">الإنفاق البحثي (+30.7%) و41 ألف باحث</span><span class="en">2024 R&amp;D (+30.7%) · 41k+ researchers</span><span class="am">2024 R&amp;D (+30.7%) · 41ሺ+ ተመራማሪዎች</span></span>
+              </div>
+              <div class="release-kpi" data-tone="teal">
+                <strong dir="ltr">1.5% → &ge;10%</strong>
+                <span><span class="ar">التعاون الأكاديمي–الشركات (هدف 5 سنوات)</span><span class="en">Academic–corporate collab goal</span><span class="am">የአካዳሚ-ኢንዱስትሪ ትብብር ግብ</span></span>
+              </div>
+              <div class="release-kpi">
+                <strong dir="ltr">23 · 4</strong>
+                <span><span class="ar">جهة نشطة في الرياض عبر 4 دوائر</span><span class="en">Audited Riyadh entities in 4 clusters</span><span class="am">በ4 ዘርፎች የተገመገሙ 23 የሪያድ ተቋማት</span></span>
+              </div>
+            </div>
+
+            <div class="release-actions">
+              <a class="btn btn-primary" href="/bilab/?lang=ar#research-stcl" data-href-ar="/bilab/?lang=ar#research-stcl" data-href-en="/bilab/?lang=en#research-stcl" data-href-am="/bilab/?lang=am#research-stcl">
+                <span class="ar">استكشف الاستوديو البحثي في B.I.Lab</span>
+                <span class="en">Open Research Studio in B.I.Lab</span>
+                <span class="am">በB.I.Lab የምርምር ስቱዲዮን ይክፈቱ</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+              </a>
+            </div>
+
+            <div class="release-ext-row" role="group" aria-label="Open science repositories · المستودعات البحثية المفتوحة · ክፍት የምርምር ማከማቻዎች">
+              <a class="release-ext" href="https://huggingface.co/datasets/Fadil369/arrested-knowledge-paradox" target="_blank" rel="noopener noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-database icon-svg" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></svg>
+                <span>Hugging Face</span>
+                <code dir="ltr">Fadil369/arrested-knowledge-paradox</code>
+              </a>
+              <a class="release-ext" href="https://doi.org/10.5281/zenodo.25166005" target="_blank" rel="noopener noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bookmark-check icon-svg" aria-hidden="true" focusable="false"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"></path><path d="m9 10 2 2 4-4"></path></svg>
+                <span>Zenodo DOI</span>
+                <code dir="ltr">10.5281/zenodo.25166005</code>
+              </a>
+              <a class="release-ext" href="https://orcid.org/0009-0003-7485-3575" target="_blank" rel="noopener noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-check icon-svg" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><polyline points="16 11 18 13 22 9"></polyline></svg>
+                <span>ORCID</span>
+                <code dir="ltr">0009-0003-7485-3575</code>
+              </a>
+            </div>
+          </div>
+
+          <div class="release-visual">
+            <div class="gii-card">
+              <div class="gii-card-head">
+                <strong>
+                  <span class="ar">مسار السعودية في WIPO GII (2020–2026)</span>
+                  <span class="en">Saudi WIPO GII Trajectory (2020–2026)</span>
+                  <span class="am">የሳዑዲ WIPO GII ጉዞ (2020–2026)</span>
+                </strong>
+                <span class="gii-gap-badge" dir="ltr">GAP 32</span>
+              </div>
+              <svg class="gii-svg" viewBox="0 0 360 156" role="img" aria-label="WIPO GII 2020 to 2026 Inputs vs Outputs chart showing 2026 rank 30 inputs versus rank 62 outputs (32-rank gap)">
+                <title>WIPO Global Innovation Index 2020-2026: Inputs #30 vs Outputs #62</title>
+                <defs>
+                  <linearGradient id="gapGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(94, 234, 212, 0.25)" />
+                    <stop offset="100%" stop-color="rgba(232, 197, 106, 0.18)" />
+                  </linearGradient>
+                </defs>
+                <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+                  <line x1="28" y1="30" x2="342" y2="30" stroke-dasharray="3 4" />
+                  <line x1="28" y1="70" x2="342" y2="70" stroke-dasharray="3 4" />
+                  <line x1="28" y1="115" x2="342" y2="115" stroke-dasharray="3 4" />
+                </g>
+                <text x="8" y="33" fill="#9aa3b2" font-size="8" font-family="IBM Plex Mono, monospace">#10</text>
+                <text x="8" y="73" fill="#9aa3b2" font-size="8" font-family="IBM Plex Mono, monospace">#40</text>
+                <text x="8" y="118" fill="#9aa3b2" font-size="8" font-family="IBM Plex Mono, monospace">#75</text>
+
+                <path d="M34,82 L83,94 L132,66 L181,66 L230,64 L279,58 L328,57 L328,98 L279,97 L230,103 L181,104 L132,102 L83,111 L34,117 Z" fill="url(#gapGrad)" />
+                <polyline fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="34,82 83,94 132,66 181,66 230,64 279,58 328,57" />
+                <polyline fill="none" stroke="#e8c56a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="34,117 83,111 132,102 181,104 230,103 279,97 328,98" />
+
+                <line x1="328" y1="57" x2="328" y2="98" stroke="#f6f5ed" stroke-width="1.2" stroke-dasharray="2 2" />
+                <circle cx="328" cy="57" r="4" fill="#5eead4" />
+                <circle cx="328" cy="98" r="4" fill="#e8c56a" />
+                <text x="308" y="48" fill="#5eead4" font-size="8.5" font-weight="700" font-family="IBM Plex Mono, monospace">#30</text>
+                <text x="308" y="112" fill="#e8c56a" font-size="8.5" font-weight="700" font-family="IBM Plex Mono, monospace">#62</text>
+
+                <g fill="#9aa3b2" font-size="8" font-family="IBM Plex Mono, monospace" text-anchor="middle">
+                  <text x="34" y="146">20</text>
+                  <text x="83" y="146">21</text>
+                  <text x="132" y="146">22</text>
+                  <text x="181" y="146">23</text>
+                  <text x="230" y="146">24</text>
+                  <text x="279" y="146">25</text>
+                  <text x="328" y="146" fill="#f6f5ed" font-weight="700">2026</text>
+                </g>
+              </svg>
+              <div class="gii-legend">
+                <span><i class="gii-swatch" style="background:#5eead4"></i><span class="ar">مدخلات الابتكار (#30)</span><span class="en">Inputs (#30)</span><span class="am">ግብዓቶች (#30)</span></span>
+                <span><i class="gii-swatch" style="background:#e8c56a"></i><span class="ar">مخرجات الابتكار (#62)</span><span class="en">Outputs (#62)</span><span class="am">ውጤቶች (#62)</span></span>
+              </div>
+            </div>
+
+            <div class="release-editions">
+              <a class="edition-link" href="/bilab/?lang=ar&amp;edition=paper#research-stcl" data-href-ar="/bilab/?lang=ar&amp;edition=paper#research-stcl" data-href-en="/bilab/?lang=en&amp;edition=paper#research-stcl" data-href-am="/bilab/?lang=am&amp;edition=paper#research-stcl">
+                <span class="edition-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open icon-svg" aria-hidden="true" focusable="false"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></span>
+                <span class="edition-copy">
+                  <strong><span class="ar">الورقة العلمية الكاملة</span><span class="en">Full Scientific Paper</span><span class="am">ሙሉ ሳይንሳዊ ወረቀት</span></strong>
+                  <small><span class="ar">10 أقسام تحليلية · 4 جداول · 23 مرجعًا</span><span class="en">10 Analytical Sections · 4 Tables · 23 References</span><span class="am">10 የትንታኔ ክፍሎች · 4 ሰንጠረዦች · 23 ማጣቀሻዎች</span></small>
+                </span>
+                <span class="edition-go" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+              </a>
+              <a class="edition-link" href="/bilab/?lang=ar&amp;edition=whitepaper#research-stcl" data-href-ar="/bilab/?lang=ar&amp;edition=whitepaper#research-stcl" data-href-en="/bilab/?lang=en&amp;edition=whitepaper#research-stcl" data-href-am="/bilab/?lang=am&amp;edition=whitepaper#research-stcl">
+                <span class="edition-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers icon-svg" aria-hidden="true" focusable="false"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg></span>
+                <span class="edition-copy">
+                  <strong><span class="ar">الورقة البيضاء التنفيذية</span><span class="en">Executive White Paper</span><span class="am">የሥራ አስፈጻሚ ነጭ ወረቀት</span></strong>
+                  <small><span class="ar">نموذج التحول السيادي STCL وتشريح 23 جهة بالرياض</span><span class="en">STCL Transformation Model &amp; 23 Riyadh Entities</span><span class="am">የSTCL የሽግግር ሞዴል እና 23 የሪያድ ተቋማት</span></small>
+                </span>
+                <span class="edition-go" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+              </a>
+              <a class="edition-link" href="/bilab/?lang=ar&amp;edition=chapter#research-stcl" data-href-ar="/bilab/?lang=ar&amp;edition=chapter#research-stcl" data-href-en="/bilab/?lang=en&amp;edition=chapter#research-stcl" data-href-am="/bilab/?lang=am&amp;edition=chapter#research-stcl">
+                <span class="edition-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text icon-svg" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span>
+                <span class="edition-copy">
+                  <strong><span class="ar">مسودة فصل الكتاب الكاملة</span><span class="en">Full Book Chapter Draft</span><span class="am">ሙሉ የመጽሐፍ ምዕራፍ ረቂቅ</span></strong>
+                  <small><span class="ar">السرد التحليلي الكامل ومعادلة الخروج</span><span class="en">Full Narrative Synthesis &amp; Exit Equation</span><span class="am">ሙሉ ትንታኔያዊ ትረካ እና የመውጫ እኩልታ</span></small>
+                </span>
+                <span class="edition-go" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 

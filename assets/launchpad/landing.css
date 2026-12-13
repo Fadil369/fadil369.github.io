@@ -22,3 +22,19 @@
 @media(max-width:800px){.tool-grid{gap:14px}.tool-card{min-height:270px}}
 @media(max-width:520px){.tool-grid{gap:12px}.tool-card{min-height:250px;padding:22px}.tool-card p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.tool-card{transition:none}.tool-card:hover{transform:none}}
+
+/* Research release banner across /home/ and /ar/ (uses strictly theme tokens for light & dark WCAG AA contrast) */
+.research-banner{margin-block:32px;padding:30px;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;background:var(--paper);display:flex;flex-direction:column;gap:20px}
+.rb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.rb-head>div:first-child{flex:1 1 520px;min-width:0}
+.rb-head h2{font-size:clamp(24px,2.8vw,34px);font-weight:600;line-height:1.25;letter-spacing:-.8px;margin:0 0 10px}
+html[lang=ar] .rb-head h2{letter-spacing:0;line-height:1.45}
+.rb-lead{font-size:14px;line-height:1.85;color:var(--muted);margin:0;max-width:680px}
+.rb-kpis{display:flex;flex-wrap:wrap;gap:8px;flex:0 1 380px;align-content:flex-start}
+.rb-kpis span{font:10px/1.5 var(--mono);padding:7px 11px;border-radius:4px;border:1px solid var(--line);background:var(--paper2);color:var(--ink)}
+html[lang=ar] .rb-kpis span{font-family:var(--font)}
+.rb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.rb-badge{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:9px 14px;border:1px solid var(--line);border-radius:4px;background:var(--paper2);color:var(--ink);font-size:12px;font-weight:600}
+.rb-badge:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:680px){.research-banner{padding:22px}.rb-actions{flex-direction:column;align-items:stretch}.rb-badge,.rb-actions .button{width:100%;justify-content:center}}
+
