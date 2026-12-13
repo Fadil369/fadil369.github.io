@@ -17,7 +17,7 @@ for(const path of [...standalone,...standalone.map(p=>'/ar'+p)]){
  if(/http-equiv="Content-Security-Policy"/.test(html))errors.push(`${path}: app CSP would block this page's inline scripts`);
  for(const [,id] of html.matchAll(/getElementById\(['"]([\w-]+)['"]\)/g))if(!html.includes(`id="${id}"`)&&!html.includes(`id='${id}'`))errors.push(`${path}: script expects #${id}, page has none`);
 }
-for(const path of [...routes,...standalone,...routes.map(p=>'/ar'+p),...standalone.map(p=>'/ar'+p)]){
+for(const path of [...routes,'/home/',...standalone,...routes.map(p=>'/ar'+p),...standalone.map(p=>'/ar'+p)]){
  const file=join(root,path,'index.html');
  if(!existsSync(file)){errors.push(`${path}: missing document`);continue;}
  const html=readFileSync(file,'utf8');
@@ -32,7 +32,7 @@ for(const path of [...routes,...standalone,...routes.map(p=>'/ar'+p),...standalo
   if(!existsSync(target)||(statSync(target).isDirectory()&&!existsSync(join(target,'index.html'))))errors.push(`${path}: missing ${m[1]}`);
  }
 }
-for(const path of ['/','/ar/']){
+for(const path of ['/home/','/ar/']){
  const html=readFileSync(join(root,path,'index.html'),'utf8');
  assert.ok(html.includes('data-tool="verify"'),`${path}: toolkit missing`);
  assert.ok(!html.includes('redirectCount'),`${path}: timed redirect returned`);

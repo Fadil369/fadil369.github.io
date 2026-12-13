@@ -13,12 +13,12 @@ const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:proc
 const summary=[];
 try{
  for(const ar of [false,true]){
-  const prefix=ar?'/ar':'',context=await browser.newContext({viewport:{width:1440,height:1000},serviceWorkers:'block',reducedMotion:'reduce'});
+  const prefix=ar?'/ar':'',hub=ar?'/ar/':'/home/',context=await browser.newContext({viewport:{width:1440,height:1000},serviceWorkers:'block',reducedMotion:'reduce'});
   await context.addInitScript({path:require.resolve('axe-core/axe.min.js')});
   await context.route('https://registry.brainsait.de/**',r=>r.abort());
   await context.route(/googletagmanager|google-analytics|facebook\.net|facebook\.com/,r=>r.abort());
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base+prefix+'/',{waitUntil:'domcontentloaded'});
+  await page.goto(base+hub,{waitUntil:'domcontentloaded'});
   await page.waitForSelector('#finder:not([hidden])');
    assert.equal(await page.locator('.tool-card:visible').count(),11);
    assert.equal(await page.locator('.door-card').count(),6,`${prefix}: six doors rendered`);
@@ -71,7 +71,7 @@ try{
  await offlinePage.evaluate(()=>navigator.serviceWorker.ready);
  await offlinePage.waitForFunction(async()=>{const keys=await caches.keys();const cache=await caches.open(keys.find(k=>k.startsWith('ef-')));return !!await cache.match('/assets/launchpad/landing.js')&&!!await cache.match('/ar/bpr/verify/');},null,{timeout:30000});
  await offline.setOffline(true);
- for(const route of ['/','/ar/','/bpr/verify/','/ar/bpr/verify/']){
+ for(const route of ['/home/','/ar/','/bpr/verify/','/ar/bpr/verify/']){
   await offlinePage.goto(base+route,{waitUntil:'domcontentloaded'});await offlinePage.waitForSelector('h1');
   if(route.includes('verify'))await offlinePage.waitForSelector('.offline-banner');
   else{await offlinePage.waitForSelector('#finder:not([hidden])');await offlinePage.locator('#tool-search').fill('FHIR');assert.equal(await offlinePage.locator('.tool-card:visible').count(),2);}
