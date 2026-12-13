@@ -20,19 +20,20 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050914'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' text-anchor='middle' fill='%235eead4'%3EBI%3C/text%3E%3C/svg%3E" />
   <link rel="preload" as="image" href="img/hero-riyadh-lab.webp" imagesrcset="img/hero-riyadh-lab-sm.webp 688w, img/hero-riyadh-lab.webp 1376w" imagesizes="(min-width: 1024px) 50vw, 100vw" type="image/webp" fetchpriority="high" />
-  <script>/* English requested: hold the first paint until the translated render has run (no Arabic-to-English flash). The CSS animation is a failsafe. */try{var q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('bilab_lang');if(q==='en')document.documentElement.classList.add('bl-pending')}catch(e){}</script>
+  <script>/* English/Amharic requested: hold the first paint until the translated render has run (no flash). The CSS animation is a failsafe. */window.__BS_NATIVE_I18N=true;try{var q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('bs-lang')||localStorage.getItem('bilab_lang');if(q==='en'||q==='am')document.documentElement.classList.add('bl-pending')}catch(e){}</script>
   <style>html.bl-pending body{visibility:hidden;animation:blshow 0s 2.5s forwards}@keyframes blshow{to{visibility:visible}}</style>
   <link rel="stylesheet" href="/assets/bsnet/bsnet.css"><script src="/assets/bsnet/bsnet.js" defer></script>
+  <script src="/assets/i18n/bs-lang.js" defer></script>
   <link rel="stylesheet" href="bilab.css" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
-    {"@type":"WebPage","@id":"https://fadil369.github.io/bilab/#page","url":"https://fadil369.github.io/bilab/","name":"BrainSAIT Innovation Lab (B.I.Lab)","alternateName":"مختبر برينسايت للابتكار","inLanguage":["ar","en"],"about":{"@id":"https://fadil369.github.io/bilab/#lab"},"isPartOf":{"@type":"WebSite","@id":"https://fadil369.github.io/#site","url":"https://fadil369.github.io/"}},
+    {"@type":"WebPage","@id":"https://fadil369.github.io/bilab/#page","url":"https://fadil369.github.io/bilab/","name":"BrainSAIT Innovation Lab (B.I.Lab)","alternateName":"مختبر برينسايت للابتكار","inLanguage":["ar","en","am"],"about":{"@id":"https://fadil369.github.io/bilab/#lab"},"isPartOf":{"@type":"WebSite","@id":"https://fadil369.github.io/#site","url":"https://fadil369.github.io/"}},
     {"@type":"Organization","@id":"https://fadil369.github.io/bilab/#lab","name":"BrainSAIT Innovation Lab (B.I.Lab)","alternateName":"مختبر برينسايت للابتكار","url":"https://fadil369.github.io/bilab/","parentOrganization":{"@id":"https://fadil369.github.io/#brainsait"},"address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"},"email":"mailto:elfadil369@icloud.com","sameAs":["https://github.com/Fadil369/B.I.Lab"]}
   ]}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=optional" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-obsidian: #050914;
@@ -41,34 +42,37 @@
       --accent-cyan: #22d3ee;
       --accent-gold: #e5b84b;
     }
-    .pnu-train{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
-    .pnu-train-th{display:block;background:#0b1220;max-height:230px;overflow:hidden}
-    .pnu-train-th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-    .pnu-train-bd{padding:1rem}
-    @media (max-width:640px){.pnu-train{grid-template-columns:1fr}.pnu-train-th{max-height:200px}}
-    html[dir="rtl"] .pnu-th-en{display:none}
-    html[dir="ltr"] .pnu-th-ar{display:none}
+    .inc-train{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+    .inc-train-th{display:block;background:#0b1220;max-height:230px;overflow:hidden}
+    .inc-train-th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+    .inc-train-bd{padding:1rem}
+    @media (max-width:640px){.inc-train{grid-template-columns:1fr}.inc-train-th{max-height:200px}}
+    html[dir="rtl"] .inc-th-en{display:none}
+    html[dir="ltr"] .inc-th-ar{display:none}
 
-    /* PNU hub + navigation polish */
-    #pnu-hub,#doctors-house,#bpr-portal,#ai-concierge,#dev-hub{scroll-margin-top:5rem}
-    .pnu-cta{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.1rem;border-radius:1rem;border:1px solid rgba(229,184,75,.5);background:linear-gradient(135deg,rgba(229,184,75,.16),rgba(8,15,32,.9));box-shadow:0 20px 50px -22px rgba(0,0,0,.8);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-    .pnu-cta:hover{transform:translateY(-2px);border-color:rgba(243,210,122,.9);box-shadow:0 24px 56px -20px rgba(229,184,75,.28)}
-    .pnu-cta-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:40px;padding:.5rem .95rem;border-radius:.65rem;background:#e5b84b;color:#1a1200;font-size:.8rem;font-weight:700}
-    .pnu-cta:hover .pnu-cta-btn{background:#f3d27a}
+    /* Incubator hub + navigation polish */
+    #incubator-hub,#doctors-house,#bpr-portal,#ai-concierge,#dev-hub{scroll-margin-top:5rem}
+    .inc-cta{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.1rem;border-radius:1rem;border:1px solid rgba(229,184,75,.5);background:linear-gradient(135deg,rgba(229,184,75,.16),rgba(8,15,32,.9));box-shadow:0 20px 50px -22px rgba(0,0,0,.8);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+    .inc-cta:hover{transform:translateY(-2px);border-color:rgba(243,210,122,.9);box-shadow:0 24px 56px -20px rgba(229,184,75,.28)}
+    .inc-cta-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:40px;padding:.5rem .95rem;border-radius:.65rem;background:#e5b84b;color:#1a1200;font-size:.8rem;font-weight:700}
+    .inc-cta:hover .inc-cta-btn{background:#f3d27a}
     nav a[aria-current="location"],.mobile-nav-link[aria-current="location"]{color:#99f6e4;font-weight:600}
-    @media (max-width:1023px){#pnu-hub .pnu-visual img{aspect-ratio:21/9!important}}
-    @media (min-width:1024px){#pnu-hub .pnu-visual{align-self:start;position:sticky;top:6rem}}
-    @media (max-width:639px){#pnu-hub{padding-block:2.5rem}}
-    @media (max-width:520px){.pnu-cta{flex-direction:column;align-items:stretch}.pnu-cta-btn{min-height:44px}}
+    @media (max-width:1023px){#incubator-hub .inc-visual img{aspect-ratio:21/9!important}}
+    @media (min-width:1024px){#incubator-hub .inc-visual{align-self:start;position:sticky;top:6rem}}
+    @media (max-width:639px){#incubator-hub{padding-block:2.5rem}}
+    @media (max-width:520px){.inc-cta{flex-direction:column;align-items:stretch}.inc-cta-btn{min-height:44px}}
     @media (max-width:480px){header .brand-sub{display:none}}
     header nav a{white-space:nowrap}
     @media (max-width:1199px){header nav{display:none!important}#mobileMenuBtn{display:inline-flex!important}#mobileMenu:not(.hidden){display:block!important}}
-    @media (pointer:coarse){#pnu-hub .track-btn,#pnu-hub a.inline-flex,#langToggleBtn,#mobileMenuBtn{min-height:44px}#mobileMenuBtn{min-width:44px}}
+    @media (pointer:coarse){#incubator-hub .track-btn,#incubator-hub a.inline-flex,#langToggleBtn,#langAmBtn,#mobileMenuBtn{min-height:44px}#mobileMenuBtn{min-width:44px}}
     html[dir="rtl"] body {
       font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
     }
     html[dir="ltr"] body {
-      font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', 'Noto Sans Ethiopic', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    }
+    html[lang="am"] body {
+      font-family: 'Noto Sans Ethiopic', 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
     }
     body {
       background-color: var(--bg-obsidian);
@@ -131,7 +135,7 @@
 </head>
 <body class="antialiased selection:bg-teal-500/30 selection:text-teal-200">
   <a href="#top" class="skip-link rounded-lg bg-teal-400 px-4 py-2 text-sm font-bold text-slate-950" data-i18n="skip_link">تخطَّ إلى المحتوى</a>
-  <nav class="bsnet" aria-label="BrainSAIT sites"><a data-bsnet="home" href="/ar/"><span lang="en">BrainSAIT</span><span lang="ar">برينسايت</span></a><a data-bsnet="lab" href="/bilab/?lang=ar" aria-current="page"><span lang="en">Innovation Lab</span><span lang="ar">مختبر الابتكار</span></a><a data-bsnet="pnu" href="/pnu/v2/?lang=ar"><span lang="en">PNU proposal</span><span lang="ar">مقترح PNU</span></a></nav>
+  <nav class="bsnet" aria-label="BrainSAIT sites"><a data-bsnet="home" href="/ar/"><span lang="en">BrainSAIT</span><span lang="ar">برينسايت</span><span lang="am">BrainSAIT</span></a><a data-bsnet="lab" href="/bilab/?lang=ar" aria-current="page"><span lang="en">Innovation Lab</span><span lang="ar">مختبر الابتكار</span><span lang="am">የፈጠራ ላብራቶሪ</span></a><a data-bsnet="incubator" href="/incubator/?lang=ar"><span lang="en">Frontier Impact Incubator</span><span lang="ar">حاضنة الأثر</span><span lang="am">ፍሮንቲየር ማፍለቂያ</span></a></nav>
 
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 border-b border-white/10 bg-[#050914]/85 backdrop-blur-xl">
@@ -155,16 +159,17 @@
         <a href="#challenges" class="font-semibold text-teal-200 transition hover:text-teal-300" data-i18n="nav_challenges">التحديات</a>
         <a href="#season" class="transition hover:text-teal-300" data-i18n="nav_season">الجدول الزمني</a>
         <a href="#leaderboard" class="transition hover:text-teal-300" data-i18n="nav_leaderboard">لوحة الصدارة</a>
-        <a href="#pnu-hub" class="transition hover:text-teal-300" data-i18n="nav_pnu_s">مقترح PNU</a>
+        <a href="#incubator-hub" class="transition hover:text-teal-300" data-i18n="nav_inc_s">الحاضنة</a>
         <a href="#doctors-house" class="transition hover:text-teal-300" data-i18n="nav_doctors_s">بيت الأطباء</a>
         <a href="#dev-hub" class="transition hover:text-teal-300" data-i18n="nav_dev">للمطورين</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <button id="langToggleBtn" type="button" lang="en" aria-label="Switch language / تبديل اللغة" class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-teal-400/50 hover:bg-teal-500/10">
+      <div class="flex items-center gap-2">
+        <button id="langToggleBtn" type="button" lang="en" aria-label="Switch language / تبديل اللغة" class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 sm:px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-teal-400/50 hover:bg-teal-500/10">
           <svg class="h-4 w-4 text-teal-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg>
           <span id="langToggleLabel">English</span>
         </button>
+        <button id="langAmBtn" type="button" lang="am" data-bs-lang-btn="am" aria-pressed="false" aria-label="Switch to Amharic / አማርኛ" class="inline-flex items-center rounded-lg border border-white/15 bg-white/5 px-2.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-teal-400/50 hover:bg-teal-500/10">አማ</button>
         <button id="openApplyNavBtn" type="button" class="hidden sm:inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-teal-500 to-cyan-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-teal-500/25 transition hover:brightness-110">
           <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></svg>
           <span data-i18n="nav_apply">احتضن مشروعك</span>
@@ -181,7 +186,7 @@
         <a href="#challenges" class="mobile-nav-link rounded-lg px-3 py-2 font-semibold text-teal-200 hover:bg-white/5" data-i18n="nav_challenges">التحديات</a>
         <a href="#season" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5" data-i18n="nav_season">الجدول الزمني</a>
         <a href="#leaderboard" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5" data-i18n="nav_leaderboard">لوحة الصدارة</a>
-        <a href="#pnu-hub" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5" data-i18n="nav_pnu">التعاون المقترح مع PNU</a>
+        <a href="#incubator-hub" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5" data-i18n="nav_inc">حاضنة الأثر المقترحة</a>
         <a href="#doctors-house" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5" data-i18n="nav_doctors">بيت الأطباء (VisionOS)</a>
         <a href="#bpr-portal" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5" data-i18n="nav_bpr">جاهزية BPR</a>
         <a href="#ai-concierge" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5" data-i18n="nav_ai">المستشار الذكي</a>
@@ -212,7 +217,7 @@
               <span class="mt-2 block text-slate-100" data-i18n="hero_title_2">تنافس، ابتكر، وابنِ رعاية صحية أذكى بالعربية</span>
             </h1>
 
-            <p class="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg" data-i18n-html="hero_desc">مسابقات بمواعيد محددة في <strong class="text-teal-300">FHIR R4 وNPHIES</strong>، و<strong class="text-amber-300">معالجة اللغة العربية السريرية</strong>، و<strong class="text-white">إتاحة الوصول</strong>، و<strong class="text-cyan-300">سير عمل CI الآمنة</strong>. بيانات اصطناعية فقط، ولوحات صدارة مفتوحة، وتقدير للفرق المتميزة، ضمن بيئة احتضان برينسايت وتعاون أكاديمي مقترح مع جامعة الأميرة نورة.</p>
+            <p class="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg" data-i18n-html="hero_desc">مسابقات بمواعيد محددة في <strong class="text-teal-300">FHIR R4 وNPHIES</strong>، و<strong class="text-amber-300">معالجة اللغة العربية السريرية</strong>، و<strong class="text-white">إتاحة الوصول</strong>، و<strong class="text-cyan-300">سير عمل CI الآمنة</strong>. بيانات اصطناعية فقط، ولوحات صدارة مفتوحة، وتقدير للفرق المتميزة، ضمن بيئة احتضان <strong class="text-amber-300">Frontier Impact Incubator</strong> وتعاون أكاديمي وسريري مفتوح.</p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <a href="#challenges" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-300 px-5 py-3 text-sm font-bold text-slate-950 shadow-xl shadow-teal-500/20 transition hover:brightness-110">
@@ -308,8 +313,8 @@
             <div class="mt-1 text-xs font-semibold text-amber-200">PDPL • SDAIA • CHI</div>
           </div>
           <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-            <div class="text-[11px] text-slate-400" data-i18n="pill_partner_label">الشريك الأكاديمي المقترح</div>
-            <div class="mt-1 text-xs font-semibold text-white" data-i18n="pill_partner_val">جامعة الأميرة نورة</div>
+            <div class="text-[11px] text-slate-400" data-i18n="pill_partner_label">مسار الاحتضان المقترح</div>
+            <div class="mt-1 text-xs font-semibold text-white" data-i18n="pill_partner_val">Frontier Impact Incubator</div>
           </div>
         </div>
       </div>
@@ -418,26 +423,26 @@
       </div>
     </section>
 
-    <!-- Section 1: Proposed PNU collaboration & innovation incubation hub -->
-    <section id="pnu-hub" class="relative py-16 lg:py-24" aria-labelledby="pnuTitle">
+    <!-- Section 1: Proposed Frontier Impact Incubator collaboration & innovation hub -->
+    <section id="incubator-hub" class="relative py-16 lg:py-24" aria-labelledby="incubatorTitle">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid items-center gap-10 lg:grid-cols-12">
           <!-- Visual -->
-          <div class="pnu-visual lg:col-span-5">
+          <div class="inc-visual lg:col-span-5">
             <div class="relative overflow-hidden rounded-3xl border border-amber-400/25 bg-slate-900/60 p-2 shadow-2xl">
               <picture>
-                <source type="image/webp" srcset="img/pnu-incubation-studio-sm.webp 600w, img/pnu-incubation-studio.webp 1200w" sizes="(min-width: 1024px) 40vw, 100vw" />
-                <img src="img/pnu-incubation-studio.jpg" width="1200" height="896" loading="lazy" decoding="async"
-                  alt="تصوّر لاستوديو حاضنة الابتكار المشتركة (مقترحة)" data-i18n-alt="alt_pnu"
+                <source type="image/webp" srcset="img/incubation-studio-sm.webp 600w, img/incubation-studio.webp 1200w" sizes="(min-width: 1024px) 40vw, 100vw" />
+                <img src="img/incubation-studio.jpg" width="1200" height="896" loading="lazy" decoding="async"
+                  alt="تصوّر لاستوديو حاضنة الابتكار والأثر (مقترح)" data-i18n-alt="alt_inc"
                   class="w-full h-auto rounded-2xl object-cover aspect-[4/3]" />
               </picture>
               <div class="mt-3 flex items-center justify-between px-2 pb-1">
                 <div>
-                  <p class="text-xs font-bold text-amber-300" data-i18n="pnu_card_tag">حاضنة الابتكار المشتركة (مقترحة)</p>
-                  <p class="text-xs text-slate-300" data-i18n="pnu_card_sub">جامعة الأميرة نورة بنت عبدالرحمن × BrainSAIT</p>
+                  <p class="text-xs font-bold text-amber-300" data-i18n="inc_card_tag">حاضنة الأثر والابتكار (مقترحة)</p>
+                  <p class="text-xs text-slate-300" data-i18n="inc_card_sub">Frontier Impact Incubator × BrainSAIT B.I.Lab</p>
                 </div>
-                <a href="https://pnu.edu.sa/en/Pages/Home.aspx" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/20">
-                  <span data-i18n="pnu_visit">بوابة PNU</span>
+                <a href="/incubator/" data-bsnet="incubator" class="inline-flex items-center gap-1 rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/20">
+                  <span data-i18n="inc_visit">صفحة الحاضنة</span>
                   <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
                 </a>
               </div>
@@ -449,56 +454,56 @@
             <div>
               <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-200">
                 <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" /></svg>
-                <span data-i18n="pnu_badge">تعاون أكاديمي وبحثي مقترح</span>
+                <span data-i18n="inc_badge">برنامج احتضان وبحث مقترح</span>
               </span>
-              <h2 id="pnuTitle" class="mt-3 text-2xl font-bold text-white sm:text-3xl" data-i18n="pnu_title">احتضان الإبداع الصحي: تعاون مقترح مع جامعة الأميرة نورة (PNU)</h2>
-              <p class="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base" data-i18n="pnu_desc">
-                يسعى مختبر B.I.Lab إلى ربط منظومة وكلاء برينسايت الذكية بالبنية التحتية البحثية والسريرية الرائدة في جامعة الأميرة نورة بنت عبدالرحمن؛ لتحويل الأفكار البحثية والسريرية إلى تطبيقات طبية جاهزة للإطلاق.
+              <h2 id="incubatorTitle" class="mt-3 text-2xl font-bold text-white sm:text-3xl" data-i18n="inc_title">احتضان الإبداع الصحي: برنامج حاضنة الأثر المقترح (Frontier Impact Incubator)</h2>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base" data-i18n="inc_desc">
+                يسعى مختبر B.I.Lab إلى ربط منظومة وكلاء برينسايت الذكية بشبكة المؤسسات السريرية والجامعات والبنوك الحيوية؛ لتحويل الأفكار البحثية والطبية إلى منظمات وتطبيقات عالية الأثر وجاهزة للإطلاق.
               </p>
             </div>
 
-            <p class="rounded-xl border border-amber-400/25 bg-amber-500/5 px-3.5 py-2.5 text-xs leading-relaxed text-amber-100" data-i18n="pnu_disclaimer">تنويه: هذا التعاون مقترح ولم يُبرم بعد اتفاق رسمي مع جامعة الأميرة نورة؛ ويُذكر اسم الجامعة ومرافقها للتعريف فقط.</p>
+            <p class="rounded-xl border border-amber-400/25 bg-amber-500/5 px-3.5 py-2.5 text-xs leading-relaxed text-amber-100" data-i18n="inc_disclaimer">تنويه: برنامج الحاضنة هذا مقترح في مرحلته التأسيسية ولا يدّعي دفعات سابقة أو تمويلاً معتمداً بعد؛ تُذكر البنى البحثية والمجالات للتوضيح المنهجي فقط.</p>
 
             <!-- Proposal page: the primary action of this section -->
-            <a href="/pnu/v2/" class="pnu-cta">
+            <a href="/incubator/" data-bsnet="incubator" class="inc-cta">
               <span>
-                <span class="block text-sm font-bold text-amber-200" data-i18n="pnu_docs_t">وثائق المقترح والحقيبة التدريبية</span>
-                <span class="mt-0.5 block text-xs leading-relaxed text-slate-300" data-i18n="pnu_docs_d">صفحة المقترح التفاعلية، وملخص الشراكة، وثمان دورات في ثلاثة مسارات، ونماذج معبأة مبدئياً (عربي/إنجليزي).</span>
+                <span class="block text-sm font-bold text-amber-200" data-i18n="inc_docs_t">وثائق الحاضنة والحقيبة التدريبية</span>
+                <span class="mt-0.5 block text-xs leading-relaxed text-slate-300" data-i18n="inc_docs_d">صفحة برنامج الحاضنة التفاعلية، ونموذج الحاضنة الأثرية، وثماني دورات في ثلاثة مسارات، وخطة التأسيس والتقييم.</span>
               </span>
-              <span class="pnu-cta-btn"><span data-i18n="pnu_docs_cta">افتح صفحة المقترح</span><span aria-hidden="true">↗</span></span>
+              <span class="inc-cta-btn"><span data-i18n="inc_docs_cta">افتح صفحة الحاضنة</span><span aria-hidden="true">↗</span></span>
             </a>
 
-            <!-- PNU facilities referenced for the proposed collaboration -->
+            <!-- Reference capabilities for the proposed incubator -->
             <div class="grid gap-3 sm:grid-cols-3">
               <div class="glass-panel rounded-2xl p-4">
                 <svg class="h-5 w-5 text-teal-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg>
-                <h3 class="mt-2.5 text-sm font-bold text-white" data-i18n="pnu_fac_1_t">مركز المهارات والمحاكاة السريرية</h3>
-                <p class="mt-1 text-xs leading-relaxed text-slate-400" data-i18n="pnu_fac_1_d">مسارح المحاكاة السريرية ومختبر التدريب الجراحي بالواقع الافتراضي وتدريب الإجراءات الطبية.</p>
+                <h3 class="mt-2.5 text-sm font-bold text-white" data-i18n="inc_fac_1_t">محاكاة المهارات السريرية</h3>
+                <p class="mt-1 text-xs leading-relaxed text-slate-400" data-i18n="inc_fac_1_d">مسارح المحاكاة السريرية ومختبرات التدريب الجراحي بالواقع الافتراضي وتدريب الإجراءات الطبية.</p>
               </div>
               <div class="glass-panel rounded-2xl p-4">
                 <svg class="h-5 w-5 text-cyan-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 16 1.5 1.5" /><path d="m14 8-1.5-1.5" /><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" /><path d="m16.5 10.5 1 1" /><path d="m17 6-2.891-2.891" /><path d="M2 15c6.667-6 13.333 0 20-6" /><path d="m20 9 .891.891" /><path d="M3.109 14.109 4 15" /><path d="m6.5 12.5 1 1" /><path d="m7 18 2.891 2.891" /><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" /></svg>
-                <h3 class="mt-2.5 text-sm font-bold text-white" data-i18n="pnu_fac_2_t">بنك نورة الحيوي والأبحاث الصحية</h3>
-                <p class="mt-1 text-xs leading-relaxed text-slate-400" data-i18n="pnu_fac_2_d">مركز أبحاث العلوم الطبيعية والصحية بجوار مستشفى الملك عبدالله الجامعي (KAAUH).</p>
+                <h3 class="mt-2.5 text-sm font-bold text-white" data-i18n="inc_fac_2_t">البنوك الحيوية والأبحاث الصحية</h3>
+                <p class="mt-1 text-xs leading-relaxed text-slate-400" data-i18n="inc_fac_2_d">مراكز أبحاث العلوم الطبيعية والصحية والبنى السريرية المرتبطة بالمستشفيات الجامعية.</p>
               </div>
               <div class="glass-panel rounded-2xl p-4">
                 <svg class="h-5 w-5 text-amber-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="16" x="4" y="4" rx="2" /><rect width="6" height="6" x="9" y="9" rx="1" /><path d="M15 2v2" /><path d="M15 20v2" /><path d="M2 15h2" /><path d="M2 9h2" /><path d="M20 15h2" /><path d="M20 9h2" /><path d="M9 2v2" /><path d="M9 20v2" /></svg>
-                <h3 class="mt-2.5 text-sm font-bold text-white" data-i18n="pnu_fac_3_t">مختبرات الحاسب والذكاء الاصطناعي</h3>
-                <p class="mt-1 text-xs leading-relaxed text-slate-400" data-i18n="pnu_fac_3_d">مختبر الروبوتات والذكاء الاصطناعي، ومختبر تحليل البيانات، ومختبر الأمن السيبراني.</p>
+                <h3 class="mt-2.5 text-sm font-bold text-white" data-i18n="inc_fac_3_t">مختبرات الحاسب والذكاء الاصطناعي</h3>
+                <p class="mt-1 text-xs leading-relaxed text-slate-400" data-i18n="inc_fac_3_d">بيئات الروبوتات والذكاء الاصطناعي، وتحليل البيانات السريرية، والأمن السيبراني والخصوصية.</p>
               </div>
             </div>
 
-            <!-- Training one-pager (PNU) -->
+            <!-- Training one-pager -->
             <div class="glass-panel overflow-hidden rounded-2xl">
-              <div class="pnu-train">
-                <a href="/pnu/training-portfolio.pdf" target="_blank" rel="noopener" class="pnu-train-th" aria-label="Training portfolio PDF / الحقيبة التدريبية (PDF)">
-                  <img class="pnu-th-en" src="/pnu/img/training-en.jpg" alt="Training portfolio, English page" width="620" height="877" loading="lazy" decoding="async" />
-                  <img class="pnu-th-ar" src="/pnu/img/training-ar.jpg" alt="الحقيبة التدريبية، الصفحة العربية" width="620" height="877" loading="lazy" decoding="async" />
+              <div class="inc-train">
+                <a href="/assets/docs/training-portfolio.pdf" target="_blank" rel="noopener" class="inc-train-th" aria-label="Training portfolio PDF / الحقيبة التدريبية (PDF)">
+                  <img class="inc-th-en" src="/assets/img/training-en.jpg" alt="Training portfolio, English page" width="620" height="877" loading="lazy" decoding="async" />
+                  <img class="inc-th-ar" src="/assets/img/training-ar.jpg" alt="الحقيبة التدريبية، الصفحة العربية" width="620" height="877" loading="lazy" decoding="async" />
                 </a>
-                <div class="pnu-train-bd">
-                  <span class="text-xs font-bold text-teal-300" data-i18n="pnu_train_tag">الحقيبة التدريبية · صفحتان</span>
-                  <h3 class="mt-1.5 text-sm font-bold text-white" data-i18n="pnu_train_t">ثماني دورات، ثلاثة مسارات، وجهة واحدة: الحاضنة</h3>
-                  <p class="mt-1 text-xs leading-relaxed text-slate-400" data-i18n="pnu_train_d">مسار للأطباء والقيادات، وآخر للمطورين وعلماء البيانات، وثالث لرواد الأعمال والفرق الطلابية، مع تجربة مقترحة لدورة واحدة لطلبة المركز. مخططات مناهج بالعربية والإنجليزية.</p>
-                  <a href="/pnu/training-portfolio.pdf" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/20"><span data-i18n="pnu_train_cta">افتح الملف (PDF)</span><span aria-hidden="true">↗</span></a>
+                <div class="inc-train-bd">
+                  <span class="text-xs font-bold text-teal-300" data-i18n="inc_train_tag">الحقيبة التدريبية · صفحتان</span>
+                  <h3 class="mt-1.5 text-sm font-bold text-white" data-i18n="inc_train_t">ثماني دورات، ثلاثة مسارات، وجهة واحدة: الحاضنة</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-slate-400" data-i18n="inc_train_d">مسار للأطباء والقيادات، وآخر للمطورين وعلماء البيانات، وثالث لرواد الأعمال والفرق البحثية، مع مسار تجريبي قابل للتطبيق عبر الشركاء. مخططات مناهج متعددة اللغات.</p>
+                  <a href="/assets/docs/training-portfolio.pdf" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/20"><span data-i18n="inc_train_cta">افتح الملف (PDF)</span><span aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </div>
@@ -602,12 +607,12 @@
                     <span class="font-semibold text-teal-300" id="simSpecEngine"></span>
                   </div>
                   <div class="flex items-center justify-between text-xs">
-                    <span class="text-slate-400" data-i18n="sim_spec_pnu">التكامل المقترح مع PNU</span>
-                    <span class="font-semibold text-amber-200" id="simSpecPnu"></span>
+                    <span class="text-slate-400" data-i18n="sim_spec_partner">التكامل المقترح في المختبر</span>
+                    <span class="font-semibold text-amber-200" id="simSpecPartner"></span>
                   </div>
                   <div class="flex items-center justify-between text-xs">
                     <span class="text-slate-400" data-i18n="sim_spec_lang">دعم اللغة الصوتية</span>
-                    <span class="font-semibold text-cyan-200">العربية (ar-SA) • English</span>
+                    <span class="font-semibold text-cyan-200">العربية (ar-SA) • English • አማርኛ</span>
                   </div>
                 </div>
 
@@ -761,7 +766,7 @@
             <span data-i18n="ai_badge">ذكاء اصطناعي أصيل باللغة العربية</span>
           </span>
           <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl" data-i18n="ai_title">مستشار مختبر B.I.Lab الذكي</h2>
-          <p class="mt-2 text-sm text-slate-300" data-i18n="ai_desc">اسأل بالعربية أو الإنجليزية عن احتضان المشاريع، التعاون المقترح مع جامعة الأميرة نورة، تطبيقات Apple Vision Pro، أو ربط BPR مع FHIR R4.</p>
+          <p class="mt-2 text-sm text-slate-300" data-i18n="ai_desc">اسأل بالعربية أو الإنجليزية أو الأمهرية عن احتضان المشاريع، وحاضنة الأثر (Frontier Impact Incubator)، وتطبيقات Apple Vision Pro، أو ربط BPR مع FHIR R4.</p>
         </div>
 
         <div class="mt-8 glass-panel rounded-3xl overflow-hidden">
@@ -963,9 +968,12 @@ await bridge.connect(transport);</code></pre>
           <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
           <span>fadil369.github.io</span>
         </a>
-        <a href="https://pnu.edu.sa/en/Pages/Home.aspx" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-amber-300">
+        <a href="/incubator/" data-bsnet="incubator" class="inline-flex items-center gap-1.5 hover:text-amber-300">
           <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg>
-          <span>PNU</span>
+          <span data-i18n="footer_incubator">Frontier Impact Incubator</span>
+        </a>
+        <a href="https://fadil369.github.io/NMBD/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-emerald-300">
+          <span>NMBD</span>
         </a>
       </div>
     </div>
@@ -989,21 +997,21 @@ await bridge.connect(transport);</code></pre>
         <div class="grid gap-3 sm:grid-cols-2">
           <div>
             <label for="appRole" class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="modal_role">الصفة</label>
-            <select id="appRole" class="w-full rounded-xl border border-white/15 bg-slate-950/80 px-3 py-2.5 text-sm text-white outline-none focus:border-teal-400">
+            <select id="appRole" class="w-full rounded-xl border border-white/15 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white outline-none focus:border-teal-400">
               <option value="physician" data-i18n="role_doc">طبيب / ممارس صحي</option>
-              <option value="pnu" data-i18n="role_pnu">باحثة / طالبة — جامعة الأميرة نورة</option>
+              <option value="academic" data-i18n="role_academic">باحث / طالب — الشركاء والأكاديميا</option>
               <option value="engineer" data-i18n="role_eng">مهندس ذكاء اصطناعي / VisionOS</option>
               <option value="founder" data-i18n="role_founder">رائد أعمال صحي</option>
             </select>
           </div>
           <div>
             <label for="appTrack" class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="modal_track">المسار المطلوب</label>
-            <select id="appTrack" class="w-full rounded-xl border border-white/15 bg-slate-950/80 px-3 py-2.5 text-sm text-white outline-none focus:border-teal-400">
+            <select id="appTrack" class="w-full rounded-xl border border-white/15 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white outline-none focus:border-teal-400">
               <option value="spatial-xr" data-i18n="tr_spatial">بيت الأطباء (Apple Vision Pro)</option>
               <option value="clinical-ai" data-i18n="tr_ai">الذكاء الاصطناعي السريري</option>
               <option value="bpr-fhir" data-i18n="tr_bpr">السجل الصحي الشخصي (BPR / FHIR)</option>
               <option value="challenges" data-i18n="tr_challenges">تحدٍّ من تحديات المختبر</option>
-              <option value="ventures" data-i18n="tr_ventures">حاضنة الابتكار PNU × BrainSAIT (مقترحة)</option>
+              <option value="ventures" data-i18n="tr_ventures">حاضنة الأثر المقترحة (Frontier Impact × B.I.Lab)</option>
             </select>
           </div>
         </div>
@@ -1056,8 +1064,8 @@ await bridge.connect(transport);</code></pre>
       ar: {
         brand_name: 'مختبر برينسايت للابتكار',
         brand_sub: 'حاضنة الذكاء الاصطناعي الصحي • الرياض',
-        nav_pnu: 'التعاون المقترح مع PNU',
-        nav_pnu_s: 'مقترح PNU',
+        nav_inc: 'حاضنة الأثر المقترحة',
+        nav_inc_s: 'الحاضنة',
         nav_doctors_s: 'بيت الأطباء',
         nav_doctors: 'بيت الأطباء (VisionOS)',
         nav_bpr: 'جاهزية BPR',
@@ -1066,36 +1074,36 @@ await bridge.connect(transport);</code></pre>
         hero_badge: 'ذكاء اصطناعي أصيل بالعربية • الرياض — متوافق مع رؤية السعودية 2030',
         hero_title_1: 'مختبر برينسايت للابتكار',
         hero_title_2: 'حاضنة الإبداع الطبي وبيت الأطباء للمحاكاة المكانية',
-        hero_desc: 'منصة ابتكار صحية سيادية تجمع بين <strong class="text-teal-300">برينسايت (BrainSAIT)</strong> وتعاون أكاديمي مقترح مع <strong class="text-amber-300">جامعة الأميرة نورة بنت عبدالرحمن (PNU)</strong>؛ لاحتضان الحلول الإبداعية، وتدريب الأطباء عبر تطبيقات <strong class="text-white">Apple Vision Pro</strong>، وتجهيز منظومة <strong class="text-cyan-300">السجل الصحي الشخصي (BPR)</strong> على <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs text-teal-200">fadil369.github.io</code>.',
+        hero_desc: 'منصة ابتكار صحية سيادية تجمع بين <strong class="text-teal-300">برينسايت (BrainSAIT)</strong> وبرنامج <strong class="text-amber-300">حاضنة الأثر المقترحة (Frontier Impact Incubator)</strong>؛ لاحتضان الحلول الإبداعية، وتدريب الأطباء عبر تطبيقات <strong class="text-white">Apple Vision Pro</strong>، وتجهيز منظومة <strong class="text-cyan-300">السجل الصحي الشخصي (BPR)</strong> على <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs text-teal-200">fadil369.github.io</code>.',
         hero_cta_vision: 'استكشف بيت الأطباء (VisionOS)',
         hero_cta_bpr: 'محاكي جاهزية BPR',
         hero_cta_apply: 'تقدم للاحتضان',
         pill_oid_label: 'معرّف BPR الرسمي',
         pill_fhir_label: 'التوافقية الوطنية',
         pill_gov_label: 'الحوكمة والسيادة',
-        pill_partner_label: 'الشريك الأكاديمي المقترح',
-        pill_partner_val: 'جامعة الأميرة نورة',
+        pill_partner_label: 'مسار الاحتضان المقترح',
+        pill_partner_val: 'Frontier Impact Incubator',
         hero_img_caption: 'مقر مختبر B.I.Lab التصوّري — الرياض • الذكاء الاصطناعي والحوسبة المكانية',
-        pnu_card_tag: 'حاضنة الابتكار المشتركة (مقترحة)',
-        pnu_card_sub: 'جامعة الأميرة نورة بنت عبدالرحمن × BrainSAIT',
-        pnu_visit: 'بوابة PNU',
-        pnu_badge: 'تعاون أكاديمي وبحثي مقترح',
-        pnu_title: 'احتضان الإبداع الصحي: تعاون مقترح مع جامعة الأميرة نورة (PNU)',
-        pnu_desc: 'يسعى مختبر B.I.Lab إلى ربط منظومة وكلاء برينسايت الذكية بالبنية التحتية البحثية والسريرية الرائدة في جامعة الأميرة نورة بنت عبدالرحمن؛ لتحويل الأفكار البحثية والسريرية إلى تطبيقات طبية جاهزة للإطلاق.',
-        pnu_disclaimer: 'تنويه: هذا التعاون مقترح ولم يُبرم بعد اتفاق رسمي مع جامعة الأميرة نورة؛ ويُذكر اسم الجامعة ومرافقها للتعريف فقط.',
-        pnu_fac_1_t: 'مركز المهارات والمحاكاة السريرية',
-        pnu_fac_1_d: 'مسارح المحاكاة السريرية ومختبر التدريب الجراحي بالواقع الافتراضي وتدريب الإجراءات الطبية.',
-        pnu_fac_2_t: 'بنك نورة الحيوي والأبحاث الصحية',
-        pnu_fac_2_d: 'مركز أبحاث العلوم الطبيعية والصحية بجوار مستشفى الملك عبدالله الجامعي (KAAUH).',
-        pnu_fac_3_t: 'مختبرات الحاسب والذكاء الاصطناعي',
-        pnu_fac_3_d: 'مختبر الروبوتات والذكاء الاصطناعي، ومختبر تحليل البيانات، ومختبر الأمن السيبراني.',
-        pnu_docs_t: 'وثائق المقترح والحقيبة التدريبية',
-        pnu_docs_d: 'صفحة المقترح التفاعلية، وملخص الشراكة، وثمان دورات في ثلاثة مسارات، ونماذج معبأة مبدئياً (عربي/إنجليزي).',
-        pnu_docs_cta: 'افتح صفحة المقترح',
-        pnu_train_tag: 'الحقيبة التدريبية · صفحتان',
-        pnu_train_t: 'ثماني دورات، ثلاثة مسارات، وجهة واحدة: الحاضنة',
-        pnu_train_d: 'مسار للأطباء والقيادات، وآخر للمطورين وعلماء البيانات، وثالث لرواد الأعمال والفرق الطلابية، مع تجربة مقترحة لدورة واحدة لطلبة المركز. مخططات مناهج بالعربية والإنجليزية.',
-        pnu_train_cta: 'افتح الملف (PDF)',
+        inc_card_tag: 'حاضنة الأثر والابتكار (مقترحة)',
+        inc_card_sub: 'Frontier Impact Incubator × BrainSAIT B.I.Lab',
+        inc_visit: 'صفحة الحاضنة',
+        inc_badge: 'برنامج احتضان وبحث مقترح',
+        inc_title: 'احتضان الإبداع الصحي: برنامج حاضنة الأثر المقترح (Frontier Impact Incubator)',
+        inc_desc: 'يسعى مختبر B.I.Lab إلى ربط منظومة وكلاء برينسايت الذكية بشبكة المؤسسات السريرية والجامعات والبنوك الحيوية؛ لتحويل الأفكار البحثية والطبية إلى منظمات وتطبيقات عالية الأثر وجاهزة للإطلاق.',
+        inc_disclaimer: 'تنويه: برنامج الحاضنة هذا مقترح في مرحلته التأسيسية ولا يدّعي دفعات سابقة أو تمويلاً معتمداً بعد؛ تُذكر البنى البحثية والمجالات للتوضيح المنهجي فقط.',
+        inc_fac_1_t: 'محاكاة المهارات السريرية',
+        inc_fac_1_d: 'مسارح المحاكاة السريرية ومختبرات التدريب الجراحي بالواقع الافتراضي وتدريب الإجراءات الطبية.',
+        inc_fac_2_t: 'البنوك الحيوية والأبحاث الصحية',
+        inc_fac_2_d: 'مراكز أبحاث العلوم الطبيعية والصحية والبنى السريرية المرتبطة بالمستشفيات الجامعية.',
+        inc_fac_3_t: 'مختبرات الحاسب والذكاء الاصطناعي',
+        inc_fac_3_d: 'بيئات الروبوتات والذكاء الاصطناعي، وتحليل البيانات السريرية، والأمن السيبراني والخصوصية.',
+        inc_docs_t: 'وثائق الحاضنة والحقيبة التدريبية',
+        inc_docs_d: 'صفحة برنامج الحاضنة التفاعلية، ونموذج الحاضنة الأثرية، وثماني دورات في ثلاثة مسارات، وخطة التأسيس والتقييم.',
+        inc_docs_cta: 'افتح صفحة الحاضنة',
+        inc_train_tag: 'الحقيبة التدريبية · صفحتان',
+        inc_train_t: 'ثماني دورات، ثلاثة مسارات، وجهة واحدة: الحاضنة',
+        inc_train_d: 'مسار للأطباء والقيادات، وآخر للمطورين وعلماء البيانات، وثالث لرواد الأعمال والفرق البحثية، مع مسار تجريبي قابل للتطبيق عبر الشركاء. مخططات مناهج متعددة اللغات.',
+        inc_train_cta: 'افتح الملف (PDF)',
         tracks_label: 'مسارات الاحتضان في B.I.Lab',
         doc_badge: 'بيت الأطباء • Apple Vision Pro & visionOS',
         doc_title: 'بيت الأطباء: مختبر المحاكاة والتدريب المكاني بـ Apple Vision Pro',
@@ -1103,7 +1111,7 @@ await bridge.connect(transport);</code></pre>
         sim_console_title: 'وحدة التحكم بالمحاكاة السريرية',
         sim_diff_label: 'مستوى التدريب السريري',
         sim_spec_engine: 'المحرك السريري',
-        sim_spec_pnu: 'التكامل المقترح مع PNU',
+        sim_spec_partner: 'التكامل المقترح في المختبر',
         sim_spec_lang: 'دعم اللغة الصوتية',
         sim_checklist_title: 'قائمة الكفاءات التدريبية التفاعلية',
         sim_reset: 'إعادة ضبط الجلسة',
@@ -1126,7 +1134,7 @@ await bridge.connect(transport);</code></pre>
         copy_json: 'نسخ JSON',
         ai_badge: 'ذكاء اصطناعي أصيل باللغة العربية',
         ai_title: 'مستشار مختبر B.I.Lab الذكي',
-        ai_desc: 'اسأل بالعربية أو الإنجليزية عن احتضان المشاريع، التعاون المقترح مع جامعة الأميرة نورة، تطبيقات Apple Vision Pro، أو ربط BPR مع FHIR R4.',
+        ai_desc: 'اسأل بالعربية أو الإنجليزية أو الأمهرية عن احتضان المشاريع، وحاضنة الأثر (Frontier Impact Incubator)، وتطبيقات Apple Vision Pro، أو ربط BPR مع FHIR R4.',
         ai_send: 'إرسال',
         dev_s1: '١. استنساخ المختبر مع كل المشاريع',
         dev_s1_d: 'ينزّل المستودع ومشاريعه الفرعية في خطوة واحدة.',
@@ -1158,34 +1166,35 @@ await bridge.connect(transport);</code></pre>
         dev_guide_note: 'المرجعان باللغة الإنجليزية: كتاب Pro Git المجاني، وتوثيق واجهة MCP Apps لدمج التطبيقات التفاعلية.',
         dev_copied: 'تم نسخ الأمر.',
         footer_submodules: 'دليل Git Submodules (Pro Git)',
+        footer_incubator: 'حاضنة الأثر المقترحة',
         footer_sub: 'بقيادة د. محمد الفاضل • BrainSAIT Ltd. — حلول ذكية، مؤتمتة، متكاملة • الرياض، المملكة العربية السعودية',
         modal_title: 'التقديم لاحتضان مشروع أو الانضمام لبيت الأطباء',
         modal_name: 'الاسم الكامل / اللقب العلمي',
         modal_role: 'الصفة',
         role_doc: 'طبيب / ممارس صحي',
-        role_pnu: 'باحثة / طالبة — جامعة الأميرة نورة',
+        role_academic: 'باحث / طالب — الشركاء والأكاديميا',
         role_eng: 'مهندس ذكاء اصطناعي / VisionOS',
         role_founder: 'رائد أعمال صحي',
         modal_track: 'المسار المطلوب',
         tr_spatial: 'بيت الأطباء (Apple Vision Pro)',
         tr_ai: 'الذكاء الاصطناعي السريري',
         tr_bpr: 'السجل الصحي الشخصي (BPR / FHIR)',
-        tr_ventures: 'حاضنة الابتكار PNU × BrainSAIT (مقترحة)',
+        tr_ventures: 'حاضنة الأثر المقترحة (Frontier Impact × B.I.Lab)',
         modal_idea: 'وصف مختصر للفكرة أو التطبيق',
         modal_cancel: 'إلغاء',
         modal_submit: 'إرسال الطلب عبر البريد',
         lang_btn: 'English',
         skip_link: 'تخطَّ إلى المحتوى',
         alt_hero: 'تصوّر لمقر مختبر برينسايت للابتكار في الرياض',
-        alt_pnu: 'تصوّر لاستوديو حاضنة الابتكار المشتركة (مقترحة)',
+        alt_inc: 'تصوّر لاستوديو حاضنة الابتكار والأثر (مقترح)',
         alt_doctors: 'تصوّر لمختبر بيت الأطباء للمحاكاة على Apple Vision Pro',
         chat_placeholder: 'اكتب سؤالك هنا حول المختبر أو بيت الأطباء أو BPR...'
       },
       en: {
         brand_name: 'BrainSAIT Innovation Lab',
         brand_sub: 'Healthcare AI Incubator • Riyadh',
-        nav_pnu: 'Proposed PNU Collaboration',
-        nav_pnu_s: 'PNU Proposal',
+        nav_inc: 'Frontier Impact Incubator',
+        nav_inc_s: 'Incubator',
         nav_doctors_s: 'Doctors’ House',
         nav_doctors: 'House for Doctors (VisionOS)',
         nav_bpr: 'BPR Readiness',
@@ -1194,44 +1203,44 @@ await bridge.connect(transport);</code></pre>
         hero_badge: 'Native Arabic AI • Riyadh — Aligned with Saudi Vision 2030',
         hero_title_1: 'BrainSAIT Innovation Lab',
         hero_title_2: 'Creative Health Incubator & House for Doctors Spatial Lab',
-        hero_desc: 'A sovereign healthcare innovation hub uniting <strong class="text-teal-300">BrainSAIT</strong> with a proposed academic collaboration with <strong class="text-amber-300">Princess Nourah bint Abdulrahman University (PNU)</strong> to incubate creative work, train physicians with <strong class="text-white">Apple Vision Pro</strong> simulator apps, and prepare <strong class="text-cyan-300">BPR</strong> on <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs text-teal-200">fadil369.github.io</code>.',
+        hero_desc: 'A sovereign healthcare innovation hub uniting <strong class="text-teal-300">BrainSAIT</strong> with our proposed <strong class="text-amber-300">Frontier Impact Incubator</strong> to incubate high-impact ventures, train physicians with <strong class="text-white">Apple Vision Pro</strong> simulator apps, and prepare <strong class="text-cyan-300">BPR</strong> on <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs text-teal-200">fadil369.github.io</code>.',
         hero_cta_vision: 'Explore House for Doctors (VisionOS)',
         hero_cta_bpr: 'BPR Readiness Simulator',
         hero_cta_apply: 'Apply for Incubation',
         pill_oid_label: 'Official BPR OID',
         pill_fhir_label: 'National Standards',
         pill_gov_label: 'Sovereign Governance',
-        pill_partner_label: 'Proposed Academic Partner',
-        pill_partner_val: 'Princess Nourah Univ.',
+        pill_partner_label: 'Proposed Incubator Track',
+        pill_partner_val: 'Frontier Impact Incubator',
         hero_img_caption: 'B.I.Lab Architectural Concept — Riyadh • Sovereign AI & Spatial Medicine',
-        pnu_card_tag: 'Proposed Joint Innovation Incubator',
-        pnu_card_sub: 'Princess Nourah bint Abdulrahman University × BrainSAIT',
-        pnu_visit: 'Visit PNU',
-        pnu_badge: 'Proposed Academic & Research Collaboration',
-        pnu_title: 'Incubating Healthcare Innovation: A Proposed Collaboration with PNU',
-        pnu_desc: 'B.I.Lab aims to connect BrainSAIT’s autonomous LINC agents with PNU’s clinical simulation, biobank, and computing infrastructure to turn clinical research into launch-ready health products.',
-        pnu_disclaimer: 'Note: this collaboration is proposed; no formal agreement with Princess Nourah University is in place yet. PNU’s name and facilities are referenced for context only.',
-        pnu_fac_1_t: 'Clinical Skills & Simulation Center',
-        pnu_fac_1_d: 'Simulation theaters, Virtual Reality Surgical Training Lab, and procedural task simulators.',
-        pnu_fac_2_t: 'Nourah Biobank & Health Research',
-        pnu_fac_2_d: 'Natural and Health Sciences Research Center adjacent to King Abdullah University Hospital (KAAUH).',
-        pnu_fac_3_t: 'CS & AI Research Laboratories',
-        pnu_fac_3_d: 'Robotics & AI Lab, Data Analytics Lab, and Cybersecurity Lab at the College of Computer & Information Sciences.',
-        pnu_docs_t: 'Proposal documents and training portfolio',
-        pnu_docs_d: 'Interactive proposal page, partnership summary, eight courses on three tracks, and pre-filled forms (Arabic/English).',
-        pnu_docs_cta: 'Open the proposal page',
-        pnu_train_tag: 'Training portfolio · 2 pages',
-        pnu_train_t: 'Eight courses, three tracks, one destination: the incubator',
-        pnu_train_d: 'One track for clinicians and leaders, one for developers and data scientists, one for founders and student teams, with a proposed pilot course for the Center\'s students. Curriculum outlines in Arabic and English.',
-        pnu_train_cta: 'Open the PDF',
+        inc_card_tag: 'Proposed Impact & Venture Incubator',
+        inc_card_sub: 'Frontier Impact Incubator × BrainSAIT B.I.Lab',
+        inc_visit: 'Open Incubator',
+        inc_badge: 'Proposed Incubation & Research Hub',
+        inc_title: 'Incubating Healthcare Innovation: Frontier Impact Incubator (Proposed)',
+        inc_desc: 'B.I.Lab aims to connect BrainSAIT’s autonomous LINC agents with clinical simulation facilities, universities, biobanks, and computing labs to turn medical research into launch-ready high-impact organizations.',
+        inc_disclaimer: 'Note: this incubator program is a proposed Stream 2 initiative with no launched cohorts or awarded funding yet; partner capabilities and tracks are shared for design context.',
+        inc_fac_1_t: 'Clinical Skills & Simulation Centers',
+        inc_fac_1_d: 'Simulation theaters, Virtual Reality Surgical Training Labs, and procedural task simulators.',
+        inc_fac_2_t: 'Biobanks & Health Research Hubs',
+        inc_fac_2_d: 'Natural and Health Sciences research environments integrated with university teaching hospitals.',
+        inc_fac_3_t: 'CS & AI Research Laboratories',
+        inc_fac_3_d: 'Robotics & AI sandboxes, clinical data analytics pipelines, and privacy/cybersecurity labs.',
+        inc_docs_t: 'Incubator proposal and training portfolio',
+        inc_docs_d: 'Interactive incubator overview, ITN evaluation charter, eight courses across three tracks, and launch design.',
+        inc_docs_cta: 'Open the incubator page',
+        inc_train_tag: 'Training portfolio · 2 pages',
+        inc_train_t: 'Eight courses, three tracks, one destination: the incubator',
+        inc_train_d: 'One track for clinicians and leaders, one for developers and data scientists, one for founders and research teams, with an adaptable partner pilot path. Multilingual curriculum outlines.',
+        inc_train_cta: 'Open the PDF',
         tracks_label: 'B.I.Lab Incubation Tracks',
         doc_badge: 'House for Doctors • Apple Vision Pro & visionOS',
         doc_title: 'House for Doctors: Apple Vision Pro Spatial Training & Simulator Lab',
-        doc_desc: 'An immersive clinical sanctuary engineered for physicians to master 3D anatomy, rehearse surgical procedures, and collaborate with a bilingual Arabic/English AI copilot inside visionOS.',
+        doc_desc: 'An immersive clinical sanctuary engineered for physicians to master 3D anatomy, rehearse surgical procedures, and collaborate with a multilingual AI copilot inside visionOS.',
         sim_console_title: 'Clinical Simulation Control Console',
         sim_diff_label: 'Clinical Training Tier',
         sim_spec_engine: 'Clinical Engine',
-        sim_spec_pnu: 'Proposed PNU Lab Link',
+        sim_spec_partner: 'Proposed Lab Touchpoint',
         sim_spec_lang: 'Voice AI Support',
         sim_checklist_title: 'Interactive Competency Checklist',
         sim_reset: 'Reset Session',
@@ -1254,7 +1263,7 @@ await bridge.connect(transport);</code></pre>
         copy_json: 'Copy JSON',
         ai_badge: 'Native Arabic AI Architecture',
         ai_title: 'B.I.Lab Intelligent Concierge',
-        ai_desc: 'Ask in Arabic or English about project incubation, the proposed PNU collaboration, Apple Vision Pro apps, or BPR & FHIR R4 integration.',
+        ai_desc: 'Ask in Arabic, English, or Amharic about project incubation, the Frontier Impact Incubator, Apple Vision Pro apps, or BPR & FHIR R4 integration.',
         ai_send: 'Send',
         dev_s1: '1. Clone the lab with every project',
         dev_s1_d: 'Pulls the repository and its submodules in one step.',
@@ -1286,28 +1295,29 @@ await bridge.connect(transport);</code></pre>
         dev_guide_note: 'From the free Pro Git book, and the API docs for MCP Apps, the Model Context Protocol extension for interactive UIs.',
         dev_copied: 'Command copied.',
         footer_submodules: 'Git Submodules guide (Pro Git)',
+        footer_incubator: 'Frontier Impact Incubator',
         footer_sub: 'Led by Dr. Mohamed El Fadil • BrainSAIT Ltd. — Solutions, Automated, Integrated • Riyadh, Saudi Arabia',
         modal_title: 'Apply for Incubation or House for Doctors',
         modal_name: 'Full Name / Title',
         modal_role: 'Role',
         role_doc: 'Physician / Clinician',
-        role_pnu: 'PNU Researcher / Student',
+        role_academic: 'Academic Partner / Researcher',
         role_eng: 'AI / visionOS Engineer',
         role_founder: 'Healthcare Founder',
         modal_track: 'Target Track',
         tr_spatial: 'House for Doctors (Apple Vision Pro)',
         tr_ai: 'Clinical AI Agents',
         tr_bpr: 'BPR / HL7 FHIR R4',
-        tr_ventures: 'PNU × BrainSAIT Incubator (proposed)',
+        tr_ventures: 'Frontier Impact × B.I.Lab Incubator (proposed)',
         modal_idea: 'Brief Description of Your Idea or App',
         modal_cancel: 'Cancel',
         modal_submit: 'Send application by email',
         lang_btn: 'العربية',
         skip_link: 'Skip to content',
         alt_hero: 'Concept render of the BrainSAIT Innovation Lab in Riyadh',
-        alt_pnu: 'Concept render of the joint innovation incubation studio',
+        alt_inc: 'Concept render of the Frontier Impact Incubator studio',
         alt_doctors: 'Concept render of the House for Doctors Apple Vision Pro simulation lab',
-        chat_placeholder: 'Ask about B.I.Lab, House for Doctors, PNU, or BPR...'
+        chat_placeholder: 'Ask about B.I.Lab, House for Doctors, the incubator, or BPR...'
       }
     };
 
@@ -1318,30 +1328,44 @@ await bridge.connect(transport);</code></pre>
           title: 'وكلاء الذكاء الاصطناعي السريري بالعربية الأصيلة',
           desc: 'تطوير وتقييم وكلاء سريريين متوافقين مع أنظمة PDPL وCHI باستخدام معمارية BEOS ووكلاء MASTERLINC وClinicalLinc وComplianceLinc.',
           agents: ['MASTERLINC', 'ClinicalLinc', 'ComplianceLinc'],
-          pnu: 'مختبر تحليل البيانات والأمن السيبراني — كلية علوم الحاسب بجامعة الأميرة نورة'
+          partner: 'مختبرات تحليل البيانات السريرية والأمن السيبراني للشركاء'
         },
         en: {
           label: 'Clinical AI',
           title: 'Native Arabic Clinical AI Agents',
           desc: 'Build and evaluate PDPL & CHI compliant clinical agents on BEOS architecture using MASTERLINC, ClinicalLinc, and ComplianceLinc.',
           agents: ['MASTERLINC', 'ClinicalLinc', 'ComplianceLinc'],
-          pnu: 'Data Analytics & Cybersecurity Labs — PNU College of Computer & Information Sciences'
+          partner: 'Partner Clinical Data Analytics & Cybersecurity Sandboxes'
+        },
+        am: {
+          label: 'ክሊኒካዊ AI',
+          title: 'በአፍ መፍቻ ቋንቋ የተገነቡ ክሊኒካዊ AI ወኪሎች',
+          desc: 'በBEOS መዋቅር እና በMASTERLINC፣ ClinicalLinc እና ComplianceLinc ከPDPL እና CHI ጋር የተጣጣሙ ክሊኒካዊ AI ወኪሎችን ይገንቡ።',
+          agents: ['MASTERLINC', 'ClinicalLinc', 'ComplianceLinc'],
+          partner: 'የአጋር ክሊኒካዊ መረጃ ትንተና እና የሳይበር ደህንነት ላብራቶሪዎች'
         }
       },
       'spatial-xr': {
         ar: {
           label: 'الحوسبة المكانية (VisionOS)',
           title: 'تطبيقات التدريب والمحاكاة الطبية على Apple Vision Pro',
-          desc: 'تصميم بيئات تشريحية وجراحية ثلاثية الأبعاد للأطباء بالتكامل مع NeuroAtlas 3D ومختبر التدريب الجراحي بالواقع الافتراضي.',
+          desc: 'تصميم بيئات تشريحية وجراحية ثلاثية الأبعاد للأطباء بالتكامل مع NeuroAtlas 3D ومختبرات التدريب الجراحي بالواقع الافتراضي.',
           agents: ['DoctorLinc', 'NeuroAtlas 3D', 'visionOS SDK'],
-          pnu: 'مركز المهارات والمحاكاة السريرية ومختبر التدريب الجراحي بالواقع الافتراضي — PNU'
+          partner: 'مراكز المهارات والمحاكاة السريرية ومختبرات التدريب الجراحي XR'
         },
         en: {
           label: 'Spatial XR',
           title: 'Apple Vision Pro Medical Simulators',
           desc: 'Design volumetric 3D anatomical and surgical training modules connected with NeuroAtlas 3D and VR Surgical Training Labs.',
           agents: ['DoctorLinc', 'NeuroAtlas 3D', 'visionOS SDK'],
-          pnu: 'PNU Clinical Skills & Simulation Center + VR Surgical Training Lab'
+          partner: 'Clinical Skills & Simulation Centers + VR Surgical Training Labs'
+        },
+        am: {
+          label: 'ስፓሻል XR (VisionOS)',
+          title: 'የApple Vision Pro የሕክምና መለማመጃ ሲሙሌተሮች',
+          desc: 'ከNeuroAtlas 3D እና ከVR የቀዶ ጥገና መለማመጃ ላብራቶሪዎች ጋር የተገናኙ ባለ 3D የሰውነት አካል እና የቀዶ ጥገና ማሰልጠኛዎችን ይንደፉ።',
+          agents: ['DoctorLinc', 'NeuroAtlas 3D', 'visionOS SDK'],
+          partner: 'የክሊኒካዊ ክህሎት ማዕከላት እና የVR የቀዶ ጥገና ማሰልጠኛ ላብራቶሪዎች'
         }
       },
       'bpr-fhir': {
@@ -1350,30 +1374,44 @@ await bridge.connect(transport);</code></pre>
           title: 'التوافقية الصحية الوطنية وإطلاق BPR على fadil369.github.io',
           desc: 'بناء تطبيقات السجل الصحي الشخصي المتصلة بمعيار HL7 FHIR R4 ومنصة نفيس (NPHIES) مع إمكانية العمل دون اتصال.',
           agents: ['BridgeLinc', ':core-fhir', 'BPR OID 61026'],
-          pnu: 'بنك نورة الحيوي ومركز أبحاث العلوم الطبيعية والصحية بجوار مستشفى KAAUH'
+          partner: 'البنوك الحيوية ومراكز الأبحاث الصحية والمستشفيات التعليمية'
         },
         en: {
           label: 'BPR & FHIR R4',
           title: 'National Interoperability & BPR Launch on fadil369.github.io',
           desc: 'Develop offline-first personal health record apps aligned with HL7 FHIR R4, NPHIES, and BrainSAIT BPR OID 1.3.6.1.4.1.61026.',
           agents: ['BridgeLinc', ':core-fhir', 'BPR OID 61026'],
-          pnu: 'Nourah Biobank & Natural and Health Sciences Research Center next to KAAUH'
+          partner: 'Health Biobanks & Teaching Hospital Research Networks'
+        },
+        am: {
+          label: 'BPR እና FHIR R4',
+          title: 'ብሔራዊ የጤና መስተጋብር እና BPR በfadil369.github.io ላይ',
+          desc: 'ከHL7 FHIR R4፣ NPHIES እና ከBrainSAIT BPR OID 1.3.6.1.4.1.61026 ጋር የተጣጣሙ የግል የጤና መዝገብ መተግበሪያዎችን ይገንቡ።',
+          agents: ['BridgeLinc', ':core-fhir', 'BPR OID 61026'],
+          partner: 'የጤና ባዮባንኮች እና የትምህርት ሆስፒታሎች የምርምር አውታሮች'
         }
       },
       'ventures': {
         ar: {
           label: 'ريادة الأعمال الصحية',
-          title: 'تحويل الأبحاث والمشاريع مفتوحة المصدر إلى شركات صحية ناشئة',
-          desc: 'احتضان الفرق الإبداعية من الأطباء وطالبات وباحثات جامعة الأميرة نورة لتحويل النماذج الأولية إلى منتجات قابلة للتوسع وفق رؤية 2030.',
+          title: 'تحويل الأبحاث والمشاريع مفتوحة المصدر إلى منظمات صحية عالية الأثر',
+          desc: 'احتضان الفرق الإبداعية من الأطباء والباحثين والمهندسين لتحويل النماذج الأولية إلى منتجات ومبادرات صحية قابلة للتوسع.',
           agents: ['BEOS Factory', 'GitHub Pages', 'ComplianceLinc'],
-          pnu: 'منظومة الابتكار وريادة الأعمال وبراءات الاختراع — جامعة الأميرة نورة'
+          partner: 'منظومة Frontier Impact Incubator للابتكار وريادة الأثر الصحي'
         },
         en: {
           label: 'Health Ventures',
-          title: 'Research & Open-Source to Sovereign Health Ventures',
-          desc: 'Incubate physician-founders and PNU researchers to transform prototypes into scalable Vision 2030 healthcare products.',
+          title: 'Research & Open-Source to High-Impact Health Ventures',
+          desc: 'Incubate physician-founders and academic researchers to turn prototypes into scalable, evidence-backed healthcare organizations.',
           agents: ['BEOS Factory', 'GitHub Pages', 'ComplianceLinc'],
-          pnu: 'PNU Research, Innovation, Entrepreneurship & Patent Ecosystem'
+          partner: 'Frontier Impact Incubator Venture & Research Ecosystem'
+        },
+        am: {
+          label: 'የጤና ቬንቸሮች',
+          title: 'ምርምርን እና ክፍት-ምንጭ ፕሮጀክቶችን ወደ ከፍተኛ ተጽዕኖ ድርጅቶች መለወጥ',
+          desc: 'ሐኪም-መሥራቾችን እና ተመራማሪዎችን በማፍለቅ ቀዳሚ ንድፎችን ወደ ሊሰፉ የሚችሉ የጤና አገልግሎት ድርጅቶች ይቀይሩ።',
+          agents: ['BEOS Factory', 'GitHub Pages', 'ComplianceLinc'],
+          partner: 'ፍሮንቲየር የኢምፓክት ማፍለቂያ እና የምርምር ሥነ-ምህዳር'
         }
       }
     };
@@ -1389,7 +1427,7 @@ await bridge.connect(transport);</code></pre>
           scenarioTitle: 'استكشاف الدماغ والجهاز العصبي المركزي ثلاثي الأبعاد',
           scenarioDesc: 'تفاعل باليدين والعينين مع الطبقات العصبية والوعائية بوضوح مكاني فائق داخل visionOS.',
           engine: 'NeuroAtlas 3D + RealityKit',
-          pnu: 'مركز المهارات والمحاكاة السريرية',
+          partner: 'مركز المهارات والمحاكاة السريرية',
           checks: [
             'تحديد الفصوص القشرية والمسارات العصبية الرئيسية',
             'عزل الشبكة الوعائية الدماغية (Circle of Willis)',
@@ -1404,12 +1442,27 @@ await bridge.connect(transport);</code></pre>
           scenarioTitle: 'Volumetric Brain & CNS Exploration',
           scenarioDesc: 'Manipulate neural and vascular anatomical layers with hand & eye tracking inside visionOS.',
           engine: 'NeuroAtlas 3D + RealityKit',
-          pnu: 'PNU Clinical Skills & Simulation Center',
+          partner: 'Partner Clinical Skills & Simulation Center',
           checks: [
             'Identify cortical lobes & primary neural pathways',
             'Isolate cerebral vascular network (Circle of Willis)',
             'Invoke bilingual Arabic/English voice clinical notes',
             'Export competency assessment to trainee profile'
+          ]
+        },
+        am: {
+          name: 'NeuroAtlas 3D Spatial',
+          tag: '12 የሰውነት ሥርዓቶች',
+          short: 'በአንጎል እና በማዕከላዊው የነርቭ ሥርዓት የሚጀምር ባለ 3D ስፓሻል የአካል አትላስ።',
+          scenarioTitle: 'ባለ 3D የአንጎል እና የነርቭ ሥርዓት ዳሰሳ',
+          scenarioDesc: 'በvisionOS ውስጥ በእጅ እና በዓይን እንቅስቃሴ የነርቭ እና የደም ሥር ንብርብሮችን በጥልቀት ይመልከቱ።',
+          engine: 'NeuroAtlas 3D + RealityKit',
+          partner: 'የአጋር ክሊኒካዊ ክህሎት እና ሲሙሌሽን ማዕከል',
+          checks: [
+            'የአንጎል ክፍሎችን እና ዋና የነርቭ መስመሮችን መለየት',
+            'የአንጎል የደም ሥር አውታርን (Circle of Willis) መነጠል',
+            'በብዙ ቋንቋዎች የድምፅ ክሊኒካዊ ማስታወሻዎችን መጥራት',
+            'የብቃት ግምገማ ሪፖርትን ወደ ሰልጣኙ መገለጫ መላክ'
           ]
         }
       },
@@ -1423,7 +1476,7 @@ await bridge.connect(transport);</code></pre>
           scenarioTitle: 'غرفة العمليات الافتراضية للإجراءات السريرية',
           scenarioDesc: 'محاكاة إدارة مجرى الهواء، البزل القطني، والإجراءات الوريدية مع قياس دقة الأداء.',
           engine: 'visionOS Spatial Physics',
-          pnu: 'مختبر التدريب الجراحي بالواقع الافتراضي — PNU',
+          partner: 'مختبر التدريب الجراحي بالواقع الافتراضي',
           checks: [
             'التحقق من قائمة السلامة الجراحية قبل الإجراء',
             'محاكاة إدارة مجرى الهواء بدقة زاوية الأدوات',
@@ -1438,12 +1491,27 @@ await bridge.connect(transport);</code></pre>
           scenarioTitle: 'Virtual Operating Theater for Clinical Procedures',
           scenarioDesc: 'Practice airway management, lumbar puncture, and IV procedures with real-time precision feedback.',
           engine: 'visionOS Spatial Physics',
-          pnu: 'PNU Virtual Reality Surgical Training Lab',
+          partner: 'Virtual Reality Surgical Training Lab',
           checks: [
             'Complete pre-procedure surgical safety checklist',
             'Execute airway management within angle tolerance',
             'Perform lumbar puncture trajectory verification',
             'Review immediate debrief metrics with clinical faculty'
+          ]
+        },
+        am: {
+          name: 'Surgical XR Theater',
+          tag: 'የቀዶ ጥገና ማሰልጠኛ',
+          short: 'ደህንነቱ በተጠበቀ የXR አዳራሽ ውስጥ ደረጃ በደረጃ የሚያድግ የቀዶ ጥገና ስልጠና።',
+          scenarioTitle: 'ለክሊኒካዊ ሂደቶች ምናባዊ የቀዶ ጥገና አዳራሽ',
+          scenarioDesc: 'የአየር መተንፈሻ አስተዳደርን፣ የላምባር ፓንክቸር እና የደም ሥር ሂደቶችን በትክክለኛነት ይለማመዱ።',
+          engine: 'visionOS Spatial Physics',
+          partner: 'ምናባዊ የቀዶ ጥገና መለማመጃ ላብራቶሪ',
+          checks: [
+            'ከቀዶ ጥገና በፊት የደህንነት ማረጋገጫ ዝርዝርን ማጠናቀቅ',
+            'የአየር መተንፈሻ ሂደትን በትክክለኛው አንግል መፈጸም',
+            'የላምባር ፓንክቸር አቅጣጫን በደህንነት ማረጋገጥ',
+            'ወዲያውኑ ከክሊኒካዊ አማካሪ ጋር ግብረ-መልስ መገምገም'
           ]
         }
       },
@@ -1457,7 +1525,7 @@ await bridge.connect(transport);</code></pre>
           scenarioTitle: 'المساعد السريري الصوتي داخل فضاء الطبيب',
           scenarioDesc: 'عرض مؤشرات المريض من BPR وتلخيص الملاحظات السريرية بالعربية دون لمس الشاشة.',
           engine: 'DoctorLinc + :core-ai (ar-SA)',
-          pnu: 'مستشفى الملك عبدالله الجامعي (KAAUH)',
+          partner: 'شبكة المستشفيات الجامعية والعيادات المتصلة',
           checks: [
             'تفعيل الإملاء الصوتي السريري بالعربية (ar-SA)',
             'استعراض ملف المريض المعياري عبر HL7 FHIR R4',
@@ -1468,16 +1536,31 @@ await bridge.connect(transport);</code></pre>
         en: {
           name: 'DoctorLinc Spatial Copilot',
           tag: 'Clinical AI HUD',
-          short: 'Hands-free bilingual Arabic/English spatial HUD displaying FHIR R4 & BPR summaries.',
+          short: 'Hands-free multilingual spatial HUD displaying FHIR R4 & BPR summaries.',
           scenarioTitle: 'Voice-First Spatial Clinical Copilot',
-          scenarioDesc: 'Surface patient vitals from BPR and dictate structured Arabic/English notes hands-free.',
+          scenarioDesc: 'Surface patient vitals from BPR and dictate structured notes hands-free.',
           engine: 'DoctorLinc + :core-ai (ar-SA)',
-          pnu: 'King Abdullah University Hospital (KAAUH)',
+          partner: 'Teaching Hospitals & Connected Clinics Network',
           checks: [
-            'Activate Saudi Arabic clinical speech-to-text (ar-SA)',
+            'Activate clinical speech-to-text (ar-SA / en / am)',
             'Inspect HL7 FHIR R4 patient summary in spatial HUD',
             'Run automated SafetyFraming clinical checks',
             'Sign off note with PDPL-compliant sync'
+          ]
+        },
+        am: {
+          name: 'DoctorLinc Spatial Copilot',
+          tag: 'ክሊኒካዊ AI ረዳት',
+          short: 'የFHIR R4 እና BPR ማጠቃለያዎችን በድምፅ የሚያሳይ የሐኪም ስፓሻል ረዳት።',
+          scenarioTitle: 'በድምፅ የሚመራ ስፓሻል ክሊኒካዊ ረዳት',
+          scenarioDesc: 'የታካሚ መረጃዎችን ከBPR ይመልከቱ እና ያለ እጅ ንክኪ ክሊኒካዊ ማስታወሻዎችን ይመዝግቡ።',
+          engine: 'DoctorLinc + :core-ai (ar-SA)',
+          partner: 'የትምህርት ሆስፒታሎች እና የተገናኙ ክሊኒኮች አውታር',
+          checks: [
+            'የክሊኒካዊ ድምፅ-ወደ-ጽሑፍ አገልግሎትን ማንቃት',
+            'የHL7 FHIR R4 የታካሚ ማጠቃለያን በHUD መመልከት',
+            'ራስ-ሰር የSafetyFraming የመድኃኒት ደህንነት ፍተሻ ማድረግ',
+            'ማስታወሻውን በPDPL ደህንነት ማጽደቅ እና ማመሳሰል'
           ]
         }
       },
@@ -1491,7 +1574,7 @@ await bridge.connect(transport);</code></pre>
           scenarioTitle: 'محاكاة الاستجابة السريعة في العناية المركزة',
           scenarioDesc: 'سيناريوهات فسيولوجية متكاملة تشمل أجهزة التنفس ومراقبة العلامات الحيوية وECG.',
           engine: 'PhysioTwin + BridgeLinc',
-          pnu: 'مسارح المحاكاة السريرية (ICU / ER) — PNU',
+          partner: 'مسارح المحاكاة السريرية (ICU / ER)',
           checks: [
             'قراءة تخطيط القلب (ECG) والمؤشرات الحيوية الفورية',
             'ضبط إعدادات جهاز التنفس الصناعي حسب الحالة',
@@ -1506,12 +1589,27 @@ await bridge.connect(transport);</code></pre>
           scenarioTitle: 'Rapid-Response ICU Team Simulation',
           scenarioDesc: 'Multi-device physiological scenarios integrating ventilators, vital signs, and 12-lead ECG.',
           engine: 'PhysioTwin + BridgeLinc',
-          pnu: 'PNU Simulation Theaters (ICU & ER)',
+          partner: 'ICU & Emergency Simulation Theaters',
           checks: [
             'Interpret live ECG and vital sign waveforms',
             'Calibrate ventilator parameters for acute distress',
             'Coordinate multi-clinician emergency roles',
             'Log response timeline against clinical protocol'
+          ]
+        },
+        am: {
+          name: 'Emergency ICU Twin',
+          tag: 'የICU ዲጂታል መንታ',
+          short: 'ለድንገተኛ ቡድኖች የመተንፈሻ መሣሪያዎችን፣ የህይወት ምልክቶችን እና ECGን የሚያሳይ መንታ ሲሙሌተር።',
+          scenarioTitle: 'ፈጣን ምላሽ የICU የቡድን ማስመሰል',
+          scenarioDesc: 'የመተንፈሻ መሣሪያዎችን፣ የህይወት ምልክቶችን እና ባለ 12-ሊድ ECGን የሚያጣምሩ ሁኔታዎች።',
+          engine: 'PhysioTwin + BridgeLinc',
+          partner: 'የICU እና የድንገተኛ አደጋ ማስመሰል አዳራሾች',
+          checks: [
+            'የቀጥታ ECG እና የህይወት ምልክት ሞገዶችን ማንበብ',
+            'ለድንገተኛ ሁኔታ የመተንፈሻ መሣሪያ ቅንብሮችን ማስተካከል',
+            'የድንገተኛ ቡድን ሚናዎችን ማስተባበር',
+            'የምላሽ ጊዜን ከክሊኒካዊ መመሪያ ጋር መመዝገብ'
           ]
         }
       }
@@ -1529,6 +1627,12 @@ await bridge.connect(transport);</code></pre>
         { id: 'vascular', label: 'Vascular Layer' },
         { id: 'surgical', label: 'Surgical Path' },
         { id: 'fhir-hud', label: 'Live FHIR R4 HUD' }
+      ],
+      am: [
+        { id: 'neural', label: 'የነርቭ ሥርዓት (CNS)' },
+        { id: 'vascular', label: 'የደም ሥር ንብርብር' },
+        { id: 'surgical', label: 'የቀዶ ጥገና መስመር' },
+        { id: 'fhir-hud', label: 'የቀጥታ FHIR R4 HUD' }
       ]
     };
 
@@ -1542,13 +1646,18 @@ await bridge.connect(transport);</code></pre>
         { id: 'resident', label: 'Resident' },
         { id: 'fellow', label: 'Fellow' },
         { id: 'consultant', label: 'Consultant' }
+      ],
+      am: [
+        { id: 'resident', label: 'ሬዚደንት' },
+        { id: 'fellow', label: 'ፌሎው' },
+        { id: 'consultant', label: 'አማካሪ ሐኪም' }
       ]
     };
 
     const BPR_STEPS = [
-      { id: 0, key: 'search', ar: '1. بحث وتحقق (search)', en: '1. Search & Verify' },
-      { id: 1, key: 'enroll', ar: '2. تسجيل BPR (enroll)', en: '2. Enroll BPR' },
-      { id: 2, key: 'issueCredential', ar: '3. إصدار الاعتماد (issueCredential)', en: '3. Issue Credential' }
+      { id: 0, key: 'search', ar: '1. بحث وتحقق (search)', en: '1. Search & Verify', am: '1. ፈልግ እና አረጋግጥ' },
+      { id: 1, key: 'enroll', ar: '2. تسجيل BPR (enroll)', en: '2. Enroll BPR', am: '2. BPR መመዝገብ' },
+      { id: 2, key: 'issueCredential', ar: '3. إصدار الاعتماد (issueCredential)', en: '3. Issue Credential', am: '3. ማረጋገጫ መስጠት' }
     ];
 
     const state = {
@@ -1582,8 +1691,10 @@ await bridge.connect(transport);</code></pre>
       }, 3200);
     }
 
+    const trPick = (obj) => (obj && (obj[state.lang] || obj.en)) || '';
+
     function applyStaticTranslations() {
-      const dict = I18N[state.lang];
+      const dict = I18N[state.lang] || I18N.en;
       document.documentElement.lang = state.lang;
       document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
       document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -1591,6 +1702,14 @@ await bridge.connect(transport);</code></pre>
         if (dict[k]) el.textContent = dict[k];
       });
       document.getElementById('langToggleLabel').textContent = dict.lang_btn;
+      const amBtn = document.getElementById('langAmBtn');
+      if (amBtn) {
+        const on = state.lang === 'am';
+        amBtn.setAttribute('aria-pressed', String(on));
+        amBtn.classList.toggle('border-teal-400/60', on);
+        amBtn.classList.toggle('bg-teal-500/20', on);
+        amBtn.classList.toggle('text-teal-200', on);
+      }
       document.getElementById('aiChatInput').placeholder = dict.chat_placeholder;
       // BILINGUAL: rich strings are page constants from I18N, never visitor input.
       document.querySelectorAll('[data-i18n-html]').forEach((el) => {
@@ -1601,16 +1720,19 @@ await bridge.connect(transport);</code></pre>
         const k = el.getAttribute('data-i18n-alt');
         if (dict[k]) el.alt = dict[k];
       });
-      // Keep the visitor's language when they open the proposal page.
-      const cta = document.querySelector('.pnu-cta');
-      if (cta) cta.setAttribute('href', '/pnu/v2/?lang=' + state.lang);
+      // Keep the visitor's language when they open the incubator page.
+      const cta = document.querySelector('.inc-cta');
+      if (cta) cta.setAttribute('href', '/incubator/?lang=' + state.lang);
+      if (window.BrainSAITLang && window.BrainSAITLang.propagateLinks) {
+        window.BrainSAITLang.propagateLinks(state.lang);
+      }
     }
 
     function renderTracks() {
       const btns = document.querySelectorAll('.track-btn');
       btns.forEach((btn) => {
         const key = btn.getAttribute('data-track');
-        const info = TRACKS[key][state.lang];
+        const info = trPick(TRACKS[key]);
         btn.textContent = info.label;
         btn.setAttribute('aria-pressed', String(key === state.activeTrack));
         if (key === state.activeTrack) {
@@ -1620,9 +1742,9 @@ await bridge.connect(transport);</code></pre>
         }
       });
 
-      const active = TRACKS[state.activeTrack][state.lang];
-      const agentsLabel = state.lang === 'ar' ? 'المنظومة والوكلاء:' : 'Stack & Agents:';
-      const pnuLabel = state.lang === 'ar' ? 'نقطة التكامل المقترحة مع PNU:' : 'Proposed PNU touchpoint:';
+      const active = trPick(TRACKS[state.activeTrack]);
+      const agentsLabel = state.lang === 'ar' ? 'المنظومة والوكلاء:' : state.lang === 'am' ? 'መሠረተ ልማት እና ወኪሎች፦' : 'Stack & Agents:';
+      const partnerLabel = state.lang === 'ar' ? 'نقطة التكامل المقترحة:' : state.lang === 'am' ? 'የታቀደ የውህደት ነጥብ፦' : 'Proposed touchpoint:';
       document.getElementById('trackDetailPanel').innerHTML = `
         <h3 class="text-base font-bold text-white">${active.title}</h3>
         <p class="text-xs sm:text-sm leading-relaxed text-slate-300">${active.desc}</p>
@@ -1631,26 +1753,26 @@ await bridge.connect(transport);</code></pre>
           ${active.agents.map((a) => `<span class="rounded-md border border-teal-400/30 bg-teal-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-teal-200">${a}</span>`).join('')}
         </div>
         <div class="rounded-xl border border-amber-400/20 bg-amber-500/5 px-3.5 py-2.5 text-xs text-amber-200">
-          <strong class="text-amber-300">${pnuLabel}</strong> ${active.pnu}
+          <strong class="text-amber-300">${partnerLabel}</strong> ${active.partner}
         </div>
       `;
     }
 
     function renderVisionLab() {
       const appObj = VISION_APPS.find((a) => a.id === state.activeSimApp) || VISION_APPS[0];
-      const app = appObj[state.lang];
-      const layers = LAYERS[state.lang];
-      const diffs = DIFFICULTIES[state.lang];
+      const app = trPick(appObj);
+      const layers = trPick(LAYERS);
+      const diffs = trPick(DIFFICULTIES);
       const currentLayer = layers.find((l) => l.id === state.simLayer) || layers[0];
       const currentDiff = diffs.find((d) => d.id === state.simDifficulty) || diffs[0];
 
       document.getElementById('hudActiveAppTitle').textContent = app.name;
-      document.getElementById('hudLayerBadge').textContent = `${state.lang === 'ar' ? 'الطبقة:' : 'Layer:'} ${currentLayer.label}`;
+      document.getElementById('hudLayerBadge').textContent = `${state.lang === 'ar' ? 'الطبقة:' : state.lang === 'am' ? 'ንብርብር፦' : 'Layer:'} ${currentLayer.label}`;
       document.getElementById('hudScenarioHeading').textContent = app.scenarioTitle;
       document.getElementById('hudScenarioDesc').textContent = app.scenarioDesc;
       document.getElementById('hudLevelPill').textContent = currentDiff.label;
       document.getElementById('simSpecEngine').textContent = app.engine;
-      document.getElementById('simSpecPnu').textContent = app.pnu;
+      document.getElementById('simSpecPartner').textContent = app.partner;
 
       // Layer buttons
       const layerContainer = document.getElementById('simLayerButtons');
@@ -1663,7 +1785,7 @@ await bridge.connect(transport);</code></pre>
       // App selector grid
       const grid = document.getElementById('visionAppsGrid');
       grid.innerHTML = VISION_APPS.map((item) => {
-        const t = item[state.lang];
+        const t = trPick(item);
         const active = item.id === state.activeSimApp;
         return `
           <button type="button" data-sim-app="${item.id}" aria-pressed="${active}" class="sim-app-btn text-start rounded-2xl p-4 transition border ${active ? 'border-cyan-400/60 bg-cyan-500/15 shadow-lg shadow-cyan-500/10' : 'border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]'}">
@@ -1725,7 +1847,7 @@ await bridge.connect(transport);</code></pre>
         const done = s.id < state.bprStep;
         return `
           <button type="button" data-bpr-step="${s.id}" aria-current="${active ? 'step' : 'false'}" class="bpr-step-btn rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition ${active ? 'border-teal-400 bg-teal-500/20 text-teal-200' : done ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300' : 'border-white/10 bg-white/5 text-slate-400'}">
-            ${s[state.lang]}
+            ${trPick(s)}
           </button>
         `;
       }).join('');
@@ -1736,20 +1858,32 @@ await bridge.connect(transport);</code></pre>
         valEl.className = 'text-xs font-medium text-rose-400';
         valEl.textContent = state.lang === 'ar'
           ? 'أدخل 10 أرقام تبدأ بـ 1 (هوية وطنية) أو 2 (إقامة).'
-          : 'Enter 10 digits starting with 1 (National ID) or 2 (Iqama).';
+          : state.lang === 'am'
+            ? 'በ1 (ብሔራዊ መታወቂያ) ወይም በ2 (ኢቃማ) የሚጀምሩ 10 አሃዞችን ያስገቡ።'
+            : 'Enter 10 digits starting with 1 (National ID) or 2 (Iqama).';
       } else {
         valEl.className = 'text-xs font-medium text-teal-300';
         valEl.textContent = state.lang === 'ar'
           ? `تم التحقق وإخفاء الهوية وفق PDPL: ${info.masked}`
-          : `PDPL validated & masked: ${info.masked}`;
+          : state.lang === 'am'
+            ? `በPDPL ተረጋግጧል እና ተሸፍኗል፦ ${info.masked}`
+            : `PDPL validated & masked: ${info.masked}`;
       }
 
       const stepKey = BPR_STEPS[state.bprStep].key;
       const runLabel = document.getElementById('bprRunStepLabel');
       if (state.bprStep < 2) {
-        runLabel.textContent = state.lang === 'ar' ? `الانتقال إلى ${BPR_STEPS[state.bprStep + 1].key}` : `Advance to ${BPR_STEPS[state.bprStep + 1].key}`;
+        runLabel.textContent = state.lang === 'ar'
+          ? `الانتقال إلى ${BPR_STEPS[state.bprStep + 1].key}`
+          : state.lang === 'am'
+            ? `ወደ ${BPR_STEPS[state.bprStep + 1].key} ቀጥል`
+            : `Advance to ${BPR_STEPS[state.bprStep + 1].key}`;
       } else {
-        runLabel.textContent = state.lang === 'ar' ? 'تم إصدار اعتماد BPR بنجاح' : 'BPR Credential Issued';
+        runLabel.textContent = state.lang === 'ar'
+          ? 'تم إصدار اعتماد BPR بنجاح'
+          : state.lang === 'am'
+            ? 'የBPR ማረጋገጫ በተሳካ ሁኔታ ተሰጥቷል'
+            : 'BPR Credential Issued';
       }
 
       const payload = {
@@ -1765,7 +1899,7 @@ await bridge.connect(transport);</code></pre>
           repository: 'OfflineFirstFhirRepository',
           pdplMaskedIdentifier: info.masked,
           identifierCategory: info.type,
-          language: state.lang === 'ar' ? 'ar-SA' : 'en-US'
+          language: state.lang === 'ar' ? 'ar-SA' : state.lang === 'am' ? 'am-ET' : 'en-US'
         },
         status: info.valid ? (stepKey === 'issueCredential' ? 'credential-active' : 'verified') : 'validation-error',
         credential: stepKey === 'issueCredential' && info.valid ? {
@@ -1780,31 +1914,37 @@ await bridge.connect(transport);</code></pre>
 
     function getAiReply(promptText) {
       const q = promptText.toLowerCase();
-      const isEn = state.lang === 'en' && !/[\u0600-\u06FF]/.test(promptText);
+      const isAm = state.lang === 'am' || /[\u1200-\u137F]/.test(promptText);
+      const isEn = state.lang === 'en' && !/[\u0600-\u06FF\u1200-\u137F]/.test(promptText);
 
-      if (/challenge|contest|compet|leaderboard|prize|تحد|مسابق|صدارة|جائز/.test(q)) {
+      if (/challenge|contest|compet|leaderboard|prize|تحد|مسابق|صدارة|جائز|ፈተና|ተግዳሮት/.test(q)) {
+        if (isAm) return 'የB.I.Lab ፈተናዎች በሰው ሠራሽ መረጃ ላይ የተመሠረቱ ውድድሮች ናቸው፦ NPHIES Claim ማረጋገጫ፣ የአረብኛ ክሊኒካዊ ኮዲንግ (ICD-10-AM)፣ ደህንነቱ የተጠበቀ CI፣ ተደራሽነት፣ የvisionOS ሁኔታዎች እና PHI Red Team። ሲዝን 0 የታቀደ ናሙና ነው።';
         return isEn
           ? 'B.I.Lab Challenges are time-boxed competitions on synthetic data: NPHIES claim validation, Arabic clinical coding (ICD-10-AM), secure reusable CI, accessibility, visionOS scenarios and a PHI red team. Season 0 is a proposed sample: dates and recognition are not confirmed and there are no cash prizes. Use "Register interest" on any challenge card.'
           : 'تحديات B.I.Lab مسابقات بمواعيد محددة على بيانات اصطناعية: التحقق من مطالبات NPHIES، والترميز السريري العربي (ICD-10-AM)، وسير عمل CI الآمنة، وإتاحة الوصول، وسيناريوهات visionOS، والفريق الأحمر لتسرّب البيانات. الموسم صفر عيّنة مقترحة: المواعيد والتقديرات غير مؤكدة ولا توجد جوائز مالية. استخدم «سجّل اهتمامك» في بطاقة أي تحدٍّ.';
       }
-      if (q.includes('pnu') || q.includes('نورة') || q.includes('جامعة') || q.includes('شراكة')) {
+      if (q.includes('incubator') || q.includes('frontier') || q.includes('حاضن') || q.includes('شراكة') || q.includes('ማፍለቂያ')) {
+        if (isAm) return 'ፍሮንቲየር የኢምፓክት ማፍለቂያ (Frontier Impact Incubator) የታቀደ ፕሮግራም ሲሆን ከB.I.Lab ጋር በመተባበር በክሊኒካዊ AI፣ በID.SD ዲጂታል ማንነት እና በFHIR ላይ የተመሠረቱ ከፍተኛ ተጽዕኖ ድርጅቶችን ለመመሥረት ታቅዷል።';
         return isEn
-          ? 'The proposed PNU collaboration would align B.I.Lab incubation with PNU’s Clinical Skills & Simulation Center (including the VR Surgical Training Lab), Nourah Biobank near KAAUH, and the Robotics & Data Analytics Labs.'
-          : 'يقترح مختبر B.I.Lab تعاوناً مع جامعة الأميرة نورة بنت عبدالرحمن (PNU) يرتكز على التكامل مع مركز المهارات والمحاكاة السريرية ومختبر التدريب الجراحي بالواقع الافتراضي، وبنك نورة الحيوي بجوار مستشفى الملك عبدالله الجامعي، ومختبرات الذكاء الاصطناعي وتحليل البيانات.';
+          ? 'The proposed Frontier Impact Incubator links B.I.Lab venture formation with clinical simulation centers, teaching hospital networks, health biobanks, and sovereign AI & data sandboxes.'
+          : 'برنامج حاضنة الأثر المقترح (Frontier Impact Incubator) يربط مسارات احتضان B.I.Lab بمراكز المحاكاة السريرية، وشبكات المستشفيات الجامعية، والبنوك الحيوية، ومختبرات الذكاء الاصطناعي والبيانات.';
       }
-      if (q.includes('vision') || q.includes('فيجن') || q.includes('طبيب') || q.includes('أطباء') || q.includes('محاكاة')) {
+      if (q.includes('vision') || q.includes('فيجن') || q.includes('طبيب') || q.includes('أطباء') || q.includes('محاكاة') || q.includes('ሐኪም')) {
+        if (isAm) return 'House for Doctors ለApple Vision Pro የተገነባ ስፓሻል ላብራቶሪ ሲሆን NeuroAtlas 3D Spatial፣ Surgical XR Theater፣ DoctorLinc Copilot እና Emergency ICU Twinን ያካትታል።';
         return isEn
-          ? 'House for Doctors is our Apple Vision Pro spatial lab featuring NeuroAtlas 3D Spatial (12 body systems), Surgical XR Theater, DoctorLinc Spatial Copilot, and Emergency ICU Twin with Arabic/English voice support.'
-          : 'بيت الأطباء هو مختبر المحاكاة المكانية على Apple Vision Pro، ويضم تطبيق NeuroAtlas 3D (12 جهازاً حيوياً بدءاً من الدماغ والجهاز العصبي)، وغرفة العمليات الجراحية XR، ومساعد DoctorLinc الصوتي بالعربية، وتوأم العناية المركزة.';
+          ? 'House for Doctors is our Apple Vision Pro spatial lab featuring NeuroAtlas 3D Spatial (12 body systems), Surgical XR Theater, DoctorLinc Spatial Copilot, and Emergency ICU Twin with multilingual voice support.'
+          : 'بيت الأطباء هو مختبر المحاكاة المكانية على Apple Vision Pro، ويضم تطبيق NeuroAtlas 3D (12 جهازاً حيوياً بدءاً من الدماغ والجهاز العصبي)، وغرفة العمليات الجراحية XR، ومساعد DoctorLinc الصوتي، وتوأم العناية المركزة.';
       }
       if (q.includes('bpr') || q.includes('fhir') || q.includes('سجل') || q.includes('github') || q.includes('نفيس')) {
+        if (isAm) return 'BPR በBrainSAIT OID 1.3.6.1.4.1.61026 ላይ የተገነባ ሲሆን ክሊኒካዊ እና የታካሚ መተግበሪያዎችን፣ HL7 FHIR R4 / NPHIES እና በPDPL የተጠበቀ search -> enroll -> issueCredential ሂደቶችን ያቀርባል።';
         return isEn
           ? 'BPR on fadil369.github.io builds on BrainSAIT’s registered OID 1.3.6.1.4.1.61026, role-separated :app-clinician and :app-patient apps, offline-first HL7 FHIR R4 / NPHIES layers, and PDPL-masked search → enroll → issueCredential flows.'
           : 'منظومة السجل الصحي الشخصي (BPR) المهيأة على fadil369.github.io تعتمد على معرّف BrainSAIT الرسمي (OID 1.3.6.1.4.1.61026)، وتفصل بين تطبيق الطبيب (:app-clinician) وتطبيق المريض (:app-patient) فوق طبقة HL7 FHIR R4 وNPHIES مع دعم العمل دون اتصال وإخفاء الهوية وفق PDPL.';
       }
+      if (isAm) return 'ወደ BrainSAIT Innovation Lab (B.I.Lab) እንኳን በደህና መጡ! ከላይ የApple Vision Pro ሲሙሌተሩን መሞከር፣ የBPR FHIR R4 ፍሰትን ማረጋገጥ ወይም ፕሮጀክትዎን ለማቅረብ ይችላሉ።';
       return isEn
-        ? 'Welcome to BrainSAIT Innovation Lab (B.I.Lab)! You can test the Apple Vision Pro simulator above, validate a BPR FHIR R4 flow, or click "Incubate Project" to submit your healthcare innovation proposal.'
-        : 'أهلاً بك في مختبر برينسايت للابتكار (B.I.Lab)! يمكنك استكشاف مسارات الاحتضان مع جامعة الأميرة نورة، أو تجربة وحدة محاكاة Apple Vision Pro في بيت الأطباء، أو اختبار تدفق BPR المعياري، أو الضغط على «احتضن مشروعك» لتسجيل فكرتك.';
+        ? 'Welcome to BrainSAIT Innovation Lab (B.I.Lab)! You can explore Frontier Impact Incubator tracks, test the Apple Vision Pro simulator above, validate a BPR FHIR R4 flow, or click "Incubate Project" to submit your healthcare innovation proposal.'
+        : 'أهلاً بك في مختبر برينسايت للابتكار (B.I.Lab)! يمكنك استكشاف مسارات حاضنة الأثر المقترحة، أو تجربة وحدة محاكاة Apple Vision Pro في بيت الأطباء، أو اختبار تدفق BPR المعياري، أو الضغط على «احتضن مشروعك» لتسجيل فكرتك.';
     }
 
     function renderChat() {
@@ -1813,8 +1953,10 @@ await bridge.connect(transport);</code></pre>
         state.chatMessages.push({
           role: 'ai',
           text: state.lang === 'ar'
-            ? 'مرحباً بك في مختبر برينسايت للابتكار (B.I.Lab). أنا مستشارك الذكي باللغة العربية الأصيلة — كيف أساعدك اليوم في التعاون المقترح مع جامعة الأميرة نورة، بيت الأطباء (Apple Vision Pro)، أو تجهيز بوابة BPR؟'
-            : 'Welcome to BrainSAIT Innovation Lab (B.I.Lab). How can I help you explore the proposed PNU collaboration, House for Doctors (Apple Vision Pro), or BPR launch readiness?'
+            ? 'مرحباً بك في مختبر برينسايت للابتكار (B.I.Lab). أنا مستشارك الذكي — كيف أساعدك اليوم في حاضنة الأثر المقترحة، بيت الأطباء (Apple Vision Pro)، أو تجهيز بوابة BPR؟'
+            : state.lang === 'am'
+              ? 'ወደ BrainSAIT Innovation Lab (B.I.Lab) እንኳን በደህና መጡ። ስለ ፍሮንቲየር የኢምፓክት ማፍለቂያ፣ ስለ Apple Vision Pro ወይም ስለ BPR FHIR R4 እንዴት ልርዳዎ?'
+              : 'Welcome to BrainSAIT Innovation Lab (B.I.Lab). How can I help you explore the Frontier Impact Incubator, House for Doctors (Apple Vision Pro), or BPR launch readiness?'
         });
       }
 
@@ -1828,8 +1970,10 @@ await bridge.connect(transport);</code></pre>
       log.scrollTop = log.scrollHeight;
 
       const chips = state.lang === 'ar'
-        ? ['ما هي تحديات المختبر؟', 'ما هو التعاون المقترح مع جامعة الأميرة نورة؟', 'ما هي تطبيقات بيت الأطباء على Apple Vision Pro؟', 'كيف تعمل منظومة BPR مع FHIR R4؟']
-        : ['What are the lab challenges?', 'What is the proposed PNU collaboration?', 'What apps are in House for Doctors?', 'Explain BPR & FHIR R4 readiness'];
+        ? ['ما هي تحديات المختبر؟', 'ما هي حاضنة الأثر المقترحة؟', 'ما هي تطبيقات بيت الأطباء على Apple Vision Pro؟', 'كيف تعمل منظومة BPR مع FHIR R4؟']
+        : state.lang === 'am'
+          ? ['የላብራቶሪው ተግዳሮቶች ምንድን ናቸው?', 'ፍሮንቲየር የኢምፓክት ማፍለቂያ ምንድን ነው?', 'በHouse for Doctors ውስጥ ምን መተግበሪያዎች አሉ?', 'የBPR እና FHIR R4 ዝግጁነትን ያብራሩ']
+          : ['What are the lab challenges?', 'What is the Frontier Impact Incubator?', 'What apps are in House for Doctors?', 'Explain BPR & FHIR R4 readiness'];
 
       document.getElementById('aiQuickChips').innerHTML = chips.map((c) => `
         <button type="button" class="ai-chip rounded-full border border-teal-400/25 bg-teal-500/10 px-3 py-1 text-[11px] font-medium text-teal-200 hover:bg-teal-500/20 transition">${c}</button>
@@ -1884,7 +2028,7 @@ await bridge.connect(transport);</code></pre>
       hero_badge: 'ساحة تحديات الذكاء الاصطناعي الصحي • الرياض — الموسم صفر (مقترح)',
       hero_title_1: 'تحديات مختبر برينسايت',
       hero_title_2: 'تنافس، ابتكر، وابنِ رعاية صحية أذكى بالعربية',
-      hero_desc: 'مسابقات بمواعيد محددة في <strong class="text-teal-300">FHIR R4 وNPHIES</strong>، و<strong class="text-amber-300">معالجة اللغة العربية السريرية</strong>، و<strong class="text-white">إتاحة الوصول</strong>، و<strong class="text-cyan-300">سير عمل CI الآمنة</strong>. بيانات اصطناعية فقط، ولوحات صدارة مفتوحة، وتقدير للفرق المتميزة، ضمن بيئة احتضان برينسايت وتعاون أكاديمي مقترح مع جامعة الأميرة نورة.',
+      hero_desc: 'مسابقات بمواعيد محددة في <strong class="text-teal-300">FHIR R4 وNPHIES</strong>، و<strong class="text-amber-300">معالجة اللغة العربية السريرية</strong>، و<strong class="text-white">إتاحة الوصول</strong>، و<strong class="text-cyan-300">سير عمل CI الآمنة</strong>. بيانات اصطناعية فقط، ولوحات صدارة مفتوحة، وتقدير للفرق المتميزة، ضمن بيئة احتضان برينسايت وحاضنة <strong class="text-amber-300">Frontier Impact Incubator</strong> المقترحة.',
       hero_cta_browse: 'تصفّح التحديات',
       hero_cta_season: 'الجدول الزمني للموسم',
       stat_active: 'تحديات نشطة',
@@ -1970,7 +2114,7 @@ await bridge.connect(transport);</code></pre>
       hero_badge: 'Healthcare AI challenge arena • Riyadh — Season 0 (proposed)',
       hero_title_1: 'B.I.Lab Challenges',
       hero_title_2: 'Compete, create, and build smarter Arabic-first healthcare',
-      hero_desc: 'Time-boxed competitions in <strong class="text-teal-300">FHIR R4 & NPHIES</strong>, <strong class="text-amber-300">Arabic clinical NLP</strong>, <strong class="text-white">accessibility</strong>, and <strong class="text-cyan-300">secure reusable CI</strong>. Synthetic data only, open leaderboards, and recognition for standout teams, inside BrainSAIT’s incubator and a proposed academic collaboration with Princess Nourah University.',
+      hero_desc: 'Time-boxed competitions in <strong class="text-teal-300">FHIR R4 & NPHIES</strong>, <strong class="text-amber-300">Arabic clinical NLP</strong>, <strong class="text-white">accessibility</strong>, and <strong class="text-cyan-300">secure reusable CI</strong>. Synthetic data only, open leaderboards, and recognition for standout teams, inside BrainSAIT’s <strong class="text-amber-300">Frontier Impact Incubator</strong> framework.',
       hero_cta_browse: 'Browse challenges',
       hero_cta_season: 'Season timeline',
       stat_active: 'Active challenges',
@@ -2049,15 +2193,195 @@ await bridge.connect(transport);</code></pre>
       tr_challenges: 'A B.I.Lab challenge',
       close_label: 'Close'
     });
+    I18N.am = Object.assign({}, I18N.en, {
+      brand_name: 'የBrainSAIT ፈጠራ ላብራቶሪ',
+      brand_sub: 'የጤና AI ማፍለቂያ • ሪያድ',
+      nav_challenges: 'ተግዳሮቶች',
+      nav_season: 'የጊዜ ሰሌዳ',
+      nav_leaderboard: 'የውጤት ሰንጠረዥ',
+      nav_inc: 'ፍሮንቲየር የኢምፓክት ማፍለቂያ',
+      nav_inc_s: 'ማፍለቂያ',
+      nav_doctors_s: 'የሐኪሞች ቤት',
+      nav_doctors: 'የሐኪሞች ቤት (VisionOS)',
+      nav_bpr: 'የBPR ዝግጁነት',
+      nav_ai: 'AI አማካሪ',
+      nav_apply: 'ፕሮጀክት ያመልክቱ',
+      nav_dev: 'ለገንቢዎች',
+      nav_home_site: 'የBrainSAIT መነሻ',
+      hero_badge: 'የጤና AI ውድድር መድረክ • ሪያድ — ሲዝን 0 (የታቀደ)',
+      hero_title_1: 'የB.I.Lab ተግዳሮቶች',
+      hero_title_2: 'ይወዳደሩ፣ ይፍጠሩ እና ብልህ የጤና እንክብካቤ ይገንቡ',
+      hero_desc: 'በ<strong class="text-teal-300">FHIR R4 እና NPHIES</strong>፣ <strong class="text-amber-300">ክሊኒካዊ NLP</strong>፣ <strong class="text-white">ተደራሽነት</strong> እና <strong class="text-cyan-300">ደህንነቱ የተጠበቀ CI</strong> ላይ በጊዜ የተገደቡ ውድድሮች። በሰው ሠራሽ መረጃ ብቻ እና በ<strong class="text-amber-300">Frontier Impact Incubator</strong> ማዕቀፍ ውስጥ የሚካሄዱ።',
+      hero_cta_browse: 'ተግዳሮቶችን ያስሱ',
+      hero_cta_season: 'የሲዝን የጊዜ ሰሌዳ',
+      hero_cta_vision: 'የሐኪሞች ቤትን ይመልከቱ (VisionOS)',
+      hero_cta_bpr: 'የBPR ዝግጁነት መሞከሪያ',
+      hero_cta_apply: 'ለማፍለቂያ ያመልክቱ',
+      stat_active: 'ንቁ ተግዳሮቶች',
+      stat_upcoming: 'የሚመጡ',
+      stat_tracks: 'መስመሮች',
+      stat_data: 'የውድድር መረጃ',
+      stat_data_val: '100% ሰው ሠራሽ — የታካሚ መረጃ የለም',
+      featured_label: 'ተለይቶ የቀረበ ተግዳሮት',
+      cd_days: 'ቀናት', cd_hours: 'ሰዓታት', cd_minutes: 'ደቂቃ', cd_seconds: 'ሰከንድ',
+      pill_oid_label: 'ኦፊሴላዊ BPR OID',
+      pill_fhir_label: 'ብሔራዊ መስፈርቶች',
+      pill_gov_label: 'አስተዳደር እና ሉዓላዊነት',
+      pill_partner_label: 'የታቀደ ማፍለቂያ',
+      pill_partner_val: 'Frontier Impact Incubator',
+      inc_card_tag: 'የታቀደ የኢምፓክት ማፍለቂያ',
+      inc_card_sub: 'Frontier Impact Incubator × BrainSAIT B.I.Lab',
+      inc_visit: 'ማፍለቂያውን ይክፈቱ',
+      inc_badge: 'የታቀደ የምርምር እና የማፍለቂያ መርሐ ግብር',
+      inc_title: 'የጤና ፈጠራን ማፍለቅ፦ ፍሮንቲየር የኢምፓክት ማፍለቂያ (የታቀደ)',
+      inc_desc: 'B.I.Lab የBrainSAIT ወኪሎችን ከክሊኒካዊ ማስመሰል ማዕከላት፣ ዩኒቨርሲቲዎች እና ባዮባንኮች ጋር በማገናኘት የሕክምና ምርምሮችን ወደ ሊጀመሩ የሚችሉ ከፍተኛ ተጽዕኖ ድርጅቶች ይለውጣል።',
+      inc_disclaimer: 'ማሳሰቢያ፦ ይህ የማፍለቂያ መርሐ ግብር ገና በንድፍ ደረጃ ላይ ያለ የታቀደ ሐሳብ ነው፤ የተጀመሩ ቡድኖች ወይም የጸደቀ ድጋፍ ገና የሉትም።',
+      inc_fac_1_t: 'ክሊኒካዊ ክህሎት እና ሲሙሌሽን',
+      inc_fac_1_d: 'የክሊኒካዊ ማስመሰል አዳራሾች፣ የVR የቀዶ ጥገና መለማመጃ ላብራቶሪዎች እና የሕክምና ሂደት ማሰልጠኛዎች።',
+      inc_fac_2_t: 'ባዮባንኮች እና የጤና ምርምር',
+      inc_fac_2_d: 'ከትምህርት ሆስፒታሎች ጋር የተገናኙ የተፈጥሮ እና የጤና ሳይንስ ምርምር ማዕከላት።',
+      inc_fac_3_t: 'የAI እና የኮምፒውተር ላብራቶሪዎች',
+      inc_fac_3_d: 'የሮቦቲክስ እና AI ማዕከላት፣ የክሊኒካዊ መረጃ ትንተና እና የሳይበር ደህንነት ላብራቶሪዎች።',
+      inc_docs_t: 'የማፍለቂያ ሐሳብ እና የስልጠና ፖርትፎሊዮ',
+      inc_docs_d: 'በይነተገናኝ የማፍለቂያ ገጽ፣ የITN ግምገማ ሰነድ፣ በሦስት መስመሮች ስምንት ኮርሶች እና የምሥረታ ዕቅድ።',
+      inc_docs_cta: 'የማፍለቂያውን ገጽ ይክፈቱ',
+      inc_train_tag: 'የስልጠና ፖርትፎሊዮ · 2 ገጾች',
+      inc_train_t: 'ስምንት ኮርሶች፣ ሦስት መስመሮች፣ አንድ መድረሻ፦ ማፍለቂያው',
+      inc_train_d: 'ለሐኪሞች እና መሪዎች፣ ለገንቢዎች እና የመረጃ ሳይንቲስቶች እንዲሁም ለመሥራቾች እና ተመራማሪ ቡድኖች የተዘጋጁ ሥርዓተ ትምህርቶች።',
+      inc_train_cta: 'PDF ይክፈቱ',
+      tracks_label: 'የB.I.Lab የማፍለቂያ መስመሮች',
+      doc_badge: 'የሐኪሞች ቤት • Apple Vision Pro & visionOS',
+      doc_title: 'የሐኪሞች ቤት፦ የApple Vision Pro ስፓሻል ስልጠና ላብራቶሪ',
+      doc_desc: 'ሐኪሞች ባለ 3D አካላትን እንዲያጠኑ፣ የቀዶ ጥገና ሂደቶችን እንዲለማመዱ እና በvisionOS ውስጥ ከAI ረዳት ጋር እንዲሠሩ የተነደፈ አካባቢ።',
+      sim_console_title: 'የክሊኒካዊ ሲሙሌሽን መቆጣጠሪያ',
+      sim_diff_label: 'የስልጠና ደረጃ',
+      sim_spec_engine: 'ክሊኒካዊ ሞተር',
+      sim_spec_partner: 'የታቀደ የላብራቶሪ ትስስር',
+      sim_spec_lang: 'የድምፅ AI ድጋፍ',
+      sim_checklist_title: 'በይነተገናኝ የብቃት ማረጋገጫ',
+      sim_reset: 'ዳግም አስጀምር',
+      sim_book: 'የVisionOS ክፍለ ጊዜ ያስይዙ',
+      bpr_badge: 'በfadil369.github.io ላይ ለመጀመር ዝግጁ',
+      bpr_title: 'BrainSAIT Personal Record (BPR) — HL7 FHIR R4 እና NPHIES',
+      bpr_desc: 'የሐኪም (<code class="text-teal-300">:app-clinician</code>) እና የታካሚ (<code class="text-cyan-300">:app-patient</code>) ልምዶችን ከHL7 FHIR R4 በላይ የሚለይ ሥርዓት።',
+      status_verified: 'የተረጋገጠ እና የተሞከረ',
+      status_staging: 'ለመልቀቅ በመዘጋጀት ላይ',
+      bpr_sim_title: 'በይነተገናኝ የBPR ፍሰት መሞከሪያ (PDPL + FHIR R4)',
+      bpr_sim_sub: 'search፣ enroll እና issueCredential ፍሰቶችን በራስ-ሰር PDPL መሸፈኛ ይሞክሩ',
+      bpr_role_label: 'የመተግበሪያ ሚና',
+      bpr_role_patient: 'የታካሚ መተግበሪያ (:app-patient)',
+      bpr_role_clinician: 'የሐኪም መተግበሪያ (:app-clinician)',
+      bpr_reset: 'ፍሰቱን ዳግም አስጀምር',
+      copy_json: 'JSON ቅዳ',
+      ai_badge: 'ብዙ ቋንቋ የAI መዋቅር',
+      ai_title: 'የB.I.Lab ብልህ አማካሪ',
+      ai_desc: 'ስለ ፕሮጀክት ማፍለቅ፣ ፍሮንቲየር የኢምፓክት ማፍለቂያ፣ Apple Vision Pro ወይም BPR እና FHIR R4 በአማርኛ፣ በእንግሊዝኛ ወይም በአረብኛ ይጠይቁ።',
+      ai_send: 'ላክ',
+      dev_badge: 'ለገንቢዎች',
+      dev_title: 'የላብራቶሪ ፕሮጀክቶች እንደ Git Submodules',
+      dev_copy: 'ቅዳ',
+      dev_copied: 'ትእዛዙ ተቀድቷል።',
+      footer_incubator: 'ፍሮንቲየር የኢምፓክት ማፍለቂያ',
+      footer_sub: 'በዶ/ር ሙሐመድ አል-ፋዲል የሚመራ • BrainSAIT Ltd. — ሪያድ፣ ሳዑዲ አረቢያ',
+      modal_title: 'ለማፍለቂያ ወይም ለሐኪሞች ቤት ያመልክቱ',
+      modal_name: 'ሙሉ ስም / ማዕረግ',
+      modal_role: 'ሚና',
+      role_doc: 'ሐኪም / ክሊኒሺያን',
+      role_academic: 'አካዳሚክ አጋር / ተመራማሪ',
+      role_eng: 'የAI / visionOS መሐንዲስ',
+      role_founder: 'የጤና ሥራ ፈጣሪ',
+      modal_track: 'የሚፈለገው መስመር',
+      tr_spatial: 'የሐኪሞች ቤት (Apple Vision Pro)',
+      tr_ai: 'ክሊኒካዊ AI ወኪሎች',
+      tr_bpr: 'BPR / HL7 FHIR R4',
+      tr_ventures: 'ፍሮንቲየር × B.I.Lab ማፍለቂያ (የታቀደ)',
+      modal_idea: 'ስለ ሐሳብዎ ወይም መተግበሪያዎ አጭር መግለጫ',
+      modal_cancel: 'ሰርዝ',
+      modal_submit: 'ማመልከቻውን በኢሜይል ላክ',
+      ch_badge: 'ተግዳሮቶች',
+      ch_title: 'በጊዜ የተገደቡ ተግዳሮቶች፣ ግልጽ ውጤቶች',
+      ch_desc: 'ተግዳሮት ይምረጡ፣ በሰው ሠራሽ መረጃ ላይ ይገንቡ እና ደረጃዎን በሰንጠረዡ ላይ ይከታተሉ።',
+      season_name: 'ሲዝን 0 • የታቀደ',
+      ch_sample_note: 'ማሳሰቢያ፦ በዚህ ገጽ ላይ ያሉ ተግዳሮቶች፣ ቀኖች እና እውቅናዎች የታቀዱ ናሙናዎች ናቸው። የገንዘብ ሽልማት የለም፤ ምዝገባ ገና አልተከፈተም።',
+      ch_search_label: 'ተግዳሮቶችን ይፈልጉ',
+      ch_search_ph: 'ይፈልጉ፦ FHIR, Arabic, NVDA...',
+      ch_sort_label: 'ተግዳሮቶችን ደርድር',
+      sort_deadline: 'ቅርብ የመጨረሻ ቀን', sort_start: 'የመጀመሪያ ቀን', sort_title: 'ስም',
+      st_all: 'ሁሉም', st_active: 'ንቁ', st_upcoming: 'የሚመጣ', st_completed: 'የተጠናቀቀ', st_closing: 'ሊዘጋ የተቃረበ',
+      tr_all: 'ሁሉም መስመሮች',
+      ch_details: 'ዝርዝሮች እና ሕጎች',
+      ch_register: 'ፍላጎት ይመዝግቡ',
+      ch_copy_link: 'አገናኝ ቅዳ',
+      ch_link_copied: 'የተግዳሮቱ አገናኝ ተቀድቷል።',
+      ch_sample: 'ናሙና',
+      ch_ends_in: 'የሚያበቃው በ',
+      ch_starts_in: 'የሚጀምረው በ',
+      ch_ended: 'ያበቃው በ',
+      ch_metric: 'ግምገማ',
+      ch_recog: 'እውቅና',
+      ch_level: 'ደረጃ',
+      ch_count: (n, t) => `ከ${t} ተግዳሮቶች ውስጥ ${n} ታይተዋል`,
+      ch_empty: 'ተዛማጅ ተግዳሮት አልተገኘም። ሌላ ማጣሪያ ይሞክሩ።',
+      ch_empty_completed: 'እስካሁን የተጠናቀቀ ተግዳሮት የለም።',
+      d_overview: 'አጠቃላይ እይታ', d_timeline: 'ደረጃዎች', d_eval: 'ግምገማ', d_data: 'መረጃ',
+      d_rules: 'ሕጎች', d_recog: 'እውቅና (የታቀደ)', d_submit: 'የማስረከቢያ ዘዴ',
+      d_ph_open: 'ምዝገባ እና ማስረከቢያ ይከፈታል', d_ph_close: 'የመጨረሻ የማስረከቢያ ቀን', d_ph_results: 'ውጤቶች ይፋ ይሆናሉ (የታቀደ)',
+      d_rules_list: [
+        'ሰው ሠራሽ መረጃ ብቻ። እውነተኛ የታካሚ መረጃ (PHI) መጫን የተከለከለ ነው።',
+        'እያንዳንዱ ማስረከቢያ ከግምገማ በፊት በB.I.Lab phi-scan ይፈተሻል።',
+        'መፍትሔዎች በMIT ወይም Apache-2.0 ፈቃድ ክፍት-ምንጭ ይሆናሉ።',
+        'ከ1 እስከ 4 አባላት ያሉት ቡድን፤ በቀን ቢበዛ 5 ማስረከቢያዎች።',
+        'ከፍተኛ መፍትሔዎች የመጨረሻ ደረጃ ከመረጋገጡ በፊት በእጅ ይገመገማሉ።'
+      ],
+      d_submit_txt: 'የማስረከቢያ ፖርታሉ ገና አልተከፈተም። የታቀደው ሂደት ወደ GitHub ማከማቻ Pull Request መላክ ነው።',
+      season_badge: 'የጊዜ ሰሌዳ',
+      season_title: 'የሲዝን 0 ካርታ',
+      season_desc: 'እያንዳንዱ ተግዳሮት የማስረከቢያ ጊዜ እና ሁለት ሳምንት የግምገማ ጊዜ አለው። ቀኖቹ የታቀዱ ናቸው።',
+      legend_window: 'የማስረከቢያ ጊዜ', legend_review: 'ግምገማ እና ውጤቶች', legend_today: 'ዛሬ',
+      lb_badge: 'የውጤት ሰንጠረዥ',
+      lb_title: 'የሕዝብ ውጤት ሰንጠረዥ',
+      lb_select: 'ተግዳሮት ይምረጡ',
+      lb_rank: '#', lb_team: 'ቡድን / መፍትሔ', lb_score: 'ውጤት', lb_kind: 'ዓይነት',
+      lb_baseline: 'ማሳያ መነሻ (Baseline)',
+      lb_note_scores: 'እስካሁን የሕዝብ ማስረከቢያ የለም። ከላይ ያሉት የላብራቶሪው መነሻ ማሳያ ቁጥሮች ናቸው።',
+      lb_note_upcoming: 'የውጤት ሰንጠረዡ ተግዳሮቱ ሲጀምር ይከፈታል።',
+      lb_caption: (t) => `የውጤት ሰንጠረዥ፦ ${t}`,
+      how_title: 'ተግዳሮቶች እንዴት እንደሚሠሩ',
+      how_steps: [
+        ['ፍላጎትዎን ይመዝግቡ', 'ተግዳሮት ይምረጡና በኢሜይል አጭር ጥያቄ ይላኩ።'],
+        ['በሰው ሠራሽ መረጃ ይገንቡ', 'በላብራቶሪ የተፈጠሩ የFHIR ቅርቅቦች — ምንም የታካሚ መረጃ የለም።'],
+        ['በPull Request ያስረክቡ', 'የB.I.Lab የሥራ ሂደቶች መፍትሔውን ለPHI ፈትሸው ውጤት ይሰጣሉ።'],
+        ['ደረጃውን ይውጡ', 'ሰንጠረዡ ይዘምናል፤ ምርጥ መፍትሔዎች በባለሙያ ይገመገማሉ።']
+      ],
+      proposed_tag: 'የታቀደ',
+      ranks_title: 'የላብራቶሪ ማዕረጎች',
+      ranks_desc: 'በተግዳሮት ሜዳሊያዎች የሚታደግ የሕክምና ስልጠና ደረጃ መሰላል።',
+      ranks: [
+        ['ተለማማጅ (Intern)', 'በማንኛውም ተግዳሮት የመጀመሪያ ትክክለኛ ማስረከቢያ'],
+        ['ሬዚደንት', 'አንድ የነሐስ ሜዳሊያ'],
+        ['ፌሎው', 'ሁለት የብር ሜዳሊያዎች'],
+        ['አማካሪ', 'አንድ ወርቅ እና ሁለት የብር ሜዳሊያዎች'],
+        ['ፕሮፌሰር', 'አምስት የወርቅ ሜዳሊያዎች']
+      ],
+      levels: { beginner: 'ጀማሪ', intermediate: 'መካከለኛ', advanced: 'ላቅ ያለ' },
+      tr_challenges: 'የB.I.Lab ተግዳሮት',
+      lang_btn: 'العربية',
+      skip_link: 'ወደ ዋናው ይዘት እለፍ',
+      alt_hero: 'በሪያድ የBrainSAIT ፈጠራ ላብራቶሪ ንድፍ',
+      alt_inc: 'የፍሮንቲየር የኢምፓክት ማፍለቂያ ስቱዲዮ ንድፍ',
+      alt_doctors: 'የሐኪሞች ቤት Apple Vision Pro ሲሙሌሽን ላብራቶሪ',
+      chat_placeholder: 'ስለ B.I.Lab፣ የሐኪሞች ቤት፣ ማፍለቂያው ወይም BPR ይጠይቁ...',
+      close_label: 'ዝጋ'
+    });
 
     // NEURAL: track accents use the BrainSAIT teal/cyan/amber family plus a few supporting hues.
     const CH_TRACKS = {
-      fhir:     { ar: 'FHIR وNPHIES', en: 'FHIR & NPHIES', bar: 'from-teal-400 to-cyan-400', chip: 'border-teal-400/30 bg-teal-500/10 text-teal-200' },
-      nlp:      { ar: 'لغة عربية سريرية', en: 'Arabic clinical NLP', bar: 'from-amber-300 to-orange-500', chip: 'border-amber-400/30 bg-amber-500/10 text-amber-200' },
-      a11y:     { ar: 'إتاحة الوصول', en: 'Accessibility', bar: 'from-violet-400 to-fuchsia-500', chip: 'border-violet-400/30 bg-violet-500/10 text-violet-200' },
-      devops:   { ar: 'CI قابل لإعادة الاستخدام', en: 'Reusable CI', bar: 'from-sky-400 to-blue-600', chip: 'border-sky-400/30 bg-sky-500/10 text-sky-200' },
-      spatial:  { ar: 'محاكاة مكانية', en: 'Spatial simulation', bar: 'from-cyan-300 to-indigo-500', chip: 'border-indigo-400/30 bg-indigo-500/10 text-indigo-200' },
-      security: { ar: 'خصوصية وأمن', en: 'Privacy & security', bar: 'from-rose-400 to-orange-500', chip: 'border-rose-400/30 bg-rose-500/10 text-rose-200' }
+      fhir:     { ar: 'FHIR وNPHIES', en: 'FHIR & NPHIES', am: 'FHIR እና NPHIES', bar: 'from-teal-400 to-cyan-400', chip: 'border-teal-400/30 bg-teal-500/10 text-teal-200' },
+      nlp:      { ar: 'لغة عربية سريرية', en: 'Arabic clinical NLP', am: 'ክሊኒካዊ NLP', bar: 'from-amber-300 to-orange-500', chip: 'border-amber-400/30 bg-amber-500/10 text-amber-200' },
+      a11y:     { ar: 'إتاحة الوصول', en: 'Accessibility', am: 'ተደራሽነት (Accessibility)', bar: 'from-violet-400 to-fuchsia-500', chip: 'border-violet-400/30 bg-violet-500/10 text-violet-200' },
+      devops:   { ar: 'CI قابل لإعادة الاستخدام', en: 'Reusable CI', am: 'እንደገና ጥቅም ላይ የሚውል CI', bar: 'from-sky-400 to-blue-600', chip: 'border-sky-400/30 bg-sky-500/10 text-sky-200' },
+      spatial:  { ar: 'محاكاة مكانية', en: 'Spatial simulation', am: 'ስፓሻል ሲሙሌሽን', bar: 'from-cyan-300 to-indigo-500', chip: 'border-indigo-400/30 bg-indigo-500/10 text-indigo-200' },
+      security: { ar: 'خصوصية وأمن', en: 'Privacy & security', am: 'ግላዊነት እና ደህንነት', bar: 'from-rose-400 to-orange-500', chip: 'border-rose-400/30 bg-rose-500/10 text-rose-200' }
     };
 
     // Dates are Riyadh time (UTC+3). Results = planned announcement date.
@@ -2080,9 +2404,16 @@ await bridge.connect(transport);</code></pre>
           data: 'Lab-generated synthetic Claim, Coverage and Patient bundles, with a manifest of the seeded errors.',
           recog: 'Featured write-up on the lab page and an incubation interview'
         },
+        am: {
+          title: 'የNPHIES Claim ጥቅል አረጋጋጭ',
+          summary: 'ሰው ሠራሽ የFHIR R4 Claim ጥቅሎች ወደ NPHIES ከመድረሳቸው በፊት የጎደሉ መታወቂያዎችን እና የተሳሳቱ ኮዶችን ያግኙ።',
+          metric: 'በስህተት መደቦች ላይ Macro F1',
+          data: 'በላብራቶሪ የተፈጠሩ ሰው ሠራሽ Claim፣ Coverage እና Patient ጥቅሎች።',
+          recog: 'በላብራቶሪው ገጽ ላይ መቅረብ እና የማፍለቂያ ቃለ መጠይቅ'
+        },
         baselines: [
-          { ar: 'فحص مخطط FHIR فقط', en: 'FHIR schema check only', score: 0.58 },
-          { ar: 'المخطط مع قواعد ملفات NPHIES', en: 'Schema plus NPHIES profile rules', score: 0.71 }
+          { ar: 'فحص مخطط FHIR فقط', en: 'FHIR schema check only', am: 'የFHIR ንድፍ (schema) ፍተሻ ብቻ', score: 0.58 },
+          { ar: 'المخطط مع قواعد ملفات NPHIES', en: 'Schema plus NPHIES profile rules', am: 'ንድፍ እና የNPHIES መገለጫ ሕጎች', score: 0.71 }
         ]
       },
       {
@@ -2103,9 +2434,16 @@ await bridge.connect(transport);</code></pre>
           data: 'Lab-written synthetic discharge notes with reference codes. No real notes.',
           recog: 'Invitation to present at the lab demo day'
         },
+        am: {
+          title: 'ክሊኒካዊ ኮዲንግ (ICD-10-AM)',
+          summary: 'በአረብኛ ወይም በቅይጥ ጽሑፍ ለተጻፉ ሰው ሠራሽ የሕክምና ማጠቃለያዎች የICD-10-AM ምርመራ ኮዶችን ይመድቡ።',
+          metric: 'በኮድ ደረጃ Micro F1',
+          data: 'በላብራቶሪ የተዘጋጁ ሰው ሠራሽ ማጠቃለያዎች ከማጣቀሻ ኮዶች ጋር።',
+          recog: 'በላብራቶሪ ማሳያ ቀን የማቅረብ ግብዣ'
+        },
         baselines: [
-          { ar: 'مطابقة الكلمات المفتاحية', en: 'Keyword matcher', score: 0.42 },
-          { ar: 'تضمينات متعددة اللغات + أقرب جار', en: 'Multilingual embeddings + kNN', score: 0.55 }
+          { ar: 'مطابقة الكلمات المفتاحية', en: 'Keyword matcher', am: 'የቁልፍ ቃል ማዛመጃ', score: 0.42 },
+          { ar: 'تضمينات متعددة اللغات + أقرب جار', en: 'Multilingual embeddings + kNN', am: 'ብዙ-ቋንቋ Embeddings + kNN', score: 0.55 }
         ]
       },
       {
@@ -2125,6 +2463,13 @@ await bridge.connect(transport);</code></pre>
           metric: '100-point checklist: lint, SHA pins, least privilege, docs',
           data: 'The public B.I.Lab repository and its examples. No secrets, no real data.',
           recog: 'Workflow merged into the library with contributor credit'
+        },
+        am: {
+          title: 'ደህንነቱ የተጠበቀ CI Workflow ውድድር',
+          summary: 'actionlintን፣ የደህንነት ፍተሻዎችን እና የPHI ፍተሻን የሚያልፍ እንደገና ጥቅም ላይ የሚውል GitHub Actions workflow ይገንቡ።',
+          metric: 'ባለ 100 ነጥብ ማረጋገጫ፦ lint፣ SHA pins፣ አነስተኛ ፈቃዶች፣ ሰነድ',
+          data: 'ክፍት የB.I.Lab ማከማቻ እና ምሳሌዎቹ — ምንም እውነተኛ መረጃ የለም።',
+          recog: 'Workflow ወደ ማከማቻው ከአበርካች እውቅና ጋር ይዋሃዳል'
         },
         baselines: []
       },
@@ -2146,6 +2491,13 @@ await bridge.connect(transport);</code></pre>
           data: 'Synthetic FHIR patient data and the test task scripts.',
           recog: 'Adopted as the reference UI for the lab accessibility track'
         },
+        am: {
+          title: 'ተደራሽ ክሊኒካዊ ኮንሶል ፈተና',
+          summary: 'ዜሮ የaxe-core ጥሰቶች ያሉት RTL/LTR ክሊኒካዊ ገጽ በNVDA ወይም VoiceOver መጠቀም የሚቻል ይገንቡ።',
+          metric: 'የaxe-core ጥሰቶች እና የስክሪን አንባቢ ፍጥነት መመዘኛ',
+          data: 'ሰው ሠራሽ FHIR የታካሚ መረጃ እና የሙከራ ተግባራት።',
+          recog: 'ለላብራቶሪው የተደራሽነት መስመር እንደ ማጣቀሻ UI ይጸድቃል'
+        },
         baselines: []
       },
       {
@@ -2166,6 +2518,13 @@ await bridge.connect(transport);</code></pre>
           data: 'Openly licensed anatomy models and synthetic clinical cases.',
           recog: 'Scenario developed further inside House for Doctors'
         },
+        am: {
+          title: 'የሐኪሞች ቤት የvisionOS ሁኔታ ፈተና',
+          summary: 'ለአንድ ክሊኒካዊ ክህሎት በሐኪሞች እና መሐንዲሶች የሚገመገም የvisionOS ስልጠና ንድፍ ይፍጠሩ።',
+          metric: 'የዳኞች መስፈርት፦ ክሊኒካዊ ትክክለኛነት፣ የትምህርት ንድፍ፣ ተደራሽነት',
+          data: 'ክፍት ፈቃድ ያላቸው የአካል ሞዴሎች እና ሰው ሠራሽ ሁኔታዎች።',
+          recog: 'ሁኔታው በHouse for Doctors ውስጥ ይበልጥ ይዳብራል'
+        },
         baselines: []
       },
       {
@@ -2185,6 +2544,13 @@ await bridge.connect(transport);</code></pre>
           metric: 'Points: valid bypasses plus quality of the proposed fix',
           data: 'The open-source phi-scan tool and its synthetic test corpus.',
           recog: 'Credit in the scanner’s security acknowledgements'
+        },
+        am: {
+          title: 'የPHI መረጃ ፍሰት Red Team',
+          summary: 'የB.I.Lab phi-scan ሕጎችን የሚያልፉ ሰው ሠራሽ ሰነዶችን ይፍጠሩ እና እነሱን የሚያገኝ አዲስ ሕግ ያቅርቡ።',
+          metric: 'ነጥቦች፦ ትክክለኛ ግኝቶች እና የመፍትሔ ሕግ ጥራት',
+          data: 'ክፍት-ምንጭ phi-scan መሣሪያ እና ሰው ሠራሽ የሙከራ ሰነዶች።',
+          recog: 'በመሣሪያው የደህንነት አበርካቾች ዝርዝር ውስጥ እውቅና'
         },
         baselines: []
       }
@@ -2230,6 +2596,11 @@ await bridge.connect(transport);</code></pre>
         if (h > 0) return m > 0 ? `${hours} و${mins}` : hours;
         return m > 0 ? mins : 'أقل من دقيقة';
       }
+      if (state.lang === 'am') {
+        if (d > 0) return h > 0 ? `${d} ቀን እና ${h} ሰዓት` : `${d} ቀን`;
+        if (h > 0) return m > 0 ? `${h} ሰዓት እና ${m} ደቂቃ` : `${h} ሰዓት`;
+        return m > 0 ? `${m} ደቂቃ` : 'ከአንድ ደቂቃ በታች';
+      }
       const p = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
       if (d > 0) return h > 0 ? `${p(d, 'day')} ${p(h, 'hour')}` : p(d, 'day');
       if (h > 0) return `${p(h, 'hour')} ${p(m, 'minute')}`;
@@ -2237,7 +2608,7 @@ await bridge.connect(transport);</code></pre>
     }
 
     function countdownText(c, now = Date.now()) {
-      const t = I18N[state.lang];
+      const t = I18N[state.lang] || I18N.en;
       const st = chStatus(c, now);
       if (st === 'upcoming') return `${t.ch_starts_in} ${fmtSpan(chStart(c) - now)}`;
       if (st === 'active') return `${t.ch_ends_in} ${fmtSpan(chEnd(c) - now)}`;
@@ -2245,7 +2616,7 @@ await bridge.connect(transport);</code></pre>
     }
 
     function statusPill(c, now = Date.now()) {
-      const t = I18N[state.lang];
+      const t = I18N[state.lang] || I18N.en;
       const st = chStatus(c, now);
       const closing = st === 'active' && chEnd(c) - now < 14 * DAY;
       const map = {
@@ -2260,11 +2631,11 @@ await bridge.connect(transport);</code></pre>
 
     function trackChip(c) {
       const tr = CH_TRACKS[c.track];
-      return `<span class="inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold ${tr.chip}">${escapeHtml(tr[state.lang])}</span>`;
+      return `<span class="inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold ${tr.chip}">${escapeHtml(trPick(tr))}</span>`;
     }
 
     function sampleTag() {
-      return `<span class="rounded-md border border-amber-400/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">${escapeHtml(I18N[state.lang].ch_sample)}</span>`;
+      return `<span class="rounded-md border border-amber-400/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">${escapeHtml((I18N[state.lang] || I18N.en).ch_sample)}</span>`;
     }
 
     // Mini timeline: elapsed share of the submission window, flows with reading direction.
@@ -2286,14 +2657,14 @@ await bridge.connect(transport);</code></pre>
         if (chUi.status !== 'all' && chStatus(c, now) !== chUi.status) return false;
         if (chUi.track !== 'all' && c.track !== chUi.track) return false;
         if (!q) return true;
-        const hay = [c.ar.title, c.en.title, c.ar.summary, c.en.summary, CH_TRACKS[c.track].ar, CH_TRACKS[c.track].en, ...c.tags].join(' ').toLowerCase();
+        const hay = [c.ar.title, c.en.title, c.am ? c.am.title : '', c.ar.summary, c.en.summary, c.am ? c.am.summary : '', CH_TRACKS[c.track].ar, CH_TRACKS[c.track].en, CH_TRACKS[c.track].am || '', ...c.tags].join(' ').toLowerCase();
         return hay.includes(q);
       });
       const rank = { active: 0, upcoming: 1, completed: 2 };
       const key = {
         deadline: (c) => [rank[chStatus(c, now)], chStatus(c, now) === 'upcoming' ? chStart(c) : chEnd(c) * (chStatus(c, now) === 'completed' ? -1 : 1)],
         start: (c) => [chStart(c), 0],
-        title: (c) => [c[state.lang].title, 0]
+        title: (c) => [trPick(c).title, 0]
       }[chUi.sort];
       return list.sort((a, b) => {
         const ka = key(a); const kb = key(b);
@@ -2306,7 +2677,7 @@ await bridge.connect(transport);</code></pre>
     }
 
     function renderChallengeFilters(now = Date.now()) {
-      const t = I18N[state.lang];
+      const t = I18N[state.lang] || I18N.en;
       const counts = { all: CHALLENGES.length, active: 0, upcoming: 0, completed: 0 };
       CHALLENGES.forEach((c) => { counts[chStatus(c, now)] += 1; });
       document.getElementById('chStatusTabs').innerHTML = ['all', 'active', 'upcoming', 'completed'].map((s) => {
@@ -2315,7 +2686,7 @@ await bridge.connect(transport);</code></pre>
       }).join('');
       document.getElementById('chTrackChips').innerHTML = ['all', ...Object.keys(CH_TRACKS)].map((k) => {
         const on = chUi.track === k;
-        const label = k === 'all' ? t.tr_all : CH_TRACKS[k][state.lang];
+        const label = k === 'all' ? t.tr_all : trPick(CH_TRACKS[k]);
         return `<button type="button" data-ch-track="${k}" aria-pressed="${on}" class="rounded-full border px-3 py-1 text-[11px] font-semibold transition ${on ? 'border-amber-300/60 bg-amber-400/15 text-amber-100' : 'border-white/10 text-slate-300 hover:bg-white/10'}">${escapeHtml(label)}</button>`;
       }).join('');
       const search = document.getElementById('chSearch');
@@ -2327,14 +2698,14 @@ await bridge.connect(transport);</code></pre>
     }
 
     function renderChallengeGrid(now = Date.now()) {
-      const t = I18N[state.lang];
+      const t = I18N[state.lang] || I18N.en;
       const list = filteredChallenges(now);
       document.getElementById('chCount').textContent = t.ch_count(list.length, CHALLENGES.length);
       const empty = document.getElementById('chEmpty');
       empty.classList.toggle('hidden', list.length > 0);
       empty.textContent = chUi.status === 'completed' && !chUi.query && chUi.track === 'all' ? t.ch_empty_completed : t.ch_empty;
       document.getElementById('chGrid').innerHTML = list.map((c) => {
-        const L = c[state.lang];
+        const L = trPick(c);
         const tr = CH_TRACKS[c.track];
         return `
         <article id="c-${c.id}" class="glass-panel flex flex-col overflow-hidden rounded-2xl transition hover:-translate-y-0.5 hover:border-teal-400/40" aria-labelledby="t-${c.id}">
@@ -2371,12 +2742,13 @@ await bridge.connect(transport);</code></pre>
 
     function renderFeatured(now = Date.now()) {
       const c = featuredChallenge(now);
-      const t = I18N[state.lang];
+      const t = I18N[state.lang] || I18N.en;
+      const L = trPick(c);
       const st = chStatus(c, now);
       document.getElementById('featuredStatus').innerHTML = statusPill(c, now);
       document.getElementById('featuredTrack').innerHTML = `${trackChip(c)} ${sampleTag()}`;
-      document.getElementById('featuredTitle').textContent = c[state.lang].title;
-      document.getElementById('featuredSummary').textContent = c[state.lang].summary;
+      document.getElementById('featuredTitle').textContent = L.title;
+      document.getElementById('featuredSummary').textContent = L.summary;
       document.getElementById('featuredCountdownLabel').textContent = st === 'upcoming' ? t.ch_starts_in : st === 'active' ? t.ch_ends_in : t.ch_ended;
       document.getElementById('featuredCountdownSr').textContent = countdownText(c, now);
       document.getElementById('featuredTimeline').innerHTML = timelineBar(c, now);
@@ -2400,7 +2772,7 @@ await bridge.connect(transport);</code></pre>
 
     // Gantt: positions use inset-inline-start so the season reads right-to-left in Arabic.
     function renderSeason(now = Date.now()) {
-      const t = I18N[state.lang];
+      const t = I18N[state.lang] || I18N.en;
       // Month grid from the calendar dates themselves (not UTC instants), so 1 Nov Riyadh stays in November.
       const ym = (iso) => iso.slice(0, 7);
       const firstYm = CHALLENGES.map((c) => ym(c.start)).sort()[0].split('-').map(Number);
@@ -2420,7 +2792,7 @@ await bridge.connect(transport);</code></pre>
       const todayLine = todayIn ? `<div class="pointer-events-none absolute inset-y-0 w-0.5 bg-rose-400/90" style="inset-inline-start:${pos(now).toFixed(2)}%"></div>` : '';
       const rows = [...CHALLENGES].sort((a, b) => chStart(a) - chStart(b)).map((c) => {
         const tr = CH_TRACKS[c.track];
-        const L = c[state.lang];
+        const L = trPick(c);
         const w0 = pos(chStart(c)); const w1 = pos(chEnd(c)); const r1 = pos(chResults(c));
         return `
           <div class="grid grid-cols-[13rem_1fr] items-center gap-3 border-t border-white/5 py-2.5">
@@ -2446,13 +2818,13 @@ await bridge.connect(transport);</code></pre>
     }
 
     function renderLeaderboard() {
-      const t = I18N[state.lang];
+      const t = I18N[state.lang] || I18N.en;
       const sel = document.getElementById('lbSelect');
       const current = sel.value || featuredChallenge().id;
-      sel.innerHTML = CHALLENGES.map((c) => `<option value="${c.id}">${escapeHtml(c[state.lang].title)}</option>`).join('');
+      sel.innerHTML = CHALLENGES.map((c) => `<option value="${c.id}">${escapeHtml(trPick(c).title)}</option>`).join('');
       sel.value = current;
       const c = CHALLENGES.find((x) => x.id === sel.value) || CHALLENGES[0];
-      document.getElementById('lbCaption').textContent = t.lb_caption(c[state.lang].title);
+      document.getElementById('lbCaption').textContent = t.lb_caption(trPick(c).title);
       const rows = [...c.baselines].sort((a, b) => (c.higherBetter ? b.score - a.score : a.score - b.score));
       const body = document.getElementById('lbBody');
       if (!rows.length) {
@@ -2463,7 +2835,7 @@ await bridge.connect(transport);</code></pre>
       body.innerHTML = rows.map((r, i) => `
         <tr class="border-b border-white/5">
           <td class="py-2.5 pe-3 font-mono text-xs text-slate-400">${i + 1}</td>
-          <td class="py-2.5 pe-3 text-xs font-semibold text-slate-200">${escapeHtml(r[state.lang])}</td>
+          <td class="py-2.5 pe-3 text-xs font-semibold text-slate-200">${escapeHtml(trPick(r))}</td>
           <td class="py-2.5 pe-3 font-mono text-xs font-bold text-teal-300" dir="ltr">${r.score.toFixed(2)}</td>
           <td class="py-2.5"><span class="rounded-md border border-amber-400/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">${escapeHtml(t.lb_baseline)}</span></td>
         </tr>`).join('');
@@ -2471,7 +2843,7 @@ await bridge.connect(transport);</code></pre>
     }
 
     function renderHowAndRanks() {
-      const t = I18N[state.lang];
+      const t = I18N[state.lang] || I18N.en;
       document.getElementById('howSteps').innerHTML = t.how_steps.map(([h, d], i) => `
         <li class="flex gap-3">
           <span class="flex h-7 w-7 flex-none items-center justify-center rounded-lg border border-teal-400/30 bg-teal-500/10 font-mono text-xs font-bold text-teal-200">${i + 1}</span>
@@ -2488,8 +2860,8 @@ await bridge.connect(transport);</code></pre>
     function renderChallengeDialog() {
       if (!chUi.openId) return;
       const c = CHALLENGES.find((x) => x.id === chUi.openId);
-      const t = I18N[state.lang];
-      const L = c[state.lang];
+      const t = I18N[state.lang] || I18N.en;
+      const L = trPick(c);
       const now = Date.now();
       document.getElementById('chDialogTitle').textContent = L.title;
       document.getElementById('chDialogMeta').innerHTML = `${trackChip(c)} ${statusPill(c, now)} ${sampleTag()}`;
@@ -2548,7 +2920,7 @@ await bridge.connect(transport);</code></pre>
 
     function renderChallenges() {
       const now = Date.now();
-      const t = I18N[state.lang];
+      const t = I18N[state.lang] || I18N.en;
       document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
         const k = el.getAttribute('data-i18n-aria');
         if (t[k]) el.setAttribute('aria-label', t[k]);
@@ -2599,7 +2971,7 @@ await bridge.connect(transport);</code></pre>
     document.getElementById('chDialogRegister').addEventListener('click', () => registerFor(chUi.openId));
     document.getElementById('chDialogShare').addEventListener('click', () => {
       const url = `${location.origin}${location.pathname}?lang=${state.lang}#c-${chUi.openId}`;
-      const done = () => showToast(I18N[state.lang].ch_link_copied);
+      const done = () => showToast((I18N[state.lang] || I18N.en).ch_link_copied);
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
     });
     document.getElementById('chDialog').addEventListener('click', (e) => {
@@ -2628,7 +3000,7 @@ await bridge.connect(transport);</code></pre>
         document.getElementById('featuredCountdownSr').textContent = countdownText(featuredChallenge(now), now);
         document.querySelectorAll('[data-countdown]').forEach((el) => {
           const c = CHALLENGES.find((x) => x.id === el.getAttribute('data-countdown'));
-          const t = I18N[state.lang];
+          const t = I18N[state.lang] || I18N.en;
           const st = chStatus(c, now);
           el.textContent = countdownText(c, now).replace(st === 'upcoming' ? t.ch_starts_in : st === 'active' ? t.ch_ends_in : t.ch_ended, '').trim();
         });
@@ -2644,13 +3016,30 @@ await bridge.connect(transport);</code></pre>
       renderChallenges();
     }
 
-    // Event Delegation & Handlers
-    document.getElementById('langToggleBtn').addEventListener('click', () => {
-      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+    function setLanguage(lang) {
+      if (lang !== 'ar' && lang !== 'en' && lang !== 'am') return;
+      state.lang = lang;
       state.chatMessages = [];
       renderAll();
-      try { localStorage.setItem('bilab_lang', state.lang); } catch (_) {}
+      try {
+        localStorage.setItem('bilab_lang', state.lang);
+        localStorage.setItem('bs-lang', state.lang);
+      } catch (_) {}
+      if (window.BrainSAITLang && window.BrainSAITLang.apply) {
+        window.BrainSAITLang.apply(state.lang, { persist: true });
+      }
+    }
+
+    // Event Delegation & Handlers
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      setLanguage(state.lang === 'ar' ? 'en' : 'ar');
     });
+    const amBtnEl = document.getElementById('langAmBtn');
+    if (amBtnEl) {
+      amBtnEl.addEventListener('click', () => {
+        setLanguage(state.lang === 'am' ? 'en' : 'am');
+      });
+    }
 
     function setMobileMenu(open) {
       document.getElementById('mobileMenu').classList.toggle('hidden', !open);
@@ -2740,7 +3129,11 @@ await bridge.connect(transport);</code></pre>
     document.getElementById('simResetBtn').addEventListener('click', () => {
       state.checkedItems[state.activeSimApp] = [false, false, false, false];
       renderVisionLab();
-      showToast(state.lang === 'ar' ? 'تمت إعادة ضبط جلسة المحاكاة.' : 'Simulation session reset.');
+      showToast(state.lang === 'ar'
+        ? 'تمت إعادة ضبط جلسة المحاكاة.'
+        : state.lang === 'am'
+          ? 'የሲሙሌሽን ክፍለ ጊዜው ዳግም ተጀምሯል።'
+          : 'Simulation session reset.');
     });
 
     document.getElementById('simBookBtn').addEventListener('click', () => openModal('spatial-xr'));
@@ -2773,14 +3166,22 @@ await bridge.connect(transport);</code></pre>
     document.getElementById('bprRunStepBtn').addEventListener('click', () => {
       const info = maskSaudiId(state.bprId);
       if (!info.valid) {
-        showToast(state.lang === 'ar' ? 'يرجى إدخال رقم هوية/إقامة صالح من 10 أرقام.' : 'Please enter a valid 10-digit ID/Iqama.');
+        showToast(state.lang === 'ar'
+          ? 'يرجى إدخال رقم هوية/إقامة صالح من 10 أرقام.'
+          : state.lang === 'am'
+            ? 'እባክዎ ትክክለኛ ባለ 10 አሃዝ መታወቂያ ወይም ኢቃማ ያስገቡ።'
+            : 'Please enter a valid 10-digit ID/Iqama.');
         return;
       }
       if (state.bprStep < 2) {
         state.bprStep += 1;
         renderBprSimulator();
       } else {
-        showToast(state.lang === 'ar' ? 'اعتماد BPR مُصدر ونشط على OID 1.3.6.1.4.1.61026' : 'BPR Credential active on OID 1.3.6.1.4.1.61026');
+        showToast(state.lang === 'ar'
+          ? 'اعتماد BPR مُصدر ونشط على OID 1.3.6.1.4.1.61026'
+          : state.lang === 'am'
+            ? 'የBPR ማረጋገጫ በOID 1.3.6.1.4.1.61026 ላይ ንቁ ሆኗል'
+            : 'BPR Credential active on OID 1.3.6.1.4.1.61026');
       }
     });
 
@@ -2801,7 +3202,11 @@ await bridge.connect(transport);</code></pre>
         document.execCommand('copy');
         document.body.removeChild(ta);
       }
-      showToast(state.lang === 'ar' ? 'تم نسخ حمولة FHIR R4 بنجاح.' : 'FHIR R4 payload copied.');
+      showToast(state.lang === 'ar'
+        ? 'تم نسخ حمولة FHIR R4 بنجاح.'
+        : state.lang === 'am'
+          ? 'የFHIR R4 መረጃ ተቀድቷል።'
+          : 'FHIR R4 payload copied.');
     });
 
     document.getElementById('dev-hub').addEventListener('click', (e) => {
@@ -2809,7 +3214,7 @@ await bridge.connect(transport);</code></pre>
       if (!btn) return;
       const code = document.getElementById(btn.getAttribute('aria-describedby'));
       const text = code ? code.textContent : '';
-      const done = () => showToast(I18N[state.lang].dev_copied);
+      const done = () => showToast((I18N[state.lang] || I18N.en).dev_copied);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done).catch(() => {});
       } else {
@@ -2872,14 +3277,18 @@ await bridge.connect(transport);</code></pre>
       closeModal();
       showToast(state.lang === 'ar'
         ? `تم تجهيز رسالة طلبك في تطبيق البريد يا ${entry.name} — اضغط «إرسال» لإتمامه.`
-        : `Your application email is ready, ${entry.name} — press Send in your mail app to finish.`);
+        : state.lang === 'am'
+          ? `የማመልከቻ ኢሜይልዎ ዝግጁ ነው ${entry.name} — ለመላክ በኢሜይል መተግበሪያዎ Send ይጫኑ።`
+          : `Your application email is ready, ${entry.name} — press Send in your mail app to finish.`);
     });
 
-    // BILINGUAL: ?lang=en|ar wins, then the visitor's last choice; Arabic is the default.
+    // TRILINGUAL: ?lang=ar|en|am wins, then saved bs-lang / bilab_lang; Arabic is the default.
     (() => {
       let pref = new URLSearchParams(location.search).get('lang');
-      if (!pref) { try { pref = localStorage.getItem('bilab_lang'); } catch (_) {} }
-      if (pref === 'en' || pref === 'ar') state.lang = pref;
+      if (!pref) {
+        try { pref = localStorage.getItem('bs-lang') || localStorage.getItem('bilab_lang'); } catch (_) {}
+      }
+      if (pref === 'en' || pref === 'ar' || pref === 'am') state.lang = pref;
     })();
     renderAll();
     document.documentElement.classList.remove('bl-pending');

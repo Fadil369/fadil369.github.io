@@ -1,10 +1,12 @@
 // landing-resources.test.mjs — contract for the resource layer on the root constellation.
 // Run: node --test scripts/landing-resources.test.mjs
 //
-// Guards three rules:
+// Guards:
 //   1. The real BrainSAIT mark anchors the page (header, footer, constellation core).
-//   2. The Vault agent names appear only as a non-linked internal capability layer.
-//   3. The dossier ribbon links only reviewed public PDFs; sensitive files never enter the page.
+//   2. Every Atlas, cluster, dossier, and agent icon is a clean SVG/img, never a legacy glyph.
+//   3. The Vault agent names appear only as a non-linked internal capability layer.
+//   4. The dossier ribbon links only reviewed public PDFs; sensitive files never enter the page.
+//   5. PNU branding is removed, NMBD is live, and Arabic/English/Amharic are all supported.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
@@ -75,13 +77,13 @@ test('the dossier ribbon links only the three reviewed public PDFs', () => {
   assert.equal(anchors.length, 3, 'exactly three dossier chips');
   const expected = new Map([
     ['bpr', '/assets/docs/bpr-overview.pdf'],
-    ['training', '/pnu/training-portfolio.pdf'],
+    ['training', '/assets/docs/training-portfolio.pdf'],
     ['dossier', '/assets/docs/annotated-dossier.pdf'],
   ]);
   assert.deepEqual(anchors.map((a) => a.key).sort(), [...expected.keys()].sort(), 'exact reviewed set, no duplicates');
   const files = new Map([
     ['bpr', 'assets/docs/bpr-overview.pdf'],
-    ['training', 'pnu/training-portfolio.pdf'],
+    ['training', 'assets/docs/training-portfolio.pdf'],
     ['dossier', 'assets/docs/annotated-dossier.pdf'],
   ]);
   for (const { key, markup, tag } of anchors) {
@@ -94,7 +96,16 @@ test('the dossier ribbon links only the three reviewed public PDFs', () => {
   }
   assert.ok(size('assets/docs/bpr-overview.pdf') > 1000, 'BPR PDF exists');
   assert.ok(size('assets/docs/annotated-dossier.pdf') > 1000, 'dossier PDF exists');
-  assert.ok(size('pnu/training-portfolio.pdf') > 1000, 'training portfolio is already hosted');
+  assert.ok(size('assets/docs/training-portfolio.pdf') > 1000, 'training portfolio PDF exists in assets/docs');
+});
+
+test('constellation removes PNU, activates live NMBD, and includes Amharic', () => {
+  assert.doesNotMatch(html, /\bpnu\b|princess nourah/i, 'no PNU references on the Constellation');
+  assert.doesNotMatch(html, /is-held/, 'NMBD is live, no held card');
+  assert.match(html, /href="https:\/\/fadil369\.github\.io\/NMBD\/(?:\?[^"]*)?"/, 'live NMBD link present');
+  assert.match(html, /href="\/incubator\/(?:\?[^"]*)?"/, 'incubator link present');
+  assert.match(html, /data-lang="am"/, 'Amharic switcher button present');
+  assert.match(html, /[\u1200-\u137F]/, 'Ethiopic script present');
 });
 
 test('sensitive source documents never enter the public router', () => {
@@ -114,11 +125,11 @@ test('sensitive source documents never enter the public router', () => {
     assert.doesNotMatch(text, re, `visible text ${re}`);
     assert.doesNotMatch(html, re, `raw markup ${re}`);
   }
-  const allowed = new Set(['/assets/docs/bpr-overview.pdf', '/pnu/training-portfolio.pdf', '/assets/docs/annotated-dossier.pdf']);
+  const allowed = new Set(['/assets/docs/bpr-overview.pdf', '/assets/docs/training-portfolio.pdf', '/assets/docs/annotated-dossier.pdf']);
   for (const mention of html.matchAll(/[^"'()\s<>]+\.pdf\b/gi)) {
     assert.ok([...allowed].some((path) => mention[0].endsWith(path)), `unreviewed PDF reference: ${mention[0]}`);
   }
-  assert.deepEqual(readdirSync(join(root, 'assets/docs')).sort(), ['annotated-dossier.pdf', 'bpr-overview.pdf'], 'only reviewed PDFs live in assets/docs');
+  assert.deepEqual(readdirSync(join(root, 'assets/docs')).sort(), ['annotated-dossier.pdf', 'bpr-overview.pdf', 'training-portfolio.pdf'], 'only reviewed PDFs live in assets/docs');
   for (const file of walk(join(root, 'assets'))) {
     const rel = relative(root, file);
     for (const re of banned) assert.doesNotMatch(rel, re, `asset filename ${re}`);

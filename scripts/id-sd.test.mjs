@@ -100,18 +100,25 @@ test('BrainSAIT OID root is labelled as BrainSAIT’s namespace, never Sudan’s
   assert.match(JSON.stringify(d.ar), /ليس جذر الهوية الوطنية/);
 });
 
-test('every translatable string has an Arabic rendering (English lives in the DOM)', () => {
+test('every translatable string has Arabic and Amharic renderings (English lives in the DOM)', () => {
   const d = dictionary();
   const keys = [...html.matchAll(/data-i18n(?:-attr)?="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((k) => k.split(':').pop().trim()));
   assert.ok(keys.length >= 60, `expected a fully translated page, found ${keys.length} keys`);
   for (const k of new Set(keys)) {
     assert.ok(typeof d.ar[k] === 'string' && d.ar[k].trim(), `ar.${k} missing`);
-    // Product/standard names (e.g. "DV-Single") are intentionally the same in both languages.
-    const productName = /^[A-Za-z0-9][A-Za-z0-9._\-\/+]*$/.test(d.ar[k].trim());
-    assert.ok(productName || /[\u0600-\u06FF]/.test(d.ar[k]), `ar.${k} is Arabic`);
+    // Product/standard names (e.g. "DV-Single") are intentionally shared across languages.
+    const arProductName = /^[A-Za-z0-9][A-Za-z0-9._\-\/+]*$/.test(d.ar[k].trim());
+    assert.ok(arProductName || /[\u0600-\u06FF]/.test(d.ar[k]), `ar.${k} is Arabic`);
+    assert.ok(d.am && typeof d.am[k] === 'string' && d.am[k].trim(), `am.${k} missing`);
+    const amProductName = /^[A-Za-z0-9][A-Za-z0-9._\-\/+]*$/.test(d.am[k].trim());
+    assert.ok(amProductName || /[\u1200-\u137F]/.test(d.am[k]), `am.${k} is Amharic`);
   }
-  const unused = Object.keys(d.ar).filter((k) => !keys.includes(k));
-  assert.deepEqual(unused, [], 'no orphaned Arabic strings');
+  assert.deepEqual(Object.keys(d.ar).filter((k) => !keys.includes(k)), [], 'no orphaned Arabic strings');
+  assert.deepEqual(Object.keys(d.am).filter((k) => !keys.includes(k)), [], 'no orphaned Amharic strings');
+  assert.match(JSON.stringify(d.am), /የቀረበ ተነሳሽነት/, 'Amharic framing says proposed initiative');
+  assert.match(JSON.stringify(d.am), /የሱዳን ብሔራዊ የመታወቂያ ሥር አይደለም/, 'Amharic OID rule denies national identity root');
+  assert.match(html, /href="https:\/\/fadil369\.github\.io\/NMBD\/"/, 'live NMBD link in footer constellation');
+  assert.doesNotMatch(html, /con-soon/, 'NMBD is no longer marked soon');
   for (const [tag] of html.matchAll(/<[a-z0-9]+ [^>]*data-i18n="[^"]+"[^>]*>/g)) {
     const el = html.slice(html.indexOf(tag) + tag.length).split(/<\//)[0];
     assert.doesNotMatch(el, /<(?!br)[a-z]/i, `translatable element holds only text: ${tag}`);

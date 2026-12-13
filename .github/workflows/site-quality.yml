@@ -19,6 +19,7 @@ jobs:
         npm run verify:clinical-marketplace
         npm run verify:id
         npm run verify:landing
+        npm run verify:i18n
         npm run test:acp
         npm run landing && git diff --exit-code -- home/index.html ar/index.html
         npm run build

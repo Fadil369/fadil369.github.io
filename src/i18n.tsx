@@ -1,8 +1,7 @@
-import { createContext, useContext, useEffect, useMemo } from 'react';
-import { AR_URL, counterpartUrl } from './lib/locale';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { AR_URL, detectInitialLang, type Lang, urlForLang } from './lib/locale';
 
-type Lang = 'ar' | 'en';
-interface Ctx { lang: Lang; ar: boolean; toggle: () => void; t: (k: string) => string; }
+interface Ctx { lang: Lang; ar: boolean; am: boolean; toggle: () => void; setLang: (next: Lang) => void; t: (k: string) => string; }
 
 const STRINGS: Record<Lang, Record<string, string>> = {
   en: {
@@ -37,24 +36,58 @@ const STRINGS: Record<Lang, Record<string, string>> = {
     'free': 'مجاني', 'demo': 'تجريبي', 'from': 'من',
     'theme.dark': 'الوضع الداكن', 'theme.light': 'الوضع الفاتح',
   },
+  am: {
+    'nav.learn': 'ይማሩ', 'nav.build': 'ይገንቡ', 'nav.solutions': 'መፍትሔዎች', 'nav.templates': 'ቅጾች',
+    'nav.all': 'ሁሉም ርዕሶች', 'brand': 'BrainSAIT መደብር',
+    'cta.buy': 'አሁን ይግዙ', 'cta.details': 'ዝርዝሮች', 'cta.demo': 'ማሳያ ይመልከቱ', 'cta.getFree': 'በነጻ ያግኙ',
+    'cta.apply': 'አሁን ያመልክቱ', 'cta.soon': 'በቅርቡ',
+    'cta.login': 'በነጻ ለመጠቀም ይግቡ',
+    'free.note': '🎓 ለመለያ ባለቤቶች ነጻ — ለመክፈት ይግቡ',
+    'free.holder': '🎓 ገብተዋል — ይህ ርዕስ ለእርስዎ ነጻ ነው',
+    'checkout.note': 'ደህንነቱ የተጠበቀ ክፍያ በstore.brainsait.de ላይ ይጠናቀቃል',
+    'filter.all': 'ሁሉም', 'sub.healthcare': 'የጤና እንክብካቤ', 'sub.business': 'ንግድ',
+    'sub.development': 'ልማት', 'sub.novel': 'ልብ ወለድ',
+    'program.price': 'የፕሮግራም ክፍያ', 'program.tracks': 'ለማን ነው',
+    'program.exceptions': 'ቅናሽ ክፍያ', 'program.pick': 'የሚገነቡትን መፍትሔ ይምረጡ',
+    'free': 'ነጻ', 'demo': 'ማሳያ', 'from': 'ከ',
+    'theme.dark': 'ወደ ጨለማ ገጽታ ቀይር', 'theme.light': 'ወደ ብሩህ ገጽታ ቀይር',
+  },
 };
 
 const C = createContext<Ctx>(null as unknown as Ctx);
 
+type BsLangApi = { apply?: (lang: string, opts?: { persist?: boolean }) => void };
+
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const lang: Lang = AR_URL ? 'ar' : 'en';
+  const [lang, setLangState] = useState<Lang>(() => detectInitialLang());
   useEffect(() => {
     try { localStorage.setItem('bs-lang', lang); } catch { /* ignore */ }
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    const api = (window as unknown as { BrainSAITLang?: BsLangApi }).BrainSAITLang;
+    api?.apply?.(lang, { persist: false });
   }, [lang]);
+  const setLang = (next: Lang) => {
+    try { localStorage.setItem('bs-lang', next); } catch { /* ignore */ }
+    if (next === 'ar' && !AR_URL) {
+      window.location.assign(urlForLang('ar'));
+      return;
+    }
+    if (next !== 'ar' && AR_URL) {
+      window.location.assign(urlForLang(next));
+      return;
+    }
+    try {
+      window.history.replaceState(window.history.state, '', urlForLang(next));
+    } catch { /* ignore */ }
+    setLangState(next);
+    const api = (window as unknown as { BrainSAITLang?: BsLangApi }).BrainSAITLang;
+    api?.apply?.(next, { persist: true });
+  };
   const value = useMemo<Ctx>(() => ({
-    lang, ar: lang === 'ar',
-    // Switching language = opening the same page at its other URL.
-    toggle: () => {
-      try { localStorage.setItem('bs-lang', lang === 'ar' ? 'en' : 'ar'); } catch { /* ignore */ }
-      window.location.assign(counterpartUrl());
-    },
+    lang, ar: lang === 'ar', am: lang === 'am',
+    toggle: () => setLang(lang === 'ar' ? 'en' : 'ar'),
+    setLang,
     t: (k) => STRINGS[lang][k] ?? k,
   }), [lang]);
   return <C.Provider value={value}>{children}</C.Provider>;

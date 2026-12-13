@@ -65,6 +65,8 @@ function withMeta(html, { lang, path, enPath, arPath, title, description, noinde
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(description)}">`,
     `<meta name="twitter:image" content="${ORIGIN}/assets/og/bpr.png">`,
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap">',
+    '<script src="/assets/i18n/bs-lang.js" defer></script>',
     END,
   ].filter(Boolean).join('\n');
   if (!out.includes('</head>')) throw new Error(`${path}: no </head>`);
