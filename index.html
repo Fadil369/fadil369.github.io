@@ -76,6 +76,7 @@ html[lang="ar"] .en { display: none !important; }
 html[lang="en"] .ar { display: none !important; }
 a { color: inherit; text-decoration: none; }
 img, svg { display: block; max-width: 100%; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 ::selection { background: var(--gold); color: #080b12; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
 .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
@@ -154,7 +155,8 @@ html[lang="ar"] .hero-note { font-family: var(--font-ar); letter-spacing: 0; fon
 .node:hover .node-label, .node:focus .node-label, .node:focus-visible .node-label { opacity: 1; }
 .node-label text { font-size: 11px; fill: rgba(246, 245, 237, 0.82); font-family: var(--font-en); }
 html[lang="ar"] .node-label .ar { font-family: var(--font-ar); font-size: 12px; }
-.core-brain { opacity: 0.2; mix-blend-mode: screen; filter: drop-shadow(0 0 18px rgba(232, 197, 106, 0.35)); }
+.core-brain { opacity: 0.28; mix-blend-mode: screen; filter: drop-shadow(0 0 18px rgba(232, 197, 106, 0.35)); animation: core-breathe 7s ease-in-out infinite alternate; }
+@keyframes core-breathe { from { opacity: 0.22; } to { opacity: 0.38; } }
 .core-emblem-img { mix-blend-mode: screen; filter: drop-shadow(0 0 10px rgba(232, 197, 106, 0.4)); }
 .core-label { font-size: 11px; font-weight: 700; fill: var(--gold); letter-spacing: 0.08em; font-family: var(--font-mono); }
 html[lang="ar"] .core-label.ar { font-family: var(--font-ar); letter-spacing: 0; font-size: 12px; }
@@ -166,23 +168,33 @@ html[lang="ar"] .core-label.ar { font-family: var(--font-ar); letter-spacing: 0;
 html[lang="ar"] .section-head h2 { letter-spacing: 0; }
 .section-sub { color: var(--muted); margin: 0; }
 .atlas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.cluster { background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)); border: 1px solid var(--line); border-radius: 24px; padding: 24px; transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s; }
-.cluster:hover { border-color: rgba(232, 197, 106, 0.3); transform: translateY(-4px); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25); }
+.cluster { background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)); border: 1px solid var(--line); border-radius: 24px; padding: 24px; transition: border-color 0.3s, translate 0.3s, box-shadow 0.3s; }
+.cluster:hover { border-color: rgba(232, 197, 106, 0.3); translate: 0 -4px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25); }
 .cluster-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-.cluster-icon { color: var(--gold); font-size: 1.1rem; }
+.cluster-icon, .site-icon {
+  width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center;
+  margin-top: 0; border: 1px solid rgba(232, 197, 106, 0.22); border-radius: 11px;
+  color: var(--gold); background: linear-gradient(145deg, rgba(232, 197, 106, 0.13), rgba(232, 197, 106, 0.025));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: translate 0.25s, border-color 0.25s, background 0.25s, color 0.25s;
+}
+.cluster-icon[data-accent="teal"], .site-icon[data-accent="teal"] { color: var(--teal); border-color: rgba(94, 234, 212, 0.22); background: linear-gradient(145deg, rgba(94, 234, 212, 0.13), rgba(94, 234, 212, 0.025)); }
+.cluster-icon[data-accent="violet"], .site-icon[data-accent="violet"] { color: var(--violet); border-color: rgba(196, 181, 253, 0.22); background: linear-gradient(145deg, rgba(196, 181, 253, 0.13), rgba(196, 181, 253, 0.025)); }
+.cluster-icon .icon-svg, .site-icon .icon-svg { width: 18px; height: 18px; }
+.cluster:hover .cluster-icon, a.site-card:hover .site-icon, a.site-card:focus-visible .site-icon { translate: 0 -2px; border-color: rgba(232, 197, 106, 0.4); }
 .cluster-head h3 { margin: 0; font-size: 1.08rem; letter-spacing: -0.01em; }
 html[lang="ar"] .cluster-head h3 { letter-spacing: 0; }
 .site-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .site-card { display: flex; align-items: flex-start; gap: 14px; padding: 14px; border-radius: 14px; border: 1px solid transparent; transition: background 0.25s, border-color 0.25s; }
 a.site-card:hover { background: rgba(255, 255, 255, 0.04); border-color: var(--line); }
-.site-icon { color: var(--gold); font-size: 1.2rem; line-height: 1.2; margin-top: 2px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 24px; }
-.site-icon img { width: 22px; height: 22px; border-radius: 50%; mix-blend-mode: screen; }
+.site-icon img { width: 24px; height: 24px; border-radius: 50%; mix-blend-mode: screen; }
 .site-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .site-name { font-weight: 700; font-size: 0.95rem; }
-.site-path { font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); opacity: 0.55; }
+.site-path { font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); opacity: 0.75; }
 .site-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
-.site-arrow { margin-inline-start: auto; color: var(--gold); opacity: 0; transform: translateY(4px); transition: opacity 0.25s, transform 0.25s; font-size: 0.9rem; }
-a.site-card:hover .site-arrow, a.site-card:focus-visible .site-arrow { opacity: 1; transform: translateY(0); }
+.site-arrow { margin-inline-start: auto; color: var(--gold); opacity: 0; translate: -4px 0; transition: opacity 0.25s, translate 0.25s; display: flex; align-self: center; }
+.site-arrow .icon-svg { width: 16px; height: 16px; }
+a.site-card:hover .site-arrow, a.site-card:focus-visible .site-arrow { opacity: 1; translate: 0 0; }
 .site-card.is-held { opacity: 0.62; }
 .site-soon { margin-inline-start: auto; align-self: center; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
 html[lang="ar"] .site-soon { font-family: var(--font-ar); letter-spacing: 0; text-transform: none; font-size: 0.68rem; }
@@ -193,33 +205,61 @@ html[lang="ar"] .site-soon { font-family: var(--font-ar); letter-spacing: 0; tex
 html[lang="ar"] .statement-text { letter-spacing: 0; line-height: 1.55; }
 .statement-attr { text-align: center; color: var(--muted); font-size: 0.85rem; margin: 0; }
 
+/* ========== ICON SYSTEM ========== */
+.icon-svg { display: block; width: 18px; height: 18px; }
+.header-link .icon-svg, .footer-links .icon-svg { width: 14px; height: 14px; opacity: 0.72; transition: opacity 0.2s, translate 0.2s; }
+.header-link:hover .icon-svg, .footer-links a:hover .icon-svg { opacity: 1; translate: 1px -1px; }
+.btn .icon-svg { width: 16px; height: 16px; }
+.btn-primary .icon-svg { color: #080b12; }
+.btn-ghost .icon-svg { color: var(--gold); }
+
 /* ========== LINCS ========== */
 .lincs-section { padding: 96px 0; position: relative; overflow: hidden; }
+.lincs-section .section-head { margin-bottom: 0; }
 .lincs-section::before {
   content: ""; position: absolute; inset-inline: 0; top: 50%; height: 340px; translate: 0 -50%;
   background: radial-gradient(ellipse at 50% 50%, rgba(94, 234, 212, 0.06), transparent 65%);
   pointer-events: none;
 }
-.lincs-track { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+.lincs-track { list-style: none; margin: 52px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
 .lincs-track::before {
-  content: ""; position: absolute; top: 17px; inset-inline: 8%; height: 1px;
+  content: ""; position: absolute; top: 25px; inset-inline: 8%; height: 1px;
   background: linear-gradient(90deg, transparent, rgba(232, 197, 106, 0.35) 18%, rgba(94, 234, 212, 0.35) 82%, transparent);
 }
-.linc { position: relative; padding: 48px 12px 24px; text-align: center; border-inline-start: 1px solid transparent; transition: transform 0.3s; }
-.linc:hover { transform: translateY(-4px); }
-.linc::before {
-  content: ""; position: absolute; top: 11px; left: 50%; width: 13px; height: 13px; border-radius: 50%;
-  background: var(--bg); border: 1px solid var(--gold); translate: -50% 0;
-  box-shadow: 0 0 0 4px rgba(232, 197, 106, 0.07), 0 0 18px rgba(232, 197, 106, 0.35);
+.linc { --accent: var(--gold); --accent-rgb: 232, 197, 106; position: relative; display: flex; flex-direction: column; align-items: center; padding: 0 12px 20px; text-align: center; }
+.linc[data-accent="teal"] { --accent: var(--teal); --accent-rgb: 94, 234, 212; }
+.linc[data-accent="violet"] { --accent: var(--violet); --accent-rgb: 196, 181, 253; }
+.linc-sigil {
+  position: relative; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid rgba(var(--accent-rgb), 0.38);
+  background: radial-gradient(circle at 50% 30%, rgba(var(--accent-rgb), 0.16), #070a12 72%);
+  color: var(--accent);
+  box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.045), 0 0 26px rgba(var(--accent-rgb), 0.18);
+  transition: translate 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
-.linc:nth-child(2)::before, .linc:nth-child(4)::before { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.07), 0 0 18px rgba(94, 234, 212, 0.3); }
-.linc::after { content: ""; position: absolute; top: 24px; left: 50%; width: 1px; height: 18px; background: linear-gradient(var(--line), transparent); }
-.linc-index { display: block; font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.16em; color: var(--muted); opacity: 0.55; margin-bottom: 8px; }
-.linc-name { display: block; font-family: var(--font-mono); font-size: 0.88rem; font-weight: 500; letter-spacing: -0.02em; color: var(--text); }
-.linc-role { display: block; margin-top: 4px; font-size: 0.72rem; color: var(--muted); }
-html[lang="ar"] .linc-role { font-family: var(--font-ar); }
-.lincs-note { text-align: center; margin: 28px 0 0; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; color: var(--muted); opacity: 0.55; }
-html[lang="ar"] .lincs-note { font-family: var(--font-ar); letter-spacing: 0; font-size: 0.72rem; }
+.linc-sigil::before {
+  content: ""; position: absolute; inset: -8px; border-radius: 50%;
+  border: 1px dashed rgba(var(--accent-rgb), 0.32); opacity: 0.5;
+  animation: sigil-spin 26s linear infinite;
+}
+.linc-sigil .icon-svg { width: 20px; height: 20px; }
+.linc:hover .linc-sigil {
+  translate: 0 -3px; border-color: rgba(var(--accent-rgb), 0.6);
+  box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.07), 0 0 34px rgba(var(--accent-rgb), 0.3);
+}
+.linc-copy { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 16px; }
+.linc-index { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.16em; color: var(--muted); }
+.linc-name { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 500; letter-spacing: -0.02em; color: var(--text); transition: color 0.25s; }
+.linc:hover .linc-name { color: var(--accent); }
+@keyframes sigil-spin { to { rotate: 360deg; } }
+.lincs-badge {
+  display: flex; width: max-content; margin: 30px auto 0; align-items: center; gap: 8px;
+  padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03); color: var(--muted);
+  font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.06em;
+}
+.lincs-badge .icon-svg { width: 13px; height: 13px; color: var(--gold); }
+html[lang="ar"] .lincs-badge { font-family: var(--font-ar); letter-spacing: 0; font-size: 0.72rem; }
 
 /* ========== DOSSIER ========== */
 .dossier-section { padding: 20px 0 96px; }
@@ -227,20 +267,36 @@ html[lang="ar"] .lincs-note { font-family: var(--font-ar); letter-spacing: 0; fo
 .dossier-head .eyebrow { margin: 0 0 6px; }
 .dossier-head h2 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.1rem); letter-spacing: -0.02em; }
 html[lang="ar"] .dossier-head h2 { letter-spacing: 0; }
+.dossier-stamp {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px;
+  border: 1px solid rgba(232, 197, 106, 0.2); border-radius: 999px;
+  color: var(--gold); background: rgba(232, 197, 106, 0.05);
+  font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.06em; white-space: nowrap;
+}
+.dossier-stamp .icon-svg { width: 13px; height: 13px; }
+html[lang="ar"] .dossier-stamp { font-family: var(--font-ar); letter-spacing: 0; font-size: 0.72rem; }
 .dossier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .dossier-chip {
   display: flex; align-items: center; gap: 14px; padding: 16px 18px; min-height: 76px;
   border: 1px solid var(--line); border-radius: 16px;
   background: linear-gradient(150deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
-  transition: transform 0.25s, border-color 0.25s, background 0.25s, box-shadow 0.25s;
 }
-.dossier-chip:hover, .dossier-chip:focus-visible { transform: translateY(-3px); border-color: rgba(232, 197, 106, 0.35); background: rgba(232, 197, 106, 0.05); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24); }
-.dossier-icon { flex-shrink: 0; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(232, 197, 106, 0.25); border-radius: 11px; font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.05em; color: var(--gold); background: rgba(232, 197, 106, 0.06); }
+.dossier-chip:hover, .dossier-chip:focus-visible { border-color: rgba(232, 197, 106, 0.35); background: rgba(232, 197, 106, 0.05); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24); }
+.dossier-icon {
+  flex-shrink: 0; width: 42px; height: 42px; display: grid; place-items: center;
+  border: 1px solid rgba(232, 197, 106, 0.25); border-radius: 12px;
+  color: var(--gold); background: linear-gradient(145deg, rgba(232, 197, 106, 0.15), rgba(232, 197, 106, 0.03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: translate 0.25s, border-color 0.25s;
+}
+.dossier-icon .icon-svg { width: 20px; height: 20px; }
+.dossier-chip:hover .dossier-icon, .dossier-chip:focus-visible .dossier-icon { translate: 0 -2px; border-color: rgba(232, 197, 106, 0.45); }
 .dossier-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .dossier-title { font-weight: 700; font-size: 0.9rem; line-height: 1.3; }
-.dossier-meta { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.06em; color: var(--muted); opacity: 0.7; }
-html[lang="ar"] .dossier-meta { font-family: var(--font-ar); letter-spacing: 0; font-size: 0.7rem; }
-.dossier-arrow { margin-inline-start: auto; color: var(--gold); opacity: 0.5; transition: opacity 0.25s, translate 0.25s; }
+.dossier-meta { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; color: var(--muted); }
+html[lang="ar"] .dossier-meta { font-family: var(--font-ar); letter-spacing: 0; font-size: 0.72rem; }
+.dossier-arrow { margin-inline-start: auto; color: var(--gold); opacity: 0.5; display: flex; transition: opacity 0.25s, translate 0.25s; }
+.dossier-arrow .icon-svg { width: 16px; height: 16px; }
 .dossier-chip:hover .dossier-arrow, .dossier-chip:focus-visible .dossier-arrow { opacity: 1; translate: 2px 0; }
 
 /* ========== FOOTER ========== */
@@ -249,6 +305,7 @@ html[lang="ar"] .dossier-meta { font-family: var(--font-ar); letter-spacing: 0; 
 .footer-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: var(--gold); }
 .footer-mark { width: 26px; height: 26px; object-fit: contain; }
 .footer-links { display: flex; gap: 20px; font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; }
+.footer-links a { display: inline-flex; align-items: center; gap: 5px; }
 .footer-links a:hover { color: var(--gold); }
 .footer-note { width: 100%; text-align: center; color: var(--muted); opacity: 0.45; font-size: 0.72rem; margin: 24px 0 0; font-family: var(--font-mono); }
 
@@ -257,24 +314,22 @@ html[lang="ar"] .dossier-meta { font-family: var(--font-ar); letter-spacing: 0; 
 .reveal.visible { opacity: 1; transform: translateY(0); }
 .atlas-grid .cluster:nth-child(2) { transition-delay: 0.08s; }
 .atlas-grid .cluster:nth-child(3) { transition-delay: 0.16s; }
+.lincs-track .linc:nth-child(2) { transition-delay: 0.06s; }
+.lincs-track .linc:nth-child(3) { transition-delay: 0.12s; }
+.lincs-track .linc:nth-child(4) { transition-delay: 0.18s; }
+.lincs-track .linc:nth-child(5) { transition-delay: 0.24s; }
+.dossier-grid .dossier-chip:nth-child(2) { transition-delay: 0.06s; }
+.dossier-grid .dossier-chip:nth-child(3) { transition-delay: 0.12s; }
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 960px) {
   .atlas-grid { grid-template-columns: 1fr; }
   .hero { padding-top: 140px; }
   .emblem-feature { max-width: 180px; }
-  .lincs-track { grid-template-columns: repeat(5, 1fr); }
   .linc { padding-inline: 6px; }
-  .linc-name { font-size: 0.78rem; }
+  .linc-name { font-size: 0.8rem; }
   .dossier-grid { grid-template-columns: 1fr; }
-  .dossier-head { align-items: start; flex-direction: column; gap: 8px; }
-}
-@media (max-width: 680px) {
-  .lincs-track { grid-template-columns: 1fr; gap: 6px; margin-top: 32px; }
-  .lincs-track::before { top: 8%; bottom: 8%; inset-inline: auto; inset-inline-start: 17px; width: 1px; height: auto; background: linear-gradient(transparent, rgba(232, 197, 106, 0.3), transparent); }
-  .linc { text-align: start; padding-block: 14px; padding-inline: 14px 14px; padding-inline-start: 48px; }
-  .linc::before { top: 50%; left: auto; inset-inline-start: 11px; translate: 0 -50%; }
-  .linc::after { display: none; }
+  .dossier-head { align-items: start; flex-direction: column; gap: 10px; }
 }
 @media (max-width: 680px) {
   .header-link { display: none; }
@@ -285,11 +340,18 @@ html[lang="ar"] .dossier-meta { font-family: var(--font-ar); letter-spacing: 0; 
   .visual-wrap { padding-inline: 10px; }
   .emblem-feature { max-width: 140px; }
   .wrap { width: calc(100% - 32px); }
+  .lincs-track { grid-template-columns: 1fr; gap: 2px; margin-top: 36px; }
+  .lincs-track::before { top: 22px; bottom: 22px; inset-inline: auto; inset-inline-start: 36px; width: 1px; height: auto; background: linear-gradient(transparent, rgba(232, 197, 106, 0.3), rgba(94, 234, 212, 0.22), transparent); }
+  .linc { display: grid; grid-template-columns: 44px 1fr; align-items: center; column-gap: 14px; padding: 9px 14px; text-align: start; }
+  .linc-sigil { width: 44px; height: 44px; }
+  .linc-sigil::before { inset: -6px; }
+  .linc-copy { margin-top: 0; align-items: flex-start; }
+  .linc-name { font-size: 0.88rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .orbit-lines circle, .sudan-emblem, .emblem-aura { animation: none; }
+  .orbit-lines circle, .sudan-emblem, .emblem-aura, .core-brain, .linc-sigil::before { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 </style>
@@ -307,11 +369,11 @@ html[lang="ar"] .dossier-meta { font-family: var(--font-ar); letter-spacing: 0; 
     <div class="header-actions">
       <a class="header-link" href="#atlas">
         <span class="ar">الأطلس</span><span class="en">Atlas</span>
-        <span aria-hidden="true">↓</span>
+        <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down icon-svg" aria-hidden="true" focusable="false"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></span>
       </a>
       <a class="header-link" href="/ar/" data-href-ar="/ar/" data-href-en="/home/">
         <span class="ar">الموقع الكامل</span><span class="en">Full site</span>
-        <span aria-hidden="true">↗</span>
+        <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
       </a>
       <div class="lang-toggle" role="group" aria-label="Language / اللغة">
         <button type="button" data-lang="ar" class="active" aria-pressed="true">AR</button>
@@ -341,10 +403,10 @@ html[lang="ar"] .dossier-meta { font-family: var(--font-ar); letter-spacing: 0; 
 
       <div class="hero-cta reveal">
         <a class="btn btn-primary" href="#atlas">
-          <span class="ar">استكشف الأطلس</span><span class="en">Explore the atlas</span><span aria-hidden="true">↓</span>
+          <span class="ar">استكشف الأطلس</span><span class="en">Explore the atlas</span><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down icon-svg" aria-hidden="true" focusable="false"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></span>
         </a>
         <a class="btn btn-ghost" href="/ar/" data-href-ar="/ar/" data-href-en="/home/">
-          <span class="ar">الموقع الكامل</span><span class="en">Full site</span><span aria-hidden="true">↗</span>
+          <span class="ar">الموقع الكامل</span><span class="en">Full site</span><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
         </a>
       </div>
 
@@ -374,7 +436,7 @@ html[lang="ar"] .dossier-meta { font-family: var(--font-ar); letter-spacing: 0; 
           <circle cx="400" cy="310" r="240" stroke-dasharray="2 14" />
         </g>
 
-        <g class="links" stroke="rgba(255, 255, 255, 0.075)" stroke-width="1">
+        <g class="links" fill="none" stroke="rgba(255, 255, 255, 0.075)" stroke-width="1">
           <line x1="400" y1="310" x2="190" y2="190" />
           <line x1="400" y1="310" x2="610" y2="190" />
           <line x1="400" y1="310" x2="400" y2="490" />
@@ -464,41 +526,41 @@ html[lang="ar"] .dossier-meta { font-family: var(--font-ar); letter-spacing: 0; 
       <div class="atlas-grid">
         <article class="cluster reveal">
           <div class="cluster-head">
-            <span class="cluster-icon" aria-hidden="true">✦</span>
+            <span class="cluster-icon" data-accent="gold" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check icon-svg" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
             <h3><span class="ar">الهوية والثقة</span><span class="en">Identity &amp; Trust</span></h3>
           </div>
           <ul class="site-list">
             <li>
               <a class="site-card" href="/ar/bpr/" data-href-ar="/ar/bpr/" data-href-en="/bpr/">
-                <span class="site-icon" aria-hidden="true">◈</span>
+                <span class="site-icon" data-accent="gold" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-badge-check icon-svg" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
                 <span class="site-body">
                   <span class="site-name"><span class="ar">سجل BPR</span><span class="en">BPR Registry</span></span>
                   <span class="site-path" dir="ltr">/bpr/</span>
                   <span class="site-desc"><span class="ar">هوية الممارسين ومكتب نفيس وواجهة FHIR.</span><span class="en">Practitioner identity, NPHIES desk, and FHIR interface.</span></span>
                 </span>
-                <span class="site-arrow" aria-hidden="true">↗</span>
+                <span class="site-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
               </a>
             </li>
             <li>
               <a class="site-card" href="/trust/" data-href-ar="/trust/" data-href-en="/trust/">
-                <span class="site-icon" aria-hidden="true">⛨</span>
+                <span class="site-icon" data-accent="gold" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check icon-svg" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
                 <span class="site-body">
                   <span class="site-name"><span class="ar">شهادات الثقة</span><span class="en">Trust Certificates</span></span>
                   <span class="site-path" dir="ltr">/trust/</span>
                   <span class="site-desc"><span class="ar">الشهادات العامة وراء ادعاءات الثقة في BPR.</span><span class="en">Public attestations behind BPR's trust claims.</span></span>
                 </span>
-                <span class="site-arrow" aria-hidden="true">↗</span>
+                <span class="site-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
               </a>
             </li>
             <li>
               <a class="site-card" href="/id/" data-href-ar="/id/" data-href-en="/id/">
-                <span class="site-icon" aria-hidden="true">◎</span>
+                <span class="site-icon" data-accent="gold" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-fingerprint icon-svg" aria-hidden="true" focusable="false"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path><path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path><path d="M2 12a10 10 0 0 1 18-6"></path><path d="M2 16h.01"></path><path d="M21.8 16c.2-2 .131-5.354 0-6"></path><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"></path><path d="M8.65 22c.21-.66.45-1.32.57-2"></path><path d="M9 6.8a6 6 0 0 1 9 5.2v2"></path></svg></span>
                 <span class="site-body">
                   <span class="site-name"><span class="ar">ID.SD</span><span class="en">ID.SD</span></span>
                   <span class="site-path" dir="ltr">/id/</span>
                   <span class="site-desc"><span class="ar">مبادرة مقترحة للهوية الرقمية في السودان، مع مسارات حلول لـ NADC وSCA.</span><span class="en">A proposed digital identity initiative for Sudan, with solution tracks for NADC and SCA.</span></span>
                 </span>
-                <span class="site-arrow" aria-hidden="true">↗</span>
+                <span class="site-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
               </a>
             </li>
           </ul>
@@ -506,41 +568,41 @@ html[lang="ar"] .dossier-meta { font-family: var(--font-ar); letter-spacing: 0; 
 
         <article class="cluster reveal">
           <div class="cluster-head">
-            <span class="cluster-icon" aria-hidden="true">◉</span>
+            <span class="cluster-icon" data-accent="teal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users-round icon-svg" aria-hidden="true" focusable="false"><path d="M18 21a8 8 0 0 0-16 0"></path><circle cx="10" cy="8" r="5"></circle><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"></path></svg></span>
             <h3><span class="ar">الأشخاص والمعرفة</span><span class="en">People &amp; Knowledge</span></h3>
           </div>
           <ul class="site-list">
             <li>
               <a class="site-card" href="/ar/profile/" data-href-ar="/ar/profile/" data-href-en="/profile/">
-                <span class="site-icon" aria-hidden="true">●</span>
+                <span class="site-icon" data-accent="teal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round icon-svg" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></span>
                 <span class="site-body">
                   <span class="site-name"><span class="ar">الملف المهني</span><span class="en">Professional Profile</span></span>
                   <span class="site-path" dir="ltr">/profile/</span>
                   <span class="site-desc"><span class="ar">د. محمد الفاضل: الممارسة والبحث والسيرة.</span><span class="en">Dr. Mohamed El Fadil: practice, research, and biography.</span></span>
                 </span>
-                <span class="site-arrow" aria-hidden="true">↗</span>
+                <span class="site-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
               </a>
             </li>
             <li>
               <a class="site-card" href="https://fadil369.github.io/books/" data-href-ar="https://fadil369.github.io/books/" data-href-en="https://fadil369.github.io/books/">
-                <span class="site-icon" aria-hidden="true">▤</span>
+                <span class="site-icon" data-accent="teal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-library-big icon-svg" aria-hidden="true" focusable="false"><rect width="8" height="18" x="3" y="3" rx="1"></rect><path d="M7 3v18"></path><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"></path></svg></span>
                 <span class="site-body">
                   <span class="site-name"><span class="ar">المكتبة</span><span class="en">Library</span></span>
                   <span class="site-path" dir="ltr">/books/</span>
                   <span class="site-desc"><span class="ar">مكتبة برين سايت الرقمية العربية.</span><span class="en">BrainSAIT's Arabic digital library.</span></span>
                 </span>
-                <span class="site-arrow" aria-hidden="true">↗</span>
+                <span class="site-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
               </a>
             </li>
             <li>
               <a class="site-card" href="/ar/showcase/" data-href-ar="/ar/showcase/" data-href-en="/showcase/">
-                <span class="site-icon" aria-hidden="true">◫</span>
+                <span class="site-icon" data-accent="teal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-grid icon-svg" aria-hidden="true" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg></span>
                 <span class="site-body">
                   <span class="site-name"><span class="ar">معرض الأعمال</span><span class="en">Showcase</span></span>
                   <span class="site-path" dir="ltr">/showcase/</span>
                   <span class="site-desc"><span class="ar">واجهات ومنتجات وأعمال تصميم.</span><span class="en">Interfaces, products, and design work.</span></span>
                 </span>
-                <span class="site-arrow" aria-hidden="true">↗</span>
+                <span class="site-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
               </a>
             </li>
           </ul>
@@ -548,45 +610,45 @@ html[lang="ar"] .dossier-meta { font-family: var(--font-ar); letter-spacing: 0; 
 
         <article class="cluster reveal">
           <div class="cluster-head">
-            <span class="cluster-icon" aria-hidden="true">✳</span>
+            <span class="cluster-icon" data-accent="violet" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-microscope icon-svg" aria-hidden="true" focusable="false"><path d="M6 18h8"></path><path d="M3 22h18"></path><path d="M14 22a7 7 0 1 0 0-14h-1"></path><path d="M9 14h2"></path><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"></path><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"></path></svg></span>
             <h3><span class="ar">المؤسسات والمختبر</span><span class="en">Institutions &amp; Lab</span></h3>
           </div>
           <ul class="site-list">
             <li>
               <a class="site-card" href="/bilab/?lang=ar" data-href-ar="/bilab/?lang=ar" data-href-en="/bilab/?lang=en">
-                <span class="site-icon" aria-hidden="true">✳</span>
+                <span class="site-icon" data-accent="violet" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flask-conical icon-svg" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"></path><path d="M6.453 15h11.094"></path><path d="M8.5 2h7"></path></svg></span>
                 <span class="site-body">
                   <span class="site-name"><span class="ar">مختبر الابتكار</span><span class="en">Innovation Lab</span></span>
                   <span class="site-path" dir="ltr">/bilab/</span>
                   <span class="site-desc"><span class="ar">تحديات ذكاء اصطناعي صحي بمواعيد وشراكات.</span><span class="en">Health AI challenges with deadlines and partnerships.</span></span>
                 </span>
-                <span class="site-arrow" aria-hidden="true">↗</span>
+                <span class="site-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
               </a>
             </li>
             <li>
               <a class="site-card" href="/pnu/v2/?lang=ar" data-href-ar="/pnu/v2/?lang=ar" data-href-en="/pnu/v2/?lang=en">
-                <span class="site-icon" aria-hidden="true">⌂</span>
+                <span class="site-icon" data-accent="violet" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap icon-svg" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg></span>
                 <span class="site-body">
                   <span class="site-name"><span class="ar">مقترح PNU</span><span class="en">PNU Proposal</span></span>
                   <span class="site-path" dir="ltr">/pnu/v2/</span>
                   <span class="site-desc"><span class="ar">مقترح حاضنة مشتركة. مقترح فقط.</span><span class="en">A shared incubator proposal. Proposal only.</span></span>
                 </span>
-                <span class="site-arrow" aria-hidden="true">↗</span>
+                <span class="site-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
               </a>
             </li>
             <li>
               <a class="site-card" href="https://fadil369.github.io/sudan/" data-href-ar="https://fadil369.github.io/sudan/" data-href-en="https://fadil369.github.io/sudan/">
-                <span class="site-icon" aria-hidden="true"><img src="/assets/img/sudan-emblem.webp" alt="" width="22" height="22" loading="lazy" /></span>
+                <span class="site-icon" data-accent="gold" aria-hidden="true"><img src="/assets/img/sudan-emblem.webp" alt="" width="24" height="24" loading="lazy" /></span>
                 <span class="site-body">
                   <span class="site-name"><span class="ar">السودان</span><span class="en">Sudan</span></span>
                   <span class="site-path" dir="ltr">/sudan/</span>
                   <span class="site-desc"><span class="ar">موقع مشروع الدولة الفاضلة.</span><span class="en">The Virtuous State project site.</span></span>
                 </span>
-                <span class="site-arrow" aria-hidden="true">↗</span>
+                <span class="site-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
               </a>
             </li>
             <li class="site-card is-held" aria-disabled="true">
-              <span class="site-icon" aria-hidden="true">✧</span>
+              <span class="site-icon" data-accent="gold" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2 icon-svg" aria-hidden="true" focusable="false"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg></span>
               <span class="site-body">
                 <span class="site-name"><span class="ar">الحركة الوطنية للبناء والتنمية</span><span class="en">NMBD</span></span>
                 <span class="site-path" dir="ltr">/nmbd/</span>
@@ -602,46 +664,56 @@ html[lang="ar"] .dossier-meta { font-family: var(--font-ar); letter-spacing: 0; 
 
   <section class="lincs-section" id="lincs" aria-labelledby="lincs-title">
     <div class="wrap">
-      <div class="section-head reveal" style="margin-bottom: 0;">
+      <div class="section-head reveal">
         <p class="eyebrow">02 / <span class="ar">الطبقة الداخلية</span><span class="en">THE INNER LAYER</span></p>
         <h2 id="lincs-title"><span class="ar">خمسة خطوط. عقل واحد.</span><span class="en">Five lincs. One mind.</span></h2>
         <p class="section-sub">
-          <span class="ar">طبقة القدرات الداخلية — أسماء الوكلاء فقط، بلا روابط عامة وبلا ادعاءات.</span>
-          <span class="en">Internal capability layer — agent names only, with no public links and no claims.</span>
+          <span class="ar">طبقة القدرات الداخلية</span>
+          <span class="en">Internal capability layer</span>
         </p>
       </div>
 
-      <ol class="lincs-track">
-        <li class="linc reveal">
-          <span class="linc-index">01</span>
-          <span class="linc-name">ClaimLinc</span>
-          <span class="linc-role"><span class="ar">المطالبات</span><span class="en">Claims</span></span>
+      <ol class="lincs-track" role="list">
+        <li class="linc reveal" data-accent="gold">
+          <span class="linc-sigil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-orbit icon-svg" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><circle cx="19" cy="5" r="2"></circle><circle cx="5" cy="19" r="2"></circle><path d="M10.4 21.9a10 10 0 0 0 9.941-15.416"></path><path d="M13.5 2.1a10 10 0 0 0-9.841 15.416"></path></svg></span>
+          <span class="linc-copy">
+            <span class="linc-index" aria-hidden="true">01</span>
+            <span class="linc-name">ClaimLinc</span>
+          </span>
         </li>
-        <li class="linc reveal">
-          <span class="linc-index">02</span>
-          <span class="linc-name">ClinicalLinc</span>
-          <span class="linc-role"><span class="ar">السريري</span><span class="en">Clinical</span></span>
+        <li class="linc reveal" data-accent="teal">
+          <span class="linc-sigil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hexagon icon-svg" aria-hidden="true" focusable="false"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg></span>
+          <span class="linc-copy">
+            <span class="linc-index" aria-hidden="true">02</span>
+            <span class="linc-name">ClinicalLinc</span>
+          </span>
         </li>
-        <li class="linc reveal">
-          <span class="linc-index">03</span>
-          <span class="linc-name">MASTERLINC</span>
-          <span class="linc-role"><span class="ar">التنسيق</span><span class="en">Orchestration</span></span>
+        <li class="linc reveal" data-accent="violet">
+          <span class="linc-sigil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-diamond icon-svg" aria-hidden="true" focusable="false"><path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z"></path></svg></span>
+          <span class="linc-copy">
+            <span class="linc-index" aria-hidden="true">03</span>
+            <span class="linc-name">MASTERLINC</span>
+          </span>
         </li>
-        <li class="linc reveal">
-          <span class="linc-index">04</span>
-          <span class="linc-name">RadioLinc</span>
-          <span class="linc-role"><span class="ar">الإشعاع</span><span class="en">Imaging</span></span>
+        <li class="linc reveal" data-accent="gold">
+          <span class="linc-sigil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-dot icon-svg" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="1"></circle></svg></span>
+          <span class="linc-copy">
+            <span class="linc-index" aria-hidden="true">04</span>
+            <span class="linc-name">RadioLinc</span>
+          </span>
         </li>
-        <li class="linc reveal">
-          <span class="linc-index">05</span>
-          <span class="linc-name">TTLINC</span>
-          <span class="linc-role"><span class="ar">الترجمة</span><span class="en">Translation</span></span>
+        <li class="linc reveal" data-accent="teal">
+          <span class="linc-sigil" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles icon-svg" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg></span>
+          <span class="linc-copy">
+            <span class="linc-index" aria-hidden="true">05</span>
+            <span class="linc-name">TTLINC</span>
+          </span>
         </li>
       </ol>
 
-      <p class="lincs-note">
-        <span class="ar">طبقة داخلية · غير مفهرسة · غير قابلة للنقر</span>
-        <span class="en">INTERNAL LAYER · NOT INDEXED · NOT CLICKABLE</span>
+      <p class="lincs-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock icon-svg" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <span class="ar">بلا روابط عامة</span><span class="en">No public links</span>
       </p>
     </div>
   </section>
@@ -665,36 +737,39 @@ html[lang="ar"] .dossier-meta { font-family: var(--font-ar); letter-spacing: 0; 
           <p class="eyebrow">03 / <span class="ar">الملف العام</span><span class="en">PUBLIC DOSSIER</span></p>
           <h2 id="dossier-title"><span class="ar">ثلاثة مستندات. مراجعة واحدة.</span><span class="en">Three documents. One review.</span></h2>
         </div>
-        <p class="section-sub" style="margin: 0; max-width: 360px; font-size: 0.82rem; text-align: end;">
-          <span class="ar">ملفات PDF عامة مُراجَعة فقط.</span>
-          <span class="en">Reviewed public PDFs only.</span>
-        </p>
+        <div class="dossier-stamp">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check icon-svg" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <span class="ar">مُراجَع</span><span class="en">Reviewed</span>
+        </div>
       </div>
 
       <div class="dossier-grid">
         <a class="dossier-chip reveal" data-dossier="bpr" href="/assets/docs/bpr-overview.pdf" target="_blank" rel="noopener">
-          <span class="dossier-icon" aria-hidden="true">PDF</span>
+          <span class="dossier-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text icon-svg" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span>
           <span class="dossier-copy">
             <span class="dossier-title"><span class="ar">نظرة عامة على BPR</span><span class="en">BPR Field Overview</span></span>
             <span class="dossier-meta">PDF · 301 KB</span>
           </span>
-          <span class="dossier-arrow" aria-hidden="true">↗</span>
+          <span class="dossier-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+          <span class="sr-only"><span class="ar">يفتح في تبويب جديد</span><span class="en">opens in a new tab</span></span>
         </a>
         <a class="dossier-chip reveal" data-dossier="training" href="/pnu/training-portfolio.pdf" target="_blank" rel="noopener">
-          <span class="dossier-icon" aria-hidden="true">PDF</span>
+          <span class="dossier-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text icon-svg" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span>
           <span class="dossier-copy">
             <span class="dossier-title"><span class="ar">ملف تدريب PNU</span><span class="en">PNU Training Portfolio</span></span>
             <span class="dossier-meta">PDF · 396 KB</span>
           </span>
-          <span class="dossier-arrow" aria-hidden="true">↗</span>
+          <span class="dossier-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+          <span class="sr-only"><span class="ar">يفتح في تبويب جديد</span><span class="en">opens in a new tab</span></span>
         </a>
         <a class="dossier-chip reveal" data-dossier="dossier" href="/assets/docs/annotated-dossier.pdf" target="_blank" rel="noopener">
-          <span class="dossier-icon" aria-hidden="true">PDF</span>
+          <span class="dossier-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text icon-svg" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span>
           <span class="dossier-copy">
             <span class="dossier-title"><span class="ar">الملف المشروح للطبيب</span><span class="en">The Physician's Annotated Dossier</span></span>
             <span class="dossier-meta">PDF · 1.0 MB</span>
           </span>
-          <span class="dossier-arrow" aria-hidden="true">↗</span>
+          <span class="dossier-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+          <span class="sr-only"><span class="ar">يفتح في تبويب جديد</span><span class="en">opens in a new tab</span></span>
         </a>
       </div>
     </div>
@@ -709,10 +784,10 @@ html[lang="ar"] .dossier-meta { font-family: var(--font-ar); letter-spacing: 0; 
     </div>
     <div class="footer-links">
       <a href="/ar/profile/" data-href-ar="/ar/profile/" data-href-en="/profile/">
-        <span class="ar">الملف المهني</span><span class="en">Professional profile</span> ↗
+        <span class="ar">الملف المهني</span><span class="en">Professional profile</span> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
       </a>
       <a href="/ar/" data-href-ar="/ar/" data-href-en="/home/">
-        <span class="ar">الموقع الكامل</span><span class="en">Full site</span> ↗
+        <span class="ar">الموقع الكامل</span><span class="en">Full site</span> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
       </a>
     </div>
     <p class="footer-note">

@@ -7,8 +7,8 @@
 //   3. The dossier ribbon links only reviewed public PDFs; sensitive files never enter the page.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, statSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -17,6 +17,11 @@ const html = existsSync(pagePath) ? readFileSync(pagePath, 'utf8') : '';
 const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 const size = (rel) => existsSync(join(root, rel)) ? statSync(join(root, rel)).size : -1;
+const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+  entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)]);
+const sizeLabel = (bytes) => bytes >= 1_000_000
+  ? `${(bytes / 1_048_576).toFixed(1)} MB`
+  : `${Math.ceil(bytes / 1024)} KB`;
 
 test('the real BrainSAIT mark anchors header, footer, and constellation core', () => {
   assert.match(html, /<img[^>]+class="brand-mark-img"[^>]+src="\/assets\/img\/brain-mark\.png"/, 'header brand mark');
@@ -27,31 +32,65 @@ test('the real BrainSAIT mark anchors header, footer, and constellation core', (
   assert.ok(size('assets/img/brain-mark.png') > 1000, 'brain-mark.png exists');
 });
 
-test('the five Vault agents appear as a non-linked internal capability layer', () => {
-  for (const name of ['ClaimLinc', 'ClinicalLinc', 'MASTERLINC', 'RadioLinc', 'TTLINC']) {
-    assert.match(text, new RegExp(`\\b${name}\\b`), `${name} present`);
+test('every icon is a real inline SVG, never a legacy text glyph', () => {
+  for (const glyph of ['✦', '◈', '⛨', '◎', '●', '▤', '◫', '✳', '⌂', '✧', '↓', '↗']) {
+    assert.equal(html.includes(glyph), false, `legacy text glyph ${glyph} is gone`);
   }
+  const blocks = (name) => [...html.matchAll(new RegExp(`<span class="${name}"[^>]*>([\\s\\S]*?)</span>`, 'g'))].map((m) => m[1]);
+  const siteIcons = blocks('site-icon');
+  assert.equal(siteIcons.length, 10, 'ten atlas entries');
+  for (const icon of siteIcons) assert.match(icon, /<(svg|img)\b/, 'atlas icon renders');
+  for (const icon of siteIcons.filter((icon) => icon.includes('<svg'))) {
+    assert.match(icon, /<svg[^>]*aria-hidden="true"/, 'atlas SVG is decorative');
+  }
+  for (const name of ['cluster-icon', 'dossier-icon']) {
+    const icons = blocks(name);
+    assert.ok(icons.length > 0, `${name} entries exist`);
+    for (const icon of icons) assert.match(icon, /<svg[^>]*aria-hidden="true"/, `${name} renders a decorative SVG`);
+  }
+  const sigils = blocks('linc-sigil');
+  assert.equal(sigils.length, 5, 'five agent sigils');
+  for (const sigil of sigils) assert.match(sigil, /<svg[^>]*aria-hidden="true"/, 'agent sigil renders a decorative SVG');
+});
+
+test('the five Vault agents appear as a non-linked internal capability layer', () => {
   const section = html.slice(html.indexOf('id="lincs"'), html.indexOf('</section>', html.indexOf('id="lincs"')));
   assert.ok(section.length > 200, 'lincs section exists');
   assert.doesNotMatch(section, /<a[\s>]/i, 'Vault names are labels, not fabricated links');
   assert.match(section, /Internal capability layer/i);
   assert.match(section, /طبقة القدرات الداخلية/);
+  assert.match(section, /role="list"/, 'ordered agent list keeps list semantics');
+  const names = [...section.matchAll(/class="linc-name"[^>]*>([^<]+)</g)].map((m) => m[1].trim());
+  assert.deepEqual(names, ['ClaimLinc', 'ClinicalLinc', 'MASTERLINC', 'RadioLinc', 'TTLINC'], 'exact agent sequence');
+  assert.doesNotMatch(section, /linc-role/, 'no invented role glosses');
+  assert.match(section, /No public links/i);
+  assert.match(section, /بلا روابط عامة/);
+  assert.doesNotMatch(section, /not indexed/i, 'no inaccurate indexing claim');
+  assert.doesNotMatch(section, /غير مفهرسة/, 'no inaccurate Arabic indexing claim');
 });
 
 test('the dossier ribbon links only the three reviewed public PDFs', () => {
-  const chips = [...html.matchAll(/<a[^>]+data-dossier="([^"]+)"[^>]*>/g)].map((m) => m[0]);
-  assert.equal(chips.length, 3, 'exactly three dossier chips');
+  const anchors = [...html.matchAll(/<a[^>]+data-dossier="([^"]+)"[\s\S]*?<\/a>/g)]
+    .map((m) => ({ key: m[1], markup: m[0], tag: m[0].slice(0, m[0].indexOf('>') + 1) }));
+  assert.equal(anchors.length, 3, 'exactly three dossier chips');
   const expected = new Map([
     ['bpr', '/assets/docs/bpr-overview.pdf'],
     ['training', '/pnu/training-portfolio.pdf'],
     ['dossier', '/assets/docs/annotated-dossier.pdf'],
   ]);
-  for (const tag of chips) {
-    const key = tag.match(/data-dossier="([^"]+)"/)[1];
+  assert.deepEqual(anchors.map((a) => a.key).sort(), [...expected.keys()].sort(), 'exact reviewed set, no duplicates');
+  const files = new Map([
+    ['bpr', 'assets/docs/bpr-overview.pdf'],
+    ['training', 'pnu/training-portfolio.pdf'],
+    ['dossier', 'assets/docs/annotated-dossier.pdf'],
+  ]);
+  for (const { key, markup, tag } of anchors) {
     assert.ok(expected.has(key), `unexpected dossier ${key}`);
-    assert.match(tag, new RegExp(`href="${expected.get(key)}"`), `${key} target`);
+    assert.ok(tag.includes(`href="${expected.get(key)}"`), `${key} target`);
     assert.match(tag, /target="_blank"/, `${key} opens in a new tab`);
     assert.match(tag, /rel="noopener"/, `${key} is isolated`);
+    assert.match(markup, /class="sr-only"[\s\S]*opens in a new tab/i, `${key} announces the new tab`);
+    assert.ok(markup.includes(`PDF · ${sizeLabel(size(files.get(key)))}`), `${key} size label matches the file`);
   }
   assert.ok(size('assets/docs/bpr-overview.pdf') > 1000, 'BPR PDF exists');
   assert.ok(size('assets/docs/annotated-dossier.pdf') > 1000, 'dossier PDF exists');
@@ -71,5 +110,17 @@ test('sensitive source documents never enter the public router', () => {
     /Research_Statement/i,
     /partnership-proposal/i,
   ];
-  for (const re of banned) assert.doesNotMatch(text, re, String(re));
+  for (const re of banned) {
+    assert.doesNotMatch(text, re, `visible text ${re}`);
+    assert.doesNotMatch(html, re, `raw markup ${re}`);
+  }
+  const allowed = new Set(['/assets/docs/bpr-overview.pdf', '/pnu/training-portfolio.pdf', '/assets/docs/annotated-dossier.pdf']);
+  for (const mention of html.matchAll(/[^"'()\s<>]+\.pdf\b/gi)) {
+    assert.ok([...allowed].some((path) => mention[0].endsWith(path)), `unreviewed PDF reference: ${mention[0]}`);
+  }
+  assert.deepEqual(readdirSync(join(root, 'assets/docs')).sort(), ['annotated-dossier.pdf', 'bpr-overview.pdf'], 'only reviewed PDFs live in assets/docs');
+  for (const file of walk(join(root, 'assets'))) {
+    const rel = relative(root, file);
+    for (const re of banned) assert.doesNotMatch(rel, re, `asset filename ${re}`);
+  }
 });
