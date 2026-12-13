@@ -265,7 +265,8 @@ console.log(`Wrote ${publishStandalone(root).length} standalone page(s) (EN + AR
   const entry = (index.match(/assets\/index-[^"]+\.js/) || ['dev'])[0];
   const css = [...index.matchAll(/assets\/index-[^"]+\.css/g)].map((m) => '/' + m[0]);
   const { createHash } = await import('node:crypto');
-  const version = createHash('sha256').update(index + readFileSync(join(root, 'index.html')) + readFileSync(join(root, 'ar/index.html')) + readFileSync(join(root, 'assets/launchpad/landing.js')) + readFileSync(join(root, 'assets/launchpad/landing.css')) + readFileSync(join(root, 'assets/launchpad/gateway.js')) + readFileSync(join(root, 'assets/launchpad/gateway.css')) + readFileSync(join(root, 'public/assets/bpr-data/manifest.json'))).digest('hex').slice(0, 12);
+  const SW_REV = 2; // bump when the service-worker logic changes
+  const version = createHash('sha256').update(String(SW_REV) + index + readFileSync(join(root, 'index.html')) + readFileSync(join(root, 'ar/index.html')) + readFileSync(join(root, 'assets/launchpad/landing.js')) + readFileSync(join(root, 'assets/launchpad/landing.css')) + readFileSync(join(root, 'assets/launchpad/gateway.js')) + readFileSync(join(root, 'assets/launchpad/gateway.css')) + readFileSync(join(root, 'public/assets/bpr-data/manifest.json'))).digest('hex').slice(0, 12);
   // Every code chunk of this build (≈0.7 MB) and the whole registry snapshot (≈0.1 MB), so any page
   // opens offline after one visit, not only the pages already viewed.
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => d.isDirectory() ? walk(join(dir, d.name)) : [join(dir, d.name)]);
@@ -279,6 +280,14 @@ console.log(`Wrote ${publishStandalone(root).length} standalone page(s) (EN + AR
 const VERSION = '${version}';
 const CACHE = 'ef-' + VERSION;
 const PRECACHE = ${JSON.stringify(precache)};
+// Only the main app's own pages may fall back to its shell. Sibling project
+// sites on the same origin (/books/, /sudan/, …) must never be answered with it.
+const APP_ROUTES = new Set(${JSON.stringify(pages)});
+const APP_PREFIXES = ['/bpr/', '/ar/bpr/', '/products/', '/doctors/'];
+const isAppPath = (pathname) => {
+  const p = pathname.endsWith('/') ? pathname : pathname + '/';
+  return APP_ROUTES.has(p) || APP_PREFIXES.some((x) => p.startsWith(x));
+};
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(PRECACHE.map((u) => c.add(new Request(u, { cache: 'reload' }))))).then(() => self.skipWaiting()));
 });
@@ -310,7 +319,10 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (req.mode === 'navigate') return e.respondWith(networkFirst(req, 4000));
+  if (req.mode === 'navigate') {
+    if (!isAppPath(url.pathname)) return; // another site on this origin: leave it to the browser
+    return e.respondWith(networkFirst(req, 4000));
+  }
   if (url.pathname.startsWith('/assets/bpr-data/')) return e.respondWith(networkFirst(req, 4000));
   if (/^\\/assets\\/.+-[A-Za-z0-9_-]{8}\\.(js|css)$/.test(url.pathname)) return e.respondWith(cacheFirst(req));
   if (url.pathname.startsWith('/assets/')) return e.respondWith(networkFirst(req, 6000));
