@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ID.SD — A Digital Identity for a Connected Sudan · Proposed initiative</title>
 <meta name="description" content="ID.SD is a proposed Sudanese digital identity and trust initiative: verifiable credentials, institutional verification and open interoperability, built on national ownership, privacy and digital sovereignty." data-i18n-attr="content:meta.desc">
-<meta name="theme-color" content="#07090c">
+<meta name="theme-color" content="#07101d">
 <link rel="canonical" href="https://fadil369.github.io/id/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BrainSAIT">
@@ -20,10 +20,10 @@
 <meta name="twitter:title" content="ID.SD — A Digital Identity for a Connected Sudan">
 <meta name="twitter:description" content="A proposed Sudanese digital identity and trust initiative.">
 <meta name="twitter:image" content="https://fadil369.github.io/id/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090c'/%3E%3Cpath d='M6 26 L6 6 L18 16 Z' fill='%23129e5a'/%3E%3Ccircle cx='22' cy='16' r='4' fill='none' stroke='%23e3b26a' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <script>
 /* Arabic requested: hold the first paint until the translated render has run (no English-to-Arabic flash). The CSS animation is a failsafe. */
 (function(){var d=document.documentElement;d.classList.add('js');try{var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('bs-lang');if(l==='ar'){d.classList.add('i18n-pending');d.lang='ar';d.dir='rtl'}}catch(e){}})();
@@ -33,16 +33,17 @@
 </script>
 <style>
 :root{
-  --bg:#07090c;--bg2:#0b0f14;--surf:#0f141b;--surf2:#141b24;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
-  --fg:#eef2f5;--mut:#a3aeba;--dim:#6f7b88;
-  --green:#129e5a;--green2:#3fd18a;--red:#d21034;--sand:#e3b26a;--nile:#38b6c9;
+  --bg:#07101d;--bg2:#0a172c;--surf:#0d1d35;--surf2:#122441;--line:rgba(232,208,148,.13);--line2:rgba(232,208,148,.24);
+  --fg:#f4efe2;--mut:#aeb7c4;--dim:#7d8798;
+  --green:#129e5a;--green2:#5fd0a0;--red:#b8445a;--sand:#d9b761;--nile:#4faec8;--amber:#e08a2e;
+  --gold:#d9b761;--gold2:#edd28a;--ink:#081020;
   --r:18px;--max:1180px;
-  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--ar:"Almarai","Manrope",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--ar:"Almarai","Manrope",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--serif:"Cormorant Garamond","Manrope",Georgia,serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:radial-gradient(70% 45% at 88% -6%,rgba(217,183,97,.075),transparent 62%),radial-gradient(55% 42% at 0% 10%,rgba(79,174,200,.07),transparent 62%),var(--bg);color:var(--fg);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 html[lang="ar"] body{font-family:var(--ar);line-height:1.85}
 html.i18n-pending body{opacity:0;animation:idsd-reveal 0s linear .9s forwards}
 @keyframes idsd-reveal{to{opacity:1}}
@@ -50,24 +51,26 @@ a{color:inherit}
 img,svg{max-width:100%}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 .mono{font-family:var(--mono);letter-spacing:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
 .skip:focus{top:12px}
 :focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-radius:6px}
 
 /* ── header ─────────────────────────────────────────── */
-.bar{position:sticky;top:0;z-index:50;background:rgba(7,9,12,.72);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
-.bar::before{content:"";position:absolute;inset-inline:0;top:0;height:2px;background:linear-gradient(90deg,var(--red) 0 25%,#f4f4f4 25% 50%,#1b1b1b 50% 75%,var(--green) 75%);opacity:.85}
+.bar{position:sticky;top:0;z-index:50;background:rgba(7,16,29,.74);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+.bar::before{content:"";position:absolute;inset-inline:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(217,183,97,.75) 18%,rgba(224,138,46,.85) 50%,rgba(217,183,97,.75) 82%,transparent);opacity:.9}
 .bar .wrap{display:flex;align-items:center;gap:18px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.02em;font-size:19px}
 .brand svg{width:30px;height:30px;flex:none}
 .brand small{font-weight:600;color:var(--dim);font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-inline-start:1px solid var(--line2);padding-inline-start:10px}
 html[lang="ar"] .brand small{letter-spacing:0;text-transform:none}
-.nav{display:flex;gap:4px;margin-inline-start:auto}
-.nav a{color:var(--mut);text-decoration:none;font-size:14.5px;font-weight:600;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
-.nav a:hover,.nav a[aria-current="true"]{color:var(--fg);background:rgba(255,255,255,.06)}
+.nav{display:flex;gap:2px;margin-inline-start:auto}
+.nav a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;padding:8px 10px;border-radius:999px;transition:color .2s,background .2s}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--fg);background:rgba(232,208,148,.1)}
+html[lang="ar"] .nav a{font-size:14.5px;padding:8px 11px}
 .lang{font:700 14px var(--ar);color:var(--fg);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:7px 14px;cursor:pointer;transition:border-color .2s,background .2s}
 html[lang="ar"] .lang{font-family:var(--sans)}
-.lang:hover{border-color:var(--sand);background:rgba(227,178,106,.08)}
+.lang:hover{border-color:var(--sand);background:rgba(217,183,97,.1)}
 .menu{display:none;background:none;border:1px solid var(--line2);color:var(--fg);border-radius:10px;padding:7px 12px;font:600 14px inherit;font-family:inherit;cursor:pointer}
 @media (max-width:980px){
   .menu{display:inline-flex;margin-inline-start:auto}
@@ -84,19 +87,21 @@ html[lang="ar"] .kicker{font-family:var(--ar);letter-spacing:0;font-size:14.5px}
 .kicker b{color:var(--dim);font-weight:500}
 h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em;font-weight:800}
 html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{letter-spacing:0;line-height:1.35}
+html[lang="en"] h1,html[lang="en"] h2{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
 h2{font-size:clamp(32px,4.4vw,52px);margin:14px 0 18px;max-width:20ch}
+html[lang="en"] h2{font-size:clamp(36px,4.8vw,58px);line-height:1.04}
 h3{font-size:20px;letter-spacing:-.01em}
 .lead{font-size:clamp(17px,1.6vw,19.5px);color:var(--mut);max-width:62ch;margin:0}
 .grid{display:grid;gap:18px}
 .card{background:linear-gradient(180deg,var(--surf),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;transition:border-color .25s,transform .25s}
 .card:hover{border-color:var(--line2)}
 .card p{color:var(--mut);margin:10px 0 0;font-size:15.5px}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(18,158,90,.12);color:var(--green2);margin-bottom:18px}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(217,183,97,.12);color:var(--sand);margin-bottom:18px}
 .ico svg{width:22px;height:22px}
 .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;text-decoration:none;border-radius:999px;padding:14px 22px;transition:transform .2s,background .2s,border-color .2s}
 .btn:hover{transform:translateY(-1px)}
-.btn.primary{background:var(--fg);color:#07090c}
-.btn.primary:hover{background:#fff}
+.btn.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--ink)}
+.btn.primary:hover{background:linear-gradient(135deg,#f6e4ac,var(--gold2))}
 .btn.ghost{border:1px solid var(--line2);color:var(--fg)}
 .btn.ghost:hover{border-color:var(--sand)}
 .btn svg{width:16px;height:16px}
@@ -106,26 +111,29 @@ html.js .reveal.in{opacity:1;transform:none}
 
 /* ── hero ──────────────────────────────────────────── */
 #hero{padding:72px 0 96px;overflow:hidden;min-height:calc(100vh - 68px);display:flex;align-items:center}
-#hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(40% 50% at 78% 40%,rgba(56,182,201,.16),transparent 70%),radial-gradient(35% 40% at 15% 20%,rgba(18,158,90,.14),transparent 70%),radial-gradient(30% 35% at 60% 95%,rgba(210,16,52,.10),transparent 70%);pointer-events:none}
+#hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(42% 52% at 78% 38%,rgba(217,183,97,.16),transparent 70%),radial-gradient(35% 40% at 12% 18%,rgba(79,174,200,.13),transparent 70%),radial-gradient(30% 35% at 62% 96%,rgba(224,138,46,.10),transparent 70%);pointer-events:none}
 #hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(60% 60% at 50% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(60% 60% at 50% 40%,#000 20%,transparent 75%);opacity:.5;pointer-events:none}
 .hero{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(227,178,106,.35);background:rgba(227,178,106,.07);color:var(--sand);font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:999px}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 4px rgba(227,178,106,.18)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(217,183,97,.4);background:rgba(217,183,97,.08);color:var(--gold2);font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 4px rgba(217,183,97,.18)}
 h1{font-size:clamp(42px,6.4vw,82px);margin:22px 0 22px;letter-spacing:-.035em;max-width:14ch}
-h1 .grad,h1{background:linear-gradient(100deg,#fff 30%,#bfeedd 60%,var(--sand) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[lang="en"] h1{max-width:18ch}
+h1 .grad,h1{background:linear-gradient(100deg,#fff 28%,#f0e3bd 62%,var(--sand) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
 .pills li{font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);color:var(--fg);background:rgba(255,255,255,.03)}
-.pills li:nth-child(1){border-color:rgba(63,209,138,.45)}
-.pills li:nth-child(2){border-color:rgba(227,178,106,.45)}
-.pills li:nth-child(3){border-color:rgba(56,182,201,.45)}
-.pills li:nth-child(4){border-color:rgba(210,16,52,.5)}
+.pills li:nth-child(1){border-color:rgba(95,208,160,.45)}
+.pills li:nth-child(2){border-color:rgba(217,183,97,.5)}
+.pills li:nth-child(3){border-color:rgba(79,174,200,.45)}
+.pills li:nth-child(4){border-color:rgba(224,138,46,.5)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 34px}
 .note{display:flex;gap:14px;align-items:flex-start;max-width:60ch;background:rgba(255,255,255,.035);border:1px solid var(--line2);border-inline-start:3px solid var(--sand);border-radius:12px;padding:14px 18px;font-size:14.5px;color:var(--mut)}
 .note strong{color:var(--fg);display:block;margin-bottom:2px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 html[lang="ar"] .note strong{letter-spacing:0;font-size:14px}
 .note svg{flex:none;width:20px;height:20px;color:var(--sand);margin-top:2px}
 .art{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
-.art svg{width:100%;height:100%;overflow:visible}
+.art svg{position:relative;z-index:1;width:100%;height:100%;overflow:visible}
+.art-rosette{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;opacity:.16;mix-blend-mode:screen;pointer-events:none;user-select:none;animation:slowspin 180s linear infinite;transform-origin:50% 50%;mask-image:radial-gradient(closest-side,#000 42%,transparent 100%);-webkit-mask-image:radial-gradient(closest-side,#000 42%,transparent 100%)}
+@keyframes slowspin{to{transform:rotate(360deg)}}
 .flow{stroke-dasharray:4 10;animation:dash 2.4s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-56}}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-in-out infinite}
@@ -138,9 +146,9 @@ html[lang="ar"] .note strong{letter-spacing:0;font-size:14px}
 #why .grid{grid-template-columns:repeat(4,1fr);margin-top:52px}
 @media (max-width:1060px){#why .grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){#why .grid{grid-template-columns:1fr}}
-#why .card:nth-child(2) .ico{background:rgba(227,178,106,.12);color:var(--sand)}
-#why .card:nth-child(3) .ico{background:rgba(56,182,201,.12);color:var(--nile)}
-#why .card:nth-child(4) .ico{background:rgba(210,16,52,.12);color:#ff6b84}
+#why .card:nth-child(2) .ico{background:rgba(79,174,200,.12);color:var(--nile)}
+#why .card:nth-child(3) .ico{background:rgba(95,208,160,.12);color:var(--green2)}
+#why .card:nth-child(4) .ico{background:rgba(224,138,46,.14);color:#f0b46a}
 
 /* ── ecosystem ─────────────────────────────────────── */
 #ecosystem{background:linear-gradient(180deg,transparent,var(--bg2) 20%,var(--bg2) 80%,transparent)}
@@ -173,15 +181,15 @@ html[lang="ar"] .note strong{letter-spacing:0;font-size:14px}
 html[lang="ar"] .std h3{letter-spacing:0;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .chips li{font:500 12.5px var(--mono);padding:6px 11px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--fg)}
-.oid{background:radial-gradient(80% 60% at 100% 0%,rgba(56,182,201,.08),transparent 60%),var(--surf);border:1px solid var(--line2);border-radius:22px;padding:30px}
+.oid{background:radial-gradient(80% 60% at 100% 0%,rgba(79,174,200,.09),transparent 60%),var(--surf);border:1px solid var(--line2);border-radius:22px;padding:30px}
 .oid h3{font-size:23px}
 .oid > p{color:var(--mut);margin:10px 0 20px;font-size:15.5px}
-.arcs{direction:ltr;display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 16px;padding:14px;background:#06080b;border:1px solid var(--line);border-radius:14px}
+.arcs{direction:ltr;display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 16px;padding:14px;background:var(--ink);border:1px solid var(--line);border-radius:14px}
 .arcs button{font:500 16px var(--mono);color:var(--mut);background:transparent;border:1px solid transparent;border-radius:8px;padding:6px 9px;cursor:pointer;transition:all .2s}
 .arcs button:hover{color:var(--fg);border-color:var(--line2)}
-.arcs button[aria-pressed="true"]{color:#07090c;background:var(--nile);border-color:var(--nile)}
+.arcs button[aria-pressed="true"]{color:var(--ink);background:var(--nile);border-color:var(--nile)}
 .arcs button.brainsait{color:var(--sand)}
-.arcs button.brainsait[aria-pressed="true"]{background:var(--sand);border-color:var(--sand);color:#07090c}
+.arcs button.brainsait[aria-pressed="true"]{background:var(--sand);border-color:var(--sand);color:var(--ink)}
 .arcs span{color:var(--dim)}
 .arcdesc{min-height:5.2em;margin:0 0 22px}
 .arcdesc p{margin:0;font-size:15.5px;color:var(--fg)}
@@ -191,16 +199,16 @@ html[lang="ar"] .std h3{letter-spacing:0;font-size:14px}
 .space h4{margin:0 0 4px;font-size:16px}
 .space small{display:block;color:var(--dim);font-size:13px;font-weight:600}
 .space code{display:block;font:500 13px var(--mono);margin:10px 0 0;direction:ltr;text-align:start}
-.space.brain{border-color:rgba(227,178,106,.45)}
+.space.brain{border-color:rgba(217,183,97,.45)}
 .space.brain code{color:var(--sand)}
-.space.nat{border-style:dashed;border-color:rgba(63,209,138,.5)}
+.space.nat{border-style:dashed;border-color:rgba(95,208,160,.5)}
 .space.nat code{color:var(--green2)}
 .space p{margin:10px 0 0;color:var(--mut);font-size:14px}
 .rel{display:grid;place-items:center;text-align:center;color:var(--dim);font-size:12.5px;font-weight:600;max-width:110px}
 .rel svg{width:44px;height:16px;color:var(--dim)}
 html[dir="rtl"] .rel svg{transform:scaleX(-1)}
-.rule{margin-top:22px;border-radius:16px;padding:22px 24px;background:linear-gradient(135deg,rgba(210,16,52,.10),rgba(227,178,106,.06));border:1px solid rgba(210,16,52,.35)}
-.rule strong{display:flex;gap:10px;align-items:center;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ff8da0}
+.rule{margin-top:22px;border-radius:16px;padding:22px 24px;background:linear-gradient(135deg,rgba(224,138,46,.12),rgba(217,183,97,.07));border:1px solid rgba(224,138,46,.38)}
+.rule strong{display:flex;gap:10px;align-items:center;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#f0b46a}
 html[lang="ar"] .rule strong{letter-spacing:0;font-size:14.5px}
 .rule strong svg{width:18px;height:18px}
 .rule p{margin:8px 0 0;font-size:16px;line-height:1.7}
@@ -210,29 +218,32 @@ html[lang="ar"] .rule strong{letter-spacing:0;font-size:14.5px}
 /* ── governance ────────────────────────────────────── */
 #governance .grid{grid-template-columns:repeat(3,1fr);margin-top:52px}
 #governance .card{padding:26px}
-#governance .card h3::after{content:"";display:block;width:28px;height:2px;margin-top:14px;background:var(--c,var(--green2));border-radius:2px}
+#governance .card h3::after{content:"";display:block;width:28px;height:2px;margin-top:14px;background:var(--c,var(--gold));border-radius:2px}
+#governance .wrap{position:relative}
+.seal-wm{position:absolute;inset-inline-end:-28px;top:-84px;width:min(44vw,460px);height:auto;opacity:.085;pointer-events:none;user-select:none;mask-image:radial-gradient(closest-side,#000 50%,transparent 100%);-webkit-mask-image:radial-gradient(closest-side,#000 50%,transparent 100%)}
+@media (max-width:720px){.seal-wm{display:none}}
 @media (max-width:980px){#governance .grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){#governance .grid{grid-template-columns:1fr}}
 
 /* ── roadmap ───────────────────────────────────────── */
 #roadmap{background:linear-gradient(180deg,transparent,var(--bg2) 25%,var(--bg2) 75%,transparent)}
 .road{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
-.road::before{content:"";position:absolute;top:22px;inset-inline:22px;height:2px;background:linear-gradient(90deg,var(--green2),var(--nile),var(--sand),var(--red));opacity:.55}
-html[dir="rtl"] .road::before{background:linear-gradient(-90deg,var(--green2),var(--nile),var(--sand),var(--red))}
+.road::before{content:"";position:absolute;top:22px;inset-inline:22px;height:2px;background:linear-gradient(90deg,var(--green2),var(--nile),var(--sand),var(--amber));opacity:.6}
+html[dir="rtl"] .road::before{background:linear-gradient(-90deg,var(--green2),var(--nile),var(--sand),var(--amber))}
 .road li{position:relative;padding-top:64px}
 .road .dot{position:absolute;top:0;inset-inline-start:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--c);font:500 13px var(--mono);color:var(--fg)}
-.road li.now .dot{background:var(--c);color:#07090c;box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 22%,transparent)}
+.road li.now .dot{background:var(--c);color:var(--ink);box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 22%,transparent)}
 .road h3{font-size:22px}
 .road p{color:var(--mut);margin:8px 0 0;font-size:15.5px}
-.here{display:inline-block;margin-inline-start:8px;vertical-align:middle;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#07090c;background:var(--green2);border-radius:999px;padding:3px 9px}
+.here{display:inline-block;margin-inline-start:8px;vertical-align:middle;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--green2);border-radius:999px;padding:3px 9px}
 html[lang="ar"] .here{letter-spacing:0;font-size:12.5px}
 @media (max-width:900px){.road{grid-template-columns:1fr 1fr;row-gap:40px}.road::before{display:none}}
 @media (max-width:560px){.road{grid-template-columns:1fr}}
 
 /* ── participate ───────────────────────────────────── */
-.join{border-radius:28px;padding:64px;background:radial-gradient(60% 80% at 0% 0%,rgba(18,158,90,.18),transparent 60%),radial-gradient(50% 70% at 100% 100%,rgba(227,178,106,.14),transparent 60%),var(--surf);border:1px solid var(--line2);overflow:hidden;position:relative}
+.join{border-radius:28px;padding:64px;background:radial-gradient(60% 80% at 0% 0%,rgba(217,183,97,.16),transparent 60%),radial-gradient(50% 70% at 100% 100%,rgba(79,174,200,.14),transparent 60%),var(--surf);border:1px solid var(--line2);overflow:hidden;position:relative}
 .join .grid{grid-template-columns:repeat(4,1fr);margin:40px 0 36px}
-.join .card{background:rgba(7,9,12,.5);padding:22px}
+.join .card{background:rgba(7,16,29,.55);padding:22px}
 .join .card h3{font-size:17px}
 .join .card p{font-size:14.5px}
 .mailnote{color:var(--dim);font-size:13.5px;margin:14px 0 0}
@@ -251,20 +262,64 @@ footer a:hover{color:var(--fg);text-decoration:underline}
 .svc-groups{display:grid;gap:52px}
 .svc-group-head{display:grid;gap:10px;max-width:64ch;margin-bottom:26px}
 .badge{display:inline-flex;align-items:center;gap:8px;font:700 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:6px 12px}
-.badge--local{background:rgba(18,158,90,.12);color:var(--green2);border:1px solid rgba(18,158,90,.35)}
-.badge--global{background:rgba(56,182,201,.12);color:var(--nile);border:1px solid rgba(56,182,201,.35)}
+.badge--local{background:rgba(217,183,97,.12);color:var(--gold2);border:1px solid rgba(217,183,97,.4)}
+.badge--global{background:rgba(79,174,200,.12);color:var(--nile);border:1px solid rgba(79,174,200,.38)}
 .svc-group-head h3{font-size:20px}
 .svc-group-head p{color:var(--mut);margin:0;font-size:15.5px}
 .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .svc-card{background:linear-gradient(180deg,var(--surf),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative;transition:border-color .25s}
 .svc-card:hover{border-color:var(--line2)}
-.svc-ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(18,158,90,.10);color:var(--green2);margin-bottom:14px}
+.svc-ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(217,183,97,.10);color:var(--gold2);margin-bottom:14px}
 .svc-ico svg{width:20px;height:20px}
 .svc-card h4{font-size:16px;margin:0 0 8px}
 .svc-card p{margin:0;color:var(--mut);font-size:14.5px}
 html[lang="ar"] .svc-card{text-align:right}
 html[lang="ar"] .svc-grid{text-align:right}
 @media (max-width:720px){.svc-grid{grid-template-columns:1fr}}
+
+/* ── proposals ─────────────────────────────────────── */
+#proposals{background:linear-gradient(180deg,transparent,var(--bg2) 18%,var(--bg2) 82%,transparent)}
+.props{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:52px;align-items:stretch}
+.prop{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:22px;padding:30px;background:radial-gradient(120% 80% at 100% 0%,rgba(217,183,97,.09),transparent 55%),linear-gradient(180deg,var(--surf),var(--bg2))}
+.prop::before{content:"";position:absolute;inset-inline-end:-46px;top:-46px;width:160px;height:160px;border-radius:50%;border:1px dashed rgba(217,183,97,.2);pointer-events:none}
+.prop::after{content:"";position:absolute;inset-inline-end:-78px;top:-78px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(217,183,97,.16);pointer-events:none}
+.prop-head{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-bottom:22px;position:relative;z-index:1}
+.prop-seal{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;border:1px solid rgba(217,183,97,.42);background:rgba(217,183,97,.08);color:var(--gold2);flex:none}
+.prop-seal svg{width:26px;height:26px}
+.prop-head h3{font-size:19px;line-height:1.25}
+.prop-head p{margin:4px 0 0;color:var(--dim);font-size:13.5px;font-weight:600}
+.prop-link{font:700 13px var(--sans);text-decoration:none;color:var(--gold2);border:1px solid rgba(217,183,97,.42);padding:8px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:background .2s,border-color .2s}
+.prop-link:hover{background:rgba(217,183,97,.12);border-color:var(--gold)}
+.prop-link svg{width:12px;height:12px}
+html[dir="rtl"] .prop-link svg{transform:scaleX(-1)}
+.prop-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;position:relative;z-index:1}
+.prop-list li{position:relative;padding-inline-start:22px;color:var(--mut);font-size:15px;line-height:1.6}
+.prop-list li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--gold);background:transparent}
+.prop-align{display:flex;gap:10px;align-items:center;margin:20px 0 0;color:var(--dim);font-size:14px;font-weight:600}
+.prop-align svg{flex:none;width:16px;height:16px;color:var(--green2)}
+.prop-note{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:16px 20px;border-radius:14px;border:1px solid rgba(217,183,97,.3);background:rgba(217,183,97,.06);color:var(--mut);font-size:14px}
+.prop-note svg{flex:none;width:20px;height:20px;color:var(--gold2);margin-top:2px}
+.prop-note p{margin:0;max-width:100ch}
+@media (max-width:1100px){.prop-head{grid-template-columns:auto 1fr}.prop-link{grid-column:1/-1;justify-self:start}}
+@media (max-width:980px){.props{grid-template-columns:1fr}}
+@media (max-width:520px){.prop{padding:22px}}
+
+/* ── ornamental layers ─────────────────────────────── */
+.geometric::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none' stroke='%23d9b761' stroke-opacity='.16' stroke-width='1'%3E%3Cpath d='M56 8 64 44 100 56 64 68 56 104 48 68 12 56 48 44Z'/%3E%3Ccircle cx='56' cy='56' r='10' stroke-opacity='.10'/%3E%3C/g%3E%3C/svg%3E");background-size:112px 112px;opacity:.5;mask-image:radial-gradient(75% 60% at 50% 40%,#000 10%,transparent 78%);-webkit-mask-image:radial-gradient(75% 60% at 50% 40%,#000 10%,transparent 78%);pointer-events:none}
+.geometric > .wrap{position:relative;z-index:1}
+.seal-divider{display:flex;justify-content:center;padding:10px 24px 0;color:var(--gold);opacity:.62}
+.seal-divider svg{width:min(300px,76vw);height:auto}
+.constellation{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:6px;padding-top:22px;border-top:1px solid var(--line)}
+.con-label{font:600 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+html[lang="ar"] .con-label{font-family:var(--ar);letter-spacing:0;font-size:13px}
+.con-list{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0;padding:0}
+.con-list li{display:flex;align-items:center;gap:16px}
+.con-list li+li::before{content:"";width:5px;height:5px;background:var(--gold);opacity:.55;transform:rotate(45deg)}
+.con-list a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;transition:color .2s}
+.con-list a:hover{color:var(--gold2)}
+.con-soon{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:14px;font-weight:600}
+.con-soon small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:1px 7px;color:var(--dim)}
+html[lang="ar"] .con-soon small{letter-spacing:0;text-transform:none;font-size:11px}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -279,7 +334,7 @@ html[lang="ar"] .svc-grid{text-align:right}
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="#hero" aria-label="ID.SD">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f141b" stroke="rgba(255,255,255,.14)"/><path d="M7 25V7l11 9z" fill="#129e5a"/><circle cx="22.5" cy="16" r="4.2" fill="none" stroke="#e3b26a" stroke-width="2.4"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0a172c" stroke="rgba(217,183,97,.45)"/><g transform="translate(32 32)" fill="none" stroke="#e2c06a" stroke-width="1.9" stroke-linejoin="round"><circle r="23" stroke-opacity=".45"/><path d="M0-22 4.6-4.6 22 0 4.6 4.6 0 22-4.6 4.6-22 0-4.6-4.6Z" fill="#e2c06a" fill-opacity=".10"/><path d="M0-15 3.1-3.1 15 0 3.1 3.1 0 15-3.1 3.1-15 0-3.1-3.1Z" transform="rotate(22.5)" fill="#e2c06a" fill-opacity=".22"/><circle r="4.6" fill="#0a172c"/><circle r="2.1" fill="#e2c06a" stroke="none"/></g></svg>
       <span>ID.SD</span>
       <small data-i18n="brand.tag">Proposed initiative</small>
     </a>
@@ -288,6 +343,7 @@ html[lang="ar"] .svc-grid{text-align:right}
       <a href="#why" data-i18n="nav.why">Why ID.SD</a>
       <a href="#ecosystem" data-i18n="nav.eco">Ecosystem</a>
       <a href="#services" data-i18n="nav.svc">Services</a>
+      <a href="#proposals" data-i18n="nav.prop">Proposals</a>
       <a href="#architecture" data-i18n="nav.arch">Architecture</a>
       <a href="#governance" data-i18n="nav.gov">Governance</a>
       <a href="#roadmap" data-i18n="nav.road">Roadmap</a>
@@ -322,16 +378,17 @@ html[lang="ar"] .svc-grid{text-align:right}
     </div>
 
     <div class="art">
+      <img class="art-rosette" src="assets/rosette.webp" alt="" aria-hidden="true" decoding="async">
       <svg viewBox="0 0 480 480" role="img" aria-label="Illustration: a network of trusted nodes along the Nile" data-i18n-attr="aria-label:hero.art">
         <defs>
-          <linearGradient id="nile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38b6c9"/><stop offset=".55" stop-color="#3fd18a"/><stop offset="1" stop-color="#e3b26a"/></linearGradient>
-          <radialGradient id="core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3fd18a" stop-opacity=".35"/><stop offset="1" stop-color="#3fd18a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="nile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4faec8"/><stop offset=".55" stop-color="#5fd0a0"/><stop offset="1" stop-color="#d9b761"/></linearGradient>
+          <radialGradient id="core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5fd0a0" stop-opacity=".35"/><stop offset="1" stop-color="#5fd0a0" stop-opacity="0"/></radialGradient>
           <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
         </defs>
         <g fill="none" stroke="rgba(255,255,255,.07)">
           <circle cx="240" cy="240" r="210"/><circle cx="240" cy="240" r="160"/><circle cx="240" cy="240" r="108"/>
         </g>
-        <g class="orbit"><circle cx="240" cy="30" r="3" fill="#e3b26a"/><circle cx="450" cy="240" r="2.5" fill="#38b6c9"/><circle cx="92" cy="388" r="2.5" fill="#d21034"/></g>
+        <g class="orbit"><circle cx="240" cy="30" r="3" fill="#d9b761"/><circle cx="450" cy="240" r="2.5" fill="#4faec8"/><circle cx="92" cy="388" r="2.5" fill="#e08a2e"/></g>
         <circle cx="240" cy="240" r="120" fill="url(#core)"/>
         <path d="M300 6 C 240 80, 340 140, 278 214 S 186 318, 248 392 S 236 456, 214 478" fill="none" stroke="url(#nile)" stroke-width="10" opacity=".35" filter="url(#glow)"/>
         <path d="M300 6 C 240 80, 340 140, 278 214 S 186 318, 248 392 S 236 456, 214 478" fill="none" stroke="url(#nile)" stroke-width="3" stroke-linecap="round"/>
@@ -342,21 +399,21 @@ html[lang="ar"] .svc-grid{text-align:right}
           <path class="flow" d="M246 404 L150 420"/><path class="flow" d="M246 404 L360 430"/>
         </g>
         <g>
-          <circle class="pulse" cx="292" cy="92" r="9" fill="#38b6c9" opacity=".5"/><circle cx="292" cy="92" r="5.5" fill="#38b6c9"/>
-          <circle class="pulse" cx="226" cy="304" r="9" fill="#3fd18a" opacity=".5" style="animation-delay:.8s"/><circle cx="226" cy="304" r="5.5" fill="#3fd18a"/>
-          <circle class="pulse" cx="246" cy="404" r="9" fill="#e3b26a" opacity=".5" style="animation-delay:1.6s"/><circle cx="246" cy="404" r="5.5" fill="#e3b26a"/>
-          <g fill="#0f141b" stroke-width="1.6">
-            <circle cx="120" cy="120" r="7" stroke="#38b6c9"/><circle cx="400" cy="150" r="7" stroke="#38b6c9"/>
-            <circle cx="96" cy="268" r="7" stroke="#3fd18a"/><circle cx="380" cy="330" r="7" stroke="#3fd18a"/>
-            <circle cx="150" cy="420" r="6" stroke="#e3b26a"/><circle cx="360" cy="430" r="6" stroke="#e3b26a"/>
+          <circle class="pulse" cx="292" cy="92" r="9" fill="#4faec8" opacity=".5"/><circle cx="292" cy="92" r="5.5" fill="#4faec8"/>
+          <circle class="pulse" cx="226" cy="304" r="9" fill="#5fd0a0" opacity=".5" style="animation-delay:.8s"/><circle cx="226" cy="304" r="5.5" fill="#5fd0a0"/>
+          <circle class="pulse" cx="246" cy="404" r="9" fill="#d9b761" opacity=".5" style="animation-delay:1.6s"/><circle cx="246" cy="404" r="5.5" fill="#d9b761"/>
+          <g fill="#0d1d35" stroke-width="1.6">
+            <circle cx="120" cy="120" r="7" stroke="#4faec8"/><circle cx="400" cy="150" r="7" stroke="#4faec8"/>
+            <circle cx="96" cy="268" r="7" stroke="#5fd0a0"/><circle cx="380" cy="330" r="7" stroke="#5fd0a0"/>
+            <circle cx="150" cy="420" r="6" stroke="#d9b761"/><circle cx="360" cy="430" r="6" stroke="#d9b761"/>
           </g>
         </g>
         <g transform="translate(176 176)">
-          <rect width="128" height="128" rx="30" fill="#0f141b" stroke="rgba(255,255,255,.18)"/>
+          <rect width="128" height="128" rx="30" fill="#0d1d35" stroke="rgba(255,255,255,.18)"/>
           <rect x="1" y="1" width="126" height="126" rx="29" fill="none" stroke="url(#nile)" stroke-opacity=".5"/>
-          <path d="M30 98V30l40 34z" fill="#129e5a"/>
-          <circle cx="86" cy="64" r="16" fill="none" stroke="#e3b26a" stroke-width="6"/>
-          <path d="M78 64l6 6 11-12" fill="none" stroke="#eef2f5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M30 98V30l40 34z" fill="#d9b761"/>
+          <circle cx="86" cy="64" r="16" fill="none" stroke="#d9b761" stroke-width="6"/>
+          <path d="M78 64l6 6 11-12" fill="none" stroke="#f4efe2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
         </g>
       </svg>
     </div>
@@ -402,10 +459,10 @@ html[lang="ar"] .svc-grid{text-align:right}
     <p class="lead reveal" data-i18n="eco.lead">ID.SD follows the issuer–holder–verifier model used by modern verifiable-credential systems: institutions issue, people hold, services verify — and a governed trust registry tells everyone which issuers to trust.</p>
     <div class="eco">
       <div class="pillars reveal">
-        <button class="pillar" type="button" data-pillar="holder" aria-pressed="false" style="--c:#3fd18a"><h3 data-i18n="p.identity">Identity</h3><p data-i18n="eco.p1.d">Decentralised identifiers and wallet-held keys let people and institutions prove control of their identity without a central honeypot of data.</p></button>
-        <button class="pillar" type="button" data-pillar="issuer" aria-pressed="false" style="--c:#38b6c9"><h3 data-i18n="eco.p2.t">Credentials</h3><p data-i18n="eco.p2.d">Tamper-evident digital credentials — academic, professional, health — signed by the issuing institution and held by the person.</p></button>
-        <button class="pillar" type="button" data-pillar="verifier" aria-pressed="false" style="--c:#e3b26a"><h3 data-i18n="eco.p3.t">Verification</h3><p data-i18n="eco.p3.d">Verifiers check signatures and status instantly, and selective disclosure means they see only what they need.</p></button>
-        <button class="pillar" type="button" data-pillar="registry" aria-pressed="false" style="--c:#ff6b84"><h3 data-i18n="p.trust">Trust</h3><p data-i18n="eco.p4.d">A governed trust registry lists accredited issuers, so trust is decided by accountable institutions — not by any single vendor.</p></button>
+        <button class="pillar" type="button" data-pillar="holder" aria-pressed="false" style="--c:#5fd0a0"><h3 data-i18n="p.identity">Identity</h3><p data-i18n="eco.p1.d">Decentralised identifiers and wallet-held keys let people and institutions prove control of their identity without a central honeypot of data.</p></button>
+        <button class="pillar" type="button" data-pillar="issuer" aria-pressed="false" style="--c:#4faec8"><h3 data-i18n="eco.p2.t">Credentials</h3><p data-i18n="eco.p2.d">Tamper-evident digital credentials — academic, professional, health — signed by the issuing institution and held by the person.</p></button>
+        <button class="pillar" type="button" data-pillar="verifier" aria-pressed="false" style="--c:#d9b761"><h3 data-i18n="eco.p3.t">Verification</h3><p data-i18n="eco.p3.d">Verifiers check signatures and status instantly, and selective disclosure means they see only what they need.</p></button>
+        <button class="pillar" type="button" data-pillar="registry" aria-pressed="false" style="--c:#e08a2e"><h3 data-i18n="p.trust">Trust</h3><p data-i18n="eco.p4.d">A governed trust registry lists accredited issuers, so trust is decided by accountable institutions — not by any single vendor.</p></button>
       </div>
       <div class="diagram reveal" id="diagram">
         <svg viewBox="0 0 520 440" role="img" aria-label="Diagram: issuer, holder and verifier connected through a trust registry" data-i18n-attr="aria-label:d.label">
@@ -418,33 +475,33 @@ html[lang="ar"] .svc-grid{text-align:right}
             <path d="M396 312 L298 250" stroke-dasharray="5 6" marker-end="url(#ah)"/>
             <path d="M260 120 L260 196" stroke-dasharray="5 6" stroke="rgba(255,255,255,.22)"/>
           </g>
-          <g font-size="13" fill="#a3aeba" text-anchor="middle" font-weight="600">
+          <g font-size="13" fill="#aeb7c4" text-anchor="middle" font-weight="600">
             <text x="140" y="196" data-i18n="d.a1">issues</text>
             <text x="260" y="380" data-i18n="d.a2">presents</text>
             <text x="388" y="262" data-i18n="d.a3">checks issuer</text>
           </g>
-          <g class="n" data-node="issuer" color="#38b6c9">
-            <circle class="ring" cx="260" cy="76" r="44" fill="#0f141b" stroke="#38b6c9" stroke-width="1.6"/>
-            <path d="M244 84l16-24 16 24zM248 84v10M260 84v10M272 84v10M242 96h36" fill="none" stroke="#38b6c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="260" y="146" text-anchor="middle" font-size="17" font-weight="800" fill="#eef2f5" data-i18n="d.issuer">Issuer</text>
-            <text x="260" y="166" text-anchor="middle" font-size="12.5" fill="#6f7b88" data-i18n="d.issuer.s">University · Hospital · Licensing body</text>
+          <g class="n" data-node="issuer" color="#4faec8">
+            <circle class="ring" cx="260" cy="76" r="44" fill="#0d1d35" stroke="#4faec8" stroke-width="1.6"/>
+            <path d="M244 84l16-24 16 24zM248 84v10M260 84v10M272 84v10M242 96h36" fill="none" stroke="#4faec8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="260" y="146" text-anchor="middle" font-size="17" font-weight="800" fill="#f4efe2" data-i18n="d.issuer">Issuer</text>
+            <text x="260" y="166" text-anchor="middle" font-size="12.5" fill="#7d8798" data-i18n="d.issuer.s">University · Hospital · Licensing body</text>
           </g>
-          <g class="n" data-node="holder" color="#3fd18a">
-            <circle class="ring" cx="110" cy="342" r="44" fill="#0f141b" stroke="#3fd18a" stroke-width="1.6"/>
-            <rect x="94" y="328" width="32" height="26" rx="5" fill="none" stroke="#3fd18a" stroke-width="2"/><path d="M118 341h8" stroke="#3fd18a" stroke-width="2"/>
-            <text x="110" y="412" text-anchor="middle" font-size="17" font-weight="800" fill="#eef2f5" data-i18n="d.holder">Holder</text>
-            <text x="110" y="432" text-anchor="middle" font-size="12.5" fill="#6f7b88" data-i18n="d.holder.s">Person · Digital wallet</text>
+          <g class="n" data-node="holder" color="#5fd0a0">
+            <circle class="ring" cx="110" cy="342" r="44" fill="#0d1d35" stroke="#5fd0a0" stroke-width="1.6"/>
+            <rect x="94" y="328" width="32" height="26" rx="5" fill="none" stroke="#5fd0a0" stroke-width="2"/><path d="M118 341h8" stroke="#5fd0a0" stroke-width="2"/>
+            <text x="110" y="412" text-anchor="middle" font-size="17" font-weight="800" fill="#f4efe2" data-i18n="d.holder">Holder</text>
+            <text x="110" y="432" text-anchor="middle" font-size="12.5" fill="#7d8798" data-i18n="d.holder.s">Person · Digital wallet</text>
           </g>
-          <g class="n" data-node="verifier" color="#e3b26a">
-            <circle class="ring" cx="410" cy="342" r="44" fill="#0f141b" stroke="#e3b26a" stroke-width="1.6"/>
-            <path d="M396 342l9 9 18-19" fill="none" stroke="#e3b26a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="410" y="412" text-anchor="middle" font-size="17" font-weight="800" fill="#eef2f5" data-i18n="d.verifier">Verifier</text>
-            <text x="410" y="432" text-anchor="middle" font-size="12.5" fill="#6f7b88" data-i18n="d.verifier.s">Employer · Service · Border</text>
+          <g class="n" data-node="verifier" color="#d9b761">
+            <circle class="ring" cx="410" cy="342" r="44" fill="#0d1d35" stroke="#d9b761" stroke-width="1.6"/>
+            <path d="M396 342l9 9 18-19" fill="none" stroke="#d9b761" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="410" y="412" text-anchor="middle" font-size="17" font-weight="800" fill="#f4efe2" data-i18n="d.verifier">Verifier</text>
+            <text x="410" y="432" text-anchor="middle" font-size="12.5" fill="#7d8798" data-i18n="d.verifier.s">Employer · Service · Border</text>
           </g>
-          <g class="n" data-node="registry" color="#ff6b84">
-            <circle class="ring" cx="260" cy="232" r="34" fill="#0f141b" stroke="#ff6b84" stroke-width="1.6"/>
-            <path d="M260 214l14 6v9c0 9-6 15-14 18-8-3-14-9-14-18v-9z" fill="none" stroke="#ff6b84" stroke-width="2" stroke-linejoin="round"/>
-            <text x="260" y="290" text-anchor="middle" font-size="14" font-weight="800" fill="#eef2f5" data-i18n="d.registry">Trust registry</text>
+          <g class="n" data-node="registry" color="#e08a2e">
+            <circle class="ring" cx="260" cy="232" r="34" fill="#0d1d35" stroke="#e08a2e" stroke-width="1.6"/>
+            <path d="M260 214l14 6v9c0 9-6 15-14 18-8-3-14-9-14-18v-9z" fill="none" stroke="#e08a2e" stroke-width="2" stroke-linejoin="round"/>
+            <text x="260" y="290" text-anchor="middle" font-size="14" font-weight="800" fill="#f4efe2" data-i18n="d.registry">Trust registry</text>
           </g>
         </svg>
       </div>
@@ -457,7 +514,7 @@ html[lang="ar"] .svc-grid{text-align:right}
   <div class="wrap">
     <span class="kicker reveal"><b class="mono">03</b><span data-i18n="nav.svc">Services</span></span>
     <h2 id="svc-title" class="reveal" data-i18n="svc.title">Electronic authentication services</h2>
-    <p class="lead reveal" data-i18n="svc.lead">ID.SD would draw on the National Authority for Electronic Authentication, established under Sudan's Electronic Transactions Law of 2007 (amended 2015), to offer electronic-authentication services and global certificate products — innovatively: practically, professionally. for real.</p>
+    <p class="lead reveal" data-i18n="svc.lead">ID.SD would draw on the National Authority for Electronic Authentication, established under Sudan's Electronic Transactions Law of 2007 (amended 2015), to offer electronic-authentication services and global certificate products — innovatively, practically and professionally.</p>
 
     <div class="svc-groups reveal">
       <div class="svc-group">
@@ -523,19 +580,73 @@ html[lang="ar"] .svc-grid{text-align:right}
   </div>
 </section>
 
+<!-- ═══ PROPOSALS ═══ -->
+<section id="proposals" class="geometric" aria-labelledby="prop-title">
+  <div class="wrap">
+    <span class="kicker reveal"><b class="mono">04</b><span data-i18n="nav.prop">Proposals</span></span>
+    <h2 id="prop-title" class="reveal" data-i18n="prop.title">Proposed solutions for NADC &amp; SCA</h2>
+    <p class="lead reveal" data-i18n="prop.lead">We propose practical, interoperable work with Sudan’s digital-trust and cybersecurity authorities: services that complement national platforms such as SUDAPASS rather than duplicate them.</p>
+
+    <div class="props">
+      <article class="prop reveal">
+        <header class="prop-head">
+          <span class="prop-seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-3 7.4-7 8-4-.6-7-3.6-7-8V6z"/><path d="M9 11.2l2.1 2.1 4-4.2"/></svg></span>
+          <div>
+            <h3 data-i18n="prop.nadc.t">NADC · National Authority for Digital Certification</h3>
+            <p data-i18n="prop.nadc.s">Trust services, PKI and electronic authentication</p>
+          </div>
+          <a class="prop-link" href="https://nadc.gov.sd/en/" target="_blank" rel="noopener noreferrer"><span data-i18n="prop.visit">Visit site</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only" data-i18n="prop.newtab"> (opens in a new tab)</span></a>
+        </header>
+        <ul class="prop-list">
+          <li data-i18n="prop.nadc.1">Interoperable PKI — align ID.SD credential signing with NADC trust roots, certificate status (OCSP/CRL) and timestamping.</li>
+          <li data-i18n="prop.nadc.2">Credential issuance &amp; wallet — OpenID4VCI/VP, W3C VC 2.0 and ISO/IEC 18013-5 profiles, Arabic-first and offline-capable.</li>
+          <li data-i18n="prop.nadc.3">Federated trust registry — accredited issuers, key discovery and revocation aligned with NADC accreditation.</li>
+          <li data-i18n="prop.nadc.4">Diaspora &amp; cross-border verification — consular, employer and university checks with selective disclosure.</li>
+          <li data-i18n="prop.nadc.5">Capacity &amp; standards — open specifications, a joint sandbox, training and independent audit.</li>
+        </ul>
+      </article>
+
+      <article class="prop reveal">
+        <header class="prop-head">
+          <span class="prop-seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg></span>
+          <div>
+            <h3 data-i18n="prop.sca.t">SCA · Sudanese Cybersecurity Authority</h3>
+            <p data-i18n="prop.sca.s">Cybersecurity assurance for identity infrastructure</p>
+          </div>
+          <a class="prop-link" href="https://sca.gov.sd/ar" target="_blank" rel="noopener noreferrer"><span data-i18n="prop.visit">Visit site</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only" data-i18n="prop.newtab"> (opens in a new tab)</span></a>
+        </header>
+        <ul class="prop-list">
+          <li data-i18n="prop.sca.1">Security architecture &amp; threat modelling for the wallet, issuer and verifier components.</li>
+          <li data-i18n="prop.sca.2">Key management — HSM-backed key ceremonies, rotation and recovery, with a post-quantum migration roadmap.</li>
+          <li data-i18n="prop.sca.3">Privacy engineering — data minimisation, selective disclosure, DPIA and consent records.</li>
+          <li data-i18n="prop.sca.4">Assurance &amp; testing — penetration testing, red teaming, mobile-app and supply-chain hardening.</li>
+          <li data-i18n="prop.sca.5">Operations &amp; response — SOC and incident-response playbooks with Sudan-CERT, secure logging and fraud monitoring.</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="prop-align reveal"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10.2l2.3 2.3 4.7-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="prop.align">Designed to complement SUDAPASS and the national identity direction, not to replace them.</span></p>
+
+    <div class="prop-note reveal" role="note">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <p data-i18n="prop.note">These are BrainSAIT proposals for discussion, offered in good faith. They are not endorsed by, affiliated with, or commissioned by NADC or SCA. Any engagement would require formal authorization from the competent institutions. Links open the authorities’ official websites.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ ARCHITECTURE ═══ -->
 <section id="architecture" aria-labelledby="arch-title">
   <div class="wrap">
-    <span class="kicker reveal"><b class="mono">04</b><span data-i18n="nav.arch">Architecture</span></span>
+    <span class="kicker reveal"><b class="mono">05</b><span data-i18n="nav.arch">Architecture</span></span>
     <h2 id="arch-title" class="reveal" data-i18n="arch.title">Open standards, clear namespaces</h2>
     <p class="lead reveal" data-i18n="arch.lead">ID.SD is designed as a layered architecture on internationally recognised standards, so any component can be replaced and any partner can interoperate.</p>
     <div class="arch">
       <div class="reveal">
         <ol class="stack">
-          <li style="--c:#ff6b84"><span class="num">L5</span><h3 data-i18n="arch.l1.t">Governance &amp; policy</h3><p data-i18n="arch.l1.d">Legal mandate, accreditation, oversight, redress</p></li>
-          <li style="--c:#e3b26a"><span class="num">L4</span><h3 data-i18n="d.registry">Trust registry</h3><p data-i18n="arch.l2.d">Accredited issuers, keys, revocation status</p></li>
-          <li style="--c:#3fd18a"><span class="num">L3</span><h3 data-i18n="eco.p2.t">Credentials</h3><p data-i18n="arch.l3.d">W3C Verifiable Credentials, ISO/IEC 18013-5 mobile documents</p></li>
-          <li style="--c:#38b6c9"><span class="num">L2</span><h3 data-i18n="arch.l4.t">Identifiers</h3><p data-i18n="arch.l4.d">Object identifiers (OIDs), decentralised identifiers (DIDs), X.509 PKI</p></li>
+          <li style="--c:#e08a2e"><span class="num">L5</span><h3 data-i18n="arch.l1.t">Governance &amp; policy</h3><p data-i18n="arch.l1.d">Legal mandate, accreditation, oversight, redress</p></li>
+          <li style="--c:#d9b761"><span class="num">L4</span><h3 data-i18n="d.registry">Trust registry</h3><p data-i18n="arch.l2.d">Accredited issuers, keys, revocation status</p></li>
+          <li style="--c:#5fd0a0"><span class="num">L3</span><h3 data-i18n="eco.p2.t">Credentials</h3><p data-i18n="arch.l3.d">W3C Verifiable Credentials, ISO/IEC 18013-5 mobile documents</p></li>
+          <li style="--c:#4faec8"><span class="num">L2</span><h3 data-i18n="arch.l4.t">Identifiers</h3><p data-i18n="arch.l4.d">Object identifiers (OIDs), decentralised identifiers (DIDs), X.509 PKI</p></li>
           <li style="--c:#8a96a3"><span class="num">L1</span><h3 data-i18n="arch.l5.t">Exchange</h3><p data-i18n="arch.l5.d">OpenID for Verifiable Credentials, HL7 FHIR for health data</p></li>
         </ol>
         <div class="std">
@@ -596,16 +707,17 @@ html[lang="ar"] .svc-grid{text-align:right}
 <!-- ═══ GOVERNANCE ═══ -->
 <section id="governance" aria-labelledby="gov-title">
   <div class="wrap">
-    <span class="kicker reveal"><b class="mono">05</b><span data-i18n="nav.gov">Governance</span></span>
+    <img class="seal-wm" src="assets/emblem.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <span class="kicker reveal"><b class="mono">06</b><span data-i18n="nav.gov">Governance</span></span>
     <h2 id="gov-title" class="reveal" data-i18n="gov.title">Nationally owned. Private by design. Accountable.</h2>
     <p class="lead reveal" data-i18n="gov.lead">Technology is the easy part. ID.SD puts governance first: who decides, who is protected, and who answers when something goes wrong.</p>
     <div class="grid">
-      <article class="card reveal" style="--c:#3fd18a"><h3 data-i18n="gov.g1.t">National ownership</h3><p data-i18n="gov.g1.d">Authority over identity, issuance and data rests with Sudanese institutions — never with a vendor or a foreign platform.</p></article>
-      <article class="card reveal" style="--c:#38b6c9"><h3 data-i18n="gov.g2.t">Privacy by design</h3><p data-i18n="gov.g2.d">Data minimisation, selective disclosure and informed consent. No central store of everyone’s personal data.</p></article>
-      <article class="card reveal" style="--c:#e3b26a"><h3 data-i18n="gov.g3.t">Accountability &amp; redress</h3><p data-i18n="gov.g3.d">Independent oversight, auditable operations and a clear path for people to correct errors or challenge decisions.</p></article>
-      <article class="card reveal" style="--c:#ff6b84"><h3 data-i18n="gov.g4.t">Inclusion</h3><p data-i18n="gov.g4.d">Arabic-first, offline-capable and low-bandwidth, with paths for people who have no documents today.</p></article>
+      <article class="card reveal" style="--c:#5fd0a0"><h3 data-i18n="gov.g1.t">National ownership</h3><p data-i18n="gov.g1.d">Authority over identity, issuance and data rests with Sudanese institutions — never with a vendor or a foreign platform.</p></article>
+      <article class="card reveal" style="--c:#4faec8"><h3 data-i18n="gov.g2.t">Privacy by design</h3><p data-i18n="gov.g2.d">Data minimisation, selective disclosure and informed consent. No central store of everyone’s personal data.</p></article>
+      <article class="card reveal" style="--c:#d9b761"><h3 data-i18n="gov.g3.t">Accountability &amp; redress</h3><p data-i18n="gov.g3.d">Independent oversight, auditable operations and a clear path for people to correct errors or challenge decisions.</p></article>
+      <article class="card reveal" style="--c:#e08a2e"><h3 data-i18n="gov.g4.t">Inclusion</h3><p data-i18n="gov.g4.d">Arabic-first, offline-capable and low-bandwidth, with paths for people who have no documents today.</p></article>
       <article class="card reveal" style="--c:#a78bfa"><h3 data-i18n="gov.g5.t">Open standards</h3><p data-i18n="gov.g5.d">Interoperable, replaceable components and published specifications — so the nation is never locked in.</p></article>
-      <article class="card reveal" style="--c:#eef2f5"><h3 data-i18n="gov.g6.t">Security</h3><p data-i18n="gov.g6.d">Strong cryptography, protected keys, revocation and continuous review against current threats.</p></article>
+      <article class="card reveal" style="--c:#f4efe2"><h3 data-i18n="gov.g6.t">Security</h3><p data-i18n="gov.g6.d">Strong cryptography, protected keys, revocation and continuous review against current threats.</p></article>
     </div>
   </div>
 </section>
@@ -613,14 +725,14 @@ html[lang="ar"] .svc-grid{text-align:right}
 <!-- ═══ ROADMAP ═══ -->
 <section id="roadmap" aria-labelledby="road-title">
   <div class="wrap">
-    <span class="kicker reveal"><b class="mono">06</b><span data-i18n="nav.road">Roadmap</span></span>
+    <span class="kicker reveal"><b class="mono">07</b><span data-i18n="nav.road">Roadmap</span></span>
     <h2 id="road-title" class="reveal" data-i18n="road.title">From research to a responsible pilot</h2>
     <p class="lead reveal" data-i18n="road.lead">Each stage has to earn the next. Nothing moves to a live pilot without the authorization of the appropriate institutions.</p>
     <ol class="road">
-      <li class="reveal now" data-stage="research" style="--c:#3fd18a"><span class="dot">01</span><h3><span data-i18n="road.s1.t">Research</span><span class="here" data-i18n="road.here">We are here</span></h3><p data-i18n="road.s1.d">Landscape review, legal and standards analysis, and listening to institutions, civil society and the diaspora.</p></li>
-      <li class="reveal" data-stage="prototype" style="--c:#38b6c9"><span class="dot">02</span><h3 data-i18n="road.s2.t">Prototype</h3><p data-i18n="road.s2.d">An open demonstrator using synthetic data only, operated under BrainSAIT’s namespace.</p></li>
-      <li class="reveal" data-stage="partnerships" style="--c:#e3b26a"><span class="dot">03</span><h3 data-i18n="road.s3.t">Partnerships</h3><p data-i18n="road.s3.d">Agreements with institutions, universities and technical partners on governance, roles and standards.</p></li>
-      <li class="reveal" data-stage="pilot" style="--c:#ff6b84"><span class="dot">04</span><h3 data-i18n="road.s4.t">Pilot</h3><p data-i18n="road.s4.d">A limited, evaluated pilot with a partner institution — only with the required authorization.</p></li>
+      <li class="reveal now" data-stage="research" style="--c:#5fd0a0"><span class="dot">01</span><h3><span data-i18n="road.s1.t">Research</span><span class="here" data-i18n="road.here">We are here</span></h3><p data-i18n="road.s1.d">Landscape review, legal and standards analysis, and listening to institutions, civil society and the diaspora.</p></li>
+      <li class="reveal" data-stage="prototype" style="--c:#4faec8"><span class="dot">02</span><h3 data-i18n="road.s2.t">Prototype</h3><p data-i18n="road.s2.d">An open demonstrator using synthetic data only, operated under BrainSAIT’s namespace.</p></li>
+      <li class="reveal" data-stage="partnerships" style="--c:#d9b761"><span class="dot">03</span><h3 data-i18n="road.s3.t">Partnerships</h3><p data-i18n="road.s3.d">Agreements with institutions, universities and technical partners on governance, roles and standards.</p></li>
+      <li class="reveal" data-stage="pilot" style="--c:#e08a2e"><span class="dot">04</span><h3 data-i18n="road.s4.t">Pilot</h3><p data-i18n="road.s4.d">A limited, evaluated pilot with a partner institution — only with the required authorization.</p></li>
     </ol>
   </div>
 </section>
@@ -629,7 +741,7 @@ html[lang="ar"] .svc-grid{text-align:right}
 <section id="participate" aria-labelledby="join-title">
   <div class="wrap">
     <div class="join reveal">
-      <span class="kicker"><b class="mono">07</b><span data-i18n="nav.join">Participate</span></span>
+      <span class="kicker"><b class="mono">08</b><span data-i18n="nav.join">Participate</span></span>
       <h2 id="join-title" data-i18n="join.title">Help shape ID.SD</h2>
       <p class="lead" data-i18n="join.lead">We are looking for institutions, technical partners and researchers who want Sudan’s digital trust to be built openly, responsibly and in Sudanese hands.</p>
       <div class="grid">
@@ -648,6 +760,17 @@ html[lang="ar"] .svc-grid{text-align:right}
 </section>
 </main>
 
+<div class="seal-divider" aria-hidden="true">
+  <svg viewBox="0 0 300 24">
+    <path d="M0 12h108M192 12h108" stroke="currentColor" stroke-opacity=".45" stroke-width="1"/>
+    <path d="M120 12h22M158 12h22" stroke="currentColor" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 4"/>
+    <g transform="translate(150 12)" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M0-9 1.9-1.9 9 0 1.9 1.9 0 9-1.9 1.9-9 0-1.9-1.9Z" fill="currentColor" fill-opacity=".16"/>
+      <circle r="2" fill="currentColor" stroke="none"/>
+    </g>
+  </svg>
+</div>
+
 <footer>
   <div class="wrap">
     <p data-i18n="foot.note">ID.SD is a proposed initiative presented by BrainSAIT for discussion. It is not an operational national identity system and does not represent any Sudanese government body.</p>
@@ -657,6 +780,16 @@ html[lang="ar"] .svc-grid{text-align:right}
       <a href="/trust/" data-i18n="foot.trust">Trust certificates</a>
       <a href="#hero" data-i18n="foot.top">Back to top</a>
     </nav>
+    <div class="constellation" role="navigation" aria-label="BrainSAIT network" data-i18n-attr="aria-label:con.aria">
+      <span class="con-label" data-i18n="con.label">Elsewhere</span>
+      <ul class="con-list">
+        <li><a href="https://fadil369.github.io/">fadil369.github.io</a></li>
+        <li><a href="/profile/">Profile</a></li>
+        <li><a href="/sudan/">Sudan</a></li>
+        <li><a href="/books/">Books</a></li>
+        <li class="con-soon"><span>NMBD</span><small data-i18n="con.soon">soon</small></li>
+      </ul>
+    </div>
   </div>
 </footer>
 
@@ -717,8 +850,9 @@ html[lang="ar"] .svc-grid{text-align:right}
 "d.verifier.s":"جهة عمل · خدمة · منفذ حدودي",
 "d.registry":"سجل الثقة",
 "nav.svc":"الخدمات",
+"nav.prop":"المقترحات",
 "svc.title":"الخدمات الرقمية",
-"svc.lead":"ستستفيد ID.SD من الهيئة الوطنية للمصادقة الإلكترونية، المنشأة بموجب قانون المعاملات الإلكترونية السوداني لعام 2007 (المعدل 2015)، لتقديم خدمات المصادقة الإلكترونية ومنتجات الشهادات العالمية — بشكل مبتكر: عمليًا، بشكل احترافي. على أرض الواقع.",
+"svc.lead":"ستستفيد ID.SD من الهيئة الوطنية للمصادقة الإلكترونية، المنشأة بموجب قانون المعاملات الإلكترونية السوداني لعام 2007 (المعدل 2015)، لتقديم خدمات المصادقة الإلكترونية ومنتجات الشهادات العالمية — بشكل مبتكر وعملي واحترافي.",
 "svc.local":"محلية",
 "svc.local.title":"الخدمات المحلية",
 "svc.local.desc":"تعتمد على الهيئة الوطنية للمصادقة الإلكترونية الصادرة عن قانون المعاملات الإلكترونية لعام 2007 (المعدل 2015).",
@@ -741,6 +875,26 @@ html[lang="ar"] .svc-grid{text-align:right}
 "svc.ovs.desc":"شهادة التحقق من المؤسسة لنطاق واحد.",
 "svc.ovw.title":"OV-Wildcard",
 "svc.ovw.desc":"شهادة التحقق من المؤسسة للنطاقات الفرعية.",
+"prop.title":"حلول مقترحة للسلطة القومية للمصادقة الإلكترونية وهيئة الأمن السيبراني",
+"prop.lead":"نقترح عملًا عمليًا وقابلًا للتشغيل البيني مع السلطة القومية للمصادقة الإلكترونية وهيئة الأمن السيبراني السودانية: خدمات تكمّل المنصات الوطنية مثل «سوداباس» ولا تكرّرها.",
+"prop.nadc.t":"NADC · السلطة القومية للمصادقة الإلكترونية",
+"prop.nadc.s":"خدمات الثقة والبنية التحتية للمفتاح العام والمصادقة الإلكترونية",
+"prop.nadc.1":"بنية تحتية متوافقة للمفتاح العام — مواءمة توقيع الشهادات في ID.SD مع جذور الثقة لدى NADC وحالة الشهادة (OCSP/CRL) وختم الوقت.",
+"prop.nadc.2":"إصدار الشهادات والمحفظة الرقمية — ملفات تعريف وفق OpenID4VCI/VP وW3C VC 2.0 وISO/IEC 18013-5، بالعربية أولًا ومع إمكانية العمل دون اتصال.",
+"prop.nadc.3":"سجل ثقة اتحادي — جهات إصدار معتمدة واكتشاف للمفاتيح وإلغاء للشهادات بما يتوافق مع اعتماد NADC.",
+"prop.nadc.4":"التحقق للمغتربين وعبر الحدود — تحقق قنصلي ولأرباب العمل والجامعات مع إفصاح انتقائي.",
+"prop.nadc.5":"القدرات والمعايير — مواصفات مفتوحة وبيئة اختبار مشتركة وتدريب وتدقيق مستقل.",
+"prop.sca.t":"SCA · هيئة الأمن السيبراني السودانية",
+"prop.sca.s":"ضمان الأمن السيبراني للبنية التحتية للهوية",
+"prop.sca.1":"هندسة أمنية ونمذجة تهديدات لمكوّنات المحفظة وجهة الإصدار وجهة التحقق.",
+"prop.sca.2":"إدارة المفاتيح — مراسم مفاتيح مدعومة بوحدات HSM مع التدوير والاستعادة، وخارطة طريق للانتقال إلى التشفير ما بعد الكمّي.",
+"prop.sca.3":"هندسة الخصوصية — تقليل البيانات والإفصاح الانتقائي وتقييم أثر الخصوصية وسجلات الموافقة.",
+"prop.sca.4":"الضمان والاختبار — اختبار الاختراق والفريق الأحمر وتحصين تطبيقات الجوال وسلسلة التوريد.",
+"prop.sca.5":"التشغيل والاستجابة — أدلة عمل لمركز العمليات والاستجابة للحوادث بالتعاون مع Sudan-CERT، وتسجيل آمن ومراقبة الاحتيال.",
+"prop.visit":"زيارة الموقع",
+"prop.newtab":" (يفتح في تبويب جديد)",
+"prop.align":"مصممة لتكمل «سوداباس» والاتجاه الوطني للهوية، لا لتحل محلها.",
+"prop.note":"هذه مقترحات من BrainSAIT للنقاش، مقدمة بحسن نية. وهي غير معتمدة من NADC أو SCA ولا تابعة لهما ولا منفّذة بتكليف منهما. وأي تعاون يستلزم تفويضًا رسميًا من المؤسسات المختصة. تفتح الروابط المواقع الرسمية للجهتين.",
 "arch.title":"معايير مفتوحة ونطاقات تسمية واضحة",
 "arch.lead":"صُممت ID.SD كبنية متعددة الطبقات قائمة على معايير معترف بها دوليًا، بحيث يمكن استبدال أي مكوّن ويمكن لأي شريك التشغيل البيني معها.",
 "arch.l1.t":"الحوكمة والسياسات",
@@ -812,7 +966,10 @@ html[lang="ar"] .svc-grid{text-align:right}
 "foot.home":"الصفحة الرئيسية لـ BrainSAIT",
 "foot.bpr":"سجل مقدّمي الخدمات",
 "foot.trust":"شهادات الثقة",
-"foot.top":"العودة إلى الأعلى"
+"foot.top":"العودة إلى الأعلى",
+"con.label":"في مكان آخر",
+"con.soon":"قريبًا",
+"con.aria":"شبكة BrainSAIT"
 }}
 </script>
 <script>
