@@ -22,3 +22,31 @@
 @media(max-width:800px){.tool-grid{gap:14px}.tool-card{min-height:270px}}
 @media(max-width:520px){.tool-grid{gap:12px}.tool-card{min-height:250px;padding:22px}.tool-card p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.tool-card{transition:none}.tool-card:hover{transform:none}}
+
+/* ── The constellation: one router map of every BrainSAIT site ─────────── */
+.atlas-spine{display:flex;align-items:center;gap:18px;margin:40px 0 0;color:var(--line)}
+.atlas-spine::before,.atlas-spine::after{content:"";flex:1;height:1px}
+.atlas-spine::before{background:linear-gradient(90deg,transparent,var(--line))}
+.atlas-spine::after{background:linear-gradient(90deg,var(--line),transparent)}
+.atlas-spine .star{width:22px;height:22px;flex:none;color:var(--accent)}
+.atlas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.atlas-col{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:20px;background:linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--paper2) 45%,var(--bg)))}
+.atlas-col::after{content:"";position:absolute;inset-inline-end:-46px;top:-46px;width:128px;height:128px;border-radius:50%;border:1px dashed var(--line);pointer-events:none}
+.atlas-col h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:500 11.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+html[lang=ar] .atlas-col h3{font-family:var(--font);letter-spacing:0;text-transform:none;font-size:13.5px}
+.atlas-col h3 .glyph{color:var(--accent);font-size:15px}
+.atlas-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.atlas-item{position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto auto;gap:1px 12px;align-items:center;padding:11px 10px;border-radius:12px;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s}
+a.atlas-item:hover,a.atlas-item:focus-visible{background:color-mix(in srgb,var(--accent) 8%,transparent);border-color:var(--line);color:var(--ink)}
+.atlas-ico{grid-row:1/4;display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:9px;color:var(--accent);font-size:15px}
+.atlas-name{grid-column:2;font-weight:700;font-size:15px;line-height:1.35}
+.atlas-path{grid-column:2;font:11px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atlas-desc{grid-column:2/4;margin-top:3px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.atlas-go{grid-column:3;grid-row:1;color:var(--muted);font-size:14px;transition:transform .2s,color .2s}
+a.atlas-item:hover .atlas-go{color:var(--accent);transform:translate(2px,-2px)}
+html[dir=rtl] a.atlas-item:hover .atlas-go{transform:translate(-2px,-2px)}
+.atlas-soon{grid-column:3;grid-row:1;font:700 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 7px}
+html[lang=ar] .atlas-soon{font-family:var(--font);letter-spacing:0;text-transform:none;font-size:11px}
+.atlas-item.is-held{opacity:.62}
+@media(max-width:980px){.atlas{grid-template-columns:1fr}}
+@media(max-width:560px){.atlas-col{padding:14px}.atlas-item{padding:10px 6px}}
