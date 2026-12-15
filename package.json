@@ -24,6 +24,7 @@
     "verify:bpr-ux": "node scripts/verify-bpr-ux.mjs",
     "verify:clinical-marketplace": "node --test scripts/clinical-marketplace.test.mjs",
     "verify:id": "node --test scripts/id-sd.test.mjs scripts/incubator.test.mjs",
+    "verify:i18n": "node --test scripts/i18n-am.test.mjs",
     "acp:cli": "node acp/cli.mjs",
     "acp:desktop": "electron acp/desktop/main.mjs",
     "acp:server": "node acp/server.mjs",

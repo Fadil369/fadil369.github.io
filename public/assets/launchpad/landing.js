@@ -39,7 +39,7 @@
   document.getElementById('reset-search').addEventListener('click',()=>{input.value='';document.querySelector('[data-filter="all"]').click();input.focus();});
   const focusSearch=()=>{document.getElementById('tools').scrollIntoView({block:'start'});input.focus({preventScroll:true});};
   document.getElementById('search-shortcut').addEventListener('click',focusSearch);
-  document.addEventListener('keydown',event=>{if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();focusSearch();}if(event.key==='Escape'&&document.activeElement===input){input.value='';update();}});
+  document.addEventListener('keydown',event=>{if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'&&!event.shiftKey){event.preventDefault();focusSearch();}if(event.key==='Escape'&&document.activeElement===input){input.value='';update();}});
   update();
 
   // Keep source and monitor time visible. A reachable endpoint is not a passing health check.

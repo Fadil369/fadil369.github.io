@@ -578,3 +578,32 @@
 .profile-physicians-video video { width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; background: #000; border: 1px solid var(--profile-line); }
 .profile-physicians-video figcaption { color: var(--profile-muted); font-size: 12px; text-align: center; margin-top: 8px; }
 @media (max-width: 760px) { .profile-physicians { grid-template-columns: 1fr; padding: 20px; gap: 20px; } .profile-physicians-video { max-width: 260px; } }
+
+/* Trilingual Amharic typography + compact 3-way header switcher */
+[lang='am'] .profile-page { font-family: 'Noto Sans Ethiopic', 'Manrope', system-ui, sans-serif; }
+.profile-controls .profile-lang {
+  display: inline-flex; align-items: center; height: 39px; padding: 2px; gap: 2px;
+  border-radius: 99px; border: 1px solid var(--profile-line); background: transparent;
+}
+.profile-controls .profile-lang button {
+  min-width: 28px; height: 33px; padding: 0 8px; border: 0; border-radius: 99px;
+  background: transparent; color: var(--profile-text); font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.profile-controls .profile-lang button:hover { color: var(--profile-accent); }
+.profile-controls .profile-lang button[aria-pressed='true'] {
+  background: var(--profile-accent); color: var(--profile-accent-ink);
+}
+@media (pointer: coarse) {
+  .profile-controls .profile-lang { height: 44px; }
+  .profile-controls .profile-lang button { min-width: 32px; min-height: 38px; padding: 0 7px; }
+}
+@media (max-width: 520px) {
+  .profile-head { width: calc(100% - 28px); gap: 8px; }
+  .profile-brand { gap: 8px; min-width: 0; }
+  .profile-brand > span { width: 34px; height: 34px; font-size: 11px; flex: none; }
+  .profile-brand strong { font-size: 13px; white-space: nowrap; }
+  .profile-controls { gap: 5px; flex-shrink: 0; }
+  .profile-controls > button, .profile-controls > a { min-width: 36px; height: 36px; padding: 0 8px; }
+  .profile-controls .profile-lang { height: 36px; }
+  .profile-controls .profile-lang button { min-width: 26px; min-height: 30px; height: 30px; padding: 0 6px; font-size: 11px; }
+}
