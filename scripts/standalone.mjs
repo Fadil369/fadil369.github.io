@@ -33,6 +33,9 @@ export const STANDALONE = [
   { route: 'offline', noindex: true,
     en: ['Offline — BrainSAIT', 'You are offline. Cached pages and local drafts are still available on this device.'],
     ar: ['غير متصل — BrainSAIT', 'أنت غير متصل. الصفحات المحفوظة والمسودات المحلية ما تزال متاحة على هذا الجهاز.'] },
+  { route: 'rcm', priority: 0.9, defaultLang: 'ar',
+    en: ['فريق إدارة دورة الإيرادات — BrainSAIT برينسايت | الرياض', 'بطاقة دعوة تفاعلية قابلة للتوقيع من فريق BrainSAIT برينسايت لإدارة دورة الإيرادات ( RCM ) لمستشفيات وعيادات الرياض: خفض المرفوضات، زيادة الإيرادات، وتدريب الكوادر.'],
+    ar: ['فريق إدارة دورة الإيرادات — BrainSAIT برينسايت | الرياض', 'بطاقة دعوة تفاعلية قابلة للتوقيع من فريق BrainSAIT برينسايت لإدارة دورة الإيرادات ( RCM ) لمستشفيات وعيادات الرياض: خفض المرفوضات، زيادة الإيرادات، وتدريب الكوادر.'] },
 ];
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -80,7 +83,8 @@ export function publishStandalone(root) {
     const arSrc = join(root, 'standalone', 'ar', page.route, 'index.html');
     const en = readFileSync(src, 'utf8');
     const ar = existsSync(arSrc) ? readFileSync(arSrc, 'utf8') : en;
-    for (const [lang, html, path, [title, description]] of [['en', en, enPath, page.en], ['ar', ar, arPath, page.ar]]) {
+    const enHtmlLang = page.defaultLang === 'ar' ? 'ar' : 'en';
+    for (const [lang, html, path, [title, description]] of [[enHtmlLang, en, enPath, page.en], ['ar', ar, arPath, page.ar]]) {
       const dir = join(root, path);
       mkdirSync(dir, { recursive: true });
       writeFileSync(join(dir, 'index.html'), withMeta(html, { lang, path, enPath, arPath, title, description, noindex: page.noindex }));

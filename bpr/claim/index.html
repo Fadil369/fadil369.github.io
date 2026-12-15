@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ui7XUfbR+P+DEsWCdfEfKIqyl1qyvbCVOvQnWe7XNpE=' 'sha256-76B3uuAmLKf9DWTLb2/ECQJIf8xohMh5xxTqgEbRoWU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://registry.brainsait.de https://api.brainsait.de https://api.kfmc.med.sa https://open.data.gov.sa https://fadil369-clinic-flow.hf.space; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NPHIES Claim Pre-Check — BPR</title>
+<meta name="description" content="Pre-check a NPHIES claim Bundle before submission: structural checks, likely rejection reasons, owner/route guidance. Bilingual EN/AR.">
+<style>
+  :root{--emerald:#10b981;--teal:#0d9488;--slate:#1e293b;--ink:#0f172a;--muted:#64748b;--bg:#f8fafc;--amber:#f59e0b;--rose:#f43f5e;--indigo:#4338ca;}
+  html[dir="rtl"] body{font-family:'Almarai','Amiri','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+  html:not([dir="rtl"]) body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+  body{background:var(--bg);color:var(--ink);line-height:1.7}
+  .wrap{max-width:1100px;margin:0 auto;padding:0}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:10}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .dot{width:10px;height:10px;background:#fff;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+  .brand b{color:var(--teal);font-weight:800}
+  .brand small{color:var(--muted);font-size:12px}
+  .langbar{display:flex;gap:8px}
+  .langbtn{background:rgba(15,23,42,.05);color:var(--ink);border:1px solid #e2e8f0;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
+  .langbtn.active{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+  .offline-banner{background:#7f1d1d;color:#fecaca;border:1px solid #9f1232;border-radius:8px;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:12.5px;position:sticky;top:0;z-index:30;backdrop-filter:blur(4px)}
+  .offline-banner.hidden{display:none}
+  .offline-banner .dot{width:8px;height:8px;background:#f43f5e;border-radius:50%;animation:blink 1.5s infinite;flex-shrink:0}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+  header{padding:32px 28px 12px}
+  header h1{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+  header p{color:var(--muted);font-size:14px}
+  .card{background:#fff;border-radius:12px;padding:26px;margin:20px 28px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .card h2{font-size:18px;font-weight:800;color:var(--slate);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+  .subtitle{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+  .form-group{margin-bottom:14px}
+  label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+  textarea{width:100%;min-height:200px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#fafbfc}
+  textarea:focus{outline:none;border-color:var(--emerald);background:#fff}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn{padding:10px 18px;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .btn--primary{background:linear-gradient(135deg,var(--emerald),var(--teal));color:#fff}
+  .btn--primary:hover{filter:brightness(1.08)}
+  .btn--outline{background:#fff;color:var(--slate);border:1px solid #e2e8f0}
+  .btn--outline:hover{background:#f8fafc}
+  .btn--danger{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+  .result{margin-top:20px;border-radius:10px;overflow:hidden;display:none}
+  .result--pass{border:1px solid #bbf7d0;background:#ecfdf5}
+  .result--fail{border:1px solid #fecaca;background:#fef2f2}
+  .result-head{display:flex;align-items:center;gap:10px;padding:14px 18px;font-weight:800;font-size:15px}
+  .result--pass .result-head{color:#166534;background:#dcfce7}
+  .result--fail .result-head{color:#991b1b;background:#fee2e2}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+  .dot--pass{background:#166534;box-shadow:0 0 0 4px rgba(22,101,52,.2)}
+  .dot--fail{background:#991b1b;box-shadow:0 0 0 4px rgba(153,27,27,.2)}
+  .result-body{padding:16px 18px}
+  .summary{display:flex;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+  .stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;text-align:center;min-width:110px}
+  .stat .s-num{font-size:22px;font-weight:800;color:var(--ink)}
+  .stat .s-lab{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+  .issue{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid #f1f5f9;font-size:13px}
+  .issue:last-child{border-bottom:none}
+  .issue--error{border-left:3px solid #fecaca;background:#fef2f2}
+  .issue--warn{border-left:3px solid #fde68a;background:#fef3c7}
+  .issue--ok{border-left:3px solid #bbf7d0;background:#ecfdf5}
+  .issue-kind{font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;min-width:64px}
+  .issue--error .issue-kind{color:#991b1b}
+  .issue--warn .issue-kind{color:#92400e}
+  .issue--ok .issue-kind{color:#166534}
+  .issue-msg{flex:1}
+  .issue-ref{font-family:ui-monospace,monospace;font-size:11px;color:var(--muted)}
+  .rej{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:16px}
+  .rej h3{font-size:13px;font-weight:800;color:var(--slate);margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em}
+  .rej-item{border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-bottom:10px;background:#fafbfc}
+  .rej-code{font-family:ui-monospace,monospace;font-size:11px;font-weight:800;color:var(--indigo);background:#ede9fe;padding:2px 8px;border-radius:6px}
+  .rej-official{font-weight:700;margin:6px 0}
+  .rej-meta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+  .chip{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:#e2e8f0;color:#475569}
+  .chip--bpr{background:#ccfbf1;color:#047857}
+  .rej-do{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .flash{padding:10px 14px;border-radius:9px;font-size:13px;margin-top:12px;display:none}
+  .flash--ok{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
+  .flash--err{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+  .src{font-size:11.5px;color:var(--muted);margin-top:10px}
+  .src code{font-family:ui-monospace,monospace}
+  footer{padding:26px 28px;border-top:1px solid #e2e8f0;color:var(--muted);font-size:11.5px}
+  .hidden{display:none}
+  @media (max-width:640px){.wrap{margin:0}.card{margin:20px;padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="offlineBanner" class="offline-banner hidden">
+    <span class="dot"></span>
+    <span id="offlineMsg">Working offline — data saved locally, syncs when reconnected</span>
+    <button class="btn btn--outline btn--sm" onclick="location.reload()" id="offlineRetry">Retry</button>
+  </div>
+  <div class="topbar">
+    <div class="brand"><div class="dot"></div><b>BPR</b><small>· NPHIES Claim Pre-Check</small></div>
+    <div class="langbar">
+      <button class="langbtn active" id="langEn" onclick="ck.setLang('en')">English</button>
+      <button class="langbtn" id="langAr" onclick="ck.setLang('ar')">العربية</button>
+    </div>
+  </div>
+  <header>
+    <h1 id="hTitle">NPHIES Claim Pre-Check</h1>
+    <p id="hSub">Structural checks + likely rejection reasons, grounded in the BPR NPHIES knowledge base. Client-side only.</p>
+  </header>
+
+  <div class="card">
+    <h2 id="hInput">Input claim Bundle</h2>
+    <p class="subtitle" id="subInput">Paste a NPHIES claim Bundle JSON or upload a file. The pre-check runs on your device.</p>
+    <div class="form-group">
+      <label id="lblBundle">Claim Bundle JSON</label>
+      <textarea id="claimInput" placeholder='{"resourceType":"Bundle","id":"...","type":"collection","entry":[...]}'></textarea>
+    </div>
+    <div class="actions">
+      <button class="btn btn--primary" onclick="ck.run()" id="btnRun">Run pre-check</button>
+      <button class="btn btn--outline" onclick="ck.loadExample()" id="btnExample">Load example</button>
+      <button class="btn btn--outline" onclick="document.getElementById('claimFile').click()" id="btnUpload">Upload file</button>
+      <button class="btn btn--danger" onclick="ck.clear()" id="btnClear">Clear</button>
+      <input type="file" id="claimFile" accept=".json" style="display:none" onchange="ck.loadFile(this)">
+    </div>
+    <div id="ckFlash" class="flash"></div>
+    <p class="src" id="srcLine">Source: <code>assets/bpr-data/nphies/v1/adjudication-errors.json</code> · <code>rejection-reasons.json</code> · Independent reference, not issued by CHI/NPHIES.</p>
+  </div>
+
+  <div id="ckResult" class="result"></div>
+
+  <footer>BPR · NPHIES Claim Pre-Check · Client-side · Independent reference (not CHI/NPHIES) · BrainSAIT</footer>
+</div>
+
+<script>
+const ck = {};
+ck.lang = 'en';
+ck.LANG = {
+  en: {
+    hTitle: 'NPHIES Claim Pre-Check',
+    hSub: 'Structural checks + likely rejection reasons, grounded in the BPR NPHIES knowledge base. Client-side only.',
+    hInput: 'Input claim Bundle',
+    subInput: 'Paste a NPHIES claim Bundle JSON or upload a file. The pre-check runs on your device.',
+    lblBundle: 'Claim Bundle JSON',
+    btnRun: 'Run pre-check', btnExample: 'Load example', btnUpload: 'Upload file', btnClear: 'Clear',
+    flashPaste: 'Paste a claim Bundle JSON first.',
+    flashLoaded: 'NPHIES knowledge base loaded.',
+    flashFallback: 'NPHIES data unavailable offline — using built-in checks.',
+    statErrors: 'Errors', statWarnings: 'Warnings', statPassed: 'Checks passed', statReject: 'Rejection risks',
+    pass: 'Claim passes the NPHIES structural pre-check.',
+    fail: 'Claim has issues — fix before submitting to NPHIES.',
+    hStruct: 'Structural checks',
+    hReject: 'Likely rejection reasons',
+    hRejectNone: 'No likely rejection reasons detected.',
+    issueError: 'error', issueWarn: 'warning', issueOk: 'ok',
+    owner: 'Owner', route: 'Route', family: 'Family',
+    doLabel: 'What to do',
+    bprLinked: 'BPR-linked',
+    srcLine: 'Source: assets/bpr-data/nphies/v1/adjudication-errors.json · rejection-reasons.json · Independent reference, not issued by CHI/NPHIES.',
+    noReject: 'No rejection reasons mapped to the detected issues.'
+  },
+  ar: {
+    hTitle: 'التحقق المسبق من مطالبة نفيس',
+    hSub: 'فحوصات هيكلية + أسباب رفض محتملة، مستندة إلى قاعدة معرفة نفيس في BPR. من جانب العميل فقط.',
+    hInput: 'إدخال حزمة المطالبة',
+    subInput: 'ألصق JSON حزمة مطالبة نفيس أو حمل ملفاً. الفحص يعمل على جهازك.',
+    lblBundle: 'JSON حزمة المطالبة',
+    btnRun: 'إجراء الفحص', btnExample: 'تحميل مثال', btnUpload: 'تحميل ملف', btnClear: 'مسح',
+    flashPaste: 'ألصق JSON حزمة مطالبة أولاً.',
+    flashLoaded: 'تم تحميل قاعدة معرفة نفيس.',
+    flashFallback: 'بيانات نفيس غير متاحة دون اتصال — استخدام الفحوصات المدمجة.',
+    statErrors: 'أخطاء', statWarnings: 'تحذيرات', statPassed: 'فحوصات ناجحة', statReject: 'مخاطر رفض',
+    pass: 'المطالبة تجتاز الفحص الهيكلي المسبق لنفيس.',
+    fail: 'المطالبة تحتوي على مشكلات — أصلحها قبل الإرسال إلى نفيس.',
+    hStruct: 'الفحوصات الهيكلية',
+    hReject: 'أسباب الرفض المحتملة',
+    hRejectNone: 'لم يتم اكتشاف أسباب رفض محتملة.',
+    issueError: 'خطأ', issueWarn: 'تحذير', issueOk: 'ناجح',
+    owner: 'المالك', route: 'المسار', family: 'العائلة',
+    doLabel: 'ما يجب فعله',
+    bprLinked: 'مرتبط بـ BPR',
+    srcLine: 'المصدر: assets/bpr-data/nphies/v1/adjudication-errors.json · rejection-reasons.json · مرجع مستقل غير صادر عن CHI/نفيس.',
+    noReject: 'لا توجد أسباب رفض مرتبطة بالمشكلات المكتشفة.'
+  }
+};
+ck.t = function(k){ return ck.LANG[ck.lang][k] || k; };
+ck.setLang = function(l){
+  ck.lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langEn').classList.toggle('active', l === 'en');
+  document.getElementById('langAr').classList.toggle('active', l === 'ar');
+  ck.applyLang();
+};
+ck.applyLang = function(){
+  document.getElementById('hTitle').textContent = ck.t('hTitle');
+  document.getElementById('hSub').textContent = ck.t('hSub');
+  document.getElementById('hInput').textContent = ck.t('hInput');
+  document.getElementById('subInput').textContent = ck.t('subInput');
+  document.getElementById('lblBundle').textContent = ck.t('lblBundle');
+  document.getElementById('btnRun').textContent = ck.t('btnRun');
+  document.getElementById('btnExample').textContent = ck.t('btnExample');
+  document.getElementById('btnUpload').textContent = ck.t('btnUpload');
+  document.getElementById('btnClear').textContent = ck.t('btnClear');
+  document.getElementById('srcLine').textContent = ck.t('srcLine');
+};
+
+// ── NPHIES knowledge base (loaded at runtime, embedded fallback) ──
+ck.ADJ = null; ck.REJ = null;
+ck.FALLBACK_REJ = { families: {"AD":["Administrative and data","إدارية وبيانات"],"CV":["Coverage and benefits","التغطية والمنافع"],"MN":["Medical necessity","الضرورة الطبية"],"SE":["Clinical documentation","التوثيق السريري"],"BE":["Billing and contract","الفوترة والعقد"]}, items: [] };
+ck.FALLBACK_ADJ = { items: [
+  {code:'1',display:'Missing element: [Bundle] within the message'},
+  {code:'2',display:'Missing element: [Bundle.id] within the message'},
+  {code:'3',display:'Missing element: [Bundle.type] within the message'},
+  {code:'4',display:'Missing element: [Bundle.timestamp] within the message'},
+  {code:'5',display:'Missing element: [Bundle.entry] within the message'},
+  {code:'6',display:'Missing element: [entry.messageHeader] within the message'},
+  {code:'7',display:'Missing element: [messageHeader.id] within the message'},
+  {code:'8',display:'Missing element: [messageHeader.eventCoding] within the message'},
+  {code:'9',display:'Missing element: [messageHeader.destination] within the message'},
+  {code:'10',display:'Missing element: [messageHeader.sender] within the message'},
+  {code:'11',display:'Missing element: [messageHeader.focus] within the message'},
+  {code:'12',display:'Missing element: [entry.CoverageEligibilityRequest] within the message'},
+  {code:'13',display:'Missing element: [CoverageEligibilityRequest.resourceType] within the message'},
+  {code:'14',display:'Missing element: [CoverageEligibilityRequest.id] within the message'}
+]};
+
+ck.loadData = async function(){
+  if (ck.ADJ && ck.REJ) return;
+  try{
+    const [adj, rej] = await Promise.all([
+      fetch('/assets/bpr-data/nphies/v1/adjudication-errors.json').then(r=>r.json()),
+      fetch('/assets/bpr-data/nphies/v1/rejection-reasons.json').then(r=>r.json())
+    ]);
+    ck.ADJ = adj; ck.REJ = rej;
+    ck.showFlash(ck.t('flashLoaded'), 'ok');
+  }catch(e){
+    ck.ADJ = ck.FALLBACK_ADJ; ck.REJ = ck.FALLBACK_REJ;
+    ck.showFlash(ck.t('flashFallback'), 'err');
+  }
+};
+
+// Curated structural checks: path → matched against the bundle
+ck.CHECKS = [
+  {path:'Bundle', label:'Bundle resource'},
+  {path:'Bundle.id', label:'Bundle.id'},
+  {path:'Bundle.type', label:'Bundle.type'},
+  {path:'Bundle.timestamp', label:'Bundle.timestamp'},
+  {path:'Bundle.entry', label:'Bundle.entry'},
+  {path:'entry.messageHeader', label:'messageHeader'},
+  {path:'messageHeader.id', label:'messageHeader.id'},
+  {path:'messageHeader.eventCoding', label:'messageHeader.eventCoding'},
+  {path:'messageHeader.destination', label:'messageHeader.destination'},
+  {path:'messageHeader.sender', label:'messageHeader.sender'},
+  {path:'messageHeader.focus', label:'messageHeader.focus'},
+  {path:'entry.Claim', label:'Claim'},
+  {path:'Claim.id', label:'Claim.id'},
+  {path:'Claim.status', label:'Claim.status'},
+  {path:'Claim.type', label:'Claim.type'},
+  {path:'Claim.use', label:'Claim.use'},
+  {path:'Claim.patient', label:'Claim.patient'},
+  {path:'Claim.created', label:'Claim.created'},
+  {path:'Claim.insurer', label:'Claim.insurer'},
+  {path:'Claim.provider', label:'Claim.provider'},
+  {path:'Claim.priority', label:'Claim.priority'},
+  {path:'Claim.diagnosis', label:'Claim.diagnosis'},
+  {path:'Claim.item', label:'Claim.item'},
+  {path:'Claim.facility', label:'Claim.facility'},
+  {path:'entry.CoverageEligibilityRequest', label:'CoverageEligibilityRequest'},
+  {path:'entry.Patient', label:'Patient'},
+  {path:'entry.Encounter', label:'Encounter'},
+  {path:'entry.Practitioner', label:'Practitioner'},
+  {path:'entry.Organization', label:'Organization'},
+  {path:'entry.PractitionerRole', label:'PractitionerRole'},
+  {path:'entry.Coverage', label:'Coverage'}
+];
+
+// Resolve a path against the bundle
+ck.resolve = function(bundle, path){
+  if (!bundle) return undefined;
+  if (path === 'Bundle') return bundle;
+  if (path.startsWith('Bundle.')) return ck.getPath(bundle, path.slice(7));
+  if (path === 'entry') return bundle.entry;
+  if (path.startsWith('entry.')){
+    const rest = path.slice(6);
+    const seg = rest.split('.');
+    const rt = seg[0];
+    const e = (bundle.entry||[]).find(x => x.resource && x.resource.resourceType === rt);
+    if (!e) return undefined;
+    if (seg.length === 1) return e.resource;
+    return ck.getPath(e.resource, seg.slice(1).join('.'));
+  }
+  // top-level resource type
+  const e = (bundle.entry||[]).find(x => x.resource && x.resource.resourceType === path);
+  return e ? e.resource : undefined;
+};
+ck.getPath = function(obj, path){
+  return path.split('.').reduce((o,k)=> (o == null ? undefined : o[k]), obj);
+};
+
+// Find the NPHIES adjudication error code for a missing path
+ck.findCode = function(path){
+  if (!ck.ADJ) return null;
+  const target = 'Missing element: [' + path + ']';
+  const hit = ck.ADJ.items.find(i => i.display === target);
+  return hit ? hit.code : null;
+};
+
+// Map detected issues → likely rejection reasons
+ck.mapRejections = function(issues){
+  if (!ck.REJ || !ck.REJ.items || !ck.REJ.items.length) return [];
+  const paths = issues.map(i => i.path);
+  const out = [];
+  const seen = new Set();
+  const add = (item) => { if (item && !seen.has(item.code)) { seen.add(item.code); out.push(item); } };
+  // Heuristics grounded in the knowledge base
+  if (paths.some(p => p.startsWith('Claim.diagnosis'))) ['AD-1-1','AD-1-2','AD-1-3','SE-1-1','MN-1-1'].forEach(c => { const it = ck.REJ.items.find(x=>x.code===c); add(it); });
+  if (paths.some(p => p.startsWith('Claim.provider') || p.startsWith('Practitioner') || p.startsWith('PractitionerRole'))) ['AD-1-2','AD-2-1','AD-2-2'].forEach(c => { const it = ck.REJ.items.find(x=>x.code===c); add(it); });
+  if (paths.some(p => p.startsWith('Claim.item') || p.startsWith('Claim.facility') || p.startsWith('Encounter'))) ['BE-1-1','BE-1-2','SE-1-2'].forEach(c => { const it = ck.REJ.items.find(x=>x.code===c); add(it); });
+  if (paths.some(p => p.startsWith('Coverage') || p.startsWith('CoverageEligibility'))) ['CV-1-1','CV-1-2'].forEach(c => { const it = ck.REJ.items.find(x=>x.code===c); add(it); });
+  if (paths.some(p => p.startsWith('Patient'))) ['AD-3-1','AD-3-2'].forEach(c => { const it = ck.REJ.items.find(x=>x.code===c); add(it); });
+  if (paths.some(p => p.startsWith('messageHeader'))) ['AD-4-1','AD-4-2'].forEach(c => { const it = ck.REJ.items.find(x=>x.code===c); add(it); });
+  if (paths.some(p => p.startsWith('Bundle'))) ['AD-4-3'].forEach(c => { const it = ck.REJ.items.find(x=>x.code===c); add(it); });
+  return out.slice(0, 8);
+};
+
+ck.run = async function(){
+  await ck.loadData();
+  const raw = document.getElementById('claimInput').value.trim();
+  if (!raw){ ck.showFlash(ck.t('flashPaste'), 'err'); return; }
+  let bundle;
+  try{ bundle = JSON.parse(raw); }catch(e){ ck.showFlash('Invalid JSON: ' + e.message, 'err'); return; }
+  const issues = [];
+  ck.CHECKS.forEach(c => {
+    const val = ck.resolve(bundle, c.path);
+    const present = val !== undefined && val !== null && !(Array.isArray(val) && val.length === 0) && val !== '';
+    if (!present){
+      const code = ck.findCode(c.path);
+      issues.push({ kind:'error', path:c.path, label:c.label, code: code || '—', msg:'Missing ' + c.path });
+    }
+  });
+  // Warnings: entry present but no messageHeader focus / Claim item
+  const mh = ck.resolve(bundle, 'entry.messageHeader');
+  if (mh && (!mh.focus || !mh.focus.length)) issues.push({ kind:'warn', path:'messageHeader.focus', label:'messageHeader.focus', code: ck.findCode('messageHeader.focus') || '11', msg:'messageHeader.focus is empty' });
+  const claim = ck.resolve(bundle, 'entry.Claim');
+  if (claim && (!claim.item || !claim.item.length)) issues.push({ kind:'warn', path:'Claim.item', label:'Claim.item', code: ck.findCode('Claim.item') || '—', msg:'Claim.item is empty (no billable items)' });
+  if (claim && (!claim.diagnosis || !claim.diagnosis.length)) issues.push({ kind:'warn', path:'Claim.diagnosis', label:'Claim.diagnosis', code: ck.findCode('Claim.diagnosis') || '—', msg:'Claim.diagnosis is empty' });
+
+  const errors = issues.filter(i => i.kind === 'error').length;
+  const warns = issues.filter(i => i.kind === 'warn').length;
+  const passed = ck.CHECKS.length - issues.length;
+  const rejs = ck.mapRejections(issues);
+  ck.render(bundle, issues, { errors, warns, passed, rejs });
+};
+
+ck.render = function(bundle, issues, s){
+  const el = document.getElementById('ckResult');
+  const pass = s.errors === 0;
+  el.className = 'result ' + (pass ? 'result--pass' : 'result--fail');
+  el.style.display = 'block';
+  let html = '<div class="result-head"><span class="dot ' + (pass ? 'dot--pass' : 'dot--fail') + '"></span><strong>' + (pass ? ck.t('pass') : ck.t('fail')) + '</strong></div>';
+  html += '<div class="result-body">';
+  html += '<div class="summary">';
+  html += '<div class="stat"><div class="s-num">' + s.errors + '</div><div class="s-lab">' + ck.t('statErrors') + '</div></div>';
+  html += '<div class="stat"><div class="s-num">' + s.warns + '</div><div class="s-lab">' + ck.t('statWarnings') + '</div></div>';
+  html += '<div class="stat"><div class="s-num">' + s.passed + '</div><div class="s-lab">' + ck.t('statPassed') + '</div></div>';
+  html += '<div class="stat"><div class="s-num">' + s.rejs.length + '</div><div class="s-lab">' + ck.t('statReject') + '</div></div>';
+  html += '</div>';
+  html += '<h3 style="font-size:13px;font-weight:800;color:var(--slate);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em">' + ck.t('hStruct') + '</h3>';
+  if (issues.length === 0){
+    html += '<div class="issue issue--ok"><span class="issue-kind">' + ck.t('issueOk') + '</span><span class="issue-msg">All structural checks passed.</span></div>';
+  } else {
+    issues.forEach(i => {
+      html += '<div class="issue issue--' + i.kind + '"><span class="issue-kind">' + i.kind + '</span><span class="issue-msg">' + i.msg + '</span><span class="issue-ref">' + i.path + (i.code ? ' · code ' + i.code : '') + '</span></div>';
+    });
+  }
+  // Rejection reasons
+  html += '<div class="rej"><h3>' + ck.t('hReject') + '</h3>';
+  if (s.rejs.length === 0){
+    html += '<p style="color:var(--muted);font-size:13px">' + ck.t('noReject') + '</p>';
+  } else {
+    s.rejs.forEach(r => {
+      const fam = (r.code || '').split('-')[0];
+      const famLabel = ck.REJ.families && ck.REJ.families[fam] ? (ck.lang === 'ar' ? ck.REJ.families[fam][1] : ck.REJ.families[fam][0]) : fam;
+      html += '<div class="rej-item">';
+      html += '<span class="rej-code">' + r.code + '</span> <span class="chip">' + famLabel + '</span>';
+      if (r.bpr) html += ' <span class="chip chip--bpr">' + ck.t('bprLinked') + '</span>';
+      html += '<div class="rej-official">' + (ck.lang === 'ar' && r.ar ? r.ar : (r.official || r.en || '')) + '</div>';
+      html += '<div class="rej-meta"><span class="chip">' + ck.t('owner') + ': ' + (r.owner || '—') + '</span><span class="chip">' + ck.t('route') + ': ' + (r.route || '—') + '</span></div>';
+      const guidance = ck.lang === 'ar' ? (r.doAr || r.doEn) : (r.doEn || r.doAr);
+      if (guidance) html += '<div class="rej-do"><b>' + ck.t('doLabel') + ':</b> ' + guidance + '</div>';
+      html += '</div>';
+    });
+  }
+  html += '</div></div>';
+  el.innerHTML = html;
+};
+
+ck.loadExample = function(){
+  const ex = {
+    resourceType:'Bundle', id:'claim-example-1', type:'collection', timestamp:new Date().toISOString(),
+    entry:[
+      {resource:{resourceType:'MessageHeader', id:'mh-1', eventCoding:{system:'http://nphies.sa/fhir/CodeSystem/claim-event', code:'claim-submit', display:'Claim Submit'}, destination:[{endpoint:'https://nphies.sa/claim'}], sender:{reference:'Organization/bpr-org'}, focus:[{reference:'Claim/c-1'}]}, fullUrl:'MessageHeader/mh-1'},
+      {resource:{resourceType:'Claim', id:'c-1', status:'active', type:{coding:[{system:'http://terminology.hl7.org/CodeSystem/claim-type', code:'professional'}]}, use:'claim', patient:{reference:'Patient/p-1'}, created:'2026-11-17', insurer:{reference:'Organization/insurer-1'}, provider:{reference:'Practitioner/bpr-0009_0003_7485_3575'}, priority:{coding:[{code:'normal'}]}, diagnosis:[{sequence:1, diagnosisCodeableConcept:{coding:[{system:'http://hl7.org/fhir/sid/icd-10', code:'I10', display:'Essential hypertension'}]}}], item:[{sequence:1, productOrService:{coding:[{code:'99213', display:'Office visit'}]}}], facility:{reference:'Organization/fac-1'}}, fullUrl:'Claim/c-1'},
+      {resource:{resourceType:'CoverageEligibilityRequest', id:'cer-1', status:'active', purpose:['validation'], patient:{reference:'Patient/p-1'}, insurer:{reference:'Organization/insurer-1'}}, fullUrl:'CoverageEligibilityRequest/cer-1'},
+      {resource:{resourceType:'Patient', id:'p-1', active:true, name:[{text:'Patient Example'}]}, fullUrl:'Patient/p-1'},
+      {resource:{resourceType:'Encounter', id:'e-1', status:'finished', class:{code:'ambulatory'}}, fullUrl:'Encounter/e-1'},
+      {resource:{resourceType:'Practitioner', id:'bpr-0009_0003_7485_3575', active:true, name:[{text:'Dr. Mohamed Elfadil'}], identifier:[{system:'http://orcid.org', value:'0009-0003-7485-3575'}]}, fullUrl:'Practitioner/bpr-0009_0003_7485_3575'},
+      {resource:{resourceType:'Organization', id:'bpr-org', active:true, name:'BrainSAIT Provider Registry'}, fullUrl:'Organization/bpr-org'},
+      {resource:{resourceType:'PractitionerRole', id:'role-1', active:true, practitioner:{reference:'Practitioner/bpr-0009_0003_7485_3575'}, organization:{reference:'Organization/bpr-org'}}, fullUrl:'PractitionerRole/role-1'},
+      {resource:{resourceType:'Coverage', id:'cov-1', status:'active', beneficiary:{reference:'Patient/p-1'}, payor:[{reference:'Organization/insurer-1'}]}, fullUrl:'Coverage/cov-1'}
+    ],
+    meta:{source:'https://fadil369.github.io/bpr/claim/'}
+  };
+  document.getElementById('claimInput').value = JSON.stringify(ex, null, 2);
+  ck.showFlash('Example loaded.', 'ok');
+};
+
+ck.clear = function(){ document.getElementById('claimInput').value=''; document.getElementById('ckResult').style.display='none'; };
+ck.loadFile = function(input){
+  const f = input.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { document.getElementById('claimInput').value = r.target.result; ck.showFlash('File loaded.', 'ok'); };
+  r.readAsText(f);
+};
+ck.showFlash = function(msg, type){ const el = document.getElementById('ckFlash'); el.textContent = msg; el.className = 'flash flash--' + type; el.style.display = 'block'; setTimeout(()=>el.style.display='none', 4000); };
+
+// ── Offline-first PWA ──
+(function(){
+  if ('serviceWorker' in navigator){
+    navigator.serviceWorker.register('/sw.js').then(function(r){console.log('SW registered',r.scope);}).catch(function(e){console.log('SW register failed',e);});
+  }
+  var banner = document.getElementById('offlineBanner');
+  var msg = document.getElementById('offlineMsg');
+  function setOnline(on){
+    if (banner) banner.classList.toggle('hidden', on);
+    var dot = banner && banner.querySelector('.dot');
+    if (dot) dot.style.background = on ? '#166534' : '#f43f5e';
+    if (msg) msg.textContent = on ? 'Back online — ready.' : 'Working offline — NPHIES knowledge base loads on demand when reconnected.';
+  }
+  window.addEventListener('online', function(){ setOnline(true); });
+  window.addEventListener('offline', function(){ setOnline(false); });
+  setOnline(navigator.onLine);
+})();
+
+// init
+ck.applyLang();
+</script>
+</body>
+</html>

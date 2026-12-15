@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "node --test --experimental-strip-types src/utils/*.test.ts src/lib/*.test.ts scripts/landing-resources.test.mjs",
+    "test": "node --test --experimental-strip-types src/utils/*.test.ts src/lib/*.test.ts scripts/landing-resources.test.mjs scripts/rcm-ecard.test.mjs",
     "assets:brand": "node scripts/generate-brand-assets.mjs",
     "verify:design": "node scripts/verify-design.mjs",
     "sync:store": "python3 scripts/sync-catalog-from-woocommerce.py && bash scripts/verify-catalog-provenance.sh",

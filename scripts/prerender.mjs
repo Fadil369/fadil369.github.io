@@ -107,7 +107,9 @@ for (const [path, graph, , lang] of ALL) {
   const file = join(root, path, 'index.html');
   if (!existsSync(file)) { failures.push(`${path}: no file`); continue; }
   try {
-    await tab.goto(server.base + path, { waitUntil: 'networkidle', timeout: 30000 });
+    // networkidle hangs on routes whose app pulls slow third-party resources (calendar links,
+    // embedded previews, etc.); domcontentloaded is enough because we wait for React content below.
+    await tab.goto(server.base + path, { waitUntil: 'domcontentloaded', timeout: 30000 });
     await tab.waitForFunction(() => !document.querySelector('.bpr-check.pending, .bpr-state[role="status"]'), null, { timeout: 12000 }).catch(() => {});
     // Wait for React to hydrate #root - wait for meaningful content to appear
     await tab.waitForFunction(() => {

@@ -1,0 +1,1848 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>فريق إدارة دورة الإيرادات — BrainSAIT برينسايت | الرياض</title>
+<link rel="icon" href="/assets/icons/icon-192.png" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,700&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --emerald-950: #02140f;
+    --emerald-900: #04291f;
+    --emerald-800: #064434;
+    --emerald-700: #095d47;
+    --emerald-600: #0e7a5d;
+    --gold-100: #fff6db;
+    --gold-200: #f6e09e;
+    --gold-300: #ebc86d;
+    --gold-400: #d9ac43;
+    --gold-500: #b88724;
+    --cream: #fcf6e8;
+    --cream-deep: #f2e6ca;
+    --ink-navy: #142244;
+    --ink-emerald: #064e3b;
+    --teal: #5eead4;
+    --muted: #b6d1c6;
+    --line: rgba(235, 200, 109, 0.28);
+    --font-ar: 'Almarai', system-ui, -apple-system, sans-serif;
+    --font-display-ar: 'Amiri', Georgia, serif;
+    --font-sig: 'Aref Ruqaa', 'Amiri', cursive;
+    --font-en: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html {
+    background: var(--emerald-950);
+    color: var(--cream);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-ar);
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 15%, rgba(14, 122, 93, 0.28), transparent 65%),
+      radial-gradient(ellipse 65% 50% at 50% 85%, rgba(217, 172, 67, 0.14), transparent 60%),
+      radial-gradient(circle at 50% 50%, #052a20 0%, #02140f 70%, #010a07 100%);
+    color: var(--cream);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html[lang="en"] body { font-family: var(--font-en); }
+  html[lang="ar"] .en-only { display: none !important; }
+  html[lang="en"] .ar-only { display: none !important; }
+
+  /* Background ambient particles & subtle geometric lattice */
+  #ambientCanvas, #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  #ambientCanvas { z-index: 0; }
+  #confettiCanvas { z-index: 40; }
+
+  .lattice-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image:
+      radial-gradient(circle at 0 0, transparent 22px, rgba(235, 200, 109, 0.7) 23px, transparent 24px),
+      radial-gradient(circle at 28px 28px, transparent 22px, rgba(235, 200, 109, 0.7) 23px, transparent 24px);
+    background-size: 56px 56px;
+  }
+
+  /* Top theatre bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: max(12px, env(safe-area-inset-top, 12px)) clamp(14px, 4vw, 32px) 12px;
+    background: linear-gradient(180deg, rgba(2, 20, 15, 0.9), rgba(2, 20, 15, 0.45) 75%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .top-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(4, 41, 31, 0.82);
+    color: var(--gold-100);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .top-pill:hover, .top-pill:focus-visible {
+    border-color: var(--gold-300);
+    background: rgba(9, 93, 71, 0.9);
+    transform: translateY(-1px);
+    outline: none;
+  }
+  .top-pill img { width: 22px; height: 22px; object-fit: contain; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* 3D Theatre Stage */
+  .stage {
+    position: relative;
+    z-index: 2;
+    width: min(920px, 100% - 24px);
+    margin: 8px auto 48px;
+    perspective: 2200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ================= CLOSED 3D COVER ================= */
+  .cover-scene {
+    width: min(560px, 100%);
+    padding: 12px 0 28px;
+    transform-style: preserve-3d;
+    transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .stage.is-open .cover-scene {
+    display: none;
+  }
+
+  .cover-card {
+    position: relative;
+    border-radius: 26px;
+    padding: clamp(24px, 5vw, 42px) clamp(20px, 4.5vw, 38px);
+    background:
+      radial-gradient(circle at 50% 18%, rgba(235, 200, 109, 0.16), transparent 52%),
+      linear-gradient(155deg, #07533f 0%, #043226 52%, #021c15 100%);
+    border: 1.5px solid rgba(235, 200, 109, 0.55);
+    box-shadow:
+      0 32px 80px rgba(0, 0, 0, 0.72),
+      0 0 0 6px rgba(4, 41, 31, 0.8),
+      0 0 0 7px rgba(235, 200, 109, 0.25),
+      inset 0 1px 0 rgba(255, 246, 219, 0.28);
+    transform-style: preserve-3d;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+    overflow: hidden;
+    text-align: center;
+  }
+  .cover-card::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(235, 200, 109, 0.42);
+    border-radius: 18px;
+    pointer-events: none;
+  }
+  .cover-card::after {
+    content: "";
+    position: absolute;
+    inset: -60% -40%;
+    background: linear-gradient(115deg, transparent 42%, rgba(255, 246, 219, 0.12) 50%, transparent 58%);
+    transform: translateX(-35%);
+    animation: foilSweep 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes foilSweep {
+    0%, 100% { transform: translateX(-45%); }
+    50% { transform: translateX(45%); }
+  }
+
+  .corner-ornament {
+    position: absolute;
+    width: 68px;
+    height: 68px;
+    color: var(--gold-300);
+    opacity: 0.78;
+    pointer-events: none;
+  }
+  .corner-tl { top: 10px; left: 10px; }
+  .corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+  .corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+  .corner-br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+  .cover-crest {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    transform: translateZ(26px);
+  }
+  .crest-medallion {
+    width: 94px;
+    height: 94px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 35% 30%, rgba(246, 224, 158, 0.25), rgba(2, 20, 15, 0.85));
+    border: 2px solid rgba(235, 200, 109, 0.65);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 30px rgba(235, 200, 109, 0.22);
+    position: relative;
+  }
+  .crest-medallion img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px rgba(235, 200, 109, 0.45));
+  }
+
+  .cover-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-200);
+    margin: 0;
+  }
+  html[lang="ar"] .cover-eyebrow {
+    font-family: var(--font-ar);
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  .cover-title {
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-display-ar);
+    font-size: clamp(1.9rem, 5vw, 2.75rem);
+    line-height: 1.25;
+    margin: 8px 0 10px;
+    background: linear-gradient(180deg, #fff8e2 0%, #ecc96f 55%, #b88724 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+    transform: translateZ(34px);
+  }
+
+  .cover-sub {
+    position: relative;
+    z-index: 2;
+    margin: 0 auto 24px;
+    max-width: 440px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.65;
+    transform: translateZ(20px);
+  }
+
+  .cover-pills {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+  .cover-pills span {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(235, 200, 109, 0.35);
+    background: rgba(2, 20, 15, 0.55);
+    color: var(--gold-100);
+  }
+
+  .wax-cta {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 34px;
+    border-radius: 999px;
+    border: 0;
+    background: linear-gradient(180deg, #fae29c 0%, #ddb048 62%, #b58421 100%);
+    color: #1d1404;
+    font-family: inherit;
+    font-size: 1.08rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow:
+      0 12px 32px rgba(0, 0, 0, 0.55),
+      0 0 0 4px rgba(235, 200, 109, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
+    transform: translateZ(42px);
+  }
+  .wax-cta:hover, .wax-cta:focus-visible {
+    transform: translateZ(48px) translateY(-2px) scale(1.02);
+    filter: brightness(1.06);
+    outline: none;
+  }
+
+  .cover-hint {
+    margin: 14px 0 0;
+    font-size: 0.78rem;
+    color: rgba(246, 224, 158, 0.72);
+  }
+
+  /* ================= OPEN 3D POP-UP POSTER ================= */
+  .poster-wrap {
+    display: none;
+    width: 100%;
+    transform-style: preserve-3d;
+    animation: unfoldCard 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .stage.is-open .poster-wrap {
+    display: block;
+  }
+
+  @keyframes unfoldCard {
+    0% {
+      opacity: 0;
+      transform: rotateX(22deg) scale(0.92) translateY(24px);
+    }
+    100% {
+      opacity: 1;
+      transform: rotateX(0deg) scale(1) translateY(0);
+    }
+  }
+
+  .poster-card {
+    position: relative;
+    border-radius: 28px;
+    padding: clamp(20px, 4vw, 38px) clamp(16px, 4vw, 38px) clamp(26px, 4vw, 38px);
+    background:
+      radial-gradient(circle at 50% 8%, rgba(235, 200, 109, 0.14), transparent 46%),
+      radial-gradient(circle at 50% 42%, rgba(14, 122, 93, 0.32), transparent 55%),
+      linear-gradient(170deg, #07533f 0%, #043226 48%, #021c15 100%);
+    border: 1.5px solid rgba(235, 200, 109, 0.62);
+    box-shadow:
+      0 34px 90px rgba(0, 0, 0, 0.72),
+      0 0 0 6px rgba(4, 41, 31, 0.85),
+      0 0 0 7px rgba(235, 200, 109, 0.25),
+      inset 0 1px 0 rgba(255, 246, 219, 0.22);
+    overflow: hidden;
+    transform-style: preserve-3d;
+  }
+
+  .poster-card::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(235, 200, 109, 0.36);
+    border-radius: 20px;
+    pointer-events: none;
+  }
+
+  /* Poster Header */
+  .poster-header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding-top: 6px;
+  }
+
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(2, 20, 15, 0.62);
+    border: 1px solid rgba(235, 200, 109, 0.38);
+    margin-bottom: 14px;
+  }
+  .brand-lockup img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px rgba(235, 200, 109, 0.4));
+  }
+  .brand-lockup-text {
+    display: flex;
+    flex-direction: column;
+    text-align: start;
+    line-height: 1.25;
+  }
+  .brand-lockup-text strong {
+    color: var(--gold-200);
+    font-size: 0.94rem;
+  }
+  .brand-lockup-text span {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  .poster-title {
+    font-family: var(--font-display-ar);
+    font-size: clamp(1.75rem, 4.6vw, 2.85rem);
+    line-height: 1.3;
+    margin: 6px auto 10px;
+    max-width: 720px;
+    background: linear-gradient(180deg, #fff9e6 0%, #f1cf77 52%, #c9962b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .poster-sub {
+    font-size: clamp(1rem, 2.4vw, 1.32rem);
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 14px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  }
+
+  .audience-ribbon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 22px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(184, 135, 36, 0.16), rgba(235, 200, 109, 0.3), rgba(184, 135, 36, 0.16));
+    border: 1px solid rgba(235, 200, 109, 0.55);
+    color: var(--gold-100);
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  /* 3D Pop-Up Riyadh Skyline & ECG Growth Diorama */
+  .diorama-stage {
+    position: relative;
+    z-index: 2;
+    margin: 22px auto 24px;
+    padding: 14px 12px 6px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(2, 20, 15, 0.35), rgba(3, 35, 27, 0.72));
+    border: 1px solid rgba(235, 200, 109, 0.22);
+    transform-style: preserve-3d;
+    transform: translateZ(26px);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+  .diorama-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 190px;
+  }
+  .ecg-path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: ecgDraw 3.2s ease forwards infinite alternate;
+  }
+  @keyframes ecgDraw {
+    0% { stroke-dashoffset: 1000; }
+    65%, 100% { stroke-dashoffset: 0; }
+  }
+  .note-float {
+    animation: noteBob 3.6s ease-in-out infinite;
+    transform-origin: center;
+  }
+  .note-float-2 {
+    animation: noteBob 4.2s ease-in-out 0.8s infinite;
+    transform-origin: center;
+  }
+  @keyframes noteBob {
+    0%, 100% { transform: translateY(0px); opacity: 0.82; }
+    50% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* Three Value Pillars (Parchment Cards) */
+  .pillars-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 26px;
+    transform: translateZ(18px);
+  }
+
+  .pillar-card {
+    position: relative;
+    border-radius: 18px;
+    padding: 20px 16px 18px;
+    background: linear-gradient(175deg, #fffaf0 0%, #f5ebd2 100%);
+    color: #162420;
+    border: 2px solid rgba(217, 172, 67, 0.72);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), inset 0 0 0 4px rgba(184, 135, 36, 0.14);
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .pillar-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.44), 0 0 24px rgba(235, 200, 109, 0.22);
+  }
+  .pillar-icon {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 12px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #064434, #095d47);
+    color: var(--gold-200);
+    border: 1.5px solid rgba(217, 172, 67, 0.7);
+    box-shadow: 0 8px 18px rgba(4, 41, 31, 0.25);
+  }
+  .pillar-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #05382b;
+  }
+  .pillar-card p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.6;
+    color: #2f433d;
+  }
+  .pillar-badge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(6, 68, 52, 0.08);
+    border: 1px solid rgba(6, 68, 52, 0.2);
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: #065f46;
+  }
+
+  /* ================= SIGNABLE PARCHMENT STUDIO ================= */
+  .sign-sheet {
+    position: relative;
+    z-index: 3;
+    border-radius: 22px;
+    padding: clamp(18px, 3.5vw, 28px);
+    background:
+      radial-gradient(circle at 50% 0%, rgba(217, 172, 67, 0.14), transparent 55%),
+      linear-gradient(180deg, #fdf8eb 0%, #f4e8cd 100%);
+    color: #162420;
+    border: 2px solid rgba(217, 172, 67, 0.85);
+    box-shadow:
+      0 22px 50px rgba(0, 0, 0, 0.48),
+      inset 0 0 0 5px rgba(184, 135, 36, 0.16);
+  }
+
+  .sign-ribbon-head {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .sign-ribbon-head h2 {
+    margin: 0 0 6px;
+    font-family: var(--font-display-ar);
+    font-size: clamp(1.35rem, 3.4vw, 1.85rem);
+    color: #043226;
+  }
+  .sign-ribbon-head p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #364b44;
+    font-weight: 600;
+  }
+
+  .sign-inputs-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .field-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field-wrap label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #064434;
+  }
+  .field-input {
+    width: 100%;
+    padding: 10px 13px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(6, 68, 52, 0.25);
+    background: rgba(255, 255, 255, 0.85);
+    color: #10201b;
+    font-family: inherit;
+    font-size: 0.94rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: #b88724;
+    box-shadow: 0 0 0 3px rgba(217, 172, 67, 0.25);
+  }
+
+  .toolbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .tool-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mode-tabs {
+    display: inline-flex;
+    background: rgba(6, 68, 52, 0.08);
+    padding: 3px;
+    border-radius: 11px;
+    border: 1px solid rgba(6, 68, 52, 0.16);
+  }
+  .mode-tab {
+    border: 0;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #214037;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .mode-tab.active {
+    background: #064434;
+    color: #fff8e2;
+  }
+
+  .ink-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .ink-btn.active {
+    transform: scale(1.14);
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #b88724;
+  }
+
+  .size-btn, .util-btn {
+    border: 1px solid rgba(6, 68, 52, 0.22);
+    background: rgba(255, 255, 255, 0.72);
+    color: #064434;
+    padding: 5px 10px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .size-btn.active {
+    background: #064434;
+    color: #fff;
+    border-color: #064434;
+  }
+  .util-btn:hover { background: #fff; border-color: #064434; }
+
+  .canvas-box {
+    position: relative;
+    border-radius: 16px;
+    border: 1.5px dashed rgba(6, 68, 52, 0.35);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(252, 246, 232, 0.92));
+    overflow: hidden;
+    height: 176px;
+  }
+  #sigCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  .canvas-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    color: rgba(6, 68, 52, 0.38);
+    font-family: var(--font-sig);
+    font-size: 1.25rem;
+    text-align: center;
+    padding: 12px;
+  }
+  .canvas-baseline {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 34px;
+    height: 1px;
+    background: rgba(184, 135, 36, 0.38);
+    pointer-events: none;
+  }
+  .typed-preview {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    padding: 12px;
+    text-align: center;
+  }
+  .typed-preview-name {
+    font-family: var(--font-sig);
+    font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+    color: var(--ink-navy);
+    line-height: 1.2;
+  }
+  .typed-preview-facility {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #065f46;
+    margin-top: 4px;
+  }
+
+  .sig-error {
+    margin: 10px 0 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .sign-actions {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .confirm-btn {
+    width: min(460px, 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #065f46 0%, #04392b 100%);
+    color: #fff6db;
+    font-family: inherit;
+    font-size: 1.04rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(4, 50, 38, 0.35), 0 0 0 2px rgba(217, 172, 67, 0.65);
+    transition: transform 0.2s, filter 0.2s;
+  }
+  .confirm-btn:hover, .confirm-btn:focus-visible {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    outline: none;
+  }
+
+  .whatsapp-note {
+    font-size: 0.8rem;
+    color: #365048;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+
+  /* Signed State Banner (when returning or sealed) */
+  .signed-banner {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(6, 95, 70, 0.1);
+    border: 1.5px solid rgba(6, 95, 70, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .signed-banner-info strong {
+    display: block;
+    color: #043226;
+    font-size: 0.96rem;
+  }
+  .signed-banner-info span {
+    font-size: 0.82rem;
+    color: #2f4f46;
+  }
+  .signed-banner-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #128c7e;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.84rem;
+  }
+
+  /* Poster Footer */
+  .poster-footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding-inline: 6px;
+  }
+  .vision-badge {
+    padding: 5px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(235, 200, 109, 0.45);
+    color: var(--gold-200);
+    font-weight: 700;
+    background: rgba(2, 20, 15, 0.55);
+  }
+
+  /* Redirect Overlay */
+  .redirect-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(2, 14, 10, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: grid;
+    place-items: center;
+    padding: 18px;
+  }
+  .redirect-dialog {
+    width: min(460px, 100%);
+    border-radius: 24px;
+    padding: 28px 24px;
+    text-align: center;
+    background: linear-gradient(160deg, #064434, #021c15);
+    border: 1.5px solid var(--gold-300);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+  }
+  .redirect-seal {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #fae29c, #b58421);
+    color: #162420;
+  }
+  .redirect-dialog h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-display-ar);
+    font-size: 1.65rem;
+    color: var(--gold-100);
+  }
+  .redirect-dialog p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+  .redirect-progress {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .redirect-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #5eead4, #ebc86d);
+    transition: width 1.6s linear;
+  }
+  .redirect-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .redirect-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    background: #25d366;
+    color: #042214;
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 0.98rem;
+  }
+  .redirect-secondary {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--gold-100);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .shake { animation: shakeAnim 0.35s ease; }
+  @keyframes shakeAnim {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  @media (max-width: 780px) {
+    .pillars-grid { grid-template-columns: 1fr; }
+    .sign-inputs-row { grid-template-columns: 1fr; }
+    .poster-footer { justify-content: center; text-align: center; }
+  }
+  @media (max-width: 520px) {
+    .topbar { padding-inline: 12px; gap: 6px; }
+    .top-pill { padding: 6px 10px; font-size: 0.76rem; gap: 6px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+<!-- standalone:meta -->
+<meta name="bs-page" content="standalone">
+<meta name="description" content="بطاقة دعوة تفاعلية قابلة للتوقيع من فريق BrainSAIT برينسايت لإدارة دورة الإيرادات ( RCM ) لمستشفيات وعيادات الرياض: خفض المرفوضات، زيادة الإيرادات، وتدريب الكوادر.">
+<link rel="canonical" href="https://fadil369.github.io/ar/rcm/">
+<link rel="alternate" hreflang="en" href="https://fadil369.github.io/rcm/">
+<link rel="alternate" hreflang="ar" href="https://fadil369.github.io/ar/rcm/">
+<link rel="alternate" hreflang="x-default" href="https://fadil369.github.io/rcm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrainSAIT">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="فريق إدارة دورة الإيرادات — BrainSAIT برينسايت | الرياض">
+<meta property="og:description" content="بطاقة دعوة تفاعلية قابلة للتوقيع من فريق BrainSAIT برينسايت لإدارة دورة الإيرادات ( RCM ) لمستشفيات وعيادات الرياض: خفض المرفوضات، زيادة الإيرادات، وتدريب الكوادر.">
+<meta property="og:url" content="https://fadil369.github.io/ar/rcm/">
+<meta property="og:image" content="https://fadil369.github.io/assets/og/bpr.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="فريق إدارة دورة الإيرادات — BrainSAIT برينسايت | الرياض">
+<meta name="twitter:description" content="بطاقة دعوة تفاعلية قابلة للتوقيع من فريق BrainSAIT برينسايت لإدارة دورة الإيرادات ( RCM ) لمستشفيات وعيادات الرياض: خفض المرفوضات، زيادة الإيرادات، وتدريب الكوادر.">
+<meta name="twitter:image" content="https://fadil369.github.io/assets/og/bpr.png">
+<!-- /standalone:meta -->
+</head>
+<body>
+<canvas id="ambientCanvas" aria-hidden="true"></canvas>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<div class="lattice-bg" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="top-pill" href="/" id="backHomeLink">
+    <img src="/assets/img/brain-mark.png" alt="" width="22" height="22" />
+    <span class="ar-only">العودة إلى <bdi dir="ltr">BrainSAIT</bdi></span>
+    <span class="en-only">Back to BrainSAIT</span>
+  </a>
+
+  <div class="top-actions">
+    <button type="button" class="top-pill" id="encoreBtn" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></svg>
+      <span class="ar-only">احتفال</span>
+      <span class="en-only">Encore</span>
+    </button>
+    <button type="button" class="top-pill" id="closeCardBtn" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      <span class="ar-only">إغلاق البطاقة</span>
+      <span class="en-only">Close card</span>
+    </button>
+    <button type="button" class="top-pill" id="langToggleBtn">
+      <span class="ar-only" dir="ltr">EN</span>
+      <span class="en-only">عربي</span>
+    </button>
+  </div>
+</header>
+
+<main class="stage" id="cardStage">
+  <!-- STAGE 1: CLOSED 3D COVER -->
+  <section class="cover-scene" id="coverScene" aria-label="غلاف بطاقة فريق برينسايت لإدارة دورة الإيرادات">
+    <div class="cover-card" id="coverCard" role="button" tabindex="0" aria-label="افتح البطاقة">
+      <svg class="corner-ornament corner-tl" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M6 94V26C6 15 15 6 26 6h68M16 74V26c0-5.5 4.5-10 10-10h48M28 28c10 0 18-8 18-18M28 28c0 10-8 18-18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="corner-ornament corner-tr" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M6 94V26C6 15 15 6 26 6h68M16 74V26c0-5.5 4.5-10 10-10h48M28 28c10 0 18-8 18-18M28 28c0 10-8 18-18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="corner-ornament corner-bl" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M6 94V26C6 15 15 6 26 6h68M16 74V26c0-5.5 4.5-10 10-10h48M28 28c10 0 18-8 18-18M28 28c0 10-8 18-18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="corner-ornament corner-br" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M6 94V26C6 15 15 6 26 6h68M16 74V26c0-5.5 4.5-10 10-10h48M28 28c10 0 18-8 18-18M28 28c0 10-8 18-18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+
+      <div class="cover-crest">
+        <div class="crest-medallion">
+          <img src="/assets/img/brain-mark.png" alt="BrainSAIT" width="56" height="56" />
+        </div>
+        <p class="cover-eyebrow">
+          <span class="ar-only">فريق <bdi dir="ltr">BrainSAIT</bdi> برينسايت · الرياض، المملكة العربية السعودية</span>
+          <span class="en-only">BrainSAIT RCM TEAM · RIYADH, SAUDI ARABIA</span>
+        </p>
+      </div>
+
+      <h1 class="cover-title">
+        <span class="ar-only">فريق إدارة دورة الإيرادات</span>
+        <span class="en-only">Revenue Cycle Management Offer</span>
+      </h1>
+
+      <p class="cover-sub">
+        <span class="ar-only">بطاقة شراكة تنفيذية لمستشفيات ومجمعات وعيادات الرياض — افتح البطاقة لاستعراض العرض ووقّع للانضمام المباشر لمجموعتنا.</span>
+        <span class="en-only">An interactive signable e-card for Riyadh hospitals &amp; clinics — open to inspect our RCM offer and sign to join our WhatsApp leadership group.</span>
+      </p>
+
+      <div class="cover-pills" aria-hidden="true">
+        <span class="ar-only">خفض مرفوضات التأمين</span>
+        <span class="ar-only">زيادة الإيرادات والأرباح</span>
+        <span class="ar-only">تدريب وتأهيل الكوادر</span>
+        <span class="en-only">Lower Claim Denials</span>
+        <span class="en-only">Higher Net Revenue</span>
+        <span class="en-only">Staff RCM Training</span>
+      </div>
+
+      <button type="button" class="wax-cta" id="openCardBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="ar-only">افتح البطاقة والتوقيع</span>
+        <span class="en-only">Open &amp; Sign E-Card</span>
+      </button>
+
+      <p class="cover-hint">
+        <span class="ar-only">اضغط لفتح البوستر التفاعلي ثلاثي الأبعاد</span>
+        <span class="en-only">Tap to unfold the interactive 3D poster</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- STAGE 2: OPEN 3D POP-UP POSTER & SIGNING -->
+  <section class="poster-wrap" id="posterWrap" aria-label="ملصق عرض فريق إدارة دورة الإيرادات برينسايت">
+    <article class="poster-card">
+      <svg class="corner-ornament corner-tl" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M6 94V26C6 15 15 6 26 6h68M16 74V26c0-5.5 4.5-10 10-10h48M28 28c10 0 18-8 18-18M28 28c0 10-8 18-18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="corner-ornament corner-tr" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M6 94V26C6 15 15 6 26 6h68M16 74V26c0-5.5 4.5-10 10-10h48M28 28c10 0 18-8 18-18M28 28c0 10-8 18-18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="corner-ornament corner-bl" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M6 94V26C6 15 15 6 26 6h68M16 74V26c0-5.5 4.5-10 10-10h48M28 28c10 0 18-8 18-18M28 28c0 10-8 18-18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="corner-ornament corner-br" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M6 94V26C6 15 15 6 26 6h68M16 74V26c0-5.5 4.5-10 10-10h48M28 28c10 0 18-8 18-18M28 28c0 10-8 18-18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+
+      <header class="poster-header">
+        <div class="brand-lockup">
+          <img src="/assets/img/brain-mark.png" alt="BrainSAIT" width="30" height="30" />
+          <div class="brand-lockup-text">
+            <strong class="ar-only">فريق <bdi dir="ltr">BrainSAIT</bdi> برينسايت لإدارة دورة الإيرادات</strong>
+            <strong class="en-only">BrainSAIT RCM Team — Riyadh</strong>
+            <span dir="ltr">RCM TEAM · RIYADH, KSA</span>
+          </div>
+        </div>
+
+        <h1 class="poster-title">
+          <span class="ar-only">مع فريق <bdi dir="ltr">BrainSAIT</bdi> برينسايت بالرياض..<br />إيقاع الكفاءة ولحن النمو!</span>
+          <span class="en-only">With BrainSAIT RCM Team in Riyadh..<br />The Rhythm of Efficiency &amp; Growth!</span>
+        </h1>
+
+        <p class="poster-sub">
+          <span class="ar-only">مرفوضاتٌ تتلاشى.. عوائدٌ تتنامى.. وكوادرٌ تَتَميّز!</span>
+          <span class="en-only">Denials fade away.. Revenues scale.. Clinical teams excel!</span>
+        </p>
+
+        <div class="audience-ribbon">
+          <span class="ar-only">شريككم الموثوق لمستشفيات ومجمعات وعيادات الرياض الطبية</span>
+          <span class="en-only">Your Trusted Partner for Riyadh Hospitals &amp; Medical Complexes</span>
+        </div>
+      </header>
+
+      <!-- POP-UP RIYADH SKYLINE + ECG + REVENUE GROWTH DIORAMA -->
+      <div class="diorama-stage" aria-hidden="true">
+        <svg class="diorama-svg" viewBox="0 0 840 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldLine" x1="0" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5eead4" />
+              <stop offset="48%" stop-color="#f6e09e" />
+              <stop offset="100%" stop-color="#d9ac43" />
+            </linearGradient>
+            <linearGradient id="skylineFill" x1="0" y1="30" x2="0" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="rgba(235,200,109,0.28)" />
+              <stop offset="100%" stop-color="rgba(6,68,52,0.12)" />
+            </linearGradient>
+          </defs>
+
+          <!-- Musical / Rhythm Notes -->
+          <g class="note-float" fill="#f6e09e">
+            <path d="M90 52v34a8 8 0 1 1-4-7V46l24-6v28a8 8 0 1 1-4-7V45l-16 4z" opacity="0.72" />
+            <circle cx="150" cy="40" r="2.5" opacity="0.8" />
+          </g>
+          <g class="note-float-2" fill="#f6e09e">
+            <path d="M745 48v30a7 7 0 1 1-4-6V44l18-5v6l-14 3z" opacity="0.7" />
+            <circle cx="715" cy="36" r="2" opacity="0.85" />
+          </g>
+
+          <!-- Riyadh Skyline Silhouette: Faisaliah, Majdoul, Kingdom Centre, KAFD -->
+          <g fill="url(#skylineFill)" stroke="rgba(235,200,109,0.48)" stroke-width="1.3">
+            <!-- Left cluster -->
+            <rect x="145" y="112" width="32" height="68" rx="2" />
+            <rect x="184" y="96" width="28" height="84" rx="2" />
+            <!-- Al Faisaliah Tower -->
+            <path d="M236 180 L254 52 L272 180 Z" />
+            <circle cx="254" cy="78" r="6" fill="rgba(246,224,158,0.45)" />
+            <line x1="254" y1="36" x2="254" y2="52" stroke="#f6e09e" stroke-width="1.6" />
+            <!-- Mid towers -->
+            <rect x="292" y="102" width="38" height="78" rx="3" />
+            <path d="M342 180 L356 76 L378 86 L378 180 Z" />
+            <!-- Kingdom Centre Tower (iconic parabolic arch) -->
+            <path d="M396 180 L404 34 L418 34 C419 58 424 66 430 66 C436 66 441 58 442 34 L456 34 L464 180 Z" />
+            <path d="M417 34 L443 34" stroke="#f6e09e" stroke-width="2" />
+            <!-- KAFD crystalline towers -->
+            <path d="M484 180 L484 82 L506 64 L524 88 L524 180 Z" />
+            <rect x="538" y="98" width="36" height="82" rx="3" />
+            <rect x="586" y="114" width="32" height="66" rx="2" />
+            <!-- Financial rising bars right -->
+            <rect x="642" y="136" width="18" height="44" rx="3" fill="rgba(235,200,109,0.22)" />
+            <rect x="668" y="114" width="18" height="66" rx="3" fill="rgba(235,200,109,0.28)" />
+            <rect x="694" y="88" width="18" height="92" rx="3" fill="rgba(235,200,109,0.36)" />
+          </g>
+
+          <!-- Baseline -->
+          <line x1="40" y1="180" x2="800" y2="180" stroke="rgba(235,200,109,0.35)" stroke-width="1.4" />
+
+          <!-- ECG Heartbeat transitioning into Ascending Revenue Arrow -->
+          <path class="ecg-path" d="M36 146 H130 L146 146 L158 118 L172 166 L188 98 L202 158 L216 140 H315 L330 140 L342 114 L354 162 L368 104 L380 148 H485 L560 128 L635 104 L718 62 L768 38" stroke="url(#goldLine)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M746 34 L772 36 L764 60" stroke="#f6e09e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Shield & Plus Badges -->
+          <g transform="translate(106 84)" stroke="#5eead4" stroke-width="1.8" fill="rgba(4,41,31,0.85)">
+            <path d="M18 0 L34 6 V17 C34 27 26 33 18 36 C10 33 2 27 2 17 V6 Z" />
+            <path d="M18 11 V23 M12 17 H24" stroke="#f6e09e" stroke-width="2.2" stroke-linecap="round" />
+          </g>
+          <g transform="translate(600 44)" stroke="#f6e09e" stroke-width="1.8" fill="rgba(4,41,31,0.85)">
+            <circle cx="16" cy="16" r="15" />
+            <path d="M10 17 L14 21 L23 11" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- THREE CORE PILLARS -->
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>
+            <span class="ar-only">خفض مرفوضات التأمين</span>
+            <span class="en-only">Reduce Insurance Denials</span>
+          </h3>
+          <p>
+            <span class="ar-only">تقليل نسب الرفض إلى أدنى المستويات وحل المطالبات عبر نفيس ( <bdi dir="ltr">NPHIES</bdi> ) بدقة وسرعة.</span>
+            <span class="en-only">Minimize claim rejections via proactive NPHIES pre-checks, medical necessity validation, and fast appeals.</span>
+          </p>
+          <span class="pillar-badge">
+            <span class="ar-only">تدقيق استباقي للمطالبات</span>
+            <span class="en-only">Proactive Claims Audit</span>
+          </span>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </div>
+          <h3>
+            <span class="ar-only">زيادة الإيرادات والأرباح</span>
+            <span class="en-only">Increase Facility Revenue</span>
+          </h3>
+          <p>
+            <span class="ar-only">تحسين التدفقات النقدية، تقليص دورات التحصيل، وتعظيم العوائد المالية لمؤسستكم الطبية.</span>
+            <span class="en-only">Accelerate cash flow, shorten days-in-AR, capture missed charges, and maximize net collections.</span>
+          </p>
+          <span class="pillar-badge">
+            <span class="ar-only">نمو مستدام للتدفقات النقدية</span>
+            <span class="en-only">Faster Cash-Flow Cycles</span>
+          </span>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h3>
+            <span class="ar-only">تدريب وتأهيل الكوادر</span>
+            <span class="en-only">Train &amp; Certify Staff</span>
+          </h3>
+          <p>
+            <span class="ar-only">تأهيل الفرق الطبية والإدارية ومكاتب الترميز على أحدث معايير الترميز الطبي والمطالبات.</span>
+            <span class="en-only">Hands-on upskilling for physicians, coders, and RCM teams on ICD-10-AM, SBS, and payer rules.</span>
+          </p>
+          <span class="pillar-badge">
+            <span class="ar-only">تمكين عملي للفرق</span>
+            <span class="en-only">Applied Clinical Coding</span>
+          </span>
+        </article>
+      </div>
+
+      <!-- SIGNABLE PARCHMENT SECTION -->
+      <section class="sign-sheet" id="signSheet" aria-labelledby="signRibbonHeading">
+        <div class="sign-ribbon-head">
+          <h2 id="signRibbonHeading">
+            <span class="ar-only">سجّل اهتمامك ووقّع شراكة النجاح اليوم</span>
+            <span class="en-only">Register Your Interest &amp; Sign Partnership Today</span>
+          </h2>
+          <p>
+            <span class="ar-only">وقّع باسمك أو منشأتك في الرياض وسيتم تحويلك مباشرةً إلى مجموعة واتساب فريق <bdi dir="ltr">BrainSAIT</bdi> برينسايت</span>
+            <span class="en-only">Sign below to confirm interest and join the BrainSAIT RCM Riyadh WhatsApp group directly</span>
+          </p>
+        </div>
+
+        <div class="sign-inputs-row">
+          <div class="field-wrap">
+            <label for="sigNameInput">
+              <span class="ar-only">الاسم الكريم (أو وقّع بالرسم أدناه)</span>
+              <span class="en-only">Your Name (or draw signature below)</span>
+            </label>
+            <input id="sigNameInput" class="field-input" type="text" maxlength="80" autocomplete="name" placeholder="د. / أ. الاسم الكامل" />
+          </div>
+          <div class="field-wrap">
+            <label for="sigFacilityInput">
+              <span class="ar-only">المستشفى أو العيادة — الرياض (اختياري)</span>
+              <span class="en-only">Hospital / Clinic — Riyadh (Optional)</span>
+            </label>
+            <input id="sigFacilityInput" class="field-input" type="text" maxlength="100" placeholder="اسم المنشأة الطبية بالرياض" />
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="tool-group">
+            <div class="mode-tabs" role="tablist" aria-label="طريقة التوقيع">
+              <button type="button" class="mode-tab active" id="modeDrawBtn" role="tab" aria-selected="true">
+                <span class="ar-only">رسم التوقيع</span>
+                <span class="en-only">Draw</span>
+              </button>
+              <button type="button" class="mode-tab" id="modeTypeBtn" role="tab" aria-selected="false">
+                <span class="ar-only">كتابة الاسم</span>
+                <span class="en-only">Type</span>
+              </button>
+            </div>
+
+            <div class="tool-group" id="inkPalette" aria-label="لون الحبر">
+              <button type="button" class="ink-btn active" data-ink="#142244" style="background:#142244" aria-label="حبر كحلي"></button>
+              <button type="button" class="ink-btn" data-ink="#065f46" style="background:#065f46" aria-label="أخضر ملكي"></button>
+              <button type="button" class="ink-btn" data-ink="#b88724" style="background:linear-gradient(135deg,#f6e09e,#b88724)" aria-label="حبر ذهبي"></button>
+            </div>
+
+            <div class="tool-group" id="penSizes" aria-label="سمك القلم">
+              <button type="button" class="size-btn" data-size="2">1x</button>
+              <button type="button" class="size-btn active" data-size="3.4">2x</button>
+              <button type="button" class="size-btn" data-size="5.2">3x</button>
+            </div>
+          </div>
+
+          <div class="tool-group">
+            <button type="button" class="util-btn" id="undoSigBtn">
+              <span class="ar-only">تراجع</span>
+              <span class="en-only">Undo</span>
+            </button>
+            <button type="button" class="util-btn" id="clearSigBtn">
+              <span class="ar-only">مسح</span>
+              <span class="en-only">Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="canvas-box" id="canvasBox">
+          <canvas id="sigCanvas" aria-label="مساحة التوقيع"></canvas>
+          <div class="canvas-baseline" aria-hidden="true"></div>
+          <div class="canvas-placeholder" id="canvasPlaceholder">
+            <span class="ar-only">ارسم توقيعك هنا بإصبعك أو المؤشر...</span>
+            <span class="en-only">Draw your signature here...</span>
+          </div>
+          <div class="typed-preview" id="typedPreview" hidden>
+            <div class="typed-preview-name" id="typedPreviewName"></div>
+            <div class="typed-preview-facility" id="typedPreviewFacility"></div>
+          </div>
+        </div>
+
+        <p class="sig-error" id="sigError" hidden role="alert"></p>
+
+        <div class="sign-actions">
+          <button type="button" class="confirm-btn" id="confirmSignBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span class="ar-only">تأكيد التوقيع والانضمام لمجموعة الواتساب</span>
+            <span class="en-only">Confirm Signature &amp; Join WhatsApp Group</span>
+          </button>
+          <span class="whatsapp-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#128c7e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span class="ar-only">تحويل تلقائي إلى مجموعة واتساب فريق <bdi dir="ltr">BrainSAIT</bdi> برينسايت بالرياض</span>
+            <span class="en-only">Redirects directly to the BrainSAIT Riyadh RCM WhatsApp group</span>
+          </span>
+        </div>
+
+        <div class="signed-banner" id="signedBanner" hidden>
+          <div class="signed-banner-info">
+            <strong id="signedBannerTitle"></strong>
+            <span id="signedBannerMeta"></span>
+          </div>
+          <div class="signed-banner-actions">
+            <a class="wa-btn" href="https://chat.whatsapp.com/Dls4Uo0XKPCCvwHKPsVYGF?mode=gi_t" target="_blank" rel="noopener noreferrer">
+              <span class="ar-only">فتح مجموعة الواتساب</span>
+              <span class="en-only">Open WhatsApp Group</span>
+            </a>
+            <button type="button" class="util-btn" id="resignBtn">
+              <span class="ar-only">توقيع جديد</span>
+              <span class="en-only">Sign again</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="poster-footer">
+        <span>
+          <span class="ar-only">فريق <bdi dir="ltr">BrainSAIT</bdi> برينسايت لإدارة دورة الإيرادات · الرياض، المملكة العربية السعودية</span>
+          <span class="en-only">BrainSAIT Revenue Cycle Management Team · Riyadh, Saudi Arabia</span>
+        </span>
+        <span class="vision-badge">
+          <span class="ar-only">رؤية المملكة <bdi dir="ltr">2030</bdi> · تطوير القطاع الصحي</span>
+          <span class="en-only">Vision 2030 · Healthcare Transformation</span>
+        </span>
+      </footer>
+    </article>
+  </section>
+</main>
+
+<!-- WHATSAPP REDIRECT DIALOG -->
+<div class="redirect-overlay" id="redirectOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="redirectTitle">
+  <div class="redirect-dialog">
+    <div class="redirect-seal" aria-hidden="true">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <h3 id="redirectTitle">
+      <span class="ar-only">تم توثيق توقيعك بنجاح!</span>
+      <span class="en-only">Your Signature Is Confirmed!</span>
+    </h3>
+    <p id="redirectDesc">
+      <span class="ar-only">شكرًا لتواصلكم مع فريق <bdi dir="ltr">BrainSAIT</bdi> برينسايت بالرياض. جارٍ تحويلكم الآن إلى مجموعة الواتساب...</span>
+      <span class="en-only">Thank you for connecting with BrainSAIT RCM Riyadh. Redirecting you to our WhatsApp group now...</span>
+    </p>
+    <div class="redirect-progress"><div class="redirect-progress-bar" id="redirectBar"></div></div>
+    <div class="redirect-actions">
+      <a class="redirect-primary" id="whatsappDirectLink" href="https://chat.whatsapp.com/Dls4Uo0XKPCCvwHKPsVYGF?mode=gi_t">
+        <span class="ar-only">انضم الآن عبر واتساب</span>
+        <span class="en-only">Join WhatsApp Group Now</span>
+      </a>
+      <button type="button" class="redirect-secondary" id="stayOnCardBtn">
+        <span class="ar-only">البقاء في البطاقة</span>
+        <span class="en-only">Stay on Card</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var WHATSAPP_URL = 'https://chat.whatsapp.com/Dls4Uo0XKPCCvwHKPsVYGF?mode=gi_t';
+  var STORAGE_KEY = 'brainsait_rcm_signed_v1';
+
+  var html = document.documentElement;
+  var stage = document.getElementById('cardStage');
+  var coverCard = document.getElementById('coverCard');
+  var openCardBtn = document.getElementById('openCardBtn');
+  var closeCardBtn = document.getElementById('closeCardBtn');
+  var encoreBtn = document.getElementById('encoreBtn');
+  var langToggleBtn = document.getElementById('langToggleBtn');
+
+  var sigNameInput = document.getElementById('sigNameInput');
+  var sigFacilityInput = document.getElementById('sigFacilityInput');
+  var modeDrawBtn = document.getElementById('modeDrawBtn');
+  var modeTypeBtn = document.getElementById('modeTypeBtn');
+  var inkPalette = document.getElementById('inkPalette');
+  var penSizes = document.getElementById('penSizes');
+  var undoSigBtn = document.getElementById('undoSigBtn');
+  var clearSigBtn = document.getElementById('clearSigBtn');
+  var sigCanvas = document.getElementById('sigCanvas');
+  var canvasBox = document.getElementById('canvasBox');
+  var canvasPlaceholder = document.getElementById('canvasPlaceholder');
+  var typedPreview = document.getElementById('typedPreview');
+  var typedPreviewName = document.getElementById('typedPreviewName');
+  var typedPreviewFacility = document.getElementById('typedPreviewFacility');
+  var sigError = document.getElementById('sigError');
+  var confirmSignBtn = document.getElementById('confirmSignBtn');
+  var signedBanner = document.getElementById('signedBanner');
+  var signedBannerTitle = document.getElementById('signedBannerTitle');
+  var signedBannerMeta = document.getElementById('signedBannerMeta');
+  var resignBtn = document.getElementById('resignBtn');
+
+  var redirectOverlay = document.getElementById('redirectOverlay');
+  var redirectBar = document.getElementById('redirectBar');
+  var stayOnCardBtn = document.getElementById('stayOnCardBtn');
+  var redirectTimer = null;
+
+  var state = {
+    open: false,
+    mode: 'draw',
+    ink: '#142244',
+    size: 3.4,
+    strokes: [],
+    currentStroke: null,
+    drawing: false,
+    lang: 'ar'
+  };
+
+  /* ── Language ─────────────────────────────────────── */
+  function applyLang(lang) {
+    state.lang = lang === 'en' ? 'en' : 'ar';
+    html.lang = state.lang;
+    html.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+    sigNameInput.placeholder = state.lang === 'ar' ? 'د. / أ. الاسم الكامل' : 'Dr. / Full Name';
+    sigFacilityInput.placeholder = state.lang === 'ar' ? 'اسم المنشأة الطبية بالرياض' : 'Hospital or Clinic Name in Riyadh';
+  }
+  try {
+    var qLang = new URLSearchParams(location.search).get('lang');
+    if (qLang === 'en') applyLang('en');
+    else applyLang('ar');
+  } catch (e) { applyLang('ar'); }
+
+  langToggleBtn.addEventListener('click', function () {
+    applyLang(state.lang === 'ar' ? 'en' : 'ar');
+  });
+
+  /* ── Cover 3D Tilt & Open / Close ─────────────────── */
+  coverCard.addEventListener('pointermove', function (e) {
+    if (state.open || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var r = coverCard.getBoundingClientRect();
+    var dx = (e.clientX - r.left) / r.width - 0.5;
+    var dy = (e.clientY - r.top) / r.height - 0.5;
+    coverCard.style.transform = 'rotateY(' + (dx * 10) + 'deg) rotateX(' + (-dy * 8) + 'deg)';
+  });
+  coverCard.addEventListener('pointerleave', function () {
+    coverCard.style.transform = '';
+  });
+
+  function openCard() {
+    if (state.open) return;
+    state.open = true;
+    stage.classList.add('is-open');
+    closeCardBtn.hidden = false;
+    encoreBtn.hidden = false;
+    requestAnimationFrame(function () {
+      resizeSigCanvas();
+      redrawStrokes();
+    });
+    launchConfetti();
+  }
+
+  function closeCard() {
+    state.open = false;
+    stage.classList.remove('is-open');
+    closeCardBtn.hidden = true;
+    encoreBtn.hidden = true;
+    coverCard.style.transform = '';
+  }
+
+  openCardBtn.addEventListener('click', function (e) { e.stopPropagation(); openCard(); });
+  coverCard.addEventListener('click', openCard);
+  coverCard.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(); }
+  });
+  closeCardBtn.addEventListener('click', closeCard);
+  encoreBtn.addEventListener('click', launchConfetti);
+
+  /* ── Signature Canvas & Modes ─────────────────────── */
+  var sCtx = sigCanvas.getContext('2d');
+
+  function resizeSigCanvas() {
+    var rect = canvasBox.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    sigCanvas.width = Math.round(rect.width * dpr);
+    sigCanvas.height = Math.round(rect.height * dpr);
+    sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redrawStrokes();
+  }
+
+  function updatePlaceholder() {
+    var hasInk = state.strokes.length > 0;
+    var hasName = sigNameInput.value.trim().length > 0;
+    if (state.mode === 'type') {
+      canvasPlaceholder.hidden = hasName;
+      typedPreview.hidden = false;
+      typedPreviewName.textContent = sigNameInput.value.trim();
+      typedPreviewName.style.color = state.ink;
+      typedPreviewFacility.textContent = sigFacilityInput.value.trim();
+    } else {
+      typedPreview.hidden = true;
+      canvasPlaceholder.hidden = hasInk;
+    }
+  }
+
+  function redrawStrokes() {
+    var rect = canvasBox.getBoundingClientRect();
+    sCtx.clearRect(0, 0, rect.width || sigCanvas.width, rect.height || sigCanvas.height);
+    for (var i = 0; i < state.strokes.length; i++) {
+      drawSingleStroke(state.strokes[i]);
+    }
+    updatePlaceholder();
+  }
+
+  function drawSingleStroke(stroke) {
+    var pts = stroke.pts;
+    if (!pts.length) return;
+    sCtx.save();
+    sCtx.strokeStyle = stroke.color;
+    sCtx.fillStyle = stroke.color;
+    sCtx.lineWidth = stroke.size;
+    sCtx.lineCap = 'round';
+    sCtx.lineJoin = 'round';
+    if (pts.length === 1) {
+      sCtx.beginPath();
+      sCtx.arc(pts[0].x, pts[0].y, stroke.size * 0.55, 0, Math.PI * 2);
+      sCtx.fill();
+      sCtx.restore();
+      return;
+    }
+    sCtx.beginPath();
+    sCtx.moveTo(pts[0].x, pts[0].y);
+    for (var i = 1; i < pts.length - 1; i++) {
+      var mx = (pts[i].x + pts[i + 1].x) * 0.5;
+      var my = (pts[i].y + pts[i + 1].y) * 0.5;
+      sCtx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+    }
+    sCtx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+    sCtx.stroke();
+    sCtx.restore();
+  }
+
+  function getPoint(e) {
+    var r = sigCanvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  sigCanvas.addEventListener('pointerdown', function (e) {
+    if (state.mode !== 'draw') {
+      setMode('draw');
+    }
+    sigError.hidden = true;
+    sigCanvas.setPointerCapture(e.pointerId);
+    state.drawing = true;
+    state.currentStroke = { color: state.ink, size: state.size, pts: [getPoint(e)] };
+    state.strokes.push(state.currentStroke);
+    redrawStrokes();
+  });
+
+  sigCanvas.addEventListener('pointermove', function (e) {
+    if (!state.drawing || !state.currentStroke) return;
+    state.currentStroke.pts.push(getPoint(e));
+    redrawStrokes();
+  });
+
+  function endStroke() {
+    state.drawing = false;
+    state.currentStroke = null;
+  }
+  sigCanvas.addEventListener('pointerup', endStroke);
+  sigCanvas.addEventListener('pointercancel', endStroke);
+
+  function setMode(mode) {
+    state.mode = mode;
+    modeDrawBtn.classList.toggle('active', mode === 'draw');
+    modeTypeBtn.classList.toggle('active', mode === 'type');
+    modeDrawBtn.setAttribute('aria-selected', String(mode === 'draw'));
+    modeTypeBtn.setAttribute('aria-selected', String(mode === 'type'));
+    sigCanvas.style.pointerEvents = mode === 'draw' ? 'auto' : 'none';
+    if (mode === 'type' && !sigNameInput.value.trim()) {
+      sigNameInput.focus();
+    }
+    updatePlaceholder();
+  }
+
+  modeDrawBtn.addEventListener('click', function () { setMode('draw'); });
+  modeTypeBtn.addEventListener('click', function () { setMode('type'); });
+
+  inkPalette.addEventListener('click', function (e) {
+    var btn = e.target.closest('.ink-btn');
+    if (!btn) return;
+    inkPalette.querySelectorAll('.ink-btn').forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    state.ink = btn.getAttribute('data-ink');
+    updatePlaceholder();
+  });
+
+  penSizes.addEventListener('click', function (e) {
+    var btn = e.target.closest('.size-btn');
+    if (!btn) return;
+    penSizes.querySelectorAll('.size-btn').forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    state.size = parseFloat(btn.getAttribute('data-size')) || 3.4;
+  });
+
+  undoSigBtn.addEventListener('click', function () {
+    state.strokes.pop();
+    redrawStrokes();
+  });
+
+  clearSigBtn.addEventListener('click', function () {
+    state.strokes = [];
+    sigNameInput.value = '';
+    sigFacilityInput.value = '';
+    sigError.hidden = true;
+    redrawStrokes();
+  });
+
+  sigNameInput.addEventListener('input', function () {
+    sigError.hidden = true;
+    if (sigNameInput.value.trim() && state.strokes.length === 0) {
+      setMode('type');
+    } else {
+      updatePlaceholder();
+    }
+  });
+  sigFacilityInput.addEventListener('input', updatePlaceholder);
+
+  window.addEventListener('resize', function () {
+    if (state.open) resizeSigCanvas();
+  });
+
+  /* ── Signature Validation & WhatsApp Redirect ─────── */
+  function hasValidSignature() {
+    return state.strokes.length > 0 || sigNameInput.value.trim().length > 0;
+  }
+
+  function showSignedBanner(record) {
+    signedBanner.hidden = false;
+    var who = record.name || (state.lang === 'ar' ? 'توقيع مرسوم' : 'Drawn Signature');
+    var fac = record.facility ? ' — ' + record.facility : '';
+    signedBannerTitle.textContent = (state.lang === 'ar' ? 'تم توقيع البطاقة: ' : 'Signed: ') + who + fac;
+    signedBannerMeta.textContent = state.lang === 'ar'
+      ? 'توقيع محفوظ · يمكنك الانضمام لمجموعة واتساب فريق BrainSAIT برينسايت في أي وقت.'
+      : 'Signature saved · You can open the BrainSAIT Riyadh RCM WhatsApp group anytime.';
+  }
+
+  function triggerRedirectFlow() {
+    redirectOverlay.hidden = false;
+    redirectBar.style.width = '0%';
+    requestAnimationFrame(function () {
+      redirectBar.style.width = '100%';
+    });
+    clearTimeout(redirectTimer);
+    redirectTimer = setTimeout(function () {
+      window.location.href = WHATSAPP_URL;
+    }, 1700);
+  }
+
+  confirmSignBtn.addEventListener('click', function () {
+    if (!hasValidSignature()) {
+      sigError.hidden = false;
+      sigError.textContent = state.lang === 'ar'
+        ? 'يرجى رسم توقيعك في المساحة أعلاه أو كتابة اسمك الكريم أولاً للمتابعة.'
+        : 'Please draw your signature or type your name first to proceed.';
+      canvasBox.classList.remove('shake');
+      void canvasBox.offsetWidth;
+      canvasBox.classList.add('shake');
+      return;
+    }
+
+    var record = {
+      name: sigNameInput.value.trim(),
+      facility: sigFacilityInput.value.trim(),
+      hasDrawing: state.strokes.length > 0,
+      signedAt: new Date().toISOString()
+    };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(record)); } catch (e) {}
+
+    showSignedBanner(record);
+    launchConfetti();
+    triggerRedirectFlow();
+  });
+
+  stayOnCardBtn.addEventListener('click', function () {
+    clearTimeout(redirectTimer);
+    redirectOverlay.hidden = true;
+  });
+
+  resignBtn.addEventListener('click', function () {
+    signedBanner.hidden = true;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    state.strokes = [];
+    sigNameInput.value = '';
+    redrawStrokes();
+    sigNameInput.focus();
+  });
+
+  /* Restore previously signed record without auto-redirecting */
+  try {
+    var savedRaw = localStorage.getItem(STORAGE_KEY);
+    if (savedRaw) {
+      var saved = JSON.parse(savedRaw);
+      if (saved && (saved.name || saved.hasDrawing)) {
+        if (saved.name) sigNameInput.value = saved.name;
+        if (saved.facility) sigFacilityInput.value = saved.facility;
+        showSignedBanner(saved);
+      }
+    }
+  } catch (e) {}
+
+  try {
+    if (new URLSearchParams(location.search).get('open') === '1') {
+      openCard();
+    }
+  } catch (e) {}
+
+  /* ── Ambient Gold Dust & Confetti Particles ───────── */
+  var ambCanvas = document.getElementById('ambientCanvas');
+  var aCtx = ambCanvas.getContext('2d');
+  var motes = [];
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resizeAmbient() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    ambCanvas.width = window.innerWidth * dpr;
+    ambCanvas.height = window.innerHeight * dpr;
+    aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    motes = [];
+    var count = Math.min(80, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+    for (var i = 0; i < count; i++) {
+      motes.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.8 + 0.5,
+        vy: -(0.12 + Math.random() * 0.25),
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function tickAmbient(t) {
+    aCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (var i = 0; i < motes.length; i++) {
+      var m = motes[i];
+      if (!reduceMotion) {
+        m.y += m.vy;
+        if (m.y < -10) m.y = window.innerHeight + 10;
+      }
+      var alpha = 0.18 + 0.45 * Math.abs(Math.sin(t * 0.001 + m.phase));
+      aCtx.beginPath();
+      aCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      aCtx.fillStyle = 'rgba(246, 224, 158, ' + alpha + ')';
+      aCtx.fill();
+    }
+    if (!reduceMotion) requestAnimationFrame(tickAmbient);
+  }
+  window.addEventListener('resize', resizeAmbient);
+  resizeAmbient();
+  if (reduceMotion) tickAmbient(0); else requestAnimationFrame(tickAmbient);
+
+  var confCanvas = document.getElementById('confettiCanvas');
+  var cCtx = confCanvas.getContext('2d');
+  var confetti = [];
+  var confAnim = 0;
+
+  function launchConfetti() {
+    if (reduceMotion) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    confCanvas.width = window.innerWidth * dpr;
+    confCanvas.height = window.innerHeight * dpr;
+    cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var colors = ['#f6e09e', '#d9ac43', '#5eead4', '#ffffff', '#0e7a5d'];
+    for (var i = 0; i < 64; i++) {
+      confetti.push({
+        x: window.innerWidth * 0.5 + (Math.random() - 0.5) * 160,
+        y: window.innerHeight * 0.35,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -4 - Math.random() * 9,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.25,
+        color: colors[i % colors.length],
+        life: 1
+      });
+    }
+    if (!confAnim) confAnim = requestAnimationFrame(tickConfetti);
+  }
+
+  function tickConfetti() {
+    cCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    var alive = [];
+    for (var i = 0; i < confetti.length; i++) {
+      var p = confetti[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.26;
+      p.rot += p.vr;
+      p.life -= 0.011;
+      if (p.life > 0 && p.y < window.innerHeight + 30) {
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+        cCtx.restore();
+        alive.push(p);
+      }
+    }
+    confetti = alive;
+    if (confetti.length) {
+      confAnim = requestAnimationFrame(tickConfetti);
+    } else {
+      confAnim = 0;
+    }
+  }
+})();
+</script>
+</body>
+</html>

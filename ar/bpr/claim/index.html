@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ui7XUfbR+P+DEsWCdfEfKIqyl1qyvbCVOvQnWe7XNpE=' 'sha256-76B3uuAmLKf9DWTLb2/ECQJIf8xohMh5xxTqgEbRoWU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://registry.brainsait.de https://api.brainsait.de https://api.kfmc.med.sa https://open.data.gov.sa https://fadil369-clinic-flow.hf.space; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طلب التأمين - شركةbrains IT للأمن السيبراني</title>
+  <meta name="description"="تقدم شركةbrains IT حلول التأمين السيبراني المتكاملة"">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="theme-color" content="#1a73e8">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    :root {
+      --primary-color: #1a73e8;
+      --secondary-color: #34a853;
+      --background-color: #f8f9fa;
+      --text-color: #202124;
+      --card-background: #ffffff;
+    }
+
+    [dir="rtl"] {
+      --primary-color: #e84545;
+      --secondary-color: #34a853;
+      --background-color: #f0f0f0;
+      --text-color: #1a1a1a;
+    }
+
+    body {
+      font-family: "Arabic Typesetting", "Amiri", "Traditional Arabic", Tahoma, sans-serif;
+      direction: rtl;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background-color);
+      color: var(--text-color);
+    }
+
+    /* Language selector */
+    .language-switcher {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .language-btn {
+      background: white;
+      border: 1px solid #ddd;
+      padding: 8px 16px;
+      margin: 0 4px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .language-btn.active {
+      background: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    .language-btn:hover:not(.active) {
+      background: #f0f0f0;
+    }
+
+    /* Header */
+    header {
+      background: white;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin: 0 20px 20px;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: var(--primary-color);
+      margin: 0;
+    }
+
+    /* Section */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card-background);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      background: #1557b0;
+    }
+
+    /* Offline banner */
+    .offline-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ff9800;
+      color: white;
+      padding: 12px 20px;
+      display: none;
+      font-family: inherit;
+      z-index: 999;
+    }
+
+    .offline-banner.show {
+      display: block;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      padding: 10px 20px;
+      background: #f1f1f1;
+      margin: 10px 20px;
+      font-size: 14px;
+    }
+
+    .breadcrumb a {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Language Selector -->
+  <div class="language-switcher">
+    <button class="language-btn active" onclick="setLanguage('en')">English</button>
+    <button class="language-btn" onclick="setLanguage('ar')">العربية</button>
+  </div>
+
+  <!-- Offline Banner -->
+  <div class="offline-banner" id="offlineBanner">
+    أنت غير متصل بالإنترنت. قد لا تعمل بعض الميزات.
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <h1>طلب التأمين</h1>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="/">الرئيسية</a> › <a href="/bpr/claim/">طلبات التأمين</a> › Claim
+  </div>
+
+  <main>
+    <section class="card">
+      <h2>تفاصيل الطلب</h2>
+      <form id="claimForm">
+        <div class="form-group">
+          <label class="form-label" for="fullName">الاسم الكامل</label>
+          <input type="text" class="form-input" id="fullName" placeholder="أدخل اسمك الكامل">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">البريد الإلكتروني</label>
+          <input type="email" class="form-input" id="email" placeholder="بريدك الإلكتروني">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="phone">رقم الهاتف</label>
+          <input type="tel" class="form-input" id="phone" placeholder="رقم الاتصال">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="company">اسم الشركة</label>
+          <input type="text" class="form-input" id="company" placeholder="اسم الشركة">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="coverage">نوع التغطية</label>
+          <select class="form-input" id="coverage">
+            <option value="cyber">تأمين سيبراني</option>
+            <option value="property">تأمين الممتلكات</option>
+            <option value="liability">التأمين المسؤولي</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn">إرسال الطلب</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // Language switching
+    function setLanguage(lang) {
+      document.querySelectorAll('.language-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      if (lang === 'ar') {
+        document.body.dir = 'rtl';
+        document.body.lang = 'ar';
+        document.querySelector('meta[name="description"]').setAttribute('content', 'تقدم شركةbrains IT حلول التأمين السيبراني المتكاملة');
+      } else {
+        document.body.dir = 'ltr';
+        document.body.lang = 'en';
+        document.querySelector('meta[name="description"]').setAttribute('content', 'brains IT provides comprehensive cyber insurance solutions');
+      }
+    }
+
+    // Form submission
+    document.getElementById('claimForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.submit-btn');
+      btn.textContent = 'جاري الإرسال...';
+      setTimeout(() => {
+        btn.textContent = 'إرسال الطلب';
+        alert('شكراً لتقديم طلبك! سنتواصل معك soon.');
+        this.reset();
+      }, 1500);
+    });
+
+    // Offline detection
+    if (!navigator.onLine) {
+      document.getElementById('offlineBanner').classList.add('show');
+    }
+
+    window.addEventListener('online', () => {
+      document.getElementById('offlineBanner').classList.remove('show');
+    });
+  </script>
+
+</body>
+</html>

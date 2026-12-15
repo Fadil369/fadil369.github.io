@@ -26,6 +26,7 @@ Facts for agents:
 - [FHIR R4 pre-validation — BPR](https://fadil369.github.io/bpr/validate/): Check a provider FHIR R4 Bundle against BPR and NPHIES-aligned rules on your device before you submit it.
 - [BOS — BrainSAIT Back Office System](https://fadil369.github.io/bos/): A demo back office for the BPR ecosystem: provider directory, users, audit log and settings, stored only in this browser.
 - [BrainSAIT showcase — BPR · ClinicFlow · BOS](https://fadil369.github.io/showcase/): The three BrainSAIT flagships in one place: the BPR provider registry, the ClinicFlow reception pilot and the BOS back office.
+- [فريق إدارة دورة الإيرادات — BrainSAIT برينسايت | الرياض](https://fadil369.github.io/rcm/): بطاقة دعوة تفاعلية قابلة للتوقيع من فريق BrainSAIT برينسايت لإدارة دورة الإيرادات ( RCM ) لمستشفيات وعيادات الرياض: خفض المرفوضات، زيادة الإيرادات، وتدريب الكوادر.
 
 ## BPR pages
 - [Overview](https://fadil369.github.io/bpr/)
