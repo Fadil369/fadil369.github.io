@@ -40,7 +40,7 @@ test('every icon is a real inline SVG, never a legacy text glyph', () => {
   }
   const blocks = (name) => [...html.matchAll(new RegExp(`<span class="${name}"[^>]*>([\\s\\S]*?)</span>`, 'g'))].map((m) => m[1]);
   const siteIcons = blocks('site-icon');
-  assert.equal(siteIcons.length, 10, 'ten atlas entries');
+  assert.equal(siteIcons.length, 11, 'eleven atlas entries');
   for (const icon of siteIcons) assert.match(icon, /<(svg|img)\b/, 'atlas icon renders');
   for (const icon of siteIcons.filter((icon) => icon.includes('<svg'))) {
     assert.match(icon, /<svg[^>]*aria-hidden="true"/, 'atlas SVG is decorative');

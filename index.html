@@ -157,6 +157,9 @@ html[lang="ar"] .hero-note, html[lang="am"] .hero-note { font-family: inherit; l
 .node-dot { fill: var(--gold); filter: url(#glow); transition: r 0.2s, fill 0.2s; }
 .node-people .node-dot { fill: var(--teal); }
 .node-lab .node-dot { fill: var(--violet); }
+.node-ai .node-dot { fill: var(--gold); animation: ai-pulse 2.6s ease-in-out infinite; }
+@keyframes ai-pulse { 0%, 100% { r: 5; } 50% { r: 7.5; } }
+@media (prefers-reduced-motion: reduce) { .node-ai .node-dot { animation: none; } }
 .node:hover .node-dot, .node:focus .node-dot, .node:focus-visible .node-dot, .node.is-active .node-dot { r: 7; fill: #fff; }
 .node-label { opacity: 0; transition: opacity 0.25s; pointer-events: none; }
 .node:hover .node-label, .node:focus .node-label, .node:focus-visible .node-label, .node.is-active .node-label { opacity: 1; }
@@ -591,6 +594,8 @@ html[lang="ar"] .release-card h2, html[lang="am"] .release-card h2 { letter-spac
           <path d="M190 180 L120 300 L250 350 Z" />
           <path d="M610 180 L680 300 L550 350 Z" />
           <path d="M400 465 L295 520 L400 585 L505 520 Z" />
+          <line x1="400" y1="465" x2="520" y2="450" />
+          <line x1="400" y1="300" x2="520" y2="450" />
         </g>
 
         <g fill="rgba(246, 245, 237, 0.25)">
@@ -646,6 +651,11 @@ html[lang="ar"] .release-card h2, html[lang="am"] .release-card h2 { letter-spac
           <title>Innovation Lab · مختبر الابتكار · የፈጠራ ላብራቶሪ</title>
           <circle class="node-hit" r="30" /><circle class="node-dot" r="5" />
           <g class="node-label"><text class="ar" y="28" text-anchor="middle">مختبر الابتكار</text><text class="en" y="28" text-anchor="middle">Innovation Lab</text><text class="am" y="28" text-anchor="middle">የፈጠራ ላብራቶሪ</text></g>
+        </a>
+        <a class="node node-lab node-ai" data-site="ai" transform="translate(520,450)" href="/ai/" data-href-ar="/ai/" data-href-en="/ai/" data-href-am="/ai/">
+          <title>AI Innovation Lab · مختبر الابتكار بالذكاء الاصطناعي · የAI ፈጠራ ላብራቶሪ</title>
+          <circle class="node-hit" r="30" /><circle class="node-dot" r="5" />
+          <g class="node-label"><text class="ar" y="28" text-anchor="middle">مختبر الذكاء الاصطناعي</text><text class="en" y="28" text-anchor="middle">AI Innovation Lab</text><text class="am" y="28" text-anchor="middle">የAI ፈጠራ ላብራቶሪ</text></g>
         </a>
         <a class="node node-lab" data-site="incubator" transform="translate(295,520)" href="/incubator/?lang=ar" data-href-ar="/incubator/?lang=ar" data-href-en="/incubator/?lang=en" data-href-am="/incubator/?lang=am">
           <title>Frontier Impact Incubator · حاضنة الأثر · የኢምፓክት ማፍለቂያ</title>
@@ -935,6 +945,17 @@ html[lang="ar"] .release-card h2, html[lang="am"] .release-card h2 { letter-spac
             <h3><span class="ar">المؤسسات والمختبر</span><span class="en">Institutions &amp; Lab</span><span class="am">ተቋማት እና ላብራቶሪ</span></h3>
           </div>
           <ul class="site-list">
+            <li>
+              <a class="site-card" data-site="ai" data-tags="ai innovation lab healthcare ecosystem 7-layer brainsait مختبر الذكاء الاصطناعي نظام سبع طبقات የAI ፈጠራ ላብራቶሪ" href="/ai/" data-href-ar="/ai/" data-href-en="/ai/" data-href-am="/ai/">
+                <span class="site-icon" data-accent="gold" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles icon-svg" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.581 6.135a.5.5 0 0 1-.964 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span>
+                <span class="site-body">
+                  <span class="site-name"><span class="ar">مختبر الذكاء الاصطناعي</span><span class="en">AI Innovation Lab</span><span class="am">የAI ፈጠራ ላብራቶሪ</span></span>
+                  <span class="site-path" dir="ltr">/ai/</span>
+                  <span class="site-desc"><span class="ar">نظام ذكاء اصطناعي صحي من سبع طبقات — المشاريع الرائدة والتجارب النشطة والعلم المفتوح.</span><span class="en">The 7-layer healthcare AI ecosystem — super flagships, live pilots and open science.</span><span class="am">የ7 መደብ የጤና AI ሥርዓት — ዋና ፕሮጀክቶች፣ ንዑስ ፍተናዎች እና ክፍት ሳይንስ።</span></span>
+                </span>
+                <span class="site-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right icon-svg" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+              </a>
+            </li>
             <li>
               <a class="site-card" data-site="bilab" data-tags="bilab innovation lab ai challenges مختبر الابتكار ላብራቶሪ" href="/bilab/?lang=ar" data-href-ar="/bilab/?lang=ar" data-href-en="/bilab/?lang=en" data-href-am="/bilab/?lang=am">
                 <span class="site-icon" data-accent="violet" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flask-conical icon-svg" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"></path><path d="M6.453 15h11.094"></path><path d="M8.5 2h7"></path></svg></span>

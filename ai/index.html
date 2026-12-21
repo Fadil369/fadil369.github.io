@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrainSAIT Innovation Lab — Healthcare AI Incubator, Riyadh</title>
+<meta name="description" content="BrainSAIT Ltd is a licensed health-tech incubator in Riyadh (License No. 1170), founded by Dr. Mohamed El Fadil, building a 7-layer healthcare AI ecosystem for Saudi Arabia and MENA.">
+<style>
+/* ============ BrainSAIT Design Tokens (from DESIGN.md) ============ */
+:root{
+  --blue-900:#0A2A66; --blue-700:#0D3A8F; --blue-600:#114AB1; --blue-400:#3F74D8; --blue-wash:#E7EFFB;
+  --teal-500:#6793AC; --teal-200:#9CC7DD; --teal-800:#2A6379;
+  --orange-500:#FF6B01; --orange-600:#E85F00; --orange-800:#B44500;
+  --gold-400:#ECC232; --gold-800:#7A5E00;
+  --ink-950:#060D1F; --ink-900:#0B1730; --ink-800:#122142; --ink-700:#1B2F57;
+  --paper-100:#F4F7FC; --paper-000:#FBFDFF; --paper-border:#D5DEED;
+  --text-strong:#F6F9FE; --text-body:#D6E0F2; --text-muted:#A9B9D6;
+  --text-on-orange:#0B1730; --text-on-blue:#FFFFFF;
+  --ink-text:#0B1730; --ink-muted:#44536F;
+  --glass-fill:rgba(255,255,255,.06); --glass-fill-strong:rgba(255,255,255,.10);
+  --glass-nav:rgba(11,23,48,.72); --glass-stroke:rgba(255,255,255,.16); --glass-stroke-strong:rgba(255,255,255,.32);
+  --glass-blue:rgba(17,74,177,.42); --glass-blue-strong:rgba(17,74,177,.58);
+  --glass-teal:rgba(103,147,172,.22); --glass-gold:rgba(236,194,50,.14); --glass-orange:rgba(255,107,1,.12);
+  --aurora-blue:rgba(17,74,177,.85); --aurora-teal:rgba(103,147,172,.50);
+  --aurora-orange:rgba(255,107,1,.32); --aurora-gold:rgba(236,194,50,.22);
+  --focus-ring:#9CC7DD; --success-400:#4FD1A5; --scrim:rgba(6,13,31,.78);
+  --r-xs:6px; --r-sm:8px; --r-control:12px; --r-card:20px; --r-panel:28px; --r-pill:9999px;
+  --gutter:20px; --section:64px;
+  --font-display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-ar:"Almarai","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --ease:cubic-bezier(.2,0,0,1);
+}
+html[lang="ar"]{ --font-display:var(--font-ar); --font-body:var(--font-ar); }
+@media(min-width:640px){ :root{ --gutter:32px; --section:88px; } }
+@media(min-width:1024px){ :root{ --gutter:40px; --section:112px; } }
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink-900); color:var(--text-body);
+  font-family:var(--font-body); font-size:16px; line-height:1.6; font-weight:400;
+  font-synthesis:none; overflow-x:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+html[lang="ar"] body{ line-height:1.75; }
+img,svg{display:block;}
+a{color:var(--teal-200); text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px;}
+a:hover{color:var(--text-strong); text-decoration-thickness:2px;}
+:focus-visible{outline:none; box-shadow:0 0 0 2px var(--ink-900),0 0 0 4px var(--focus-ring);}
+.paper :focus-visible{box-shadow:0 0 0 2px var(--paper-100),0 0 0 4px var(--blue-600);}
+.container{max-width:1200px; margin-inline:auto; padding-inline:var(--gutter);}
+section[id],footer[id]{scroll-margin-block-start:96px;}
+@media(min-width:1024px){ section[id]{scroll-margin-block-start:112px;} }
+
+/* ============ Type ============ */
+h1,h2,h3{font-family:var(--font-display); color:var(--text-strong); font-weight:600;}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-weight:700;}
+.hero h1{font-size:36px; line-height:1.1; letter-spacing:-.02em;}
+.section h2{font-size:28px; line-height:1.18; letter-spacing:-.015em;}
+@media(min-width:1024px){
+  .hero h1{font-size:56px; line-height:1.05; letter-spacing:-.025em;}
+  .section h2{font-size:40px; line-height:1.12; letter-spacing:-.02em;}
+}
+html[lang="ar"] .hero h1{font-size:32px; line-height:1.35; letter-spacing:0;}
+html[lang="ar"] .section h2{font-size:24px; line-height:1.4; letter-spacing:0;}
+@media(min-width:1024px){ html[lang="ar"] .hero h1{font-size:44px; line-height:1.3;} html[lang="ar"] .section h2{font-size:30px;} }
+.card-title{font-size:20px; line-height:1.3; letter-spacing:-.005em;}
+@media(min-width:1024px){ .card-title{font-size:24px; line-height:1.25; letter-spacing:-.01em;} }
+html[lang="ar"] .card-title{font-size:21px; line-height:1.45; letter-spacing:0;}
+.eyebrow{font-family:var(--font-display); font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-200);}
+html[lang="ar"] .eyebrow{font-size:14px; font-weight:700; letter-spacing:0; text-transform:none; line-height:1.5;}
+.lead{font-size:18px; line-height:1.6; max-width:60ch;}
+.small{font-size:14px; line-height:1.55; color:var(--text-muted);}
+html[lang="ar"] .lead{line-height:1.75;} html[lang="ar"] .small{line-height:1.7;}
+.data-tag{font-size:13px; font-weight:500; letter-spacing:.04em; font-feature-settings:"tnum";}
+html[lang="ar"] .data-tag{font-weight:700; letter-spacing:0;}
+.grad-text{background:linear-gradient(100deg,var(--text-strong) 0%,var(--teal-200) 35%,var(--gold-400) 55%,var(--text-strong) 100%); background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:gradDrift 10s var(--ease) infinite alternate;}
+@keyframes gradDrift{from{background-position:0% 50%;} to{background-position:100% 50%;}}
+@supports not ((background-clip:text) or (-webkit-background-clip:text)){ .grad-text{color:var(--text-strong);} }
+
+/* ============ Buttons ============ */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:var(--font-body); font-size:16px; font-weight:600; line-height:1; letter-spacing:.01em; border-radius:var(--r-pill); padding:14px 26px; min-height:52px; border:1px solid transparent; cursor:pointer; text-decoration:none; transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease),box-shadow .15s var(--ease),transform .1s var(--ease);}
+html[lang="ar"] .btn{font-family:var(--font-ar); font-weight:700; letter-spacing:0;}
+.btn:active{transform:scale(.98);}
+.btn-primary{background:var(--orange-500); color:var(--text-on-orange);}
+.btn-primary:hover{background:var(--orange-600); color:var(--text-on-orange); text-decoration:none; box-shadow:0 12px 32px rgba(255,107,1,.26); transform:translateY(-1px);}
+.btn-secondary{background:var(--glass-fill); color:var(--text-strong); border-color:var(--glass-stroke);}
+.btn-secondary:hover{background:var(--glass-fill-strong); color:var(--teal-200); border-color:var(--glass-stroke-strong); text-decoration:none;}
+.btn .arrow{transition:transform .2s var(--ease);}
+.btn:hover .arrow{transform:translateX(3px);}
+html[lang="ar"] .btn:hover .arrow{transform:scaleX(-1) translateX(3px);}
+html[lang="ar"] .arrow{transform:scaleX(-1);}
+
+/* ============ Tags & badges ============ */
+.tag{display:inline-flex; align-items:center; gap:6px; border-radius:var(--r-pill); padding:6px 12px; min-height:32px; font-size:13px; font-weight:500; letter-spacing:.04em; font-feature-settings:"tnum";}
+html[lang="ar"] .tag{font-weight:700; letter-spacing:0;}
+.tag-tech{background:var(--glass-fill); color:var(--teal-200);}
+.tag-status{background:var(--glass-teal); color:var(--teal-200);}
+.tag-planned{background:var(--glass-gold); color:var(--gold-400);}
+.license-badge{display:inline-flex; align-items:center; gap:8px; background:var(--glass-gold); color:var(--gold-400); border-radius:var(--r-pill); padding:8px 16px; min-height:40px; font-size:14px; font-weight:500; letter-spacing:.02em;}
+html[lang="ar"] .license-badge{font-weight:700; letter-spacing:0;}
+.dot-live{width:8px; height:8px; border-radius:50%; background:var(--success-400); animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.45; transform:scale(.8);}}
+
+/* ============ Glass ============ */
+.glass{background:var(--glass-fill); border:1px solid var(--glass-stroke); border-radius:var(--r-card); backdrop-filter:blur(18px) saturate(1.35); -webkit-backdrop-filter:blur(18px) saturate(1.35); box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 12px rgba(6,13,31,.28);}
+@supports not (backdrop-filter:blur(1px)){ .glass{background:rgba(18,33,66,.92);} }
+.card{padding:24px; transition:background-color .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease);}
+.card-interactive{cursor:pointer;}
+.card-interactive:hover, a.card:hover{background:var(--glass-fill-strong); border-color:rgba(156,199,221,.42); box-shadow:0 18px 44px rgba(6,13,31,.50),0 0 28px rgba(103,147,172,.18); transform:translateY(-4px);}
+a.card{display:block; text-decoration:none; color:inherit;}
+a.card:hover{color:inherit;}
+.icon-tile{width:48px; height:48px; border-radius:var(--r-control); background:var(--glass-teal); color:var(--teal-200); display:flex; align-items:center; justify-content:center; flex:none;}
+.icon-tile svg{width:24px; height:24px;}
+
+/* ============ Aurora ============ */
+.aurora{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0;}
+.aurora span{position:absolute; border-radius:50%; will-change:transform;}
+.aurora .b1{width:60vw; height:60vw; min-width:420px; min-height:420px; right:-10vw; top:-18vh; background:radial-gradient(circle,var(--aurora-blue) 0%,transparent 62%); animation:drift1 38s ease-in-out infinite alternate;}
+.aurora .b2{width:46vw; height:46vw; min-width:340px; min-height:340px; left:-8vw; bottom:-14vh; background:radial-gradient(circle,var(--aurora-teal) 0%,transparent 62%); animation:drift2 32s ease-in-out infinite alternate;}
+.aurora .b3{width:30vw; height:30vw; min-width:220px; min-height:220px; right:16vw; bottom:-10vh; background:radial-gradient(circle,var(--aurora-orange) 0%,transparent 62%); animation:drift3 26s ease-in-out infinite alternate;}
+.aurora .b4{width:22vw; height:22vw; min-width:160px; min-height:160px; left:36vw; top:22vh; background:radial-gradient(circle,var(--aurora-gold) 0%,transparent 62%); animation:drift2 42s ease-in-out infinite alternate-reverse;}
+@keyframes drift1{to{transform:translate3d(-6vw,5vh,0) scale(1.12);}}
+@keyframes drift2{to{transform:translate3d(5vw,-6vh,0) scale(1.08);}}
+@keyframes drift3{to{transform:translate3d(-4vw,-4vh,0) scale(1.15);}}
+body.motion-off .aurora span, body.motion-off .grad-text, body.motion-off .dot-live{animation-play-state:paused !important;}
+body.motion-off{scroll-behavior:auto;}
+
+/* ============ Nav ============ */
+.nav-wrap{position:fixed; inset-inline:0; top:12px; z-index:100; padding-inline:12px;}
+@media(min-width:1024px){ .nav-wrap{top:16px; padding-inline:16px;} }
+.nav{max-width:1200px; margin-inline:auto; display:flex; align-items:center; gap:12px; min-height:68px; padding:8px 16px; border-radius:var(--r-card); background:var(--glass-nav); border:1px solid var(--glass-stroke); backdrop-filter:blur(20px) saturate(1.4); -webkit-backdrop-filter:blur(20px) saturate(1.4); box-shadow:0 10px 30px rgba(6,13,31,.35); transition:background-color .2s var(--ease),border-color .2s var(--ease);}
+.nav.scrolled{background:rgba(11,23,48,.86); border-color:var(--glass-stroke-strong);}
+@supports not (backdrop-filter:blur(1px)){ .nav{background:rgba(27,47,87,.96);} }
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text-strong); min-height:44px;}
+.brand:hover{color:var(--text-strong); text-decoration:none;}
+.brand-mark{width:28px; height:28px; border-radius:var(--r-sm); background:linear-gradient(135deg,var(--blue-600),var(--teal-500)); display:flex; align-items:center; justify-content:center; color:#fff; flex:none;}
+.brand-mark svg{width:18px; height:18px;}
+.brand-word{font-family:var(--font-display); font-weight:600; font-size:17px; letter-spacing:-.01em;}
+.brand-word .dot{color:var(--gold-400);}
+html[lang="ar"] .brand-word{font-family:var(--font-ar); font-weight:700;}
+.brand-micro{display:none; font-size:11px; color:var(--text-muted); letter-spacing:.08em; text-transform:uppercase; font-weight:500;}
+@media(min-width:640px){ .brand-micro{display:block;} }
+html[lang="ar"] .brand-micro{font-size:11px; letter-spacing:0; text-transform:none; font-weight:700;}
+.nav-links{display:none; gap:4px; margin-inline-start:auto;}
+@media(min-width:1024px){ .nav-links{display:flex;} }
+.nav-link{display:flex; align-items:center; min-height:44px; padding:12px 14px; border-radius:var(--r-control); color:var(--text-body); text-decoration:none; font-size:15px; font-weight:500; letter-spacing:.01em; transition:background-color .15s var(--ease),color .15s var(--ease);}
+html[lang="ar"] .nav-link{font-weight:400;}
+.nav-link:hover{color:var(--text-strong); background:var(--glass-fill-strong); text-decoration:none;}
+.nav-link[aria-current="location"]{background:var(--glass-teal); color:var(--text-strong);}
+.nav-actions{display:flex; align-items:center; gap:8px; margin-inline-start:auto;}
+@media(min-width:1024px){ .nav-actions{margin-inline-start:0;} }
+.icon-btn{width:48px; height:48px; border-radius:var(--r-pill); border:1px solid var(--glass-stroke); background:var(--glass-fill); color:var(--text-strong); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background-color .15s var(--ease),border-color .15s var(--ease);}
+.icon-btn:hover{background:var(--glass-fill-strong); border-color:var(--glass-stroke-strong); color:var(--text-strong);}
+.icon-btn[aria-pressed="true"]{background:var(--glass-teal); border-color:rgba(156,199,221,.42);}
+.icon-btn svg{width:20px; height:20px;}
+@media(max-width:1023px){ .nav-actions .motion-btn{display:none;} }
+.mobile-motion{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:12px 14px; border-radius:var(--r-control); background:var(--glass-fill); border:1px solid var(--glass-stroke); color:var(--text-body); font-size:15px; font-weight:500; cursor:pointer; margin-top:8px;}
+.mobile-motion[aria-pressed="true"]{background:var(--glass-teal); border-color:rgba(156,199,221,.42);}
+.mobile-motion svg{width:20px; height:20px; flex:none;}
+.lang-toggle{display:flex; align-items:center; gap:0; background:var(--glass-fill); border:1px solid var(--glass-stroke); border-radius:var(--r-pill); padding:4px; min-height:52px;}
+.lang-opt{min-width:64px; min-height:44px; padding:10px 14px; border:none; border-radius:var(--r-pill); background:transparent; color:var(--text-body); font-size:14px; font-weight:500; letter-spacing:.02em; cursor:pointer; transition:background-color .15s var(--ease),color .15s var(--ease);}
+@media(max-width:639px){ .lang-opt{min-width:52px; padding:10px 12px;} .lang-toggle{min-height:48px;} }
+.lang-opt[aria-pressed="true"]{background:var(--blue-600); color:var(--text-on-blue);}
+.lang-opt:not([aria-pressed="true"]):hover{background:var(--glass-fill-strong);}
+html[lang="ar"] .lang-opt{font-family:var(--font-ar); font-weight:700;}
+.menu-btn{display:flex;}
+@media(min-width:1024px){ .menu-btn{display:none;} }
+.mobile-panel{position:fixed; inset:0 12px 12px 12px; max-width:1200px; margin:86px auto 0; background:rgba(27,47,87,.96); border:1px solid var(--glass-stroke); border-radius:var(--r-card); box-shadow:0 24px 60px rgba(6,13,31,.60); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); padding:16px; z-index:99; display:none; flex-direction:column; gap:4px;}
+.mobile-panel.open{display:flex;}
+.mobile-panel a{display:flex; align-items:center; min-height:48px; padding:12px 14px; border-radius:var(--r-control); color:var(--text-body); text-decoration:none; font-size:16px; font-weight:500;}
+.mobile-panel a:hover{background:var(--glass-fill-strong); color:var(--text-strong);}
+.mobile-scrim{position:fixed; inset:0; background:var(--scrim); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); z-index:98; display:none;}
+.mobile-scrim.open{display:block;}
+</style>
+<style>
+/* ============ Hero ============ */
+.hero{position:relative; min-height:100vh; min-height:100svh; display:flex; align-items:center; padding-top:140px; padding-bottom:64px;}
+@media(min-width:1024px){ .hero{padding-top:120px; padding-bottom:144px;} }
+.hero-inner{position:relative; z-index:1; display:grid; gap:48px; width:100%;}
+@media(min-width:1024px){ .hero-inner{grid-template-columns:1.05fr .95fr; gap:64px; align-items:center;} }
+.hero-id{display:flex; flex-direction:column; gap:16px;}
+.hero-ctas{display:flex; flex-direction:column; gap:12px; margin-top:16px;}
+@media(min-width:640px){ .hero-ctas{flex-direction:row;} }
+.hero-note{display:flex; flex-wrap:wrap; gap:12px; margin-top:8px;}
+/* 7-layer stack specimen */
+.stack-spec{padding:28px; position:relative;}
+.stack-bars{display:flex; flex-direction:column; gap:8px;}
+.stack-bar{display:flex; align-items:center; gap:12px;}
+.stack-num{font-size:12px; font-weight:600; letter-spacing:.08em; color:var(--teal-200); width:24px; flex:none; font-feature-settings:"tnum";}
+html[lang="ar"] .stack-num{font-weight:700; letter-spacing:0;}
+.stack-fill{flex:1; height:14px; border-radius:var(--r-xs); background:linear-gradient(90deg,var(--blue-400),var(--teal-500) 55%,var(--gold-400)); opacity:calc(.28 + var(--i)*.1);}
+html[lang="ar"] .stack-fill{background:linear-gradient(-90deg,var(--blue-400),var(--teal-500) 55%,var(--gold-400));}
+.stack-cap{margin-top:16px; font-size:13px; color:var(--text-muted);}
+/* mobile spectrum strip */
+.spectrum{display:flex; gap:6px; margin-top:32px;}
+@media(min-width:1024px){ .spectrum{display:none;} }
+.spectrum span{flex:1; height:8px; border-radius:var(--r-pill); background:linear-gradient(90deg,var(--blue-400),var(--teal-500),var(--gold-400)); opacity:calc(.35 + var(--i)*.09);}
+
+/* ============ Sections shared ============ */
+.section{padding-block:var(--section); position:relative;}
+.section-head{max-width:60ch; margin-bottom:40px;}
+.section-head .eyebrow{display:inline-flex; align-items:center; gap:10px; margin-bottom:12px;}
+.section-head .eyebrow::before{content:""; width:24px; height:1px; background:var(--teal-500);}
+.section-head p{margin-top:12px;}
+
+/* ============ 7 Layers ============ */
+.layers-grid{display:grid; gap:32px;}
+@media(min-width:1024px){ .layers-grid{grid-template-columns:5fr 7fr; gap:64px;} }
+.layers-intro{align-self:start;}
+@media(min-width:1024px){ .layers-intro{position:sticky; top:120px;} }
+.layers-legend{display:flex; align-items:center; gap:8px; margin-top:20px; font-size:13px; color:var(--text-muted);}
+.legend-line{width:64px; height:2px; border-radius:2px; background:linear-gradient(90deg,var(--blue-400),var(--teal-500),var(--gold-400));}
+html[lang="ar"] .legend-line{background:linear-gradient(-90deg,var(--blue-400),var(--teal-500),var(--gold-400));}
+.layer-list{list-style:none; position:relative; display:flex; flex-direction:column; gap:12px; padding-inline-start:12px;}
+.layer-list::before{content:""; position:absolute; inset-block:24px; inset-inline-start:33px; width:2px; background:linear-gradient(180deg,var(--blue-400),var(--teal-500) 50%,var(--gold-400));}
+.layer-row{position:relative; padding:20px;}
+.layer-node{position:absolute; inset-inline-start:-12px; top:20px; width:44px; height:44px; border-radius:50%; background:var(--ink-800); border:1px solid var(--glass-stroke); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; color:var(--teal-200); font-feature-settings:"tnum"; z-index:1;}
+html[lang="ar"] .layer-node{font-weight:700;}
+.layer-body{margin-inline-start:52px;}
+.layer-body h3{margin-bottom:6px;}
+.layer-body p{font-size:14px; line-height:1.55; color:var(--text-muted);}
+html[lang="ar"] .layer-body p{line-height:1.7;}
+.layer-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+
+/* ============ Flagships band ============ */
+.flag-band{position:relative; background:linear-gradient(135deg,var(--blue-900),var(--blue-700)); padding-block:var(--section);}
+.flag-band::before{content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px); background-size:64px 64px; mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%); -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%); pointer-events:none;}
+.flag-grid{display:grid; gap:24px; margin-top:40px; position:relative;}
+@media(min-width:1024px){ .flag-grid{grid-template-columns:repeat(3,1fr);} }
+.flag-card{position:relative; overflow:hidden; background:var(--glass-blue); border:1px solid rgba(156,199,221,.26); border-radius:var(--r-panel); padding:28px; backdrop-filter:blur(22px) saturate(1.3); -webkit-backdrop-filter:blur(22px) saturate(1.3); box-shadow:0 24px 60px rgba(6,13,31,.55); transition:background-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease);}
+.flag-card::before{content:""; position:absolute; top:0; inset-inline:0; height:3px; background:linear-gradient(90deg,var(--orange-500),var(--gold-400));}
+html[lang="ar"] .flag-card::before{background:linear-gradient(-90deg,var(--orange-500),var(--gold-400));}
+.flag-card:hover{background:var(--glass-blue-strong); box-shadow:0 18px 44px rgba(6,13,31,.50),0 0 28px rgba(103,147,172,.18); transform:translateY(-4px);}
+.flag-card .icon-tile{margin-bottom:20px;}
+.flag-card h3{font-size:24px; letter-spacing:-.01em; margin-bottom:4px;}
+html[lang="ar"] .flag-card h3{font-size:21px; line-height:1.45;}
+.flag-sub{color:var(--teal-200); font-size:14px; font-weight:500; margin-bottom:14px;}
+.flag-card p.desc{font-size:14px; line-height:1.55; color:var(--text-body);}
+html[lang="ar"] .flag-card p.desc{line-height:1.7;}
+.flag-feats{list-style:none; margin-top:16px; display:flex; flex-direction:column; gap:10px;}
+.flag-feats li{display:flex; gap:10px; align-items:flex-start; font-size:14px; color:var(--text-body);}
+.flag-feats svg{flex:none; margin-top:3px; color:var(--teal-200);}
+.flag-link{display:inline-flex; align-items:center; gap:6px; margin-top:20px; min-height:44px; font-weight:600; font-size:15px;}
+
+/* ============ Pilots ============ */
+.scoreboard{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:16px 24px; margin-bottom:24px;}
+.score-ticks{display:flex; gap:8px;}
+.score-ticks span{width:28px; height:6px; border-radius:var(--r-pill);}
+.score-ticks span:nth-child(1){background:var(--blue-400);}
+.score-ticks span:nth-child(2){background:var(--blue-400);}
+.score-ticks span:nth-child(3){background:var(--teal-500);}
+.score-ticks span:nth-child(4){background:var(--teal-500);}
+.score-ticks span:nth-child(5){background:var(--gold-400);}
+.pilot-grid{display:grid; gap:24px; margin-top:24px;}
+@media(min-width:640px){ .pilot-grid{grid-template-columns:repeat(2,1fr);} }
+@media(min-width:1024px){ .pilot-grid{grid-template-columns:repeat(12,1fr);} .pilot-grid > :nth-child(-n+3){grid-column:span 4;} .pilot-grid > :nth-child(n+4){grid-column:span 6;} }
+.pilot-card h3{margin-bottom:4px;}
+.pilot-partner{display:flex; align-items:center; gap:8px; color:var(--text-muted); font-size:14px; margin-bottom:12px;}
+.pilot-partner .x{color:var(--teal-500); font-weight:700;}
+.pilot-card p{font-size:14px; line-height:1.55; color:var(--text-muted);}
+html[lang="ar"] .pilot-card p{line-height:1.7;}
+
+/* ============ Partnerships ============ */
+.partner-panel{position:relative; overflow:hidden; background:var(--glass-blue); border:1px solid rgba(156,199,221,.26); border-radius:var(--r-panel); padding:32px; backdrop-filter:blur(22px) saturate(1.3); -webkit-backdrop-filter:blur(22px) saturate(1.3);}
+.partner-inner{display:grid; gap:32px;}
+@media(min-width:1024px){ .partner-inner{grid-template-columns:5fr 7fr; gap:48px; align-items:center;} }
+.workstreams{list-style:none; display:flex; flex-direction:column;}
+.workstreams li{display:flex; gap:16px; align-items:flex-start; padding:16px 0; border-bottom:1px solid var(--glass-stroke);}
+.workstreams li:last-child{border-bottom:none;}
+.workstreams h3{font-size:16px; font-weight:600; margin-bottom:2px;}
+html[lang="ar"] .workstreams h3{font-size:16px; font-weight:700;}
+.workstreams p{font-size:14px; color:var(--text-muted);}
+html[lang="ar"] .workstreams p{line-height:1.7;}
+.bilab-grid{display:grid; gap:24px; margin-top:48px;}
+@media(min-width:1024px){ .bilab-grid{grid-template-columns:repeat(3,1fr);} }
+
+/* ============ Strategy & Labs ============ */
+.strategy-grid{display:grid; gap:24px;}
+@media(min-width:1024px){ .strategy-grid{grid-template-columns:1fr 1fr;} }
+.bot-rail{position:relative; margin:24px 0 8px; padding:8px 0;}
+.bot-line{height:2px; border-radius:2px; background:linear-gradient(90deg,var(--blue-400),var(--teal-500)); position:relative;}
+html[lang="ar"] .bot-line{background:linear-gradient(-90deg,var(--blue-400),var(--teal-500));}
+.bot-dot{position:absolute; top:50%; width:10px; height:10px; border-radius:50%; background:var(--teal-200); transform:translate(-50%,-50%);}
+.bot-lbl{display:flex; justify-content:space-between; margin-top:10px; font-size:13px; color:var(--text-muted); font-feature-settings:"tnum";}
+html[lang="ar"] .bot-lbl{font-weight:700;}
+.music-bars{display:flex; align-items:flex-end; gap:6px; height:56px; margin:24px 0 8px;}
+.music-bars span{flex:1; border-radius:var(--r-xs); background:var(--teal-500); height:var(--h);}
+.music-bars span:nth-child(7){background:var(--gold-400);}
+
+/* ============ Research (paper) ============ */
+.research-band{background:var(--paper-100); color:var(--ink-text); border:1px solid var(--paper-border); border-radius:var(--r-panel); padding:24px; position:relative; box-shadow:0 1px 2px rgba(11,23,48,.06);}
+@media(min-width:1024px){ .research-band{padding:32px;} }
+.research-band::before{content:""; position:absolute; inset:0; border-radius:inherit; background-image:radial-gradient(var(--paper-border) 1px,transparent 1px); background-size:22px 22px; opacity:.35; pointer-events:none;}
+.research-band > *{position:relative;}
+.research-band h2{color:var(--ink-text);}
+.research-band .eyebrow{color:var(--teal-800);}
+.research-band .eyebrow::before{background:var(--teal-800);}
+.research-band .small{color:var(--ink-muted);}
+.repo-grid{display:grid; gap:24px; margin-top:32px;}
+@media(min-width:1024px){ .repo-grid{grid-template-columns:1fr 1fr;} }
+.research-card{background:var(--paper-000); border:1px solid var(--paper-border); border-radius:var(--r-card); padding:24px;}
+.research-card h3{color:var(--ink-text); font-size:20px; margin-bottom:6px;}
+.research-card p{font-size:14px; color:var(--ink-muted);}
+html[lang="ar"] .research-card p{line-height:1.7;}
+.tag-research{display:inline-flex; align-items:center; background:var(--blue-wash); color:var(--blue-700); border-radius:var(--r-pill); padding:6px 12px; font-size:13px; font-weight:500; letter-spacing:.04em; direction:ltr;}
+html[lang="ar"] .tag-research{font-weight:700; letter-spacing:0;}
+.index-panel{margin-top:24px; border:1px solid var(--paper-border); border-radius:var(--r-card); overflow:hidden; background:var(--paper-000);}
+.index-row{display:flex; align-items:center; gap:16px; min-height:64px; padding:12px 24px; border-bottom:1px solid var(--paper-border); text-decoration:none; color:var(--ink-text); transition:background-color .15s var(--ease);}
+html[lang="ar"] .index-row{font-weight:400;}
+.index-row:last-child{border-bottom:none;}
+a.index-row:hover{background:var(--paper-100); color:var(--blue-700); text-decoration:none;}
+.index-row .lbl{font-weight:600; font-size:15px; flex:none;}
+html[lang="ar"] .index-row .lbl{font-weight:700;}
+.index-row .val{flex:1; font-size:13px; color:var(--ink-muted); letter-spacing:.04em; font-feature-settings:"tnum"; direction:ltr; text-align:start;}
+html[lang="ar"] .index-row .val{font-weight:700; letter-spacing:0;}
+.index-row svg{flex:none; color:var(--blue-600);}
+
+/* ============ Footer ============ */
+.footer{background:var(--ink-950); border-top:1px solid var(--glass-stroke); border-radius:var(--r-panel) var(--r-panel) 0 0; padding:48px 24px 32px; margin-top:32px;}
+.footer-grid{display:grid; gap:32px;}
+@media(min-width:1024px){ .footer-grid{grid-template-columns:2fr 1fr 1fr 1.5fr;} }
+.footer h4{font-family:var(--font-display); color:var(--text-strong); font-size:14px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px;}
+html[lang="ar"] .footer h4{font-weight:700; letter-spacing:0; text-transform:none;}
+.footer-links{list-style:none; display:flex; flex-direction:column;}
+.footer-links a{display:flex; align-items:center; min-height:44px; color:var(--text-body); text-decoration:none; font-size:15px;}
+.footer-links a:hover{color:var(--teal-200); text-decoration:underline; text-underline-offset:4px;}
+.footer .small{color:var(--text-muted);}
+.footer-bottom{margin-top:40px; padding-top:20px; border-top:1px solid var(--glass-stroke); display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; font-size:14px; color:var(--text-muted);}
+
+/* ============ Reveal & motion ============ */
+.js .reveal{opacity:0; transform:translateY(12px); transition:opacity .5s var(--ease),transform .5s var(--ease);}
+.js .reveal.revealed{opacity:1; transform:none;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+  .js .reveal{opacity:1; transform:none;}
+}
+body.motion-off .reveal{opacity:1 !important; transform:none !important;}
+</style>
+</head>
+<body>
+<!-- ============ NAV ============ -->
+<div class="nav-wrap">
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="BrainSAIT Innovation Lab — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="17" r="2.2"/><path d="M10.8 6.8 6.3 15.2M13.2 6.8l4.5 8.4M7.2 17h9.6"/></svg>
+      </span>
+      <span>
+        <span class="brand-word">BrainSAIT<span class="dot">.</span></span>
+        <span class="brand-micro" data-i18n="brand.micro" style="display:block;">Innovation Lab</span>
+      </span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link" href="#ecosystem" data-i18n="nav.ecosystem">Ecosystem</a>
+      <a class="nav-link" href="#flagships" data-i18n="nav.flagships">Flagships</a>
+      <a class="nav-link" href="#pilots" data-i18n="nav.pilots">Pilots</a>
+      <a class="nav-link" href="#partners" data-i18n="nav.partners">Partners</a>
+      <a class="nav-link" href="#research" data-i18n="nav.research">Research</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn motion-btn" id="motionBtn" type="button" aria-pressed="false" data-i18n-title="a11y.motion" title="Pause ambient motion">
+        <svg class="mi-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+        <svg class="mi-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><path d="M7 5.5v13l11-6.5z"/></svg>
+      </button>
+      <div class="lang-toggle" role="group" data-i18n-label="a11y.lang" aria-label="Language">
+        <button class="lang-opt" type="button" id="langEn" lang="en" aria-pressed="true">EN</button>
+        <button class="lang-opt" type="button" id="langAr" lang="ar" aria-pressed="false">العربية</button>
+      </div>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobilePanel" data-i18n-title="a11y.menu" title="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</div>
+<div class="mobile-scrim" id="mobileScrim"></div>
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#ecosystem" data-i18n="nav.ecosystem">Ecosystem</a>
+  <a href="#flagships" data-i18n="nav.flagships">Flagships</a>
+  <a href="#pilots" data-i18n="nav.pilots">Pilots</a>
+  <a href="#partners" data-i18n="nav.partners">Partners</a>
+  <a href="#research" data-i18n="nav.research">Research</a>
+  <button class="mobile-motion motion-btn" type="button" aria-pressed="false" data-i18n="a11y.motionBtn">Pause ambient motion</button>
+</div>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
+  <div class="container hero-inner">
+    <div class="hero-id">
+      <span class="eyebrow" data-i18n="hero.eyebrow">Health-Tech Incubator · Riyadh</span>
+      <span class="license-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5.5v5.6c0 5 3.4 8.8 8 10.9 4.6-2.1 8-5.9 8-10.9V5.5z"/><path d="m9 12 2 2 4-4.5"/></svg><span data-i18n="hero.license">Licensed Incubator · License No. 1170</span></span>
+      <h1><span data-i18n="hero.h1a">One</span> <span class="grad-text" data-i18n="hero.h1b">7-Layer Healthcare AI Ecosystem</span> <span data-i18n="hero.h1c">for Saudi Arabia &amp; MENA</span></h1>
+      <p class="lead" data-i18n="hero.sub">BrainSAIT Ltd is a licensed health-tech incubator in Riyadh, founded by Dr. Mohamed El Fadil — bridging medicine, AI, and entrepreneurship to build intelligent healthcare infrastructure.</p>
+      <p class="small" data-i18n="hero.vision">Aligned with Saudi Vision 2030.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#ecosystem"><span data-i18n="hero.cta1">Explore the Ecosystem</span><svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="btn btn-secondary" href="#partners"><span data-i18n="hero.cta2">Join Cohort-1</span></a>
+      </div>
+      <div class="hero-note">
+        <span class="tag tag-tech">FHIR R4</span>
+        <span class="tag tag-tech">NPHIES</span>
+        <span class="tag tag-tech">PDPL</span>
+        <span class="tag tag-tech">ZATCA</span>
+      </div>
+      <div class="spectrum" aria-hidden="true">
+        <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span>
+      </div>
+    </div>
+    <div class="glass stack-spec reveal" aria-hidden="true">
+      <div class="stack-bars">
+        <div class="stack-bar"><span class="stack-num">07</span><span class="stack-fill" style="--i:6"></span></div>
+        <div class="stack-bar"><span class="stack-num">06</span><span class="stack-fill" style="--i:5"></span></div>
+        <div class="stack-bar"><span class="stack-num">05</span><span class="stack-fill" style="--i:4"></span></div>
+        <div class="stack-bar"><span class="stack-num">04</span><span class="stack-fill" style="--i:3"></span></div>
+        <div class="stack-bar"><span class="stack-num">03</span><span class="stack-fill" style="--i:2"></span></div>
+        <div class="stack-bar"><span class="stack-num">02</span><span class="stack-fill" style="--i:1"></span></div>
+        <div class="stack-bar"><span class="stack-num">01</span><span class="stack-fill" style="--i:0"></span></div>
+      </div>
+      <p class="stack-cap" data-i18n="hero.stackcap">Identity → Interoperability → Clinical Intelligence → Patient Access → Revenue Cycle → Compliance → Open Science</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 7 LAYERS ============ -->
+<section class="section" id="ecosystem">
+  <div class="container layers-grid">
+    <div class="layers-intro">
+      <span class="eyebrow" data-i18n="layers.eyebrow">The Ecosystem</span>
+      <h2 style="margin-top:12px;" data-i18n="layers.h2">Seven layers, one intelligent healthcare infrastructure</h2>
+      <p class="lead" style="margin-top:12px;" data-i18n="layers.lead">Every BrainSAIT product, pilot, and partnership is a layer of a single stack — from verified provider identity at the base to open research at the summit.</p>
+      <div class="layers-legend"><span class="legend-line" aria-hidden="true"></span><span class="data-tag" data-i18n="layers.legend">Infrastructure → Innovation → Excellence</span></div>
+    </div>
+    <ol class="layer-list">
+      <li class="glass layer-row reveal"><span class="layer-node">01</span><div class="layer-body"><h3 class="card-title" data-i18n="layers.l1t">Identity &amp; Verification</h3><p data-i18n="layers.l1d">Signed provider identity with W3C/Ed25519 verified credentials — the foundation every other layer trusts.</p><div class="layer-tags"><span class="tag tag-tech">W3C</span><span class="tag tag-tech">Ed25519</span></div></div></li>
+      <li class="glass layer-row reveal"><span class="layer-node">02</span><div class="layer-body"><h3 class="card-title" data-i18n="layers.l2t">Interoperability</h3><p data-i18n="layers.l2d">FHIR R4 integration with NPHIES so data moves between hospitals, insurers, and platforms without friction.</p><div class="layer-tags"><span class="tag tag-tech">FHIR R4</span><span class="tag tag-tech">NPHIES</span></div></div></li>
+      <li class="glass layer-row reveal"><span class="layer-node">03</span><div class="layer-body"><h3 class="card-title" data-i18n="layers.l3t">Clinical Intelligence</h3><p data-i18n="layers.l3d">A physician operating system with an immediate PHI firewall and 15 deterministic clinical calculators — free from AI hallucination.</p><div class="layer-tags"><span class="tag tag-tech">BOS</span><span class="tag tag-tech">PHI Firewall</span></div></div></li>
+      <li class="glass layer-row reveal"><span class="layer-node">04</span><div class="layer-body"><h3 class="card-title" data-i18n="layers.l4t">Patient Access</h3><p data-i18n="layers.l4d">Bilingual automated reception over WhatsApp, compliant with ZATCA and PDPL, meeting patients where they already are.</p><div class="layer-tags"><span class="tag tag-tech">WhatsApp</span><span class="tag tag-tech">ZATCA</span><span class="tag tag-tech">PDPL</span></div></div></li>
+      <li class="glass layer-row reveal"><span class="layer-node">05</span><div class="layer-body"><h3 class="card-title" data-i18n="layers.l5t">Revenue Cycle</h3><p data-i18n="layers.l5d">Build-Operate-Transfer revenue cycle management for global integrated virtual care, 2025–2030.</p><div class="layer-tags"><span class="tag tag-tech">BOT</span><span class="tag tag-tech">RCM</span></div></div></li>
+      <li class="glass layer-row reveal"><span class="layer-node">06</span><div class="layer-body"><h3 class="card-title" data-i18n="layers.l6t">Compliance &amp; Trust</h3><p data-i18n="layers.l6d">PDPL healthcare audits and governance guardrails across NPHIES, ZATCA, and HIPAA-ready practices.</p><div class="layer-tags"><span class="tag tag-tech">PDPL</span><span class="tag tag-tech">HIPAA-ready</span></div></div></li>
+      <li class="glass layer-row reveal"><span class="layer-node">07</span><div class="layer-body"><h3 class="card-title" data-i18n="layers.l7t">Research &amp; Open Science</h3><p data-i18n="layers.l7d">Publicly registered biomedical datasets and clinical AI libraries shared with the research community.</p><div class="layer-tags"><span class="tag tag-tech" dir="ltr">brainsait-pybrain</span><span class="tag tag-tech" dir="ltr">brainsait-pyheart</span></div></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ SUPER FLAGSHIPS ============ -->
+<section class="flag-band" id="flagships">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="flag.eyebrow">The Super Flagships</span>
+      <h2 data-i18n="flag.h2">Three platforms carrying the ecosystem</h2>
+      <p class="lead" data-i18n="flag.lead">Production healthcare AI products built in Riyadh, engineered for Saudi and regional institutions.</p>
+    </div>
+    <div class="flag-grid">
+      <article class="flag-card reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c1.4-3.4 4.1-5 7.5-5s6.1 1.6 7.5 5"/><path d="m16.5 4.5 1 1 2-2"/></svg></div>
+        <h3>BPR</h3>
+        <p class="flag-sub" data-i18n="flag.bprSub">BrainSAIT Provider Registry</p>
+        <p class="desc" data-i18n="flag.bprDesc">A provider identity and verification layer for the health sector — every clinician signed, every credential verifiable.</p>
+        <ul class="flag-feats">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="flag.bprF1">W3C/Ed25519 verified credentials</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="flag.bprF2">Intelligent office for NPHIES rejections</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="flag.bprF3">FHIR R4 Practitioner &amp; Organization bundles</span></li>
+        </ul>
+        <a class="flag-link" href="https://fadil369.github.io/bpr/" dir="ltr">fadil369.github.io/bpr <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+      <article class="flag-card reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8c-1.2 0-2.4-.25-3.4-.7L4 21l1.7-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></svg></div>
+        <h3>ClinicFlow</h3>
+        <p class="flag-sub" data-i18n="flag.cfSub">Bilingual Automated Reception</p>
+        <p class="desc" data-i18n="flag.cfDesc">Automated clinic reception over WhatsApp in Arabic and English — intake, scheduling, and follow-up without wait times.</p>
+        <ul class="flag-feats">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="flag.cfF1">Arabic-first bilingual conversations</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="flag.cfF2">ZATCA &amp; PDPL compliant by design</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="flag.cfF3">Intake → triage → encounter → FHIR export</span></li>
+        </ul>
+        <span class="tag tag-status" style="margin-top:20px;"><span class="dot-live" aria-hidden="true"></span><span data-i18n="flag.cfTag">Active pilot program</span></span>
+      </article>
+      <article class="flag-card reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="m8.5 10 2.5 2.5 4.5-5"/></svg></div>
+        <h3>BOS</h3>
+        <p class="flag-sub" data-i18n="flag.bosSub">BrainSAIT Operating System</p>
+        <p class="desc" data-i18n="flag.bosDesc">The physician operating system — an immediate PHI firewall and deterministic clinical computation at the core.</p>
+        <ul class="flag-feats">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="flag.bosF1">Immediate PHI firewall on every session</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="flag.bosF2">15 deterministic clinical calculators</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="flag.bosF3">Free from AI hallucination</span></li>
+        </ul>
+        <span class="tag tag-planned" style="margin-top:20px;"><span data-i18n="flag.bosTag">In development</span></span>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ============ PILOTS ============ -->
+<section class="section" id="pilots">
+  <div class="aurora" aria-hidden="true"><span class="b2" style="opacity:.5"></span><span class="b1" style="opacity:.4"></span></div>
+  <div class="container" style="position:relative;">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="pilots.eyebrow">Pilot Scoreboard</span>
+      <h2 data-i18n="pilots.h2">Cohort-0 — live pilots with national partners</h2>
+      <p class="lead" data-i18n="pilots.lead">Five active pilots running with hospitals, municipalities, councils, and ministries across Saudi Arabia.</p>
+    </div>
+    <div class="glass scoreboard reveal">
+      <span class="data-tag" data-i18n="pilots.score">Cohort-0 · 5 active pilots</span>
+      <span class="score-ticks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+    </div>
+    <div class="pilot-grid">
+      <article class="glass card pilot-card reveal">
+        <span class="tag tag-status"><span class="dot-live" aria-hidden="true"></span><span data-i18n="pilots.active">Active pilot</span></span>
+        <h3 class="card-title" style="margin-top:14px;">HealthAI Solutions</h3>
+        <p class="pilot-partner"><span data-i18n="pilots.p1role">Arabic Medical Chatbot</span><span class="x">×</span><span data-i18n="pilots.p1partner">King Faisal Hospital</span></p>
+        <p data-i18n="pilots.p1d">An Arabic-first medical chatbot grounded in a curated knowledge base, with mandatory human handover for clinical questions.</p>
+      </article>
+      <article class="glass card pilot-card reveal">
+        <span class="tag tag-status"><span class="dot-live" aria-hidden="true"></span><span data-i18n="pilots.active">Active pilot</span></span>
+        <h3 class="card-title" style="margin-top:14px;">GovServe Digital</h3>
+        <p class="pilot-partner"><span data-i18n="pilots.p2role">Citizen Service Automation</span><span class="x">×</span><span data-i18n="pilots.p2partner">Riyadh Municipality</span></p>
+        <p data-i18n="pilots.p2d">Automated citizen service handling that mirrors the requester's language and hands off to a human whenever certainty drops.</p>
+      </article>
+      <article class="glass card pilot-card reveal">
+        <span class="tag tag-status"><span class="dot-live" aria-hidden="true"></span><span data-i18n="pilots.active">Active pilot</span></span>
+        <h3 class="card-title" style="margin-top:14px;">DataGuard Pro</h3>
+        <p class="pilot-partner"><span data-i18n="pilots.p3role">PDPL Healthcare Audit</span><span class="x">×</span><span data-i18n="pilots.p3partner">Saudi Health Council</span></p>
+        <p data-i18n="pilots.p3d">Healthcare data-protection auditing for PDPL readiness — masking, access logs, and minimum-necessary enforcement.</p>
+      </article>
+      <article class="glass card pilot-card reveal">
+        <span class="tag tag-status"><span class="dot-live" aria-hidden="true"></span><span data-i18n="pilots.active">Active pilot</span></span>
+        <h3 class="card-title" style="margin-top:14px;">NPHIES Connect</h3>
+        <p class="pilot-partner"><span data-i18n="pilots.p4role">FHIR Integration</span><span class="x">×</span><span data-i18n="pilots.p4partner">Private Hospital Groups</span></p>
+        <p data-i18n="pilots.p4d">FHIR R4 connectivity for private hospital groups joining the national health information exchange, with rejection handling built in.</p>
+      </article>
+      <article class="glass card pilot-card reveal">
+        <span class="tag tag-status"><span class="dot-live" aria-hidden="true"></span><span data-i18n="pilots.active">Active pilot</span></span>
+        <h3 class="card-title" style="margin-top:14px;">ArabicAI Lab</h3>
+        <p class="pilot-partner"><span data-i18n="pilots.p5role">Student Assessment AI</span><span class="x">×</span><span data-i18n="pilots.p5partner">Ministry of Education</span></p>
+        <p data-i18n="pilots.p5d">Arabic assessment intelligence for education — dialect-aware evaluation tooling built with the Ministry of Education.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARTNERSHIPS ============ -->
+<section class="section" id="partners">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="partner.eyebrow">Innovation Lab &amp; Partnerships</span>
+      <h2 data-i18n="partner.h2">Building the health-AI generation with PNU</h2>
+    </div>
+    <div class="partner-panel reveal">
+      <div class="partner-inner">
+        <div>
+          <span class="tag tag-planned"><span data-i18n="partner.badge">Proposed · 12–18 months</span></span>
+          <h3 style="font-size:28px; letter-spacing:-.015em; margin-top:16px;" data-i18n="partner.title">Joint Health-AI Innovation Incubator — BrainSAIT × PNU</h3>
+          <p style="margin-top:12px; color:var(--text-body);" data-i18n="partner.desc">A proposed 12–18 month joint incubation program with Princess Nourah Bint Abdulrahman University for health-AI projects, from first idea to compliant, interoperable product.</p>
+        </div>
+        <ul class="workstreams">
+          <li><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m14 15 2.5 2.5L20 14"/></svg></span><div><h3 data-i18n="partner.w1t">Bilingual product engineering</h3><p data-i18n="partner.w1d">Arabic-first and English-ready products engineered in parallel, for the Saudi market and beyond.</p></div></li>
+          <li><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h4M15 7h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4"/><path d="M12 4v16M8 12h8"/></svg></span><div><h3 data-i18n="partner.w2t">FHIR R4 / NPHIES interoperability</h3><p data-i18n="partner.w2d">Every graduate product speaks the national exchange language from day one.</p></div></li>
+          <li><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5.5v5.6c0 5 3.4 8.8 8 10.9 4.6-2.1 8-5.9 8-10.9V5.5z"/><path d="m9 12 2 2 4-4.5"/></svg></span><div><h3 data-i18n="partner.w3t">Compliance support</h3><p data-i18n="partner.w3d">PDPL, NPHIES, and ZATCA guidance embedded in the program, not bolted on later.</p></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bilab-grid">
+      <article class="glass card card-interactive reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2 19 19M19 5l-2.8 2.8M7.8 16.2 5 19"/><circle cx="12" cy="12" r="3.5"/></svg></div>
+        <h3 class="card-title" style="margin-top:16px;" data-i18n="bilab.c1t">Health-AI Challenge</h3>
+        <p class="small" style="margin-top:8px;" data-i18n="bilab.c1d">Build challenges for clinical AI ideas, mentored from prototype to pilot.</p>
+        <div class="layer-tags"><span class="tag tag-tech">BPR</span><span class="tag tag-tech">BOS</span></div>
+      </article>
+      <article class="glass card card-interactive reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 12.5h5"/></svg></div>
+        <h3 class="card-title" style="margin-top:16px;" data-i18n="bilab.c2t">ArabicAI Challenge</h3>
+        <p class="small" style="margin-top:8px;" data-i18n="bilab.c2d">Arabic NLP and assessment track, extending the ArabicAI Lab pilot work.</p>
+        <div class="layer-tags"><span class="tag tag-tech">ArabicAI Lab</span></div>
+      </article>
+      <article class="glass card card-interactive reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg></div>
+        <h3 class="card-title" style="margin-top:16px;" data-i18n="bilab.c3t">Open Data &amp; FHIR Track</h3>
+        <p class="small" style="margin-top:8px;" data-i18n="bilab.c3d">Interoperability and open-science track on public biomedical datasets.</p>
+        <div class="layer-tags"><span class="tag tag-tech">FHIR R4</span><span class="tag tag-tech">Open Data</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRATEGY & LABS ============ -->
+<section class="section" id="strategy">
+  <div class="aurora" aria-hidden="true"><span class="b3" style="opacity:.6"></span><span class="b2" style="opacity:.4"></span></div>
+  <div class="container" style="position:relative;">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="strategy.eyebrow">Strategy &amp; Labs</span>
+      <h2 data-i18n="strategy.h2">A business strategy, and a sound</h2>
+    </div>
+    <div class="strategy-grid">
+      <article class="glass card reveal">
+        <h3 class="card-title" data-i18n="strategy.botT">BRAINSAIT BOT — Build · Operate · Transfer</h3>
+        <p class="small" style="margin-top:10px;" data-i18n="strategy.botD">A 2025–2030 business strategy focused on Global Integrated Virtual Care and Revenue Cycle Management — built with partners, operated with discipline, transferred with ownership.</p>
+        <div class="bot-rail" aria-hidden="true">
+          <div class="bot-line">
+            <span class="bot-dot" style="left:0%;"></span>
+            <span class="bot-dot" style="left:33%;"></span>
+            <span class="bot-dot" style="left:66%;"></span>
+            <span class="bot-dot" style="left:100%;"></span>
+          </div>
+          <div class="bot-lbl"><span>2025</span><span>2030</span></div>
+        </div>
+        <div class="layer-tags"><span class="tag tag-tech" data-i18n="strategy.botT1">Global Integrated Virtual Care</span><span class="tag tag-tech" data-i18n="strategy.botT2">Revenue Cycle Management</span></div>
+      </article>
+      <article class="glass card reveal">
+        <h3 class="card-title" data-i18n="strategy.musicT">BrainSAIT Music Lab</h3>
+        <p class="small" style="margin-top:10px;" data-i18n="strategy.musicD">A 10-song production framework and documentation package exploring heritage, innovation, and vision — the lab's creative counterweight to clinical engineering.</p>
+        <div class="music-bars" aria-hidden="true">
+          <span style="--h:22%"></span><span style="--h:38%"></span><span style="--h:55%"></span><span style="--h:70%"></span><span style="--h:84%"></span><span style="--h:64%"></span><span style="--h:92%"></span><span style="--h:58%"></span><span style="--h:40%"></span><span style="--h:26%"></span>
+        </div>
+        <div class="layer-tags"><span class="tag tag-tech" data-i18n="strategy.m1">Heritage</span><span class="tag tag-tech" data-i18n="strategy.m2">Innovation</span><span class="tag tag-tech" data-i18n="strategy.m3">Vision</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH & OPEN DATASETS ============ -->
+<section class="section" id="research">
+  <div class="container">
+    <div class="research-band paper reveal">
+      <span class="eyebrow" data-i18n="research.eyebrow">Research &amp; Open Datasets</span>
+      <h2 style="margin-top:12px;" data-i18n="research.h2">Open science, registered and reusable</h2>
+      <p class="small" style="margin-top:12px; max-width:60ch;" data-i18n="research.lead">Publicly registered biomedical datasets and clinical AI software libraries — built for research reuse, citation, and audit.</p>
+      <div class="repo-grid">
+        <article class="research-card">
+          <span class="tag-research">brainsait-pybrain</span>
+          <h3 style="margin-top:14px;" data-i18n="research.r1t">Clinical AI library — Brain</h3>
+          <p style="margin-top:8px;" data-i18n="research.r1d">Open-source clinical AI library for neural and cognitive tooling, published for research reuse.</p>
+        </article>
+        <article class="research-card">
+          <span class="tag-research">brainsait-pyheart</span>
+          <h3 style="margin-top:14px;" data-i18n="research.r2t">Clinical AI library — Heart</h3>
+          <p style="margin-top:8px;" data-i18n="research.r2d">Open-source clinical AI library for cardiovascular tooling, published for research reuse.</p>
+        </article>
+      </div>
+      <div class="index-panel">
+        <a class="index-row" href="https://huggingface.co/datasets/Fadil369/bpr-providers-registry" dir="ltr" target="_blank" rel="noopener">
+          <span class="lbl" style="direction:inherit;" data-i18n="research.i1t">Hugging Face Dataset</span>
+          <span class="val">Fadil369/bpr-providers-registry</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="index-row" href="https://fadil369.github.io/bpr/" dir="ltr" target="_blank" rel="noopener">
+          <span class="lbl" style="direction:inherit;" data-i18n="research.i2t">BPR Live Showcase</span>
+          <span class="val">fadil369.github.io/bpr</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <div class="index-row">
+          <span class="lbl" data-i18n="research.i3t">ORCID Works</span>
+          <span class="val" data-i18n="research.i3v">Research works &amp; publications record</span>
+        </div>
+        <div class="index-row">
+          <span class="lbl" data-i18n="research.i4t">Zenodo</span>
+          <span class="val" data-i18n="research.i4v">DOI-registered biomedical datasets</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="BrainSAIT Innovation Lab">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="17" r="2.2"/><path d="M10.8 6.8 6.3 15.2M13.2 6.8l4.5 8.4M7.2 17h9.6"/></svg></span>
+          <span class="brand-word">BrainSAIT<span class="dot">.</span></span>
+        </a>
+        <p class="small" style="margin-top:14px; max-width:36ch;" data-i18n="footer.id">BrainSAIT Ltd — licensed health-tech incubator in Riyadh, bridging medicine, AI, and entrepreneurship for Saudi Arabia and MENA.</p>
+        <p class="small" style="margin-top:10px;" data-i18n="footer founder">Founded by Dr. Mohamed El Fadil</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.explore">Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#ecosystem" data-i18n="nav.ecosystem">Ecosystem</a></li>
+          <li><a href="#flagships" data-i18n="nav.flagships">Flagships</a></li>
+          <li><a href="#pilots" data-i18n="nav.pilots">Pilots</a></li>
+          <li><a href="#partners" data-i18n="nav.partners">Partners</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.research">Research</h4>
+        <ul class="footer-links">
+          <li><a href="https://huggingface.co/datasets/Fadil369/bpr-providers-registry" dir="ltr" target="_blank" rel="noopener">Hugging Face Dataset</a></li>
+          <li><a href="https://fadil369.github.io/bpr/" dir="ltr" target="_blank" rel="noopener">BPR Showcase</a></li>
+          <li><a href="#research" data-i18n="footer.datasets">Open Datasets</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.licenseH">Licensing</h4>
+        <span class="license-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5.5v5.6c0 5 3.4 8.8 8 10.9 4.6-2.1 8-5.9 8-10.9V5.5z"/><path d="m9 12 2 2 4-4.5"/></svg><span data-i18n="hero.license">Licensed Incubator · License No. 1170</span></span>
+        <p class="small" style="margin-top:14px;" data-i18n="footer.loc">Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer.copy">© 2026 BrainSAIT Ltd. All rights reserved.</span>
+      <span data-i18n="footer.tag">Medicine × AI × Entrepreneurship</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+document.documentElement.classList.add("js");
+
+/* ============ i18n dictionary (Arabic) ============ */
+var AR = {
+  "brand.micro":"مختبر الابتكار",
+  "nav.ecosystem":"النظام البيئي","nav.flagships":"المشاريع الرائدة","nav.pilots":"التجارب","nav.partners":"الشركاء","nav.research":"البحث",
+  "a11y.motion":"إيقاف الحركة الخلفية","a11y.lang":"اللغة","a11y.menu":"القائمة","a11y.motionBtn":"إيقاف الحركة الخلفية",
+  "hero.eyebrow":"حاضنة تكنولوجيا صحية · الرياض",
+  "hero.license":"حاضنة مرخّصة · الرخصة رقم 1170",
+  "hero.h1a":"نظام",
+  "hero.h1b":"ذكاء اصطناعي صحي من سبع طبقات",
+  "hero.h1c":"للمملكة العربية السعودية والشرق الأوسط وشمال أفريقيا",
+  "hero.sub":"براين سيط Ltd حاضنة تكنولوجيا صحية مرخّصة في الرياض، أسسها الدكتور محمد عادل فاضل — نربط بين الطب والذكاء الاصطناعي وريادة الأعمال لبناء بنية تحتية صحية ذكية.",
+  "hero.vision":"بالتوافق مع رؤية السعودية 2030.",
+  "hero.cta1":"استكشف النظام البيئي","hero.cta2":"انضم إلى الدفعة الأولى",
+  "hero.stackcap":"الهوية ← التشغيل البيني ← الذكاء السريري ← وصول المريض ← دورة الإيراد ← الامتثال والثقة ← العلم المفتوح",
+  "layers.eyebrow":"النظام البيئي",
+  "layers.h2":"سبع طبقات، بنية تحتية صحية ذكية واحدة",
+  "layers.lead":"كل منتج وتجربة وشراكة في براين سيط هي طبقة في ركيزة واحدة — من الهوية الموثّقة للممارسين في الأساس إلى البحث المفتوح في القمة.",
+  "layers.legend":"البنية التحتية ← الابتكار ← التميّز",
+  "layers.l1t":"الهوية والتوثيق","layers.l1d":"هوية موقّعة للممارسين عبر اعتمادات موثّقة بتقنية W3C/Ed25519 — الأساس الذي تثق به كل الطبقات الأخرى.",
+  "layers.l2t":"التشغيل البيني","layers.l2d":"تكامل FHIR R4 مع منصة NPHIES الوطنية، ليتحرك البيانات بين المستشفيات وشركات التأمين والمنصات دون احتكاك.",
+  "layers.l3t":"الذكاء السريري","layers.l3d":"نظام تشغيل للأطباء يجمع بين جدار حماية فوري للبيانات الطبية الحساسة و15 آلة حاسبة سريرية حتمية — خالٍ من هلوسة الذكاء الاصطناعي.",
+  "layers.l4t":"وصول المريض","layers.l4d":"استقبال طبي مزدوج اللغة عبر واتساب، متوافق مع هيئة الزكاة والضريبة (ZATCA) ولوائح حماية البيانات (PDPL)، ليقابل المرضى حيث يتواجدون.",
+  "layers.l5t":"دورة الإيراد","layers.l5d":"إدارة دورة الإيراد بنموذج «البناء والتشغيل والتسليم» للرعاية الافتراضية المتكاملة عالميًا، 2025–2030.",
+  "layers.l6t":"الامتثال والثقة","layers.l6d":"تدقيق حماية بيانات صحية وفق PDPL، وحواجز حوكمة عبر NPHIES وZATCA وممارسات مستعدة لمعايير HIPAA.",
+  "layers.l7t":"البحث والعلم المفتوح","layers.l7d":"مجموعات بيانات طبية حيوية ومكتبات ذكاء اصطناعي سريري مسجّلة علنًا ومشاركَة مع مجتمع البحث.",
+  "flag.eyebrow":"المشاريع الرائدة الكبرى",
+  "flag.h2":"ثلاث منصات تحمل النظام البيئي",
+  "flag.lead":"منتجات ذكاء اصطناعي صحي إنتاجية، صُنعت في الرياض ومُصمّمت للمؤسسات السعودية والإقليمية.",
+  "flag.bprSub":"سجل ممارسي براين سيط",
+  "flag.bprDesc":"طبقة هوية وتوثيق للممارسين في القطاع الصحي — كل طبيب موقّع، وكل اعتماد قابل للتحقق.",
+  "flag.bprF1":"اعتمادات موثّقة W3C/Ed25519","flag.bprF2":"مكتب ذكي لمعالجة حالات الرفض في NPHIES","flag.bprF3":"حُزم FHIR R4 للممارس والمؤسسة",
+  "flag.cfSub":"استقبال آلي مزدوج اللغة",
+  "flag.cfDesc":"استقبال سريري آلي عبر واتساب بالعربية والإنجليزية — استقبال وجدولة ومتابعة دون أوقات انتظار.",
+  "flag.cfF1":"محادثات بالعربية أولًا ومزدوجة اللغة","flag.cfF2":"متوافق مع ZATCA وPDPL بالتصميم","flag.cfF3":"استقبال ← فرز ← زيارة ← تصدير FHIR",
+  "flag.cfTag":"برنامج تجريبي نشط",
+  "flag.bosSub":"نظام تشغيل براين سيط",
+  "flag.bosDesc":"نظام التشغيل الخاص بالأطباء — جدار حماية فوري للبيانات الطبية الحساسة وحساب سريري حتمي في القلب.",
+  "flag.bosF1":"جدار حماية PHI فوري في كل جلسة","flag.bosF2":"15 آلة حاسبة سريرية حتمية","flag.bosF3":"خالٍ من هلوسة الذكاء الاصطناعي",
+  "flag.bosTag":"قيد التطوير",
+  "pilots.eyebrow":"لوحة التجارب",
+  "pilots.h2":"الدفعة الصفر — تجارب حيّة مع شركاء وطنيين",
+  "pilots.lead":"خمس تجارب نشطة تعمل مع مستشفيات وبلديات ومجالس ووزارات في المملكة العربية السعودية.",
+  "pilots.score":"الدفعة صفر · 5 تجارب نشطة","pilots.active":"تجربة نشطة",
+  "pilots.p1role":"مساعد طبي عربي بالذكاء الاصطناعي","pilots.p1partner":"مستشفى الملك فيصل","pilots.p1d":"مساعد طبي بالذكاء الاصطناعي باللغة العربية يعتمد على قاعدة معرفة مختارة، مع تحويل إلزامي للبشري في الأسئلة السريرية.",
+  "pilots.p2role":"أتمتة خدمات المواطنين","pilots.p2partner":"أمانة الرياض","pilots.p2d":"معالجة آلية لخدمات المواطنين تعكس لغة المتقدّم، وتحوّل إلى موظف بشري كلما انخفضت درجة الثقة.",
+  "pilots.p3role":"تدقيق حماية البيانات الصحية PDPL","pilots.p3partner":"المجلس الصحي السعودي","pilots.p3d":"تدقيق حماية البيانات الصحية لجاهزية PDPL — إخفاء الهوية، وسجلات الوصول، وتطبيق مبدأ الحد الأدنى اللازم.",
+  "pilots.p4role":"تكامل FHIR","pilots.p4partner":"مجموعات المستشفيات الخاصة","pilots.p4d":"اتصال FHIR R4 لمجموعات المستشفيات الخاصة للانضمام إلى التبادل الوطني للمعلومات الصحية، مع معالجة مدمجة لحالات الرفض.",
+  "pilots.p5role":"ذكاء تقييم الطلاب","pilots.p5partner":"وزارة التعليم","pilots.p5d":"ذكاء تقييم عربي للتعليم — أدوات تقييم تراعي اللهجات، طُوّرت مع وزارة التعليم.",
+  "partner.eyebrow":"مختبر الابتكار والشراكات",
+  "partner.h2":"نُعدّ جيل الصحة والذكاء الاصطناعي مع جامعة الأميرة نورة",
+  "partner.badge":"مقترح · 12–18 شهرًا",
+  "partner.title":"حاضنة الذكاء الاصطناعي الصحية المشتركة — براين سيط × جامعة الأميرة نورة بنت عبدالرحمن",
+  "partner.desc":"برنامج حضن مشترك مقترح لمدة 12–18 شهرًا مع جامعة الأميرة نورة بنت عبدالرحمن لمشاريع الصحة والذكاء الاصطناعي، من الفكرة الأولى إلى منتج متوافق وقادر على التشغيل البيني.",
+  "partner.w1t":"هندسة منتجات مزدوجة اللغة","partner.w1d":"منتجات عربية أولًا وجاهزة للإنجليزية، تُهندس بالتوازي للسوق السعودية وما وراءها.",
+  "partner.w2t":"التشغيل البيني FHIR R4 / NPHIES","partner.w2d":"كل منتج متخرج يتحدث لغة التبادل الوطني منذ اليوم الأول.",
+  "partner.w3t":"دعم الامتثال","partner.w3d":"إرشادات PDPL وNPHIES وZATCA مدمجة في البرنامج، لا تُضاف لاحقًا.",
+  "bilab.c1t":"تحدي الصحة والذكاء الاصطناعي","bilab.c1d":"تحديات بناء لأفكار الذكاء الاصطناعي السريري، بإشراف من النموذج الأولي إلى التجربة.",
+  "bilab.c2t":"تحدي ArabicAI","bilab.c2d":"مسار اللغة العربية الطبيعية والتقييم، امتدادًا لعمل تجربة ArabicAI Lab.",
+  "bilab.c3t":"مسار البيانات المفتوحة وFHIR","bilab.c3d":"مسار التشغيل البيني والعلم المفتوح على مجموعات البيانات الطبية العامة.",
+  "strategy.eyebrow":"الاستراتيجية والمختبرات",
+  "strategy.h2":"استراتيجية أعمال، وصوت",
+  "strategy.botT":"BRAINSAIT BOT — البناء · التشغيل · التسليم",
+  "strategy.botD":"استراتيجية أعمال 2025–2030 تركز على الرعاية الافتراضية المتكاملة عالميًا وإدارة دورة الإيراد — نُبني مع الشركاء، ونشغّل بانضباط، ونسلّم بالمُلْكيّة.",
+  "strategy.botT1":"الرعاية الافتراضية المتكاملة عالميًا","strategy.botT2":"إدارة دورة الإيراد",
+  "strategy.musicT":"مختبر براين سيط الموسيقي",
+  "strategy.musicD":"إطار إنتاج موسيقي من عشر أغانٍ مع حزمة توثيق، يستكشف التراث والابتكار والرؤية — الطرف الإبداعي للمختبر مقابل الهندسة السريرية.",
+  "strategy.m1":"التراث","strategy.m2":"الابتكار","strategy.m3":"الرؤية",
+  "research.eyebrow":"البحث ومجموعات البيانات المفتوحة",
+  "research.h2":"علم مفتوح، مسجّل وقابل لإعادة الاستخدام",
+  "research.lead":"مجموعات بيانات طبية حيوية ومكتبات برمجية للذكاء الاصطناعي السريري مسجّلة علنًا — مبنية لإعادة الاستخدام والاستشهاد والمراجعة.",
+  "research.r1t":"مكتبة الذكاء الاصطناعي السريري — الدماغ","research.r1d":"مكتبة مفتوحة المصدر لأدوات العصب والعلوم المعرفية السريرية، منشورة لإعادة الاستخدام البحثي.",
+  "research.r2t":"مكتبة الذكاء الاصطناعي السريري — القلب","research.r2d":"مكتبة مفتوحة المصدر لأدوات أمراض القلب والأوعية الدموية السريرية، منشورة لإعادة الاستخدام البحثي.",
+  "research.i1t":"مجموعة بيانات Hugging Face","research.i2t":"عرض BPR المباشر",
+  "research.i3t":"أعمال ORCID","research.i3v":"سجل أعمال ونشر البحث العلمي",
+  "research.i4t":"Zenodo","research.i4v":"مجموعات بيانات طبية حيوية مسجّلة برمز DOI",
+  "footer.id":"براين سيط Ltd — حاضنة تكنولوجيا صحية مرخّصة في الرياض، تربط بين الطب والذكاء الاصطناعي وريادة الأعمال للمملكة والشرق الأوسط وشمال أفريقيا.",
+  "footer founder":"أسسها الدكتور محمد عادل فاضل",
+  "footer.explore":"استكشف","footer.research":"البحث","footer.datasets":"مجموعات البيانات المفتوحة",
+  "footer.licenseH":"الترخيص","footer.loc":"الرياض، المملكة العربية السعودية",
+  "footer.copy":"© 2026 براين سيط Ltd. جميع الحقوق محفوظة.","footer.tag":"طب × ذكاء اصطناعي × ريادة أعمال"
+};
+
+/* Fix a couple of typo'd CSS values defensively (harmless if already valid) */
+var EN = {};
+var I18N_ELS = document.querySelectorAll("[data-i18n]");
+I18N_ELS.forEach(function(el){ EN[el.getAttribute("data-i18n")] = el.textContent; });
+
+function applyLang(lang){
+  var ar = lang === "ar";
+  document.documentElement.setAttribute("lang", lang);
+  document.documentElement.setAttribute("dir", ar ? "rtl" : "ltr");
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    var v = ar ? (AR[k] || EN[k]) : (EN[k] != null ? EN[k] : AR[k]);
+    if(v != null) el.textContent = v;
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-title");
+    el.setAttribute("title", ar ? (AR[k]||"") : (EN_T[k]||""));
+  });
+  document.querySelectorAll("[data-i18n-label]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-label");
+    el.setAttribute("aria-label", ar ? (AR[k]||"") : (EN_T[k]||""));
+  });
+  document.title = ar ? "مختبر براين سيط للابتكار — حاضنة الذكاء الاصطناعي الصحية، الرياض"
+    : "BrainSAIT Innovation Lab — Healthcare AI Incubator, Riyadh";
+  document.getElementById("langEn").setAttribute("aria-pressed", String(!ar));
+  document.getElementById("langAr").setAttribute("aria-pressed", String(ar));
+}
+var EN_T = {"a11y.motion":"Pause ambient motion","a11y.lang":"Language","a11y.menu":"Menu"};
+
+document.getElementById("langEn").addEventListener("click", function(){ applyLang("en"); });
+document.getElementById("langAr").addEventListener("click", function(){ applyLang("ar"); });
+
+/* ============ Motion toggle (desktop icon + mobile row, synced) ============ */
+var motionBtns = Array.prototype.slice.call(document.querySelectorAll(".motion-btn"));
+function setMotion(paused){
+  document.body.classList.toggle("motion-off", paused);
+  motionBtns.forEach(function(b){
+    b.setAttribute("aria-pressed", String(paused));
+    var p = b.querySelector(".mi-pause"), pl = b.querySelector(".mi-play");
+    if(p) p.style.display = paused ? "none" : "block";
+    if(pl) pl.style.display = paused ? "block" : "none";
+  });
+}
+motionBtns.forEach(function(b){
+  b.addEventListener("click", function(){ setMotion(!document.body.classList.contains("motion-off")); });
+});
+if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){ setMotion(true); }
+
+/* ============ Mobile menu ============ */
+var menuBtn = document.getElementById("menuBtn");
+var panel = document.getElementById("mobilePanel");
+var scrim = document.getElementById("mobileScrim");
+function setMenu(open){
+  panel.classList.toggle("open", open);
+  scrim.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  if(open){ var first = panel.querySelector("a"); if(first) first.focus(); } else { menuBtn.focus(); }
+}
+menuBtn.addEventListener("click", function(){ setMenu(!panel.classList.contains("open")); });
+scrim.addEventListener("click", function(){ setMenu(false); });
+panel.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && panel.classList.contains("open")) setMenu(false); });
+
+/* ============ Nav scrolled state ============ */
+var nav = document.getElementById("nav");
+function onScroll(){ nav.classList.toggle("scrolled", window.scrollY > 16); }
+window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* ============ Scroll reveal ============ */
+var reveals = document.querySelectorAll(".reveal");
+if("IntersectionObserver" in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var sibs = Array.prototype.slice.call(en.target.parentNode.querySelectorAll(".reveal")).filter(function(s){ return !s.classList.contains("revealed"); });
+        sibs.slice(0,6).forEach(function(s,i){ setTimeout(function(){ s.classList.add("revealed"); }, i*60); });
+        io.unobserve(en.target);
+      }
+    });
+  }, {threshold:0.15});
+  reveals.forEach(function(el){ io.observe(el); });
+} else {
+  reveals.forEach(function(el){ el.classList.add("revealed"); });
+}
+
+/* ============ Active nav link ============ */
+var sections = ["ecosystem","flagships","pilots","partners","research"].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+var navLinkMap = {};
+document.querySelectorAll("#navLinks .nav-link").forEach(function(a){
+  var id = a.getAttribute("href").replace("#","");
+  navLinkMap[id] = a;
+});
+if("IntersectionObserver" in window){
+  var navIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        Object.keys(navLinkMap).forEach(function(k){ navLinkMap[k].removeAttribute("aria-current"); });
+        var l = navLinkMap[en.target.id];
+        if(l) l.setAttribute("aria-current","location");
+      }
+    });
+  }, {rootMargin:"-40% 0px -55% 0px"});
+  sections.forEach(function(s){ navIo.observe(s); });
+}
+})();
+</script>
+</body>
+</html>
