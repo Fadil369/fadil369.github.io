@@ -30,7 +30,7 @@ test('the real BrainSAIT mark anchors header, footer, and constellation core', (
   assert.match(html, /<img[^>]+class="footer-mark"[^>]+src="\/assets\/img\/brain-mark\.png"/, 'footer mark');
   const core = html.slice(html.indexOf('class="core"'), html.indexOf('</g>', html.indexOf('class="core"')));
   assert.match(core, /class="core-brain"[^>]+href="\/assets\/img\/brain-mark\.png"/, 'brain watermark inside the constellation core');
-  assert.match(core, /class="core-emblem-img"[^>]+href="\/assets\/img\/sudan-emblem\.webp"/, 'the Sudan emblem stays the central image');
+  assert.equal(core.includes('sudan-emblem'), false, 'the Sudan emblem no longer anchors the constellation core');
   assert.ok(size('assets/img/brain-mark.png') > 1000, 'brain-mark.png exists');
 });
 

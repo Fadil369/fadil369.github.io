@@ -141,8 +141,8 @@ html[lang="ar"] .hero-note, html[lang="am"] .hero-note { font-family: inherit; l
 /* ========== EMBLEM ========== */
 .emblem-feature { margin: 40px auto -20px; position: relative; display: flex; justify-content: center; align-items: center; width: 100%; max-width: 240px; z-index: 2; }
 .emblem-aura { position: absolute; inset: -20px; background: radial-gradient(circle, rgba(232, 197, 106, 0.15) 0%, transparent 70%); border-radius: 50%; animation: pulse-aura 4s ease-in-out infinite alternate; }
-.sudan-emblem { width: 100%; height: auto; border-radius: 50%; mix-blend-mode: screen; filter: drop-shadow(0 0 15px rgba(232, 197, 106, 0.2)) contrast(1.1); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s; animation: float 6s ease-in-out infinite; position: relative; z-index: 2; }
-.emblem-feature:hover .sudan-emblem { transform: scale(1.05) rotate(2deg); filter: drop-shadow(0 0 30px rgba(232, 197, 106, 0.4)) contrast(1.15); }
+.brand-emblem { width: 100%; height: auto; border-radius: 50%; mix-blend-mode: screen; filter: drop-shadow(0 0 15px rgba(232, 197, 106, 0.2)) contrast(1.1); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s; animation: float 6s ease-in-out infinite; position: relative; z-index: 2; }
+.emblem-feature:hover .brand-emblem { transform: scale(1.05) rotate(2deg); filter: drop-shadow(0 0 30px rgba(232, 197, 106, 0.4)) contrast(1.15); }
 @keyframes pulse-aura { 0% { transform: scale(0.95); opacity: 0.5; } 100% { transform: scale(1.05); opacity: 1; } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
@@ -166,9 +166,8 @@ html[lang="ar"] .hero-note, html[lang="am"] .hero-note { font-family: inherit; l
 .node-label text { font-size: 11px; fill: rgba(246, 245, 237, 0.9); font-family: var(--font-en); }
 html[lang="ar"] .node-label .ar { font-family: var(--font-ar); font-size: 12px; }
 html[lang="am"] .node-label .am { font-family: var(--font-am); font-size: 11.5px; }
-.core-brain { opacity: 0.28; mix-blend-mode: screen; filter: drop-shadow(0 0 18px rgba(232, 197, 106, 0.35)); animation: core-breathe 7s ease-in-out infinite alternate; }
+.core-brain { opacity: 0.45; mix-blend-mode: screen; filter: drop-shadow(0 0 18px rgba(232, 197, 106, 0.35)); animation: core-breathe 7s ease-in-out infinite alternate; }
 @keyframes core-breathe { from { opacity: 0.22; } to { opacity: 0.38; } }
-.core-emblem-img { mix-blend-mode: screen; filter: drop-shadow(0 0 10px rgba(232, 197, 106, 0.4)); }
 .core-label { font-size: 11px; font-weight: 700; fill: var(--gold); letter-spacing: 0.08em; font-family: var(--font-mono); }
 html[lang="ar"] .core-label.ar { font-family: var(--font-ar); letter-spacing: 0; font-size: 12px; }
 html[lang="am"] .core-label.am { font-family: var(--font-am); letter-spacing: 0; font-size: 12px; }
@@ -490,7 +489,7 @@ html[lang="ar"] .release-card h2, html[lang="am"] .release-card h2 { letter-spac
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .orbit-lines circle, .sudan-emblem, .emblem-aura, .core-brain, .linc-sigil::before { animation: none; }
+  .orbit-lines circle, .brand-emblem, .emblem-aura, .core-brain, .linc-sigil::before { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 </style>
@@ -548,7 +547,7 @@ html[lang="ar"] .release-card h2, html[lang="am"] .release-card h2 { letter-spac
 
       <div class="emblem-feature reveal">
         <div class="emblem-aura" aria-hidden="true"></div>
-        <img src="/assets/img/sudan-emblem.webp" alt="Republic of Sudan emblem · شعار جمهورية السودان · የሱዳን አርማ" class="sudan-emblem" width="900" height="899" />
+        <img src="/assets/img/brain-mark.png" alt="BrainSAIT logo · شعار BrainSAIT · የBrainSAIT ሎጎ" class="brand-emblem" width="512" height="512" />
       </div>
 
       <div class="hero-cta reveal">
@@ -609,7 +608,6 @@ html[lang="ar"] .release-card h2, html[lang="am"] .release-card h2 { letter-spac
 
         <g class="core" transform="translate(400,300)">
           <image class="core-brain" href="/assets/img/brain-mark.png" x="-80" y="-80" width="160" height="160" aria-hidden="true" />
-          <image class="core-emblem-img" href="/assets/img/sudan-emblem.webp" x="-50" y="-50" width="100" height="100" />
           <text y="70" text-anchor="middle" class="ar core-label">برينسايت</text>
           <text y="70" text-anchor="middle" class="en core-label">BrainSAIT</text>
           <text y="70" text-anchor="middle" class="am core-label">BrainSAIT</text>
