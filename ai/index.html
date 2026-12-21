@@ -6,6 +6,24 @@
 <title>BrainSAIT Innovation Lab — Healthcare AI Incubator, Riyadh</title>
 <meta name="description" content="BrainSAIT Ltd is a licensed health-tech incubator in Riyadh (License No. 1170), founded by Dr. Mohamed El Fadil, building a 7-layer healthcare AI ecosystem for Saudi Arabia and MENA.">
 <style>
+/* ============ Self-hosted premium fonts (OFL) ============ */
+/* Amiri (Arabic display) */
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/amiri-400-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/amiri-700-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088F,U+FB50-FDFF,U+FE70-FEFF;}
+/* Almarai (Arabic body/UI) */
+@font-face{font-family:'Almarai';font-style:normal;font-weight:300;font-display:swap;src:url('fonts/almarai-300-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/almarai-400-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/almarai-700-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/almarai-800-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088F,U+FB50-FDFF,U+FE70-FEFF;}
+/* Space Grotesk (Latin display) */
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/spacegrotesk-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/spacegrotesk-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/spacegrotesk-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+/* Inter (Latin body) */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/inter-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/inter-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/inter-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
 /* ============ BrainSAIT Design Tokens (from DESIGN.md) ============ */
 :root{
   --blue-900:#0A2A66; --blue-700:#0D3A8F; --blue-600:#114AB1; --blue-400:#3F74D8; --blue-wash:#E7EFFB;
@@ -31,7 +49,16 @@
   --font-ar:"Almarai","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
   --ease:cubic-bezier(.2,0,0,1);
 }
-html[lang="ar"]{ --font-display:var(--font-ar); --font-body:var(--font-ar); }
+html[lang="ar"]{ --font-display:"Amiri",var(--font-ar); --font-body:var(--font-ar); }
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{ line-height:1.55; }
+html[lang="ar"] .hero h1{ line-height:1.5; }
+html[lang="ar"] .card-title{ line-height:1.6; }
+html[lang="ar"] .lead{ font-weight:300; }
+/* Luxury AR ornament: gold rule under section titles */
+html[lang="ar"] .section-head h2::after,html[lang="ar"] .layers-intro h2::after{content:""; display:block; width:72px; height:2px; margin-top:14px; border-radius:2px; background:linear-gradient(to left,var(--gold-400),var(--orange-500) 60%,transparent);}
+html[lang="ar"] .section-head .eyebrow{color:var(--gold-400);}
+html[lang="ar"] .layer-node{font-family:"Amiri",var(--font-ar);}
+html[lang="ar"] .stack-num,html[lang="ar"] .bot-lbl{font-family:"Amiri",var(--font-ar); letter-spacing:0;}
 @media(min-width:640px){ :root{ --gutter:32px; --section:88px; } }
 @media(min-width:1024px){ :root{ --gutter:40px; --section:112px; } }
 
@@ -714,83 +741,83 @@ document.documentElement.classList.add("js");
 /* ============ i18n dictionary (Arabic) ============ */
 var AR = {
   "brand.micro":"مختبر الابتكار",
-  "nav.ecosystem":"النظام البيئي","nav.flagships":"المشاريع الرائدة","nav.pilots":"التجارب","nav.partners":"الشركاء","nav.research":"البحث",
+  "nav.ecosystem":"النظام البيئي","nav.flagships":"المشاريع الرائدة","nav.pilots":"التجارب النشطة","nav.partners":"الشركاء","nav.research":"البحث والعلم",
   "a11y.motion":"إيقاف الحركة الخلفية","a11y.lang":"اللغة","a11y.menu":"القائمة","a11y.motionBtn":"إيقاف الحركة الخلفية",
-  "hero.eyebrow":"حاضنة تكنولوجيا صحية · الرياض",
-  "hero.license":"حاضنة مرخّصة · الرخصة رقم 1170",
-  "hero.h1a":"نظام",
-  "hero.h1b":"ذكاء اصطناعي صحي من سبع طبقات",
-  "hero.h1c":"للمملكة العربية السعودية والشرق الأوسط وشمال أفريقيا",
-  "hero.sub":"براين سيط Ltd حاضنة تكنولوجيا صحية مرخّصة في الرياض، أسسها الدكتور محمد عادل فاضل — نربط بين الطب والذكاء الاصطناعي وريادة الأعمال لبناء بنية تحتية صحية ذكية.",
-  "hero.vision":"بالتوافق مع رؤية السعودية 2030.",
+  "hero.eyebrow":"حاضنة للتكنولوجيا الصحية · الرياض",
+  "hero.license":"حاضنة مرخَّصة · الرخصة رقم 1170",
+  "hero.h1a":"نظامٌ",
+  "hero.h1b":"للدعم الذكي للصحة من سبع طبقات",
+  "hero.h1c":"لمملكة العربية السعودية والشرق الأوسط وشمال أفريقيا",
+  "hero.sub":"BrainSAIT Ltd — حاضنة مرخَّصة للتكنولوجيا الصحية في الرياض، أسَّسها الدكتور محمد عادل فاضل؛ نربط فيها بين الطبِّ والذكاء الاصطناعي وريادة الأعمال لبناء بنيةٍ تحتيةٍ صحيةٍ ذكية.",
+  "hero.vision":"بالتوافق مع رؤية المملكة العربية السعودية 2030.",
   "hero.cta1":"استكشف النظام البيئي","hero.cta2":"انضم إلى الدفعة الأولى",
   "hero.stackcap":"الهوية ← التشغيل البيني ← الذكاء السريري ← وصول المريض ← دورة الإيراد ← الامتثال والثقة ← العلم المفتوح",
   "layers.eyebrow":"النظام البيئي",
-  "layers.h2":"سبع طبقات، بنية تحتية صحية ذكية واحدة",
-  "layers.lead":"كل منتج وتجربة وشراكة في براين سيط هي طبقة في ركيزة واحدة — من الهوية الموثّقة للممارسين في الأساس إلى البحث المفتوح في القمة.",
-  "layers.legend":"البنية التحتية ← الابتكار ← التميّز",
-  "layers.l1t":"الهوية والتوثيق","layers.l1d":"هوية موقّعة للممارسين عبر اعتمادات موثّقة بتقنية W3C/Ed25519 — الأساس الذي تثق به كل الطبقات الأخرى.",
-  "layers.l2t":"التشغيل البيني","layers.l2d":"تكامل FHIR R4 مع منصة NPHIES الوطنية، ليتحرك البيانات بين المستشفيات وشركات التأمين والمنصات دون احتكاك.",
-  "layers.l3t":"الذكاء السريري","layers.l3d":"نظام تشغيل للأطباء يجمع بين جدار حماية فوري للبيانات الطبية الحساسة و15 آلة حاسبة سريرية حتمية — خالٍ من هلوسة الذكاء الاصطناعي.",
-  "layers.l4t":"وصول المريض","layers.l4d":"استقبال طبي مزدوج اللغة عبر واتساب، متوافق مع هيئة الزكاة والضريبة (ZATCA) ولوائح حماية البيانات (PDPL)، ليقابل المرضى حيث يتواجدون.",
-  "layers.l5t":"دورة الإيراد","layers.l5d":"إدارة دورة الإيراد بنموذج «البناء والتشغيل والتسليم» للرعاية الافتراضية المتكاملة عالميًا، 2025–2030.",
-  "layers.l6t":"الامتثال والثقة","layers.l6d":"تدقيق حماية بيانات صحية وفق PDPL، وحواجز حوكمة عبر NPHIES وZATCA وممارسات مستعدة لمعايير HIPAA.",
-  "layers.l7t":"البحث والعلم المفتوح","layers.l7d":"مجموعات بيانات طبية حيوية ومكتبات ذكاء اصطناعي سريري مسجّلة علنًا ومشاركَة مع مجتمع البحث.",
+  "layers.h2":"سبع طبقات… بنيةٌ تحتيةٌ صحيةٌ ذكية واحدة",
+  "layers.lead":"كلُّ منتجٍ وتجربةٍ وشراكةٍ في BrainSAIT هي طبقةٌ ضمن ركيزةٍ واحدة — من الهوية الموثَّقة للممارسين الصحيين في قاعدتها، إلى البحث المفتوح في قمتها.",
+  "layers.legend":"البنية التحتية ← الابتكار ← التميُّز",
+  "layers.l1t":"الهوية والتوثيق","layers.l1d":"هويةٌ موقَّعةٌ للممارسين الصحيين عبر اعتمادات موثَّقة بتقنية W3C/Ed25519 — الأساس الذي تثقُّ به كلُّ الطبقات الأُخرى.",
+  "layers.l2t":"التشغيل البيني","layers.l2d":"تكامل FHIR R4 مع المنصَّة الوطنية NPHIES، لتتحرَّك البيانات بين المستشفيات وشركات التأمين والمنصَّات دون احتكاك.",
+  "layers.l3t":"الذكاء السريري","layers.l3d":"نظام تشغيل للأطباء يجمع بين جدار حماية فوري للبيانات الطبية الشخصية وخمس عشرة آلةً حاسبةً سريريةً حتمية — خالٍ من هلوسة الذكاء الاصطناعي.",
+  "layers.l4t":"وصول المريض","layers.l4d":"استقبالٌ طبيٌّ مزدوج اللغة عبر واتساب، متوافق مع هيئة الزكاة والضريبة والجمارك (ZATCA) ولوائح حماية البيانات الشخصية (PDPL)، ليقابِل المرضى حيث يتواجدون.",
+  "layers.l5t":"دورة الإيراد","layers.l5d":"إدارة دورة الإيراد بنموذج «البناء والتشغيل والتسليم» للرعاية الافتراضية المتكاملة عالميًّا، في الفترة 2025–2030.",
+  "layers.l6t":"الامتثال والثقة","layers.l6d":"تدقيق حماية البيانات الصحية وفق لوائح PDPL، ودروعٌ حوكمية عبر NPHIES وZATCA، وممارسات جاهزة لمعايير HIPAA.",
+  "layers.l7t":"البحث والعلم المفتوح","layers.l7d":"مجموعات بيانات طبية حيوية ومكتبات ذكاء اصطناعي سريري مسجَّلة علنًا ومُشارَكةً مع مجتمع البحث العلمي.",
   "flag.eyebrow":"المشاريع الرائدة الكبرى",
-  "flag.h2":"ثلاث منصات تحمل النظام البيئي",
-  "flag.lead":"منتجات ذكاء اصطناعي صحي إنتاجية، صُنعت في الرياض ومُصمّمت للمؤسسات السعودية والإقليمية.",
-  "flag.bprSub":"سجل ممارسي براين سيط",
-  "flag.bprDesc":"طبقة هوية وتوثيق للممارسين في القطاع الصحي — كل طبيب موقّع، وكل اعتماد قابل للتحقق.",
-  "flag.bprF1":"اعتمادات موثّقة W3C/Ed25519","flag.bprF2":"مكتب ذكي لمعالجة حالات الرفض في NPHIES","flag.bprF3":"حُزم FHIR R4 للممارس والمؤسسة",
-  "flag.cfSub":"استقبال آلي مزدوج اللغة",
-  "flag.cfDesc":"استقبال سريري آلي عبر واتساب بالعربية والإنجليزية — استقبال وجدولة ومتابعة دون أوقات انتظار.",
-  "flag.cfF1":"محادثات بالعربية أولًا ومزدوجة اللغة","flag.cfF2":"متوافق مع ZATCA وPDPL بالتصميم","flag.cfF3":"استقبال ← فرز ← زيارة ← تصدير FHIR",
+  "flag.h2":"ثلاث منصاتٍ تحمل النظام البيئي",
+  "flag.lead":"منتجات ذكاء اصطناعي صحي جاهزة للإنتاج، صُنعت في الرياض وصُمِّمت للمؤسسات السعودية والإقليمية.",
+  "flag.bprSub":"سجلُّ ممارسي BrainSAIT",
+  "flag.bprDesc":"طبقةٌ للهوية والتوثيق للممارسين في القطاع الصحي — كلُّ طبيبٍ موقَّع، وكلُّ اعتمادٍ قابلٌ للتحقق.",
+  "flag.bprF1":"اعتمادات موثَّقة بتقنية W3C/Ed25519","flag.bprF2":"مكتبٌ ذكيٌّ لمعالجة حالات الرفض في NPHIES","flag.bprF3":"حُزم FHIR R4 للممارس والمؤسسة",
+  "flag.cfSub":"استقبالٌ آليٌّ مزدوج اللغة",
+  "flag.cfDesc":"استقبالٌ عياديٌّ آلي عبر واتساب بالعربية والإنجليزية — من التسجيل والجدولة إلى المتابعة، دون أوقات انتظار.",
+  "flag.cfF1":"محادثات عربية أولًا ومزدوجة اللغة","flag.cfF2":"متوافق مع ZATCA وPDPL بالتصميم","flag.cfF3":"تسجيل ← فرز طبي ← مقابلة ← تصدير FHIR",
   "flag.cfTag":"برنامج تجريبي نشط",
-  "flag.bosSub":"نظام تشغيل براين سيط",
-  "flag.bosDesc":"نظام التشغيل الخاص بالأطباء — جدار حماية فوري للبيانات الطبية الحساسة وحساب سريري حتمي في القلب.",
-  "flag.bosF1":"جدار حماية PHI فوري في كل جلسة","flag.bosF2":"15 آلة حاسبة سريرية حتمية","flag.bosF3":"خالٍ من هلوسة الذكاء الاصطناعي",
+  "flag.bosSub":"نظام تشغيل BrainSAIT",
+  "flag.bosDesc":"نظام التشغيل الخاصُّ بالأطباء — جدار حماية فوري للبيانات الطبية الشخصية وحسابٌ سريريٌّ حتمي في صميمه.",
+  "flag.bosF1":"جدار حماية فوري للبيانات الطبية الشخصية (PHI) في كلِّ جلسة","flag.bosF2":"خمس عشرة آلةً حاسبةً سريريةً حتمية","flag.bosF3":"خالٍ من هلوسة الذكاء الاصطناعي",
   "flag.bosTag":"قيد التطوير",
   "pilots.eyebrow":"لوحة التجارب",
-  "pilots.h2":"الدفعة الصفر — تجارب حيّة مع شركاء وطنيين",
+  "pilots.h2":"الدفعة صفر — تجارب حيَّة مع شركاء وطنيين",
   "pilots.lead":"خمس تجارب نشطة تعمل مع مستشفيات وبلديات ومجالس ووزارات في المملكة العربية السعودية.",
-  "pilots.score":"الدفعة صفر · 5 تجارب نشطة","pilots.active":"تجربة نشطة",
-  "pilots.p1role":"مساعد طبي عربي بالذكاء الاصطناعي","pilots.p1partner":"مستشفى الملك فيصل","pilots.p1d":"مساعد طبي بالذكاء الاصطناعي باللغة العربية يعتمد على قاعدة معرفة مختارة، مع تحويل إلزامي للبشري في الأسئلة السريرية.",
-  "pilots.p2role":"أتمتة خدمات المواطنين","pilots.p2partner":"أمانة الرياض","pilots.p2d":"معالجة آلية لخدمات المواطنين تعكس لغة المتقدّم، وتحوّل إلى موظف بشري كلما انخفضت درجة الثقة.",
-  "pilots.p3role":"تدقيق حماية البيانات الصحية PDPL","pilots.p3partner":"المجلس الصحي السعودي","pilots.p3d":"تدقيق حماية البيانات الصحية لجاهزية PDPL — إخفاء الهوية، وسجلات الوصول، وتطبيق مبدأ الحد الأدنى اللازم.",
+  "pilots.score":"الدفعة صفر · خمس تجارب نشطة","pilots.active":"تجربة نشطة",
+  "pilots.p1role":"مساعدٌ طبيٌّ عربي بالذكاء الاصطناعي","pilots.p1partner":"مستشفى الملك فيصل","pilots.p1d":"مساعدٌ طبيٌّ بالذكاء الاصطناعي باللغة العربية يعتمد على قاعدة معرفة مختارة بعناية، مع تحويل إلزامي إلى موظف بشري في الأسئلة السريرية.",
+  "pilots.p2role":"أتمتة خدمات المواطنين","pilots.p2partner":"أمانة الرياض","pilots.p2d":"معالجة آلية لخدمات المواطنين تعكس لغة المتقدِّم، وتُحوَّل إلى موظف بشري كلما انخفضت درجة اليقين.",
+  "pilots.p3role":"تدقيق حماية البيانات الصحية وفق PDPL","pilots.p3partner":"المجلس الصحي السعودي","pilots.p3d":"تدقيق حماية البيانات الصحية لجاهزية PDPL — إخفاء الهوية، وسجلات الوصول، وتطبيق مبدأ الحد الأدنى اللازم.",
   "pilots.p4role":"تكامل FHIR","pilots.p4partner":"مجموعات المستشفيات الخاصة","pilots.p4d":"اتصال FHIR R4 لمجموعات المستشفيات الخاصة للانضمام إلى التبادل الوطني للمعلومات الصحية، مع معالجة مدمجة لحالات الرفض.",
-  "pilots.p5role":"ذكاء تقييم الطلاب","pilots.p5partner":"وزارة التعليم","pilots.p5d":"ذكاء تقييم عربي للتعليم — أدوات تقييم تراعي اللهجات، طُوّرت مع وزارة التعليم.",
+  "pilots.p5role":"ذكاء تقييم الطلاب","pilots.p5partner":"وزارة التعليم","pilots.p5d":"ذكاء تقييم عربي للتعليم — أدوات تقييم تراعي اللهجات، طُوِّرت بالشراكة مع وزارة التعليم.",
   "partner.eyebrow":"مختبر الابتكار والشراكات",
   "partner.h2":"نُعدّ جيل الصحة والذكاء الاصطناعي مع جامعة الأميرة نورة",
   "partner.badge":"مقترح · 12–18 شهرًا",
-  "partner.title":"حاضنة الذكاء الاصطناعي الصحية المشتركة — براين سيط × جامعة الأميرة نورة بنت عبدالرحمن",
-  "partner.desc":"برنامج حضن مشترك مقترح لمدة 12–18 شهرًا مع جامعة الأميرة نورة بنت عبدالرحمن لمشاريع الصحة والذكاء الاصطناعي، من الفكرة الأولى إلى منتج متوافق وقادر على التشغيل البيني.",
+  "partner.title":"حاضنة الذكاء الاصطناعي الصحية المشتركة — BrainSAIT × جامعة الأميرة نورة بنت عبدالرحمن",
+  "partner.desc":"برنامج حضن مشترك مقترح لمدة 12–18 شهرًا مع جامعة الأميرة نورة بنت عبدالرحمن لمشاريع الصحة والذكاء الاصطناعي، من الفكرة الأولى إلى منتجٍ متوافقٍ وقادرٍ على التشغيل البيني.",
   "partner.w1t":"هندسة منتجات مزدوجة اللغة","partner.w1d":"منتجات عربية أولًا وجاهزة للإنجليزية، تُهندس بالتوازي للسوق السعودية وما وراءها.",
-  "partner.w2t":"التشغيل البيني FHIR R4 / NPHIES","partner.w2d":"كل منتج متخرج يتحدث لغة التبادل الوطني منذ اليوم الأول.",
+  "partner.w2t":"التشغيل البيني FHIR R4 / NPHIES","partner.w2d":"كلُّ منتجٍ متخرَّج يتحدث لغة التبادل الوطني منذ اليوم الأول.",
   "partner.w3t":"دعم الامتثال","partner.w3d":"إرشادات PDPL وNPHIES وZATCA مدمجة في البرنامج، لا تُضاف لاحقًا.",
-  "bilab.c1t":"تحدي الصحة والذكاء الاصطناعي","bilab.c1d":"تحديات بناء لأفكار الذكاء الاصطناعي السريري، بإشراف من النموذج الأولي إلى التجربة.",
-  "bilab.c2t":"تحدي ArabicAI","bilab.c2d":"مسار اللغة العربية الطبيعية والتقييم، امتدادًا لعمل تجربة ArabicAI Lab.",
+  "bilab.c1t":"تحدي الصحة والذكاء الاصطناعي","bilab.c1d":"تحديات بناء لأفكار الذكاء الاصطناعي السريري، بتوجيهٍ مختصٍّ من النموذج الأولي حتى التجربة الميدانية.",
+  "bilab.c2t":"تحدي ArabicAI","bilab.c2d":"مسار معالجة اللغة العربية والتقييم، امتدادًا لعمل تجربة ArabicAI Lab.",
   "bilab.c3t":"مسار البيانات المفتوحة وFHIR","bilab.c3d":"مسار التشغيل البيني والعلم المفتوح على مجموعات البيانات الطبية العامة.",
   "strategy.eyebrow":"الاستراتيجية والمختبرات",
-  "strategy.h2":"استراتيجية أعمال، وصوت",
+  "strategy.h2":"استراتيجية أعمالٍ… وصوت",
   "strategy.botT":"BRAINSAIT BOT — البناء · التشغيل · التسليم",
-  "strategy.botD":"استراتيجية أعمال 2025–2030 تركز على الرعاية الافتراضية المتكاملة عالميًا وإدارة دورة الإيراد — نُبني مع الشركاء، ونشغّل بانضباط، ونسلّم بالمُلْكيّة.",
-  "strategy.botT1":"الرعاية الافتراضية المتكاملة عالميًا","strategy.botT2":"إدارة دورة الإيراد",
-  "strategy.musicT":"مختبر براين سيط الموسيقي",
-  "strategy.musicD":"إطار إنتاج موسيقي من عشر أغانٍ مع حزمة توثيق، يستكشف التراث والابتكار والرؤية — الطرف الإبداعي للمختبر مقابل الهندسة السريرية.",
+  "strategy.botD":"استراتيجية أعمال 2025–2030 تركز على الرعاية الافتراضية المتكاملة عالميًّا وإدارة دورة الإيراد — نُبني مع الشركاء، ونشغِّل بانضباط، ونسلِّم بالمُلْكية.",
+  "strategy.botT1":"الرعاية الافتراضية المتكاملة عالميًّا","strategy.botT2":"إدارة دورة الإيراد",
+  "strategy.musicT":"مختبر BrainSAIT الموسيقي",
+  "strategy.musicD":"إطار إنتاج موسيقي من عشر أغانٍ مع حزمة توثيق، يستكشف التراث والابتكار والرؤية — الوجه الإبداعي للمختبر، موازنًا للهندسة السريرية.",
   "strategy.m1":"التراث","strategy.m2":"الابتكار","strategy.m3":"الرؤية",
   "research.eyebrow":"البحث ومجموعات البيانات المفتوحة",
-  "research.h2":"علم مفتوح، مسجّل وقابل لإعادة الاستخدام",
-  "research.lead":"مجموعات بيانات طبية حيوية ومكتبات برمجية للذكاء الاصطناعي السريري مسجّلة علنًا — مبنية لإعادة الاستخدام والاستشهاد والمراجعة.",
+  "research.h2":"علمٌ مفتوح، مسجَّل وقابلٌ لإعادة الاستخدام",
+  "research.lead":"مجموعات بيانات طبية حيوية ومكتبات برمجية للذكاء الاصطناعي السريري مسجَّلة علنًا — مبنية لإعادة الاستخدام والاستشهاد والمراجعة.",
   "research.r1t":"مكتبة الذكاء الاصطناعي السريري — الدماغ","research.r1d":"مكتبة مفتوحة المصدر لأدوات العصب والعلوم المعرفية السريرية، منشورة لإعادة الاستخدام البحثي.",
   "research.r2t":"مكتبة الذكاء الاصطناعي السريري — القلب","research.r2d":"مكتبة مفتوحة المصدر لأدوات أمراض القلب والأوعية الدموية السريرية، منشورة لإعادة الاستخدام البحثي.",
   "research.i1t":"مجموعة بيانات Hugging Face","research.i2t":"عرض BPR المباشر",
   "research.i3t":"أعمال ORCID","research.i3v":"سجل أعمال ونشر البحث العلمي",
-  "research.i4t":"Zenodo","research.i4v":"مجموعات بيانات طبية حيوية مسجّلة برمز DOI",
-  "footer.id":"براين سيط Ltd — حاضنة تكنولوجيا صحية مرخّصة في الرياض، تربط بين الطب والذكاء الاصطناعي وريادة الأعمال للمملكة والشرق الأوسط وشمال أفريقيا.",
-  "footer founder":"أسسها الدكتور محمد عادل فاضل",
-  "footer.explore":"استكشف","footer.research":"البحث","footer.datasets":"مجموعات البيانات المفتوحة",
+  "research.i4t":"Zenodo","research.i4v":"مجموعات بيانات طبية حيوية مسجَّلة برمز DOI",
+  "footer.id":"BrainSAIT Ltd — حاضنة مرخَّصة للتكنولوجيا الصحية في الرياض، تربط بين الطبِّ والذكاء الاصطناعي وريادة الأعمال لمملكة العربية السعودية والشرق الأوسط وشمال أفريقيا.",
+  "footer founder":"أسَّسها الدكتور محمد عادل فاضل",
+  "footer.explore":"استكشف","footer.research":"البحث والعلم","footer.datasets":"مجموعات البيانات المفتوحة",
   "footer.licenseH":"الترخيص","footer.loc":"الرياض، المملكة العربية السعودية",
-  "footer.copy":"© 2026 براين سيط Ltd. جميع الحقوق محفوظة.","footer.tag":"طب × ذكاء اصطناعي × ريادة أعمال"
+  "footer.copy":"© 2026 BrainSAIT Ltd. جميع الحقوق محفوظة.","footer.tag":"طبٌّ × ذكاء اصطناعي × ريادة أعمال"
 };
 
 /* Fix a couple of typo'd CSS values defensively (harmless if already valid) */
@@ -815,8 +842,11 @@ function applyLang(lang){
     var k = el.getAttribute("data-i18n-label");
     el.setAttribute("aria-label", ar ? (AR[k]||"") : (EN_T[k]||""));
   });
-  document.title = ar ? "مختبر براين سيط للابتكار — حاضنة الذكاء الاصطناعي الصحية، الرياض"
+  document.title = ar ? "مختبر BrainSAIT للابتكار — حاضنة الذكاء الاصطناعي الصحية، الرياض"
     : "BrainSAIT Innovation Lab — Healthcare AI Incubator, Riyadh";
+  document.querySelector('meta[name="description"]').setAttribute("content", ar
+    ? "BrainSAIT Ltd — حاضنة مرخَّصة للتكنولوجيا الصحية في الرياض (الرخصة رقم 1170)، أسَّسها الدكتور محمد عادل فاضل، تبني نظام ذكاء اصطناعي صحي من سبع طبقات للمملكة والشرق الأوسط وشمال أفريقيا."
+    : "BrainSAIT Ltd is a licensed health-tech incubator in Riyadh (License No. 1170), founded by Dr. Mohamed El Fadil, building a 7-layer healthcare AI ecosystem for Saudi Arabia and MENA.");
   document.getElementById("langEn").setAttribute("aria-pressed", String(!ar));
   document.getElementById("langAr").setAttribute("aria-pressed", String(ar));
 }
