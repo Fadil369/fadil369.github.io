@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,follow">
+<title>Opening B.I.Lab…</title>
+<meta name="theme-color" content="#050914">
+<link rel="stylesheet" href="/bilab/programs/fonts.css">
+<style>
+  :root{--ink:#050914;--surface:#0d1426;--line:rgba(148,163,184,.22);--text:#e2e8f0;--bright:#f8fafc;--muted:#94a3bd;--blue:#2e6be6;--gold:#ecc232;--orange:#ff6b01;--teal:#5eead4;--green:#3ddc84;--disp:"Space Grotesk",system-ui,"Segoe UI",Roboto,Arial,sans-serif;--body:"Inter",system-ui,"Segoe UI",Roboto,Arial,sans-serif;--disp-ar:"Amiri","Almarai","Noto Sans Arabic",Tahoma,sans-serif;--body-ar:"Almarai","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;}
+  html[lang=ar]{--disp:var(--disp-ar);--body:var(--body-ar);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{min-height:100vh;background:radial-gradient(900px 520px at 12% -10%,rgba(46,107,230,.38),transparent 60%),radial-gradient(700px 460px at 100% 110%,rgba(94,234,212,.18),transparent 62%),var(--ink);color:var(--text);font-family:var(--body);line-height:1.65;display:flex;align-items:center;justify-content:center;padding:24px 18px;overflow-x:hidden;}
+  html[lang=ar] body{line-height:1.85;}
+  main{width:100%;max-width:520px;}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;}
+  .wm{display:inline-flex;align-items:center;gap:10px;color:var(--bright);font-family:var(--disp);font-weight:600;font-size:16px;text-decoration:none;}
+  .wm img{width:34px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.15);}
+  .tg{border:1px solid var(--line);background:rgba(148,163,184,.08);color:var(--text);border-radius:999px;min-height:40px;padding:8px 16px;font:inherit;font-size:13px;cursor:pointer;}
+  .tg:hover{background:rgba(148,163,184,.16);}
+  :focus-visible{outline:none;box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--teal);border-radius:14px;}
+  .card{border:1px solid var(--line);border-radius:24px;background:linear-gradient(155deg,rgba(17,74,177,.28),rgba(148,163,184,.05) 58%,rgba(45,212,191,.08));padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.45);}
+  .icon{width:72px;height:72px;border-radius:18px;border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 34px rgba(0,0,0,.4);display:block;}
+  h1{font-family:var(--disp);font-weight:600;font-size:26px;line-height:1.25;color:var(--bright);margin-top:18px;letter-spacing:-.01em;}
+  .target{margin-top:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(5,9,20,.45);display:flex;gap:12px;align-items:flex-start;}
+  .target .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);margin-top:8px;flex:none;}
+  .target .k{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);}
+  html[lang=ar] .target .k{letter-spacing:0;text-transform:none;font-size:12px;}
+  .target .v{font-family:var(--disp);color:var(--bright);font-weight:600;font-size:16px;line-height:1.4;}
+  .status{display:flex;align-items:center;gap:10px;margin-top:18px;color:var(--teal);font-size:14px;font-weight:600;}
+  .spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(94,234,212,.25);border-top-color:var(--teal);animation:spin .8s linear infinite;flex:none;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media(prefers-reduced-motion:reduce){.spinner{animation:none;}}
+  .fallback{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);}
+  .fallback p{font-size:14px;color:var(--muted);}
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:13px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--body);}
+  .btn-p{background:var(--orange);color:#0b1220;}
+  .btn-p:hover{background:#e85f00;}
+  .btn-g{background:rgba(148,163,184,.1);color:var(--bright);border-color:var(--line);}
+  .btn-g:hover{background:rgba(148,163,184,.18);}
+  .fine{margin-top:14px;font-size:12px;color:var(--muted);}
+  .fine a{color:var(--teal);}
+  .hidden{display:none!important;}
+  .error .target .dot{background:var(--orange);}
+  .error .status{color:var(--orange);}
+  .ok{color:var(--green);}
+  .ok .spinner{border-color:rgba(61,220,132,.3);border-top-color:var(--green);animation:none;background:var(--green);}
+  footer{margin-top:18px;text-align:center;font-size:12px;color:var(--muted);}
+  footer a{color:var(--teal);text-decoration:none;}
+  @media(min-width:640px){body{padding:40px 24px;} .card{padding:32px;} h1{font-size:30px;} .actions{flex-direction:row;} .actions .btn{flex:1;}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="wm" href="/bilab/"><img src="/bilab/img/app-icon.png" width="34" height="34" alt=""> B.I.Lab</a>
+    <button class="tg" id="langBtn" type="button" aria-pressed="false">العربية</button>
+  </div>
+  <section class="card" id="card" aria-labelledby="title">
+    <img class="icon" src="/bilab/img/app-icon.png" width="72" height="72" alt="B.I.Lab app icon">
+    <h1 id="title" data-en="Opening in B.I.Lab" data-ar="جارٍ الفتح في B.I.Lab">Opening in B.I.Lab</h1>
+    <div class="target" id="target" hidden>
+      <span class="dot" aria-hidden="true"></span>
+      <div>
+        <div class="k" id="targetKind"></div>
+        <div class="v" id="targetTitle"></div>
+      </div>
+    </div>
+    <p class="status" role="status" aria-live="polite" id="status"><span class="spinner" aria-hidden="true"></span><span id="statusText" data-en="Handing over to the app…" data-ar="جارٍ التحويل إلى التطبيق…">Handing over to the app…</span></p>
+    <div class="fallback" id="fallback" hidden>
+      <p id="fallbackMsg" data-en="If nothing opened, the B.I.Lab app may not be installed yet, or your browser blocked the hand-off." data-ar="إذا لم يُفتح شيء، فقد لا يكون تطبيق B.I.Lab مثبّتًا بعد، أو منع المتصفح التحويل.">If nothing opened, the B.I.Lab app may not be installed yet, or your browser blocked the hand-off.</p>
+      <div class="actions">
+        <a class="btn btn-p" id="downloadBtn" href="https://github.com/Fadil369/bilab-android/releases/download/v2.2.0/bilab-2.2.0.apk" rel="noopener"><span data-en="Download for Android" data-ar="حمّل لأندرويد">Download for Android</span></a>
+        <button class="btn btn-g" id="retryBtn" type="button"><span data-en="Try opening the app again" data-ar="حاول فتح التطبيق مجددًا">Try opening the app again</span></button>
+      </div>
+      <p class="fine"><span data-en="Signed APK · Android 7.0+ · v2.2.0" data-ar="ملف APK موقّع · أندرويد 7.0+ · الإصدار 2.2.0">Signed APK · Android 7.0+ · v2.2.0</span> · <a href="/bilab/programs/" id="programsLink"><span data-en="Browse programs" data-ar="تصفّح البرامج">Browse programs</span></a></p>
+    </div>
+    <noscript>
+      <p class="fine">JavaScript is off, so the app cannot be opened automatically. <a href="https://github.com/Fadil369/bilab-android/releases/download/v2.2.0/bilab-2.2.0.apk">Download B.I.Lab for Android</a> or <a href="/bilab/programs/">browse programs</a>.</p>
+    </noscript>
+  </section>
+  <footer><a href="/bilab/privacy/">Privacy</a> · <a href="/bilab/programs/">B.I.Lab Programs</a></footer>
+</main>
+<script>
+(function(){
+  "use strict";
+  var PROGRAMS = {
+    "bedsense": ["BedSense: Arduino Bed-Care Monitor","بيد سينس: مراقبة السرير بالأردوينو"],
+    "clinical-edge": ["Clinical Edge: Raspberry Pi Embedded Linux","الحافة السريرية: لينكس المدمج على Raspberry Pi"],
+    "android-clinicians": ["Android for Clinicians: Doctor & Patient Apps","أندرويد للممارسين: تطبيقات الأطباء والمرضى"],
+    "voice-front-desk": ["Smart Arabic Voice Front Desk","استقبال صوتي عربي ذكي"],
+    "bpr": ["BPR Provider Registry Engineering","هندسة سجل مقدمي الرعاية BPR"],
+    "health-ai": ["Health AI Engineering: FHIR & NPHIES","هندسة الذكاء الصحي: FHIR وNPHIES"],
+    "arabic-nlp": ["Arabic Clinical NLP & Medical LLM","المعالجة اللغوية السريرية العربية وLLM الطبي"],
+    "pdpl": ["PDPL Health Data Governance & Cybersecurity","حوكمة بيانات الصحة PDPL والأمن السيبراني"],
+    "robotics": ["Clinical Robotics: Care Assistants","الروبوتات السريرية: مساعدو الرعاية"],
+    "transformation": ["Health Digital Transformation (Executive)","التحول الرقمي الصحي (تنفيذي)"]
+  };
+  var TRACKS = { iot:["Health IoT","إنترنت الأشياء الصحي"], embedded:["Embedded Systems","الأنظمة المدمجة"], mobile:["Mobile","الجوال"], ai:["Clinical AI","الذكاء الاصطناعي السريري"], data:["Data","البيانات"], security:["Security & Compliance","الأمن والامتثال"], robotics:["Robotics","الروبوتات"], executive:["Executive","تنفيذي"] };
+  var ROUTES = {
+    coach: ["Coach","المدرب"], home: ["Coach","المدرب"],
+    challenges: ["Challenges","التحديات"], programs: ["Challenges","التحديات"],
+    badges: ["Badge wallet","محفظة الشارات"], profile: ["Profile","الملف الشخصي"]
+  };
+  var root = document.documentElement;
+  var lb = document.getElementById("langBtn");
+  lb.setAttribute("data-ar-label", lb.textContent);
+  function setLang(ar){
+    root.setAttribute("lang", ar ? "ar" : "en");
+    root.setAttribute("dir", ar ? "rtl" : "ltr");
+    lb.textContent = ar ? "English" : lb.getAttribute("data-ar-label");
+    lb.setAttribute("aria-pressed", String(ar));
+    render();
+  }
+  lb.addEventListener("click", function(){ setLang(root.getAttribute("lang") !== "ar"); });
+
+  var params = new URLSearchParams(location.search);
+  var raw = (params.get("to") || "").replace(/^\/+|\/+$/g, "").trim();
+  if (!raw) { raw = "coach"; }
+  var route = parse(raw);
+  var appPath = route ? route.path : "";
+  var opened = false;
+
+  function parse(value){
+    if (!/^[A-Za-z0-9][A-Za-z0-9\/-]{0,59}$/.test(value)) return null;
+    var seg = value.split("/").filter(Boolean).map(function(s){return s.toLowerCase();});
+    var head = seg[0];
+    if (ROUTES[head] && seg.length === 1) return { path: head, kind: ROUTES[head], title: ROUTES[head] };
+    if ((head === "challenge" || head === "program") && seg[1] && PROGRAMS[seg[1]] && seg.length === 2) {
+      return { path: "challenge/" + seg[1], kind: ["Challenge","تحدٍّ"], title: PROGRAMS[seg[1]] };
+    }
+    if (head === "track" && seg[1] && TRACKS[seg[1]] && seg.length === 2) {
+      return { path: "challenges?track=" + seg[1], kind: ["Track","مسار"], title: TRACKS[seg[1]] };
+    }
+    return null;
+  }
+
+  function isAndroid(){ return /Android/i.test(navigator.userAgent); }
+
+  function intentUrl(){
+    var fallback = location.href.split("#")[0] + (location.href.indexOf("?") === -1 ? "?" : "&") + "fallback=1";
+    var path = appPath || "coach";
+    var suffix = "#Intent;scheme=bilab;package=com.brainsait.bilab;S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
+    return "intent://open/" + path + suffix;
+  }
+
+  function tryOpen(force){
+    if (!route) return;
+    if (params.get("fallback") === "1" && !force) { showFallback(); return; }
+    opened = true;
+    if (isAndroid()) {
+      location.href = intentUrl();
+    } else {
+      // Desktop / iOS: try the custom scheme; if the app is absent the page stays visible.
+      var frame = document.createElement("iframe");
+      frame.style.display = "none";
+      frame.src = "bilab://open/" + (appPath || "coach");
+      document.body.appendChild(frame);
+      setTimeout(function(){ if (!document.hidden) showFallback(); }, 1400);
+      return;
+    }
+    setTimeout(function(){ if (!document.hidden) showFallback(); }, 1800);
+  }
+
+  function showFallback(){
+    document.getElementById("fallback").classList.remove("hidden");
+    var s = document.getElementById("status");
+    s.classList.remove("ok");
+    s.classList.add("error");
+    document.getElementById("statusText").setAttribute("data-en", "The app did not open automatically");
+    document.getElementById("statusText").setAttribute("data-ar", "لم يُفتح التطبيق تلقائيًا");
+    document.getElementById("statusText").textContent = root.getAttribute("lang") === "ar" ? "لم يُفتح التطبيق تلقائيًا" : "The app did not open automatically";
+  }
+
+  function render(){
+    var ar = root.getAttribute("lang") === "ar";
+    var i = ar ? 1 : 0;
+    if (route) {
+      document.getElementById("target").hidden = false;
+      document.getElementById("targetKind").textContent = route.kind[i];
+      document.getElementById("targetTitle").textContent = route.title[i];
+      document.getElementById("title").textContent = ar ? "جارٍ الفتح في B.I.Lab" : "Opening in B.I.Lab";
+    } else {
+      document.getElementById("title").textContent = ar ? "هذا الرابط غير صالح" : "This link isn’t valid";
+      document.getElementById("title").setAttribute("data-en", "This link isn’t valid");
+      document.getElementById("title").setAttribute("data-ar", "هذا الرابط غير صالح");
+      document.getElementById("status").classList.add("error");
+      document.getElementById("statusText").textContent = ar ? "لا يوجد في B.I.Lab ما يطابق هذا الرابط." : "Nothing in B.I.Lab matches this link.";
+      document.getElementById("fallback").classList.remove("hidden");
+      document.getElementById("fallbackMsg").textContent = ar ? "تحقّق من الرابط أو ابدأ من صفحة البرامج." : "Check the link, or start from the programs page.";
+      document.getElementById("retryBtn").classList.add("hidden");
+      document.getElementById("downloadBtn").setAttribute("href", "/bilab/programs/");
+      document.getElementById("downloadBtn").querySelector("span").textContent = ar ? "تصفّح البرامج" : "Browse programs";
+    }
+  }
+
+  document.getElementById("retryBtn").addEventListener("click", function(){
+    document.getElementById("fallback").classList.add("hidden");
+    var s = document.getElementById("status");
+    s.classList.remove("error");
+    document.getElementById("statusText").textContent = root.getAttribute("lang") === "ar" ? "جارٍ التحويل إلى التطبيق…" : "Handing over to the app…";
+    tryOpen(true);
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden && opened) {
+      var s = document.getElementById("status");
+      s.classList.add("ok");
+      document.getElementById("statusText").textContent = root.getAttribute("lang") === "ar" ? "تم الفتح في B.I.Lab" : "Opened in B.I.Lab";
+    }
+  });
+
+  if (root.getAttribute("lang") === "ar") setLang(true); else render();
+  if (route) setTimeout(function(){ tryOpen(false); }, 450);
+})();
+</script>
+</body>
+</html>

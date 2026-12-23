@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.brainsait.bilab",
+      "sha256_cert_fingerprints": [
+        "53:AA:3A:1F:7F:E6:2E:94:FD:CC:0A:80:0F:1B:45:5E:FD:EB:94:2C:2A:47:B4:96:36:8D:0C:6A:A6:BC:4F:7C"
+      ]
+    }
+  }
+]
