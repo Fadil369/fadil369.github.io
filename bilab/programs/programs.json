@@ -1,0 +1,2910 @@
+{
+ "updated": "2026-12-23",
+ "tracks": {
+  "HIT": {
+   "accent": "#2dd4bf",
+   "soft": "rgba(45,212,191,.12)",
+   "en": "Health IoT & Embedded",
+   "ar": "إنترنت الأشياء الصحي والأنظمة المدمجة"
+  },
+  "AI": {
+   "accent": "#38bdf8",
+   "soft": "rgba(56,189,248,.12)",
+   "en": "Clinical AI & Data",
+   "ar": "الذكاء الاصطناعي السريري والبيانات"
+  },
+  "DP": {
+   "accent": "#FF6B01",
+   "soft": "rgba(255,107,1,.12)",
+   "en": "Digital Health Products",
+   "ar": "المنتجات الصحية الرقمية"
+  },
+  "TS": {
+   "accent": "#ECC232",
+   "soft": "rgba(236,194,50,.12)",
+   "en": "Trust, Security & Compliance",
+   "ar": "الثقة والأمن والامتثال"
+  },
+  "RB": {
+   "accent": "#a78bfa",
+   "soft": "rgba(167,139,250,.12)",
+   "en": "Robotics & Autonomy",
+   "ar": "الروبوتات والأنظمة المستقلة"
+  },
+  "EX": {
+   "accent": "#fcd34d",
+   "soft": "rgba(252,211,77,.12)",
+   "en": "Executive & Transformation",
+   "ar": "البرامج التنفيذية والتحوّل"
+  }
+ },
+ "ladder": [
+  "Maker",
+  "Builder",
+  "Clinical Builder",
+  "Lead",
+  "Fellow"
+ ],
+ "ladderAr": [
+  "صانع",
+  "بانٍ",
+  "بانٍ سريري",
+  "قائد",
+  "زميل المختبر"
+ ],
+ "programs": [
+  {
+   "code": "HIT-01",
+   "slug": "bedsense-arduino-patient-monitoring",
+   "track": "HIT",
+   "level": "Intermediate",
+   "badge": "Builder",
+   "status": "open",
+   "weeks": 12,
+   "start": "2027-02-08",
+   "title": {
+    "en": "BedSense — Arduino Bed-Care & Patient Monitoring Systems",
+    "ar": "بيد سنس — أنظمة رعاية السرير ومراقبة المرضى بأردوينو"
+   },
+   "tagline": {
+    "en": "Build ward-grade bedside sensing hardware that turns vitals into safe, auditable clinical events.",
+    "ar": "ابنِ أجهزة استشعار سريرية بجوار السرير تحوّل العلامات الحيوية إلى أحداث سريرية آمنة وقابلة للتدقيق."
+   },
+   "purpose": {
+    "en": "Train engineers who can design, wire, and validate bedside monitoring hardware for real wards: robust sensing, safe thresholds, offline resilience, and interoperable data export.",
+    "ar": "تخريج مهندسين قادرين على تصميم وتوصيل والتحقق من أجهزة مراقبة السرير: استشعار متين، عتبات آمنة، عمل دون اتصال، وتصدير بيانات متوافق مع الأنظمة."
+   },
+   "context": {
+    "en": "Saudi hospitals are expanding remote patient monitoring, yet most student projects stop at a blinking LED. BedSense closes the gap between hobby electronics and clinical-grade devices: alarm safety, drift, infection-control enclosures, and FHIR export from day one.",
+    "ar": "توسّع المستشفيات السعودية مراقبة المرضى عن بُعد، بينما تتوقف معظم مشاريع الطلاب عند وميض مصباح. يسدّ بيد سنس الفجوة بين الإلكترونيات الهواية والأجهزة السريرية: سلامة الإنذار، الانحراف، أغلفة ضبط العدوى، وتصدير FHIR من اليوم الأول."
+   },
+   "mode": {
+    "en": "Hybrid — lab bench at B.I.Lab, PNU campus + remote theory",
+    "ar": "هجين — مختبر العملي في B.I.Lab بحرم جامعة الأميرة نورة + نظري عن بُعد"
+   },
+   "location": {
+    "en": "Riyadh — B.I.Lab Bench Lab",
+    "ar": "الرياض — مختبر B.I.Lab"
+   },
+   "time": {
+    "en": "Sun–Tue, 5:30–8:30 pm + Saturday clinic",
+    "ar": "الأحد–الثلاثاء، 5:30–8:30 مساءً + عيادة السبت"
+   },
+   "tuition": {
+    "en": "Scholarship seats + employer-sponsored seats",
+    "ar": "مقاعد ابتعاثة + مقاعد بترشيح الجهات"
+   },
+   "audience": [
+    {
+     "en": "Electronics, biomedical-engineering and CS students (years 2–4)",
+     "ar": "طلبة الهندسة الإلكترونية والطبية وعلوم الحاسب (السنة الثانية–الرابعة)"
+    },
+    {
+     "en": "Hospital biomedical technicians moving into development",
+     "ar": "فنيو الأجهزة الطبية الراغبون بالانتقال للتطوير"
+    },
+    {
+     "en": " makers transitioning to medical-device work",
+     "ar": "المصنّعون الراغبون بالعمل في الأجهزة الطبية"
+    },
+    {
+     "en": "Early-career engineers joining MedTech startups",
+     "ar": "المهندسون المبتدئون في شركات التقنية الطبية"
+    }
+   ],
+   "outcomes": [
+    {
+     "en": "Design a multi-parameter bedside node (SpO2, pulse, motion, bed occupancy, temperature) with documented accuracy limits",
+     "ar": "تصميم جهاز سرير متعدد القياسات (تشبّع الأكسجين، النبض، الحركة، إشغال السرير، الحرارة) مع توثيق حدود الدقة"
+    },
+    {
+     "en": "Implement safe alarm logic with hysteresis, escalation tiers and silence windows",
+     "ar": "تطبيق منطق إنذار آمن معHistرة وتصعيد متدرّج ونوافذ إسكات"
+    },
+    {
+     "en": "Build offline-first buffering so no vital reading is lost during network loss",
+     "ar": "بناء تخزين مؤقت يعمل دون اتصال لضمان عدم ضياع أي قراءة أثناء انقطاع الشبكة"
+    },
+    {
+     "en": "Encode events as FHIR Observation resources and transmit to a sandbox endpoint",
+     "ar": "ترميز الأحداث كموردات FHIR Observation وإرسالها إلى بيئة اختبار"
+    },
+    {
+     "en": "Run bench verification and a risk file aligned with IEC 62304 thinking",
+     "ar": "تنفيذ تحقق على المنصة وملف مخاطر متوافق مع منهجية IEC 62356"
+    },
+    {
+     "en": "Produce a build dossier a regulator or employer can audit",
+     "ar": "إنتاج ملف بناء قابل للتدقيق من الجهات الرقابية أو التوظيف"
+    }
+   ],
+   "curriculum": [
+    {
+     "w": "W1",
+     "t": {
+      "en": "Clinical context: what a ward actually needs",
+      "ar": "السياق السريري: احتياجات الجناح الفعلية"
+     },
+     "d": {
+      "en": "Alarm fatigue, workflow shadows, where devices fail",
+      "ar": "إرهاق الإنذارات، مسارات العمل الخفية، مواطئ فشل الأجهزة"
+     }
+    },
+    {
+     "w": "W2",
+     "t": {
+      "en": "Sensing fundamentals & signal quality",
+      "ar": "أساسيات الاستشعار وجودة الإشارة"
+     },
+     "d": {
+      "en": "Analogue chains, filtering, motion artefact handling",
+      "ar": "السلاسل التماثيلة، الترشيح، معالجة ضوض الحركة"
+     }
+    },
+    {
+     "w": "W3",
+     "t": {
+      "en": "Bedside node v1 on Arduino",
+      "ar": "جهاز السرير الأول بأردوينو"
+     },
+     "d": {
+      "en": "Wiring, firmware loops, watchdogs, brown-out safety",
+      "ar": "التوصيل، حلقات البرمجية، كلاب الحراسة، حماية الانخفاض الجهد"
+     }
+    },
+    {
+     "w": "W4",
+     "t": {
+      "en": "Vital capture & calibration lab",
+      "ar": "مختبر التقاط العلامات ومعايرتها"
+     },
+     "d": {
+      "en": "Reference comparison, drift logs, accuracy reports",
+      "ar": "المقارنة بالمرجع، سجلات الانحراف، تقارير الدقة"
+     }
+    },
+    {
+     "w": "W5",
+     "t": {
+      "en": "Safe alarm architecture",
+      "ar": "بنية الإنذارات الآمنة"
+     },
+     "d": {
+      "en": "Hysteresis, tiers, nurse-call integration, silence rules",
+      "ar": "الهيسترة، المستويات، ربط نداء الممرضة، قواعد الإسكات"
+     }
+    },
+    {
+     "w": "W6",
+     "t": {
+      "en": "Offline resilience & store-and-forward",
+      "ar": "القدرة على العمل دون اتصال وإعادة الإرسال"
+     },
+     "d": {
+      "en": "Ring buffers, backfill, clock integrity",
+      "ar": "مخازن دائرية، تعبئة لاحقة، سلامة الساعة"
+     }
+    },
+    {
+     "w": "W7",
+     "t": {
+      "en": "FHIR Observation export",
+      "ar": "تصدير FHIR Observation"
+     },
+     "d": {
+      "en": "Resource mapping, LOINC codes, sandbox endpoint",
+      "ar": "ربط الموارد، رموز LOINC، بيئة الاختبار"
+     }
+    },
+    {
+     "w": "W8",
+     "t": {
+      "en": "Enclosure, hygiene & wearability",
+      "ar": "الغلاف والنظافة وقابلية الارتداء"
+     },
+     "d": {
+      "en": "Wipe-down materials, cable strain, labelling",
+      "ar": "مواد قابلة للمسح، حماية الكابلات، البطاقات"
+     }
+    }
+   ],
+   "schedule": {
+    "en": "12 weeks · 3 evenings + Saturday clinic · ~9 hrs/week · 2 intakes/year (Feb, Sep)",
+    "ar": "12 أسبوعاً · 3 أمسيات + عيادة السبت · نحو 9 ساعات أسبوعياً · دفعتان سنوياً (فبراير، سبتمبر)"
+   },
+   "prereq": [
+    {
+     "en": "Basic C/C++ or microcontroller exposure (a blink project is enough)",
+     "ar": "أساسيات C/C++ أو تعرّض للوحات مدمجة (مشروع وميض كافٍ)"
+    },
+    {
+     "en": "Ohm's-law level circuit literacy",
+     "ar": "إلمام بالدوائر بمستوى قانون أوم"
+    },
+    {
+     "en": "English technical reading",
+     "ar": "قدرة على القراءة التقنية بالإنجليزية"
+    },
+    {
+     "en": "Own laptop; kits are provided in the lab",
+     "ar": "حاسوب محمول شخصي؛ العُدد متوفرة في المختبر"
+    }
+   ],
+   "projects": [
+    {
+     "t": {
+      "en": "BedSense node v2 — capstone ward pilot",
+      "ar": "جهاز بيد سنس 2 — تجربة الجناح النهائية"
+     },
+     "d": {
+      "en": "A four-parameter bedside unit with tiered alarms and offline backfill, run for 72 hours against a reference monitor in the ClinicSim ward.",
+      "ar": "وحدة سرير رباعية القياسات بإنذارات متدرّجة وإعادة إرسال، تعمل 72 ساعة مقابل جهاز مرجعي في جناح عيادة المحاكاة."
+     },
+     "art": {
+      "en": "Artifact: audited device + FHIR event log",
+      "ar": "المُخرَج: جهاز مدقّق + سجل أحداث FHIR"
+     }
+    },
+    {
+     "t": {
+      "en": "Fall & bed-exit detector",
+      "ar": "كاشف السقوط ومغادرة السرير"
+     },
+     "d": {
+      "en": "Pressure + motion fusion with a 15-second escalation policy and false-rate report.",
+      "ar": "دمج الضغط والحركة مع سياسة تصعيد خلال 15 ثانية وتقرير معدل الإنذارات الخاطئة."
+     },
+     "art": {
+      "en": "Artifact: validation dataset + report",
+      "ar": "المُخرَج: مجموعة بيانات تحقق + تقرير"
+     }
+    },
+    {
+     "t": {
+      "en": "Nurse-station dashboard",
+      "ar": "لوحة محطة التمريض"
+     },
+     "d": {
+      "en": "A ward wall-board consuming the device stream, designed for glanceable triage.",
+      "ar": "لوحة جناح تستهلك بثّ الأجهزة، مصمّمة للفحص السريع."
+     },
+     "art": {
+      "en": "Artifact: deployed dashboard",
+      "ar": "المُخرَج: لوحة معروضة"
+     }
+    }
+   ],
+   "facilities": [
+    {
+     "t": {
+      "en": "Bench Lab",
+      "ar": "مختبر الطاولات"
+     },
+     "d": {
+      "en": "24 stations with Arduino/ESP32 kits, pulse simulators, reference monitors",
+      "ar": "24 طاولة بعُدد أردوينو/إي إس بي 32 ومحاكيات نبض وأجهزة مرجعية"
+     }
+    },
+    {
+     "t": {
+      "en": "ClinicSim Ward",
+      "ar": "جناح عيادة المحاكاة"
+     },
+     "d": {
+      "en": "Synthetic ward with scripted patients and network-outage drills",
+      "ar": "جناح اصطناعي بمرضى نصيين وتداريب انقطاع الشبكة"
+     }
+    },
+    {
+     "t": {
+      "en": "FHIR Sandbox",
+      "ar": "بيئة FHIR الاختبارية"
+     },
+     "d": {
+      "en": "Local endpoint mirroring NPHIES-shaped exchange for safe experimentation",
+      "ar": "وصلة محلية تحاكي تبادل NPHIES للتجربة الآمنة"
+     }
+    },
+    {
+     "t": {
+      "en": "Enclosure Shop",
+      "ar": "ورشة الأغلفة"
+     },
+     "d": {
+      "en": "3-D printing and hygiene-material library",
+      "ar": "طباعة ثلاثية الأبعاد ومكتبة مواد صحية"
+     }
+    }
+   ],
+   "pathway": [
+    {
+     "t": {
+      "en": "Mobilise",
+      "ar": "التعبئة"
+     },
+     "d": {
+      "en": "Charter with host university; faculty pair; cohort intake & diagnostic",
+      "ar": "مذكرة مع الجامعة المضيفة؛ شراكة هيئة تدريس؛ قبول وتشخيص"
+     }
+    },
+    {
+     "t": {
+      "en": "Immerse",
+      "ar": "الانغماس"
+     },
+     "d": {
+      "en": "4C cycles: Challenge, Create, Compete, Certify on lab benches",
+      "ar": "دورات 4C: تحدٍّ، إنشاء، منافسة، اعتماد على طاولات المختبر"
+     }
+    },
+    {
+     "t": {
+      "en": "Pilot",
+      "ar": "التجريب"
+     },
+     "d": {
+      "en": "72-hour ward simulation with clinician reviewers and a pass gate",
+      "ar": "محاكاة جناح 72 ساعة بمراجعيين سريريين وبوابة نجاح"
+     }
+    },
+    {
+     "t": {
+      "en": "Scale",
+      "ar": "التوسيع"
+     },
+     "d": {
+      "en": "Badge issuance, employer showcase, next-campus replication kit",
+      "ar": "إصدار الشارات، عرض على الم employeurs، تكرار للجامعة التالية"
+     }
+    }
+   ]
+  },
+  {
+   "code": "HIT-02",
+   "slug": "raspberry-pi-clinical-edge",
+   "track": "HIT",
+   "level": "Advanced",
+   "badge": "Clinical Builder",
+   "status": "open",
+   "weeks": 10,
+   "start": "2027-03-01",
+   "title": {
+    "en": "Embedded Linux Clinic — Advanced Raspberry Pi for Care Environments",
+    "ar": "عيادة لينكس المدمج — رازبيري باي المتقدم لبيئات الرعاية"
+   },
+   "tagline": {
+    "en": "Harden general-purpose Linux into dependable clinical edge machines.",
+    "ar": "تحويل لينكس العام إلى أجهزة طرفية سريرية موثوقة."
+   },
+   "purpose": {
+    "en": "Take engineers beyond single-board demos into production edge computing: secure boot, OTA updates, containerised services, real-time duties and graceful failure in hospitals.",
+    "ar": "نقل المهندسين من تجارب اللوح الواحدة إلى حوسبة طرفية إنتاجية: إقلاع آمن، تحديثات لاسلكية، خدمات معزولة، مهام لحظية، وفشل لبق في المستشفيات."
+   },
+   "context": {
+    "en": "Edge devices increasingly run imaging capture, gateway translation, and privacy firewalls next to the patient. A vulnerable or bricked device becomes clinical risk. This programme teaches Linux as a safety-critical platform.",
+    "ar": "تشغّل الأجهزة الطرفية بشكل متزايد التقاط الصور والبوابات وجدران الخصوصية قرب المريض. وأي جهاز هشّ أو معطّل يصبح خطراً سريرياً. يعلّم هذا البرنامج لينكس كمنصّة حرجة للسلامة."
+   },
+   "mode": {
+    "en": "Hybrid — lab + remote labs",
+    "ar": "هجين — مختبر + مختبرات عن بُعد"
+   },
+   "location": {
+    "en": "Riyadh — B.I.Lab Bench Lab",
+    "ar": "الرياض — مختبر B.I.Lab"
+   },
+   "time": {
+    "en": "Mon–Wed, 6:00–9:00 pm",
+    "ar": "الاثنين–الأربعاء، 6:00–9:00 مساءً"
+   },
+   "tuition": {
+    "en": "Scholarship + sponsored seats",
+    "ar": "مقاعد ابتعاثة ورعاية"
+   },
+   "audience": [
+    {
+     "en": "CS/IT graduates with Linux basics",
+     "ar": "خريجو الحاسب الراغبون بتعميق لينكس"
+    },
+    {
+     "en": "DevOps engineers moving to embedded",
+     "ar": "مهندسو DevOps المتجهون للأنظمة المدمجة"
+    },
+    {
+     "en": "IoT developers from Arduino track progression",
+     "ar": "مطورو IoT من مسار أردوينو"
+    },
+    {
+     "en": "Hospital IT staff owning device fleets",
+     "ar": "منشآت المستشفيات المشغّلة لأساطيل الأجهزة"
+    }
+   ],
+   "outcomes": [
+    {
+     "en": "Build a minimal, hardened Linux image with read-only root and verified boot",
+     "ar": "بناء صورة لينكس صغرية مشدودة بجذر للقراءة فقط وإقلاع موثّق"
+    },
+    {
+     "en": "Run A/B partition OTA updates with automatic rollback",
+     "ar": "تشغيل تحديثات لاسلكية بنظام الحزمتين مع تراجع تلقائي"
+    },
+    {
+     "en": "Deploy containerised services (MQTT bridge, FHIR proxy, PHI scrubber) under resource caps",
+     "ar": "نشر خدمات معزولة (جسر MQTT، وسيط FHIR، مُنقّي البيانات) ضمن حدود موارد"
+    },
+    {
+     "en": "Implement watchdogs, brown-out logging and a fail-safe ward mode",
+     "ar": "تطبيق كلاب حراسة وسجلات انخفاض الجهد ووضع آمان للجناح"
+    },
+    {
+     "en": "Add real-time duties for sampling with PREEMPT_RT thinking",
+     "ar": "إضافة مهام لحظية للعيّنات وفق منهجية PREEMPT_RT"
+    },
+    {
+     "en": "Operate a fleet: inventory, attestation, and remote triage",
+     "ar": "إدارة أسطول:جرد، وإثبات، وفرز عن بُعد"
+    }
+   ],
+   "curriculum": [
+    {
+     "w": "W1",
+     "t": {
+      "en": "Board bring-up & Linux internals",
+      "ar": "تشغيل اللوحة وبواطن لينكس"
+     },
+     "d": {
+      "en": "Device tree, systemd, journal forensics",
+      "ar": "شجرة الجهاز، systemd، تشريح السجلات"
+     }
+    },
+    {
+     "w": "W2",
+     "t": {
+      "en": "Hardening & secure boot",
+      "ar": "التشديد والإقلاع الآمن"
+     },
+     "d": {
+      "en": "Keys, dm-verity, least privilege",
+      "ar": "المفاتيح، dm-verity، أقل صلاحية"
+     }
+    },
+    {
+     "w": "W3",
+     "t": {
+      "en": "Storage strategies for ward data",
+      "ar": "استراتيجيات تخزين بيانات الجناح"
+     },
+     "d": {
+      "en": "Wear levelling, encrypted volumes",
+      "ar": "توزيع البلى، أقراص معمّأة"
+     }
+    },
+    {
+     "w": "W4",
+     "t": {
+      "en": "Containers at the edge",
+      "ar": "الحاويات على الطرف"
+     },
+     "d": {
+      "en": "Resource caps, health probes, restart policy",
+      "ar": "حدود الموارد، فحوص الصحة، سياسة إعادة التشغيل"
+     }
+    },
+    {
+     "w": "W5",
+     "t": {
+      "en": "OTA without bricking",
+      "ar": "تحديثات لاسلكية دون تعطيل"
+     },
+     "d": {
+      "en": "A/B slots, staged rollout, rollback drills",
+      "ar": "حزمتا A/B، نشر متدرّج، تداريب تراجع"
+     }
+    },
+    {
+     "w": "W6",
+     "t": {
+      "en": "Clinical gateway patterns",
+      "ar": "أنماط بوابات سريرية"
+     },
+     "d": {
+      "en": "HL7/FHIR proxying, HL7v2 mapping, MQTT bridges",
+      "ar": "وساطة FHIR وHL7v2، جسور MQTT"
+     }
+    },
+    {
+     "w": "W7",
+     "t": {
+      "en": "Privacy firewall on-device",
+      "ar": "جدار خصوصية على الجهاز"
+     },
+     "d": {
+      "en": "PHI detection, redaction before egress",
+      "ar": "كشف البيانات الطبية وتنقيتها قبل الخروج"
+     }
+    },
+    {
+     "w": "W8",
+     "t": {
+      "en": "Fleet ops & capstone",
+      "ar": "تشغيل الأسطول والمشروع النهائي"
+     },
+     "d": {
+      "en": "Attestation dashboards, incident games",
+      "ar": "لوحات إثبات ومحاكاة حوادث"
+     }
+    }
+   ],
+   "schedule": {
+    "en": "10 weeks · 3 evenings · ~9 hrs/week · intakes Mar & Oct",
+    "ar": "10 أسابيع · 3 أمسيات · نحو 9 ساعات أسبوعياً · دفعتا مارس وأكتوبر"
+   },
+   "prereq": [
+    {
+     "en": "Comfortable on a Linux shell",
+     "ar": "إلمام جيد بسطر أوامر لينكس"
+    },
+    {
+     "en": "One scripting language (Bash/Python)",
+     "ar": "لغة سكربتات واحدة (بايثون/باش)"
+    },
+    {
+     "en": "Own Raspberry Pi 5 (8 GB) or equivalent board",
+     "ar": "امتلاك لوحة رازبيري باي 5 (8غ) أو معادلها"
+    },
+    {
+     "en": "Recommended: BedSense or equivalent hardware experience",
+     "ar": "يُستحسن: خبرة بيد سنس أو معادلها"
+    }
+   ],
+   "projects": [
+    {
+     "t": {
+      "en": "Ward gateway capstone",
+      "ar": "بوابة الجناح — المشروع النهائي"
+     },
+     "d": {
+      "en": "A hardened Pi running FHIR proxy + PHI scrubber + offline queue, surviving a scripted 6-hour outage and a bad OTA.",
+      "ar": "لوحة مشدودة تشغّل وسيط FHIR ومنقّي البيانات وطابور عدم اتصال، وتصمد أمام انقطاع 6 ساعات وتحديث فاسل."
+     },
+     "art": {
+      "en": "Artifact: signed image + ops runbook",
+      "ar": "المُخرَج: صورة موقّعة + دليل تشغيل"
+     }
+    },
+    {
+     "t": {
+      "en": "Device attestation service",
+      "ar": "خدمة إثبات الأجهزة"
+     },
+     "d": {
+      "en": "A fleet view proving boot chain and app versions per device.",
+      "ar": "لوحة أسطول تثبت سلسلة الإقلاع وإصدارات التطبيقات لكل جهاز."
+     },
+     "art": {
+      "en": "Artifact: attestation API",
+      "ar": "المُخرَج: واجهة إثبات"
+     }
+    },
+    {
+     "t": {
+      "en": "Red-team ward drill",
+      "ar": "تدريب الفريق الأحمر على الجناح"
+     },
+     "d": {
+      "en": "Attempt and then fix: persistence, eavesdropping, rollback sabotage.",
+      "ar": "هجوم ثم إصلاح: البقاء، التنصّت، وإعاقة التراجع."
+     },
+     "art": {
+      "en": "Artifact: findings + patches",
+      "ar": "المُخرَج: نتائج وترقيعات"
+     }
+    }
+   ],
+   "facilities": [
+    {
+     "t": {
+      "en": "Edge Rack",
+      "ar": "رفّ الأجهزة الطرفية"
+     },
+     "d": {
+      "en": "Pi fleet bench with power-cut and network-fault injection",
+      "ar": "مقاعد لوحات مع حقن انقطاع الطاقة والشبكة"
+     }
+    },
+    {
+     "t": {
+      "en": "Security Range",
+      "ar": "ساحة الأمن"
+     },
+     "d": {
+      "en": "Isolated network for red-team drills",
+      "ar": "شبكة معزولة لتداريب الفريق الأحمر"
+     }
+    },
+    {
+     "t": {
+      "en": "FHIR Sandbox",
+      "ar": "بيئة FHIR الاختبارية"
+     },
+     "d": {
+      "en": "Gateway targets with synthetic traffic replay",
+      "ar": "أهداف بوابات مع إعادة بثّ اصطناعي"
+     }
+    }
+   ],
+   "pathway": [
+    {
+     "t": {
+      "en": "Mobilise",
+      "ar": "التعبئة"
+     },
+     "d": {
+      "en": "Align with university IT labs; device loans; intake test",
+      "ar": "تنسيق مع مختبرات الجامعة؛إعارة لوحات؛ اختبار قبول"
+     }
+    },
+    {
+     "t": {
+      "en": "Immerse",
+      "ar": "الانغماس"
+     },
+     "d": {
+      "en": "Weekly build-review cycles on real boards",
+      "ar": "دورات بناء ومراجعة أسبوعية على لوحات حقيقية"
+     }
+    },
+    {
+     "t": {
+      "en": "Certify",
+      "ar": "منح الشارة"
+     },
+     "d": {
+      "en": "Gate: survive outage + red-team drill to earn Clinical Builder",
+      "ar": "البوابة: الصمود أمام الانقطاع والهجوم لنيل «بانٍ سريري»"
+     }
+    },
+    {
+     "t": {
+      "en": "Scale",
+      "ar": "التوسيع"
+     },
+     "d": {
+      "en": "Fleet kit for hospital IoT teams; second campus",
+      "ar": "حزمة أسطول لفرق إنترنت الأشياء؛ حرم ثانٍ"
+     }
+    }
+   ]
+  },
+  {
+   "code": "DP-01",
+   "slug": "android-for-clinicians",
+   "track": "DP",
+   "level": "Intermediate",
+   "badge": "Builder",
+   "status": "open",
+   "weeks": 12,
+   "start": "2027-02-15",
+   "title": {
+    "en": "Android for Clinicians — Integrated Doctor & Patient Applications",
+    "ar": "أندرويد للأطباء — تطبيقات متكاملة للطبيب والمريض"
+   },
+   "tagline": {
+    "en": "Ship a paired clinician app and patient app that share one FHIR backbone.",
+    "ar": "أطلق تطبيق طبيب ومريض مترابطين يشتركان في قاعدة FHIR واحدة."
+   },
+   "purpose": {
+    "en": "Produce mobile engineers who can build, test and release healthcare Android apps: clinical UX, offline care plans, secure identity, and app-store readiness.",
+    "ar": "تخريج مهندسي جوّال قادرين على بناء واختبار ونشر تطبيقات أندرويد صحية: تجربة مستخدم سريرية، خطط رعاية دون اتصال، هوية آمنة، وجاهزية المتاجر."
+   },
+   "context": {
+    "en": "Care now happens between visits, on phones. Clinician productivity and patient adherence decide outcomes, yet health apps are rarely built with clinical workflow or Saudi interoperability in mind.",
+    "ar": "تحدث الرعاية اليوم بين الزيارات وعلى الهواتف. وتحدد إنتاجية الطبيب والتزام المريض النتائج، لكن التطبيقات الصحية نادراً ما تُبنى مع مراعاة سير العمل السريري أو التشغيل البيني السعودي."
+   },
+   "mode": {
+    "en": "Hybrid — Android lab + remote",
+    "ar": "هجين — مختبر أندرويد + عن بُعد"
+   },
+   "location": {
+    "en": "Riyadh — B.I.Lab Device Lab",
+    "ar": "الرياض — مختبر الأجهزة في B.I.Lab"
+   },
+   "time": {
+    "en": "Sun–Tue, 6:00–9:00 pm",
+    "ar": "الأحد–الثلاثاء، 6:00–9:00 مساءً"
+   },
+   "tuition": {
+    "en": "Scholarship + sponsored seats",
+    "ar": "مقاعد ابتعاثة ورعاية"
+   },
+   "audience": [
+    {
+     "en": "CS students and junior Android developers",
+     "ar": "طلبة الحاسب ومطورو أندرويد المبتدئون"
+    },
+    {
+     "en": "Clinics' internal IT teams building tools",
+     "ar": "فرق تقنية المعلومات في العيادات"
+    },
+    {
+     "en": "Founders building a first health product",
+     "ar": "المؤسسون لبناء منتج صحي أول"
+    },
+    {
+     "en": " designers moving into health UX",
+     "ar": "المصممون المتجهون لتجربة المستخدم الصحية"
+    }
+   ],
+   "outcomes": [
+    {
+     "en": "Architect a two-app product sharing one FHIR R4 data layer",
+     "ar": "تصميم منتجين بتطبيقين يشتركان في طبقة بيانات FHIR R4"
+    },
+    {
+     "en": "Implement offline care plans with conflict-safe sync",
+     "ar": "تنفيذ خطط رعاية دون اتصال مع مزامنة آمنة للتعارضات"
+    },
+    {
+     "en": "Apply clinical UI patterns: dose confirmation, red-flag barriers, Arabic RTL",
+     "ar": "تطبيق أنماط واجهات سريرية: تأكيد الجرعة، حواجز الإنذار الأحمر، والعربية RTL"
+    },
+    {
+     "en": "Secure identity with biometrics, keystore and session policy",
+     "ar": "تأمين الهوية بالقياسات الحيوية ومخزن المفاتيح وسياسة الجلسات"
+    },
+    {
+     "en": "Test with instrumentation, accessibility audits and PDPL review",
+     "ar": "اختبار بالأدوات الآلية وتدقيق الإتاحة ومراجعة PDPL"
+    },
+    {
+     "en": "Release to internal track with staged rollout and crash triage",
+     "ar": "النشر على مسار داخلي مع تدرّج ومعالجة أعطال"
+    }
+   ],
+   "curriculum": [
+    {
+     "w": "W1",
+     "t": {
+      "en": "Clinical workflow mapping",
+      "ar": "رسم سير العمل السريري"
+     },
+     "d": {
+      "en": "Shadow a clinic; find the two real jobs-to-be-done",
+      "ar": "مراقبة عيادة وتحديد المهمتين الحقيقيتين"
+     }
+    },
+    {
+     "w": "W2",
+     "t": {
+      "en": "Modern Android foundations",
+      "ar": "أساسيات أندرويد الحديثة"
+     },
+     "d": {
+      "en": "Kotlin, Jetpack Compose, module boundaries",
+      "ar": "كوتلن، Jetpack Compose، حدود الوحدات"
+     }
+    },
+    {
+     "w": "W3",
+     "t": {
+      "en": "FHIR data layer on device",
+      "ar": "طبقة بيانات FHIR على الجهاز"
+     },
+     "d": {
+      "en": "Resource models, repositories, synthetic fixtures",
+      "ar": "نماذج الموارد والمستودعات والبيانات الاصطناعية"
+     }
+    },
+    {
+     "w": "W4",
+     "t": {
+      "en": "Clinician experience",
+      "ar": "تجربة الطبيب"
+     },
+     "d": {
+      "en": "Ward lists, sign-off, dose double-check",
+      "ar": "قوائم الجناح والتوقيع ومضاعفة التحقق الجرعي"
+     }
+    },
+    {
+     "w": "W5",
+     "t": {
+      "en": "Patient experience & Arabic-first",
+      "ar": "تجربة المريض والعربية أولاً"
+     },
+     "d": {
+      "en": "Readability, RTL, voice input, low-literacy modes",
+      "ar": "القابلية للقراءة وRTL والإدخال الصوتي"
+     }
+    },
+    {
+     "w": "W6",
+     "t": {
+      "en": "Offline & sync",
+      "ar": "عدم الاتصال والمزامنة"
+     },
+     "d": {
+      "en": "Queues, retries, merge strategy, time integrity",
+      "ar": "الطوابير وإعادة المحاولة ودمج السجلات"
+     }
+    },
+    {
+     "w": "W7",
+     "t": {
+      "en": "Security & PDPL review",
+      "ar": "الأمن ومراجعة PDPL"
+     },
+     "d": {
+      "en": "Threat model, keystore, consent surfaces",
+      "ar": "نموذج التهديدات ومخزن المفاتيح والموافقات"
+     }
+    },
+    {
+     "w": "W8",
+     "t": {
+      "en": "Quality, release & capstone",
+      "ar": "الجودة والإطلاق والمشروع النهائي"
+     },
+     "d": {
+      "en": "Tests, a11y, staged release, store assets",
+      "ar": "الاختبارات والإتاحة والإطلاق التدريجي"
+     }
+    }
+   ],
+   "schedule": {
+    "en": "12 weeks · 3 evenings · ~10 hrs/week · Feb & Sep intakes",
+    "ar": "12 أسبوعاً · 3 أمسيات · نحو 10 ساعات أسبوعياً · دفعتا فبراير وسبتمبر"
+   },
+   "prereq": [
+    {
+     "en": "Any OOP language basics",
+     "ar": "أساسيات أي كائنية البرمجة"
+    },
+    {
+     "en": "Own Android phone for testing",
+     "ar": "هاتف أندرويد شخصي للاختبار"
+    },
+    {
+     "en": "English technical reading",
+     "ar": "قراءة تقنية بالإنجليزية"
+    },
+    {
+     "en": "No prior Android experience required",
+     "ar": "لا يُشترط خبرة سابقة في أندرويد"
+    }
+   ],
+   "projects": [
+    {
+     "t": {
+      "en": "Paired app capstone",
+      "ar": "المشروع النهائي للتطبيقين"
+     },
+     "d": {
+      "en": "A clinician app and patient app exchanging real FHIR tasks; offline for 24h; Arabic and English.",
+      "ar": "تطبيقا طبيب ومريض يتبادلان مهام FHIR حقيقية، ويعملان 24 ساعة دون اتصال، بالعربية والإنجليزية."
+     },
+     "art": {
+      "en": "Artifact: internal-track release",
+      "ar": "المُخرَج: إطلاق على مسار داخلي"
+     }
+    },
+    {
+     "t": {
+      "en": "Accessibility & RTL audit",
+      "ar": "تدقيق الإتاحة وRTL"
+     },
+     "d": {
+      "en": "Screen-reader flow audit with remediation backlog.",
+      "ar": "تدقيق مسار قارئ الشاشة مع خطة معالجة."
+     },
+     "art": {
+      "en": "Artifact: audit report",
+      "ar": "المُخرَج: تقرير تدقيق"
+     }
+    },
+    {
+     "t": {
+      "en": "Threat-model defence",
+      "ar": "دفاع نموذج التهديدات"
+     },
+     "d": {
+      "en": "Attempt session theft and data leakage; patch and prove.",
+      "ar": "محاولة سرقة الجلسات وتسريب البيانات ثم الترقيع والإثبات."
+     },
+     "art": {
+      "en": "Artifact: mitigations",
+      "ar": "المُخرَج: المعالجات"
+     }
+    }
+   ],
+   "facilities": [
+    {
+     "t": {
+      "en": "Device Lab",
+      "ar": "مختبر الأجهزة"
+     },
+     "d": {
+      "en": "30 Android devices across versions and sizes",
+      "ar": "30 جهاز أندرويد بإصدارات وأحجام مختلفة"
+     }
+    },
+    {
+     "t": {
+      "en": "ClinicSim Ward",
+      "ar": "جناح عيادة المحاكاة"
+     },
+     "d": {
+      "en": "Scripted clinicians to test real workflow",
+      "ar": "ممارسون نصيون لاختبار العمل الفعلي"
+     }
+    }
+   ],
+   "pathway": [
+    {
+     "t": {
+      "en": "Mobilise",
+      "ar": "التعبئة"
+     },
+     "d": {
+      "en": "Partner clinic supplies workflow cases",
+      "ar": "تزوّد العيادة الشريكة بحالات سير العمل"
+     }
+    },
+    {
+     "t": {
+      "en": "Immerse",
+      "ar": "الانغماس"
+     },
+     "d": {
+      "en": "4C cycles with weekly clinician review",
+      "ar": "دورات 4C مع مراجعة سريرية أسبوعية"
+     }
+    },
+    {
+     "t": {
+      "en": "Pilot",
+      "ar": "التجريب"
+     },
+     "d": {
+      "en": "Release to pilot users; measure task success",
+      "ar": "إطلاق لمستخدمين تجريبيين وقياس نجاح المهام"
+     }
+    },
+    {
+     "t": {
+      "en": "Scale",
+      "ar": "التوسيع"
+     },
+     "d": {
+      "en": "Template for other campuses; app portfolio",
+      "ar": "قالب للجامعات الأخرى وملف أعمال"
+     }
+    }
+   ]
+  },
+  {
+   "code": "DP-02",
+   "slug": "smart-voice-front-desk",
+   "track": "DP",
+   "level": "Intermediate",
+   "badge": "Builder",
+   "status": "open",
+   "weeks": 8,
+   "start": "2027-04-05",
+   "title": {
+    "en": "VoiceFront — Smart Arabic Voice Front-Desk & Reception",
+    "ar": "فويس فرونت — استقبال صوتي ذكي بالعربية"
+   },
+   "tagline": {
+    "en": "Stand up a dialect-aware clinic reception agent that books, triages and hands over safely.",
+    "ar": "أطلق موظف استقبال عيادة يفهم اللهجات ويحجز ويفرز ويحوّل بأمان."
+   },
+   "purpose": {
+    "en": "Build conversational reception systems for clinics: Arabic speech pipelines, intent design, appointment integration, escalation rules, and measurement.",
+    "ar": "بناء أنظمة استقبال محادثة للعيادات: مسارات كلام عربية، تصميم قصود، ربط مواعيد، قواعد تصعيد، وقياس."
+   },
+   "context": {
+    "en": "Clinic phone queues waste clinical time and lose patients. Voice agents matured, but Arabic dialects and healthcare safety rules defeat naive deployments. VoiceFront pairs speech engineering with the guardrail discipline BrainSAIT developed for clinical assistants.",
+    "ar": "طوابير هاتف العيادات تهدر وقت الأطباء وتفقد المرضى. نضجت المساعدات الصوتية لكن اللهجات العربية وقواعد السلامة تعيق النشر الساذج. يقترن فويس فرونت بهندسة الكلام وانضباط الحواجز الذي طوّرته BrainSAIT."
+   },
+   "mode": {
+    "en": "Hybrid — voice booth + remote",
+    "ar": "هجين — مقصورة الصوت + عن بُعد"
+   },
+   "location": {
+    "en": "Riyadh — B.I.Lab Voice Booth",
+    "ar": "الرياض — مقصورة الصوت في B.I.Lab"
+   },
+   "time": {
+    "en": "Mon–Wed, 6:00–9:00 pm",
+    "ar": "الاثنين–الأربعاء، 6:00–9:00 مساءً"
+   },
+   "tuition": {
+    "en": "Scholarship + sponsored seats",
+    "ar": "مقاعد ابتعاثة ورعاية"
+   },
+   "audience": [
+    {
+     "en": "AI/CS students interested in speech",
+     "ar": "طلبة الذكاء الاصطناعي المهتمون بالكلام"
+    },
+    {
+     "en": "Clinic operations leads",
+     "ar": "قادة تشغيل العيادات"
+    },
+    {
+     "en": "Chatbot developers upgrading to voice",
+     "ar": "مطورو الدردشة الراغبون بالصوت"
+    },
+    {
+     "en": "Customer-experience teams",
+     "ar": "فرق تجربة العميل"
+    }
+   ],
+   "outcomes": [
+    {
+     "en": "Build an Arabic ASR + intent pipeline robust to Gulf and Levantine speech",
+     "ar": "بناء مسار تعرّف كلام وقصود عربي يتحمّل اللهجات الخليجية والشامية"
+    },
+    {
+     "en": "Design reception intents: booking, reschedule, triage routing, directions, billing FAQ",
+     "ar": "تصميم قصود الاستقبال: الحجز وإعادة الجدولة والتوجيه والموقع والأسئلة المالية"
+    },
+    {
+     "en": "Implement safety barriers with mandatory human handover",
+     "ar": "تطبيق حواجز سلامة مع تحويل إلزامي للبشري"
+    },
+    {
+     "en": "Integrate with appointment systems and WhatsApp channels",
+     "ar": "الربط مع أنظمة المواعيد وقنوات واتساب"
+    },
+    {
+     "en": "Measure containment, containment quality and abandonment",
+     "ar": "قياس الاحتواء وجودته وحالات الانقطاع"
+    },
+    {
+     "en": "Record auditable transcripts under PDPL rules",
+     "ar": "تسجيل محادثات قابلة للتدقيق وفق PDPL"
+    }
+   ],
+   "curriculum": [
+    {
+     "w": "W1",
+     "t": {
+      "en": "Reception work analysis",
+      "ar": "تحليل عمل الاستقبال"
+     },
+     "d": {
+      "en": "Call taxonomy from real clinic logs",
+      "ar": "تصنيف المكالمات من سجلات عيادات فعلية"
+     }
+    },
+    {
+     "w": "W2",
+     "t": {
+      "en": "Speech pipeline",
+      "ar": "مسار الكلام"
+     },
+     "d": {
+      "en": "ASR choice, endpointing, barge-in, noise",
+      "ar": "اختيار ASR، وتحديد النهايات والتداخل والضجيج"
+     }
+    },
+    {
+     "w": "W3",
+     "t": {
+      "en": "Arabic NLU for clinics",
+      "ar": "فهم اللغة العربية للعيادات"
+     },
+     "d": {
+      "en": "Intents, slots, dialect tolerance",
+      "ar": "القصود والفراغات وتحمّل اللهجات"
+     }
+    },
+    {
+     "w": "W4",
+     "t": {
+      "en": "Dialogue & escalation design",
+      "ar": "حوار وتصميم التصعيد"
+     },
+     "d": {
+      "en": "Turn policy, safety barriers, handover",
+      "ar": "سياسة الأدوار والحواجز والتحويل"
+     }
+    },
+    {
+     "w": "W5",
+     "t": {
+      "en": "Integration lab",
+      "ar": "مختبر الربط"
+     },
+     "d": {
+      "en": "Appointments, reminders, WhatsApp, telephony",
+      "ar": "المواعيد والتذكير وواتساب والهاتف"
+     }
+    },
+    {
+     "w": "W6",
+     "t": {
+      "en": "Safety & privacy",
+      "ar": "السلامة والخصوصية"
+     },
+     "d": {
+      "en": "Red-lines, PHI handling, consent to record",
+      "ar": "الخطوط الحمراء والبيانات وموافقة التسجيل"
+     }
+    },
+    {
+     "w": "W7",
+     "t": {
+      "en": "Evaluation",
+      "ar": "التقييم"
+     },
+     "d": {
+      "en": "Test conversations, containment metrics, regression packs",
+      "ar": "محادثات اختبار ومؤشرات احتواء وحزم انحدار"
+     }
+    },
+    {
+     "w": "W8",
+     "t": {
+      "en": "Capstone deployment",
+      "ar": "النشر النهائي"
+     },
+     "d": {
+      "en": "Live pilot on a scripted clinic number",
+      "ar": "تجربة حيّة على رقم عيادة نصية"
+     }
+    }
+   ],
+   "schedule": {
+    "en": "8 weeks · 3 evenings · ~8 hrs/week · Apr & Oct intakes",
+    "ar": "8 أسابيع · 3 أمسيات · نحو 8 ساعات أسبوعياً · دفعتا أبريل وأكتوبر"
+   },
+   "prereq": [
+    {
+     "en": "Python basics",
+     "ar": "أساسيات بايثون"
+    },
+    {
+     "en": "Native or fluent Arabic; working English",
+     "ar": "عربية أصيلة أو طليقة وإنجليزية عمل"
+    },
+    {
+     "en": "Headset with mic",
+     "ar": "سماعة بميكروفون"
+    }
+   ],
+   "projects": [
+    {
+     "t": {
+      "en": "Front-desk pilot agent",
+      "ar": "وكيل استقبال تجريبي"
+     },
+     "d": {
+      "en": "An agent handling 20 scripted calls with correct booking and safe handover.",
+      "ar": "وكيل يعالج 20 مكالمة نصية بالحجز الصحيح والتحويل الآمن."
+     },
+     "art": {
+      "en": "Artifact: evaluation pack",
+      "ar": "المُخرَج: حزمة تقييم"
+     }
+    },
+    {
+     "t": {
+      "en": "Dialect stress set",
+      "ar": "مجموعة ضغط اللهجات"
+     },
+     "d": {
+      "en": "Build a 200-utterance Gulf/Levantine/Egyptian test set and report failures.",
+      "ar": "بناء 200 عبارة خليجية وشامية ومصرية وتقرير الإخفاقات."
+     },
+     "art": {
+      "en": "Artifact: test corpus",
+      "ar": "المُخرَج: مجموعة اختبار"
+     }
+    },
+    {
+     "t": {
+      "en": "Refusal & handover audit",
+      "ar": "تدقيق الرفض والتحويل"
+     },
+     "d": {
+      "en": "Adversarial prompts; prove no clinical advice leaks.",
+      "ar": "مداخلات عدائية؛ إثبات عدم تسرب نصيحة طبية."
+     },
+     "art": {
+      "en": "Artifact: safety report",
+      "ar": "المُخرَج: تقرير السلامة"
+     }
+    }
+   ],
+   "facilities": [
+    {
+     "t": {
+      "en": "Voice Booth",
+      "ar": "مقصورة الصوت"
+     },
+     "d": {
+      "en": "Treated booths, reference mic array, noise replay",
+      "ar": "مقصورة معالَجة وميكروفونات مرجعية وبثّ ضجيج"
+     }
+    },
+    {
+     "t": {
+      "en": "Telephony Lab",
+      "ar": "مختبر الهاتفية"
+     },
+     "d": {
+      "en": "SIP sandbox and WhatsApp business simulator",
+      "ar": "بيئة SIP ومحاكي واتساب الأعمال"
+     }
+    },
+    {
+     "t": {
+      "en": "ClinicSim Ward",
+      "ar": "جناح عيادة المحاكاة"
+     },
+     "d": {
+      "en": "Clinician reviewers score every pilot call",
+      "ar": "ممارسون يقيّمون كل مكالمة تجريبية"
+     }
+    }
+   ],
+   "pathway": [
+    {
+     "t": {
+      "en": "Mobilise",
+      "ar": "التعبئة"
+     },
+     "d": {
+      "en": "Choose one clinic line as pilot scope",
+      "ar": "اختيار خط عيادة كنطاق تجريبي"
+     }
+    },
+    {
+     "t": {
+      "en": "Immerse",
+      "ar": "الانغماس"
+     },
+     "d": {
+      "en": "Build-evaluate loops on recorded real calls",
+      "ar": "حلقات بناء وتقييم على مكالمات مسجلة"
+     }
+    },
+    {
+     "t": {
+      "en": "Pilot",
+      "ar": "التجريب"
+     },
+     "d": {
+      "en": "Shadow mode then assisted mode with containment gate",
+      "ar": "وضع الظل ثم المساعد مع بوابة احتواء"
+     }
+    },
+    {
+     "t": {
+      "en": "Scale",
+      "ar": "التوسيع"
+     },
+     "d": {
+      "en": "Reusable intent packs per specialty",
+      "ar": "حزم قصود قابلة لإعادة الاستخدام لكل تخصص"
+     }
+    }
+   ]
+  },
+  {
+   "code": "DP-03",
+   "slug": "bpr-provider-registry-engineering",
+   "track": "DP",
+   "level": "Advanced",
+   "badge": "Lead",
+   "status": "open",
+   "weeks": 10,
+   "start": "2027-03-15",
+   "title": {
+    "en": "BPR Engineering — Provider Identity, Verified Credentials & Rejection Automation",
+    "ar": "هندسة BPR — هوية الممارسين والاعتمادات الموثّقة وأتمتة الرفض"
+   },
+   "tagline": {
+    "en": "Build the trust layer: signed provider credentials and an office that resolves claim rejections.",
+    "ar": "ابنِ طبقة الثقة: اعتمادات موقّعة للممارسين ومكتب يعالج رفض المطالبات."
+   },
+   "purpose": {
+    "en": "Train engineers on verifiable credentials and payer operations: W3C-style signed credentials, key custody, revocation, FHIR Practitioner bundles, and automation that clears NPHIES-style rejections.",
+    "ar": "تدريب المهندسين على الاعتمادات القابلة للتحقق وعمليات الدافع: اعتمادات موقّعة، حيازة مفاتيح، إلغاء، حزم FHIR للممارس، وأتمتة تحلّ رفض المطالبات."
+   },
+   "context": {
+    "en": "Provider identity is the weakest link in clinical data exchange: stale rosters, unverifiable signatures, and rejection queues that stall revenue. BPR is BrainSAIT's live registry project; this programme turns it into a teachable, extendable platform.",
+    "ar": "هوية الممارسين أضعف حلقات تبادل البيانات السريرية: قوائم قديمة، تواقيع غير قابلة للتحقق، وطوابير رفض تعطّل الإيراد. BPR مشروع BrainSAIT حيّ، ويحوّله هذا البرنامج إلى منصّة قابلة للتدريس والتوسيع."
+   },
+   "mode": {
+    "en": "Hybrid — lab + remote",
+    "ar": "هجين — مختبر + عن بُعد"
+   },
+   "location": {
+    "en": "Riyadh — B.I.Lab Registry Lab",
+    "ar": "الرياض — مختبر السجلات في B.I.Lab"
+   },
+   "time": {
+    "en": "Sun–Tue, 6:30–9:00 pm",
+    "ar": "الأحد–الثلاثاء، 6:30–9:00 مساءً"
+   },
+   "tuition": {
+    "en": "Sponsored seats; open scholarship track",
+    "ar": "مقاعد برعاية ومسار ابتعاث مفتوح"
+   },
+   "audience": [
+    {
+     "en": "Backend/security engineers",
+     "ar": "مهندسوا الأنظمة والأمن"
+    },
+    {
+     "en": "Health-informatics graduates",
+     "ar": "خريجو المعلوماتية الصحية"
+    },
+    {
+     "en": "Revenue-cycle analysts moving to engineering",
+     "ar": "محللو دورة الإيراد المتجهون للهندسة"
+    }
+   ],
+   "outcomes": [
+    {
+     "en": "Issue, verify and revoke signed credentials with correct key custody",
+     "ar": "إصدار وتحقق وإلغاء اعتمادات موقّعة بحيازة مفاتيح سليمة"
+    },
+    {
+     "en": "Model Practitioner/Organization in FHIR R4 and map to credential state",
+     "ar": "نمذجة الممارس/المؤسسة في FHIR R4 وربطها بحالة الاعتماد"
+    },
+    {
+     "en": "Build a rejection-intake pipeline that classifies, drafts fixes and tracks SLA",
+     "ar": "بناء مسار استقبال الرفض يصنّف ويمسح التحسينات ويتابع الاتفاقية"
+    },
+    {
+     "en": "Design audit trails regulators and payers can inspect",
+     "ar": "تصميم سجلات تدقيق يستطيع المنظم والدافع فحصها"
+    },
+    {
+     "en": "Ship a working BPR extension module with tests",
+     "ar": "تسليم وحدة توسعة عاملة مع اختبارات"
+    }
+   ],
+   "curriculum": [
+    {
+     "w": "W1",
+     "t": {
+      "en": "Identity in healthcare",
+      "ar": "الهوية في الرعاية الصحية"
+     },
+     "d": {
+      "en": "Rosters, privileges, why they rot",
+      "ar": "القوائم والصلاحيات ولماذا تفسد"
+     }
+    },
+    {
+     "w": "W2",
+     "t": {
+      "en": "Keys, signatures, custody",
+      "ar": "المفاتيح والتواقيع والحيازة"
+     },
+     "d": {
+      "en": "Ed25519, HSM concepts, rotation",
+      "ar": "Ed25519 ومفاهيم HSM والتدوير"
+     }
+    },
+    {
+     "w": "W3",
+     "t": {
+      "en": "Verifiable credentials",
+      "ar": "الاعتمادات القابلة للتحقق"
+     },
+     "d": {
+      "en": "Issuance, proofs, selective disclosure",
+      "ar": "الإصدار والإثباتات والإفشاء الانتقائي"
+     }
+    },
+    {
+     "w": "W4",
+     "t": {
+      "en": "FHIR identity binding",
+      "ar": "ربط الهوية بـ FHIR"
+     },
+     "d": {
+      "en": "Practitioner/Role/Organization mapping",
+      "ar": "ربط الممارس والدور والمؤسسة"
+     }
+    },
+    {
+     "w": "W5",
+     "t": {
+      "en": "Rejection intelligence",
+      "ar": "ذكاء الرفض"
+     },
+     "d": {
+      "en": "Reason-code taxonomy, auto-fix drafts",
+      "ar": "تصنيف الأسباب ومسودات الإصلاح"
+     }
+    },
+    {
+     "w": "W6",
+     "t": {
+      "en": "Audit & revocation",
+      "ar": "التدقيق والإلغاء"
+     },
+     "d": {
+      "en": "Event logs, evidence packs, disputes",
+      "ar": "سجلات الأحداث وأدلة النزاع"
+     }
+    },
+    {
+     "w": "W7",
+     "t": {
+      "en": "Hardening",
+      "ar": "التشديد"
+     },
+     "d": {
+      "en": "Threat model, key compromise drills",
+      "ar": "نموذج التهديد وتداريب تسريب المفاتيح"
+     }
+    },
+    {
+     "w": "W8",
+     "t": {
+      "en": "Capstone module",
+      "ar": "الوحدة النهائية"
+     },
+     "d": {
+      "en": "Extend BPR; defend it; measure cycle-time gain",
+      "ar": "توسعة BPR والدفاع عنه وقياس زمن الدورة"
+     }
+    }
+   ],
+   "schedule": {
+    "en": "10 weeks · 3 evenings · ~9 hrs/week · Mar & Sep intakes",
+    "ar": "10 أسابيع · 3 أمسيات · نحو 9 ساعات · دفعتا مارس وسبتمبر"
+   },
+   "prereq": [
+    {
+     "en": "One backend language fluently",
+     "ar": "إتقان لغة أنظمة خلفية واحدة"
+    },
+    {
+     "en": "TLS/JSON Web Token basics",
+     "ar": "أساسيات TLS وJSON Web Token"
+    },
+    {
+     "en": "FHIR basics or completion of HIT/AI track",
+     "ar": "أساسيات FHIR أو إتمام مسار"
+    }
+   ],
+   "projects": [
+    {
+     "t": {
+      "en": "Credential issuer + verifier service",
+      "ar": "خدمة إصدار وتحقق الاعتمادات"
+     },
+     "d": {
+      "en": "Issue to a synthetic roster, verify offline, revoke on event.",
+      "ar": "إصدار لقائمة اصطناعية وتحقق دون اتصال وإلغاء عند حدث."
+     },
+     "art": {
+      "en": "Artifact: deployable service",
+      "ar": "المُخرَج: خدمة قابلة للنشر"
+     }
+    },
+    {
+     "t": {
+      "en": "Rejection autopilot",
+      "ar": "الطيار الآلي للرفض"
+     },
+     "d": {
+      "en": "Classify 500 synthetic rejections; draft fixes; prove cycle-time cut.",
+      "ar": "تصنيف 500 رفض اصطناعي ومساغة إصلاحات وإثبات خفض الزمن."
+     },
+     "art": {
+      "en": "Artifact: benchmark report",
+      "ar": "المُخرَج: تقرير قياس"
+     }
+    }
+   ],
+   "facilities": [
+    {
+     "t": {
+      "en": "Registry Lab",
+      "ar": "مختبر السجلات"
+     },
+     "d": {
+      "en": "Isolated BPR sandbox with synthetic provider roster",
+      "ar": "بيئة BPR معزولة بقائمة مقدمي خدمة اصطناعية"
+     }
+    },
+    {
+     "t": {
+      "en": "Payer Simulation",
+      "ar": "محاكاة الدافع"
+     },
+     "d": {
+      "en": "Rejection generators with reason-code control",
+      "ar": "مولدات رفض بأسباب قابلة للتحكم"
+     }
+    },
+    {
+     "t": {
+      "en": "Security Range",
+      "ar": "ساحة الأمن"
+     },
+     "d": {
+      "en": "Key-compromise and replay drills",
+      "ar": "تداريب تسريب المفاتيح وإعادة الإرسال"
+     }
+    }
+   ],
+   "pathway": [
+    {
+     "t": {
+      "en": "Mobilise",
+      "ar": "التعبئة"
+     },
+     "d": {
+      "en": "Align with a payer or hospital group on a rejection category",
+      "ar": "اتفاق مع دافع أو مجموعة مستشفيات على فئة رفض"
+     }
+    },
+    {
+     "t": {
+      "en": "Immerse",
+      "ar": "الانغماس"
+     },
+     "d": {
+      "en": "Build/verify cycles with security review gates",
+      "ar": "حلقات بناء وتحقق بمراجعات أمنية"
+     }
+    },
+    {
+     "t": {
+      "en": "Pilot",
+      "ar": "التجريب"
+     },
+     "d": {
+      "en": "Shadow the live queue; measure precision of fixes",
+      "ar": "محاكاة الطابور الحي وقياس دقة الإصلاحات"
+     }
+    },
+    {
+     "t": {
+      "en": "Scale",
+      "ar": "التوسيع"
+     },
+     "d": {
+      "en": "Module marketplace across partner universities",
+      "ar": "سوق وحدات عبر الجامعات الشريكة"
+     }
+    }
+   ]
+  },
+  {
+   "code": "AI-01",
+   "slug": "health-ai-engineering-fhir-nphies",
+   "track": "AI",
+   "level": "Advanced",
+   "badge": "Lead",
+   "status": "open",
+   "weeks": 14,
+   "start": "2027-02-22",
+   "title": {
+    "en": "Health-AI Engineering — FHIR R4 & NPHIES Interoperability",
+    "ar": "هندسة الذكاء الاصطناعي الصحي — التشغيل البيني FHIR R4 وNPHIES"
+   },
+   "tagline": {
+    "en": "Make models clinically useful: real data exchange, real constraints, real endpoints.",
+    "ar": "اجعل النماذج مفيدة سريريا: تبادل بيانات حقيقي بقيود ووصلات حقيقية."
+   },
+   "purpose": {
+    "en": "Engineer AI services that sit inside national health exchange: FHIR-native pipelines, terminology binding, conformance testing, latency budgeting, and safe deployment.",
+    "ar": "هندسة خدمات ذكاء اصطناعي داخل التبادل الصحي الوطني: مسارات FHIR، ربط المصطلحات، اختبار المطابقة، ميزانية الاستجابة، ونشر آمن."
+   },
+   "context": {
+    "en": "Health-AI pilots fail on plumbing, not maths. Teams that can move data correctly through FHIR and the Saudi exchange earn the right to deploy models. This is the scarce skill.",
+    "ar": "تنجح طيارحات الذكاء الاصطناعي الصحي بالسباكة لا بالرياضيات. الفرق القادرة على تحريك البيانات عبر FHIR والتبادل السعودي تكسب حق نشر النماذج. هذه هي المهارة النادرة."
+   },
+   "mode": {
+    "en": "Hybrid — lab + remote",
+    "ar": "هجين — مختبر + عن بُعد"
+   },
+   "location": {
+    "en": "Riyadh — B.I.Lab Interop Lab",
+    "ar": "الرياض — مختبر التشغيل البيني"
+   },
+   "time": {
+    "en": "Sat–Tue, 5:30–9:00 pm",
+    "ar": "السبت–الثلاثاء، 5:30–9:00 مساءً"
+   },
+   "tuition": {
+    "en": "Scholarship + sponsored seats",
+    "ar": "مقاعد ابتعاثة ورعاية"
+   },
+   "audience": [
+    {
+     "en": "Data/AI engineers in health sector",
+     "ar": "مهندسو البيانات في القطاع الصحي"
+    },
+    {
+     "en": "Clinical informaticians",
+     "ar": "المعلوماتيون السريريون"
+    },
+    {
+     "en": "Integration developers from hospital IT",
+     "ar": "مطورو التكامل في تقنية المستشفيات"
+    }
+   ],
+   "outcomes": [
+    {
+     "en": "Model clinical reality as FHIR resources and profiles",
+     "ar": "نمذجة الواقع السريري كموردات وملفات FHIR"
+    },
+    {
+     "en": "Build conformance-tested endpoints against a national-exchange simulator",
+     "ar": "بناء وصلات مختبرة المطابقة مع محاكي التبادل الوطني"
+    },
+    {
+     "en": "Bind LOINC/SNOMED-style terminology safely",
+     "ar": "ربط المصطلحات (لوسيك/سنومد) بسلامة"
+    },
+    {
+     "en": "Design ML pipelines with provenance and drift monitoring",
+     "ar": "تصميم مسارات تعلّم مع المصدرية ومراقبة الانحراف"
+    },
+    {
+     "en": "Deploy behind guardrails with a rollback plan",
+     "ar": "النشر خلف حواجز مع خطة تراجع"
+    }
+   ],
+   "curriculum": [
+    {
+     "w": "W1",
+     "t": {
+      "en": "Exchange anatomy",
+      "ar": "تشريح التبادل"
+     },
+     "d": {
+      "en": "Claims, encounters, providers, consent",
+      "ar": "المطالبات والزيارات والممارسون والموافقات"
+     }
+    },
+    {
+     "w": "W2",
+     "t": {
+      "en": "FHIR resource deep dive",
+      "ar": "تعمّق في موارد FHIR"
+     },
+     "d": {
+      "en": "Profiles, extensions, identity",
+      "ar": "الملفات والامتدادات والهوية"
+     }
+    },
+    {
+     "w": "W3",
+     "t": {
+      "en": "Terminology & coding",
+      "ar": "المصطلحات والترميز"
+     },
+     "d": {
+      "en": "ValueSets, mapping hygiene, versioning",
+      "ar": "مجموع القيم وصحة الخرائط والإصدارات"
+     }
+    },
+    {
+     "w": "W4",
+     "t": {
+      "en": "Pipeline engineering",
+      "ar": "هندسة المسارات"
+     },
+     "d": {
+      "en": "Feature stores for episodic data",
+      "ar": "مخازن خصائص للبيانات الزمنية"
+     }
+    },
+    {
+     "w": "W5",
+     "t": {
+      "en": "Model integration patterns",
+      "ar": "أنماط دمج النماذج"
+     },
+     "d": {
+      "en": "Scoring services, decision records",
+      "ar": "خدمات التسجيل وسجلات القرار"
+     }
+    },
+    {
+     "w": "W6",
+     "t": {
+      "en": "Conformance & load",
+      "ar": "المطابقة والضغط"
+     },
+     "d": {
+      "en": "Validator suites, latency budget",
+      "ar": "حزم تحقق وميزانية الاستجابة"
+     }
+    },
+    {
+     "w": "W7",
+     "t": {
+      "en": "Safety & monitoring",
+      "ar": "السلامة والمراقبة"
+     },
+     "d": {
+      "en": "Drift, alerting, kill-switch",
+      "ar": "الانحراف والتنبيه ومفتاح الإيقاف"
+     }
+    },
+    {
+     "w": "W8",
+     "t": {
+      "en": "Capstone integration",
+      "ar": "التكامل النهائي"
+     },
+     "d": {
+      "en": "Ship one working service into the simulator",
+      "ar": "تسليم خدمة عاملة في المحاكي"
+     }
+    }
+   ],
+   "schedule": {
+    "en": "14 weeks · 4 sessions/week · ~12 hrs/week · Feb & Aug",
+    "ar": "14 أسبوعاً · 4 جلسات أسبوعياً · نحو 12 ساعة · فبراير وأغسطس"
+   },
+   "prereq": [
+    {
+     "en": "Two years of production engineering or AI-0 track",
+     "ar": "سنتا خبرة هندسية أو إتمام مسار الذكاء"
+    },
+    {
+     "en": "REST/JSON proficiency",
+     "ar": "إتقان REST/JSON"
+    },
+    {
+     "en": "Healthcare exposure helpful, not required",
+     "ar": "المام بالقطاع الصحي مفيد وغير ملزم"
+    }
+   ],
+   "projects": [
+    {
+     "t": {
+      "en": "Interoperability service capstone",
+      "ar": "مشروع خدمة التشغيل البيني"
+     },
+     "d": {
+      "en": "A model-backed endpoint passing 40 conformance scenarios in the exchange simulator.",
+      "ar": "وصلة مدعومة بنموذج تجتاز 40 سيناريو مطابقة في محاكي التبادل."
+     },
+     "art": {
+      "en": "Artifact: conformance report",
+      "ar": "المُخرَج: تقرير المطابقة"
+     }
+    },
+    {
+     "t": {
+      "en": "Drift early-warning kit",
+      "ar": "حزمة الإنذار المبكر للانحراف"
+     },
+     "d": {
+      "en": "Detect input drift on synthetic encounter streams.",
+      "ar": "كشف انحراف المدخلات على تدفقات زيارات اصطناعية."
+     },
+     "art": {
+      "en": "Artifact: monitor + alerts",
+      "ar": "المُخرَج: مراقب وتنبيهات"
+     }
+    }
+   ],
+   "facilities": [
+    {
+     "t": {
+      "en": "Interop Lab",
+      "ar": "مختبر التشغيل البيني"
+     },
+     "d": {
+      "en": "Exchange simulator, validator suites, traffic replay",
+      "ar": "محاكي تبادل وحزم تحقق وإعادة بثّ"
+     }
+    },
+    {
+     "t": {
+      "en": "ClinicSim Ward",
+      "ar": "جناح عيادة المحاكاة"
+     },
+     "d": {
+      "en": "Encounter streams from scripted patients",
+      "ar": "تدفقات زيارات من مرضى نصيين"
+     }
+    }
+   ],
+   "pathway": [
+    {
+     "t": {
+      "en": "Mobilise",
+      "ar": "التعبئة"
+     },
+     "d": {
+      "en": "Agree one exchange use-case with a partner",
+      "ar": "اتفاق على حالة تبادل مع شريك"
+     }
+    },
+    {
+     "t": {
+      "en": "Immerse",
+      "ar": "الانغماس"
+     },
+     "d": {
+      "en": "Conformance-first build cycles",
+      "ar": "حلقات بناء بالمطابقة أولاً"
+     }
+    },
+    {
+     "t": {
+      "en": "Pilot",
+      "ar": "التجريب"
+     },
+     "d": {
+      "en": "Service runs in shadow against real traffic",
+      "ar": "تشغيل الخدمة في الظل على حركة حقيقية"
+     }
+    },
+    {
+     "t": {
+      "en": "Scale",
+      "ar": "التوسيع"
+     },
+     "d": {
+      "en": "Reusable integration packs per domain",
+      "ar": "حزم تكامل قابلة لإعادة الاستخدام لكل مجال"
+     }
+    }
+   ]
+  },
+  {
+   "code": "AI-02",
+   "slug": "arabic-clinical-nlp-medical-llm",
+   "track": "AI",
+   "level": "Advanced",
+   "badge": "Clinical Builder",
+   "status": "soon",
+   "weeks": 10,
+   "start": "2027-09-06",
+   "title": {
+    "en": "Arabic Clinical NLP & Medical LLM Systems",
+    "ar": "معالجة اللغة العربية السريرية ونظم النماذج الطبية الكبيرة"
+   },
+   "tagline": {
+    "en": "Teach machines to read Arabic charts and answer like a careful clinician.",
+    "ar": "علّم الآلات قراءة الملفات العربية والإجابة كطبيب حذر."
+   },
+   "purpose": {
+    "en": "Build Arabic-language clinical NLP: coding, entity extraction, summarisation and retrieval-grounded answering with strict safety gates.",
+    "ar": "بناء معالجة لغة عربية سريرية: ترميز واستخراج كيانات وتلخيص وإجابة مبنية على الاسترجاع بحواجز سلامة صارمة."
+   },
+   "context": {
+    "en": "Most clinical text in the region is Arabic, often mixed with English medical terms. General models misread dialect and invent certainty. Clinically usable Arabic NLP needs domain data, careful evaluation and refusal discipline.",
+    "ar": "معظم النصوص السريرية في المنطقة عربية، وتختلط بمصطلحات إنجليزية. والنماذج العامة تسيء فهم اللهجة وتختيق يقيناً. وتحتاج المعالجة السريرية العربية بيانات تخصصية وتقييماً دقيقاً وانضباط رفض."
+   },
+   "mode": {
+    "en": "Remote-first with monthly lab days",
+    "ar": "عن بُعد أساساً مع أيام مختبر شهرية"
+   },
+   "location": {
+    "en": "Riyadh — B.I.Lab + remote",
+    "ar": "الرياض — B.I.Lab + عن بُعد"
+   },
+   "time": {
+    "en": "Tue & Thu, 7:00–9:30 pm + Lab Saturday",
+    "ar": "الثلاثاء والخميس، 7:00–9:30 مساءً + سبت المختبر"
+   },
+   "tuition": {
+    "en": "Scholarship track; sponsored seats",
+    "ar": "مسار ابتعاث ومقاعد برعاية"
+   },
+   "audience": [
+    {
+     "en": "NLP/ML engineers",
+     "ar": "مهندسو الذكاء الاصطناعي واللغة"
+    },
+    {
+     "en": "Clinical informaticians",
+     "ar": "المعلوماتيون السريريون"
+    },
+    {
+     "en": "Research assistants in health AI",
+     "ar": "المساعدون البحثيون في الذكاء الصحي"
+    }
+   ],
+   "outcomes": [
+    {
+     "en": "Curate Arabic clinical corpora with de-identification",
+     "ar": "تهيئة مضاحيم عربية سريرية مع إخفاء الهوية"
+    },
+    {
+     "en": "Train/evaluate extractive models for problems, drugs, procedures",
+     "ar": "تدريب وتقييم نماذج استخراج المشكلات والأدوية والإجراءات"
+    },
+    {
+     "en": "Build retrieval-grounded answerers with citation requirements",
+     "ar": "بناء مجيبات مبنية على استرجاع مع اشتراط التوثيق"
+    },
+    {
+     "en": "Implement refusal and escalation policies",
+     "ar": "تنفيذ سياسة الرفض والتصعيد"
+    },
+    {
+     "en": "Run bilingual clinical evaluation with clinicians",
+     "ar": "إدارة تقييم ثنائي اللغة مع ممارسين"
+    }
+   ],
+   "curriculum": [
+    {
+     "w": "W1",
+     "t": {
+      "en": "Arabic clinical text reality",
+      "ar": "واقع النص السريري العربي"
+     },
+     "d": {
+      "en": "Code-switching, script, normalization",
+      "ar": "المزج اللغوي والضبط والتطبيع"
+     }
+    },
+    {
+     "w": "W2",
+     "t": {
+      "en": "Corpora & privacy",
+      "ar": "المضاحيم والخصوصية"
+     },
+     "d": {
+      "en": "Synthetic-first data, consent, masking",
+      "ar": "بيانات اصطناعية والموافقة والإخفاء"
+     }
+    },
+    {
+     "w": "W3",
+     "t": {
+      "en": "Extraction tasks",
+      "ar": "مهام الاستخراج"
+     },
+     "d": {
+      "en": "NER for problems, drugs, dose units",
+      "ar": "الكيانات للمشكلات والأدوية والجرعات"
+     }
+    },
+    {
+     "w": "W4",
+     "t": {
+      "en": "Clinical coding",
+      "ar": "الترميز السريري"
+     },
+     "d": {
+      "en": "Arabic-to-code mapping and review loops",
+      "ar": "ربط العربية بالرموز وحلقات المراجعة"
+     }
+    },
+    {
+     "w": "W5",
+     "t": {
+      "en": "Retrieval-grounded generation",
+      "ar": "توليد مبني على الاسترجاع"
+     },
+     "d": {
+      "en": "Index design, citations, abstention",
+      "ar": "تصميم الفهرس والتوثيق والامتناع"
+     }
+    },
+    {
+     "w": "W6",
+     "t": {
+      "en": "Evaluation with clinicians",
+      "ar": "التقييم مع الممارسين"
+     },
+     "d": {
+      "en": "Rubrics, inter-rater, harm audits",
+      "ar": "محكات واتفاق المحكّمين وتدقيق الضرر"
+     }
+    }
+   ],
+   "schedule": {
+    "en": "10 weeks · 2 evenings + monthly lab · ~8 hrs/week · Sep intake",
+    "ar": "10 أسابيع · أمسيتان + مختبر شهري · نحو 8 ساعات · دفعة سبتمبر"
+   },
+   "prereq": [
+    {
+     "en": "Python and ML fundamentals",
+     "ar": "أساسيات بايثون والتعلم الآلي"
+    },
+    {
+     "en": "Native Arabic fluency",
+     "ar": "طلاقة عربية أصيلة"
+    },
+    {
+     "en": "Basic clinical exposure recommended",
+     "ar": "إلمام سريري أساسي مستحسن"
+    }
+   ],
+   "projects": [
+    {
+     "t": {
+      "en": "Arabic problem-list extractor",
+      "ar": "مستخرج قائمة المشكلات العربية"
+     },
+     "d": {
+      "en": "Extract and code problems from synthetic Arabic notes with a clinician-scored error taxonomy.",
+      "ar": "استخراج المشكلات من ملفات اصطناعية وتقييم سريري للأخطاء."
+     },
+     "art": {
+      "en": "Artifact: model card + eval set",
+      "ar": "المُخرَج: بطاقة نموذج وحزمة تقييم"
+     }
+    },
+    {
+     "t": {
+      "en": "Grounded clinic answering assistant",
+      "ar": "مساعد إجابات موثّق للعيادة"
+     },
+     "d": {
+      "en": "Answers only with citations or explicit refusal; audited on 300 scripted questions.",
+      "ar": "إجابات بالتوثيق أو رفض صريح، بمدققة 300 سؤال نصي."
+     },
+     "art": {
+      "en": "Artifact: safety audit",
+      "ar": "المُخرَج: تدقيق السلامة"
+     }
+    }
+   ],
+   "facilities": [
+    {
+     "t": {
+      "en": "Language Lab",
+      "ar": "مختبر اللغة"
+     },
+     "d": {
+      "en": "GPU workstations and Arabic annotation tooling",
+      "ar": "محطات رسوم ومواد تعليم عربية"
+     }
+    },
+    {
+     "t": {
+      "en": "ClinicSim Review Room",
+      "ar": "قاعة مراجعة المحاكاة"
+     },
+     "d": {
+      "en": "Monthly clinician evaluation sessions",
+      "ar": "جلسات تقييم سريرية شهرية"
+     }
+    }
+   ],
+   "pathway": [
+    {
+     "t": {
+      "en": "Mobilise",
+      "ar": "التعبئة"
+     },
+     "d": {
+      "en": "Define target documents with partner hospital",
+      "ar": "تحديد المستندات مع المستشفى الشريك"
+     }
+    },
+    {
+     "t": {
+      "en": "Immerse",
+      "ar": "الانغماس"
+     },
+     "d": {
+      "en": "Annotate-evaluate cycles with clinicians",
+      "ar": "حلقات تعليم وتقييم مع الممارسين"
+     }
+    },
+    {
+     "t": {
+      "en": "Certify",
+      "ar": "منح الشارة"
+     },
+     "d": {
+      "en": "Harm-audit pass gates Clinical Builder",
+      "ar": "اجتياز تدقيق الضروب لمنح «بانٍ سريري»"
+     }
+    },
+    {
+     "t": {
+      "en": "Scale",
+      "ar": "التوسيع"
+     },
+     "d": {
+      "en": "Release corpora and models as open assets",
+      "ar": "إتاحة المضاحيم والنماذج كمصادر مفتوحة"
+     }
+    }
+   ]
+  },
+  {
+   "code": "TS-01",
+   "slug": "pdpl-health-data-governance-cybersecurity",
+   "track": "TS",
+   "level": "Intermediate",
+   "badge": "Builder",
+   "status": "open",
+   "weeks": 8,
+   "start": "2027-03-08",
+   "title": {
+    "en": "PDPL Health Data Governance & Clinical Cybersecurity",
+    "ar": "حوكمة البيانات الصحية وفق PDPL والأمن السيبراني السريري"
+   },
+   "tagline": {
+    "en": "Run the controls that keep patient data lawful, available and safe.",
+    "ar": "شغّل الضوابط التي تحفظ بيانات المرضى نظاميةً ومتاحةً وآمنة."
+   },
+   "purpose": {
+    "en": "Equip health-IT and compliance staff to operationalise PDPL: classification, access design, audit evidence, incident response and vendor assurance.",
+    "ar": "تجهيز فرق التقنية والامتثال لتفعيل PDPL: التصنيف، وتصميم الصلاحيات، وأدلة التدقيق، والاستجابة للحوادث، وضمان الموردين."
+   },
+   "context": {
+    "en": "Healthcare is the most targeted sector and the most regulated data class in Saudi Arabia. Audits fail on evidence, not intent. This programme converts legal text into working controls that survive inspection.",
+    "ar": "القطاع الصحي أكثر القطاعات استهدافاً وأشد فئات البيانات تنظيماً في المملكة. وتفشل عمليات التدقيق في الأدلة لا في النوايا. يحوّل هذا البرنامج النص القانوني إلى ضوابط عاملة تصمد أمام الفحص."
+   },
+   "mode": {
+    "en": "Hybrid — security range + remote",
+    "ar": "هجين — ساحة الأمن + عن بُعد"
+   },
+   "location": {
+    "en": "Riyadh — B.I.Lab Security Range",
+    "ar": "الرياض — ساحة الأمن في B.I.Lab"
+   },
+   "time": {
+    "en": "Sun & Tue, 6:30–9:00 pm",
+    "ar": "الأحد والثلاثاء، 6:30–9:00 مساءً"
+   },
+   "tuition": {
+    "en": "Sponsored seats; limited scholarships",
+    "ar": "مقاعد برعاية وابتعاث محدود"
+   },
+   "audience": [
+    {
+     "en": "Health-IT administrators",
+     "ar": "إداريو تقنية المعلومات الصحية"
+    },
+    {
+     "en": "Compliance and risk officers",
+     "ar": "مسؤولو الامتثال والمخاطر"
+    },
+    {
+     "en": "Security analysts entering healthcare",
+     "ar": "محللو الأمن الداخلون إلى القطاع الصحي"
+    }
+   ],
+   "outcomes": [
+    {
+     "en": "Classify clinical data and design least-privilege access",
+     "ar": "تصنيف البيانات السريرية وتصميم صلاحية الحد الأدنى"
+    },
+    {
+     "en": "Build audit evidence packs that survive inspection",
+     "ar": "بناء أدلة تدقيق تصمد أمام الفحص"
+    },
+    {
+     "en": "Run tabletop and live-fire incident exercises",
+     "ar": "إدارة تمارين حوادث مكتبية وحِية"
+    },
+    {
+     "en": "Assess vendors and maintain risk registers",
+     "ar": "تقييم الموردين وصيانة سجلات المخاطر"
+    },
+    {
+     "en": "Instrument logging and detection for PHI flows",
+     "ar": "ضبط السجلات والكشف لتدفقات البيانات الصحية"
+    }
+   ],
+   "curriculum": [
+    {
+     "w": "W1",
+     "t": {
+      "en": "PDPL on the ward",
+      "ar": "PDPL في الجناح"
+     },
+     "d": {
+      "en": "Lawful basis, consent, patient rights",
+      "ar": "الأساس النظامي والموافقات وحقوق المريض"
+     }
+    },
+    {
+     "w": "W2",
+     "t": {
+      "en": "Data classification lab",
+      "ar": "مختبر تصنيف البيانات"
+     },
+     "d": {
+      "en": "Mapping PHI across systems",
+      "ar": "خرائط البيانات الصحية عبر الأنظمة"
+     }
+    },
+    {
+     "w": "W3",
+     "t": {
+      "en": "Access architecture",
+      "ar": "بنية الصلاحيات"
+     },
+     "d": {
+      "en": "Roles, break-glass, attestation",
+      "ar": "الأدوار ووضع الطوارئ والإثبات"
+     }
+    },
+    {
+     "w": "W4",
+     "t": {
+      "en": "Detection & logging",
+      "ar": "الكشف والسجلات"
+     },
+     "d": {
+      "en": "Alert design that avoids fatigue",
+      "ar": "تصميم تنبيهات تتجنب الإرهاق"
+     }
+    },
+    {
+     "w": "W5",
+     "t": {
+      "en": "Incident response",
+      "ar": "الاستجابة للحوادث"
+     },
+     "d": {
+      "en": "Tabletop then live-fire drill",
+      "ar": "تمرين مكتبي ثم تدريب حّي"
+     }
+    },
+    {
+     "w": "W6",
+     "t": {
+      "en": "Audit & assurance",
+      "ar": "التدقيق والضمان"
+     },
+     "d": {
+      "en": "Evidence packs, vendor files, capstone",
+      "ar": "أدلة التدقيق وملفات الموردين والمشروع النهائي"
+     }
+    }
+   ],
+   "schedule": {
+    "en": "8 weeks · 2 evenings · ~6 hrs/week · intakes Mar & Oct",
+    "ar": "8 أسابيع · أمسيتان · نحو 6 ساعات أسبوعياً · دفعتا مارس وأكتوبر"
+   },
+   "prereq": [
+    {
+     "en": "IT, clinical or audit background",
+     "ar": "خلفية تقنية أو سريرية أو تدقيقية"
+    },
+    {
+     "en": "Working Arabic fluency; English technical reading",
+     "ar": "طلاقة عملية بالعربية وقراءة تقنية بالإنجليزية"
+    }
+   ],
+   "projects": [
+    {
+     "t": {
+      "en": "Clinic control pack",
+      "ar": "حزمة ضوابط العيادة"
+     },
+     "d": {
+      "en": "A working control set with evidence for one clinical workflow, reviewed against a PDPL checklist.",
+      "ar": "مجموعة ضوابط عاملة بدليل لمسار سريري واحد، مراجعة بقائمة تحقق PDPL."
+     },
+     "art": {
+      "en": "Artifact: audit-ready pack",
+      "ar": "المُخرج: حزمة جاهزة للتدقيق"
+     }
+    },
+    {
+     "t": {
+      "en": "Live-fire breach drill",
+      "ar": "تدريب اختراق حّي"
+     },
+     "d": {
+      "en": "Detect, contain and report a simulated PHI exfiltration within the reporting window.",
+      "ar": "كشف وتسويق والإبلاغ عن تسريب وهمي للبيانات الصحية ضمن مهلة الإبلاغ."
+     },
+     "art": {
+      "en": "Artifact: incident report",
+      "ar": "المخرج: تقرير الحادث"
+     }
+    }
+   ],
+   "facilities": [
+    {
+     "t": {
+      "en": "Security Range",
+      "ar": "ساحة الأمن"
+     },
+     "d": {
+      "en": "Isolated clinical network for live exercises",
+      "ar": "شبكة سريرية معزولة للتمارين الحية"
+     }
+    },
+    {
+     "t": {
+      "en": "Evidence Room",
+      "ar": "غرفة الأدلة"
+     },
+     "d": {
+      "en": "Audit workbench and control libraries",
+      "ar": "منضدة تدقيق ومكتبات ضوابط"
+     }
+    },
+    {
+     "t": {
+      "en": "ClinicSim Ward",
+      "ar": "جناح المحاكاة السريرية"
+     },
+     "d": {
+      "en": "Where controls meet real workflow friction",
+      "ar": "حيث تلتقي الضوابط باحتكاك العمل الفعلي"
+     }
+    }
+   ],
+   "pathway": [
+    {
+     "t": {
+      "en": "Mobilise",
+      "ar": "التعبئة"
+     },
+     "d": {
+      "en": "Pick one clinical workflow as the scope",
+      "ar": "اختيار مسار سريري واحد كنطاق"
+     }
+    },
+    {
+     "t": {
+      "en": "Immerse",
+      "ar": "الانغماس"
+     },
+     "d": {
+      "en": "Control design with red-team feedback",
+      "ar": "تصميم الضوابط بتغذية الفريق الأحمر"
+     }
+    },
+    {
+     "t": {
+      "en": "Certify",
+      "ar": "منح الشارة"
+     },
+     "d": {
+      "en": "Pass the drill and the evidence review",
+      "ar": "اجتياز التدريب ومراجعة الأدلة"
+     }
+    },
+    {
+     "t": {
+      "en": "Scale",
+      "ar": "التوسيع"
+     },
+     "d": {
+      "en": "Reusable control packs per specialty",
+      "ar": "حزم ضوابط قابلة لإعادة الاستخدام لكل تخصص"
+     }
+    }
+   ]
+  },
+  {
+   "code": "RB-01",
+   "slug": "clinical-robotics-care-assistants",
+   "track": "RB",
+   "level": "Advanced",
+   "badge": "Lead",
+   "status": "soon",
+   "weeks": 14,
+   "start": "2027-09-20",
+   "title": {
+    "en": "Clinical Robotics & Care Assistants",
+    "ar": "الروبوتات السريرية ومساعدو الرعاية"
+   },
+   "tagline": {
+    "en": "Build machines that move safely around patients.",
+    "ar": "ابنِ آلات تتحرك بأمان حول المرضى."
+   },
+   "purpose": {
+    "en": "Develop service robots for care settings: safe motion, human-aware navigation, supply manipulation and clinical usability.",
+    "ar": "تطوير روبوتات خدمية لبيئات الرعاية: حركة آمنة، وملاحة واعية بالإنسان، والتعامل مع المستلزمات، وقابلية الاستخدام السريرية."
+   },
+   "context": {
+    "en": "Staff shortages push hospitals toward automation for transport and monitoring rounds. Care floors are the hardest place for robots: people, tubes, narrow corridors and zero tolerance for contact.",
+    "ar": "يدفع نقص الكوادر المستشفيات نحو أتمتة النقل وجولات المراقبة. وأرضيات الرعاية هي الأصعب للروبوتات: أناس وأنابيب وممرات ضيقة وعدم تسامح مطلق مع التلامس."
+   },
+   "mode": {
+    "en": "In-person lab intensive",
+    "ar": "مكثّف حضوري في المختبر"
+   },
+   "location": {
+    "en": "Riyadh — B.I.Lab Robotics Bay",
+    "ar": "الرياض — حظيرة الروبوتات في B.I.Lab"
+   },
+   "time": {
+    "en": "Sat–Mon, 9:00 am–2:00 pm",
+    "ar": "السبت–الاثنين، 9:00 صباحاً–2:00 ظهراً"
+   },
+   "tuition": {
+    "en": "Sponsored seats; project-linked funding",
+    "ar": "مقاعد برعاية وتمويل مرتبط بالمشروع"
+   },
+   "audience": [
+    {
+     "en": "Mechatronics, electrical and CS graduates",
+     "ar": "خريجو الميكاترونكس والكهرباء وعلوم الحاسب"
+    },
+    {
+     "en": "Automation engineers working in hospitals",
+     "ar": "مهندسو الأتمتة العاملون في المستشفيات"
+    },
+    {
+     "en": "University robotics team leads",
+     "ar": "قادة فرق الروبوتات الجامعية"
+    }
+   ],
+   "outcomes": [
+    {
+     "en": "Build a mobile assistant that navigates ward obstacles safely",
+     "ar": "بناء مساعد متحرك يتجاوز عوائق الجناح بأمان"
+    },
+    {
+     "en": "Apply speed limits, force-limited surfaces and stop categories",
+     "ar": "تطبيق حدود السرعة والأسطح محدودة القوة وتصنيفات التوقف"
+    },
+    {
+     "en": "Implement perception for people, beds and cables",
+     "ar": "تنفيذ إدراك للأشخاص والأسرة والكابلات"
+    },
+    {
+     "en": "Design teleoperation and autonomy handover with clear authority",
+     "ar": "تصميم التسليم بين التحكم عن بعد والاستقلالية بصلاحية واضحة"
+    },
+    {
+     "en": "Run a timed delivery task against safety KPIs",
+     "ar": "تنفيذ مهمة توصيل مؤقّتة وفق مؤشرات السلامة"
+    }
+   ],
+   "curriculum": [
+    {
+     "w": "W1",
+     "t": {
+      "en": "Care-floor constraints",
+      "ar": "قيود أرضية الرعاية"
+     },
+     "d": {
+      "en": "Noise, hygiene, corridor geometry",
+      "ar": "الضجيج والنظافة وأبعاد الممرات"
+     }
+    },
+    {
+     "w": "W2",
+     "t": {
+      "en": "Mobility & safety envelope",
+      "ar": "الحركة وغلاف السلامة"
+     },
+     "d": {
+      "en": "Kinematics and stopping distance",
+      "ar": "الحركة ومسافة التوقف"
+     }
+    },
+    {
+     "w": "W3",
+     "t": {
+      "en": "Perception stack",
+      "ar": "طبقة الإدراك"
+     },
+     "d": {
+      "en": "Sensor fusion, tracking, edge cases",
+      "ar": "دمج المستشعرات والتتبع والحالات الحدّية"
+     }
+    },
+    {
+     "w": "W4",
+     "t": {
+      "en": "Manipulation basics",
+      "ar": "أساسيات التعامل مع الأجسام"
+     },
+     "d": {
+      "en": "Trays, doors, sterile fields",
+      "ar": "الصواني والأبواب والمجالات المعقمة"
+     }
+    },
+    {
+     "w": "W5",
+     "t": {
+      "en": "Human-aware navigation",
+      "ar": "ملاحة واعية بالإنسان"
+     },
+     "d": {
+      "en": "Yielding, politeness, escalation",
+      "ar": "الإيثار والمجاملة والتصعيد"
+     }
+    },
+    {
+     "w": "W6",
+     "t": {
+      "en": "Teleop & autonomy handover",
+      "ar": "التسليم بين التحكم والاستقلالية"
+     },
+     "d": {
+      "en": "Authority, latency, takeover rules",
+      "ar": "الصلاحية وزمن الاستجابة وقواعد الاستلام"
+     }
+    },
+    {
+     "w": "W7",
+     "t": {
+      "en": "Clinical usability testing",
+      "ar": "اختبار قابلية الاستخدام السريرية"
+     },
+     "d": {
+      "en": "Nurse-led protocol, failure taxonomy",
+      "ar": "بروتوكول بقيادة التمريض وتصنيف الفشل"
+     }
+    },
+    {
+     "w": "W8",
+     "t": {
+      "en": "Capstone delivery trial",
+      "ar": "تجربة التوصيل النهائية"
+     },
+     "d": {
+      "en": "Timed route with safety gate",
+      "ar": "مسار مؤقّت ببوابة سلامة"
+     }
+    }
+   ],
+   "schedule": {
+    "en": "14 weeks · 3 days (Sat–Mon) · ~15 hrs/week · Sep intake",
+    "ar": "14 أسبوعاً · 3 أيام (السبت–الاثنين) · نحو 15 ساعة أسبوعياً · دفعة سبتمبر"
+   },
+   "prereq": [
+    {
+     "en": "Mechanics and programming fundamentals",
+     "ar": "أساسيات الميكانيكا والبرمجة"
+    },
+    {
+     "en": "ROS 2 orientation helpful",
+     "ar": "إلمام بـ ROS 2 مفيد"
+    },
+    {
+     "en": "Lab attendance is mandatory",
+     "ar": "الحضور المخبري إلزامي"
+    }
+   ],
+   "projects": [
+    {
+     "t": {
+      "en": "Ward delivery assistant",
+      "ar": "مساعد توصيل الجناح"
+     },
+     "d": {
+      "en": "A robot completing a 12-stop delivery route past scripted obstacles with zero safety events.",
+      "ar": "روبوت يكمل مسار توصيل بـ 12 محطة متجاوزاً عوائق نصية بلا أي حدث سلامة."
+     },
+     "art": {
+      "en": "Artifact: trial video + KPI log",
+      "ar": "المخرج: فيديو التجربة وسجل المؤشرات"
+     }
+    }
+   ],
+   "facilities": [
+    {
+     "t": {
+      "en": "Robotics Bay",
+      "ar": "حظيرة الروبوتات"
+     },
+     "d": {
+      "en": "Reconfigurable ward course with beds, carts and mannequins",
+      "ar": "مسار جناح قابل لإعادة التشكيل بأسرّة وعربات ومجسمات"
+     }
+    },
+    {
+     "t": {
+      "en": "Fabrication Shop",
+      "ar": "ورشة التصنيع"
+     },
+     "d": {
+      "en": "Printers, cutters and sensor stock",
+      "ar": "طابعات وقطاعات ومستشعرات"
+     }
+    },
+    {
+     "t": {
+      "en": "Simulation Desk",
+      "ar": "مكتب المحاكاة"
+     },
+     "d": {
+      "en": "Digital twins of corridors before hardware runs",
+      "ar": "توائم رقمية للممرات قبل تشغيل العتاد"
+     }
+    }
+   ],
+   "pathway": [
+    {
+     "t": {
+      "en": "Mobilise",
+      "ar": "التعبئة"
+     },
+     "d": {
+      "en": "Define one logistics loop with a hospital partner",
+      "ar": "تحديد دورة لوجستية واحدة مع شريك مستشفي"
+     }
+    },
+    {
+     "t": {
+      "en": "Immerse",
+      "ar": "الانغماس"
+     },
+     "d": {
+      "en": "Iterate on the ward course with nurse feedback",
+      "ar": "التكرار على مسار الجناح بتغذية من التمريض"
+     }
+    },
+    {
+     "t": {
+      "en": "Pilot",
+      "ar": "التجريب"
+     },
+     "d": {
+      "en": "Supervised operation during a day shift",
+      "ar": "تشغيل بإشراف أثناء وردية نهارية"
+     }
+    },
+    {
+     "t": {
+      "en": "Scale",
+      "ar": "التوسيع"
+     },
+     "d": {
+      "en": "Shared task library across campuses",
+      "ar": "مكتبة مهام مشتركة بين الجامعات"
+     }
+    }
+   ]
+  },
+  {
+   "code": "EX-01",
+   "slug": "health-digital-transformation-executive",
+   "track": "EX",
+   "level": "Executive",
+   "badge": "Fellow",
+   "status": "open",
+   "weeks": 1,
+   "start": "2027-01-18",
+   "title": {
+    "en": "Health Digital Transformation Sprint for Executives",
+    "ar": "سبرنت التحوّل الرقمي الصحي للقياديين"
+   },
+   "tagline": {
+    "en": "Five days to leave with a funded, sequenced transformation roadmap.",
+    "ar": "خمسة أيام لتغادر بخارطة طريق تحوّل ممولة ومتسلسلة."
+   },
+   "purpose": {
+    "en": "Give health-sector leaders a working method to select, sequence and govern digital and AI initiatives with measurable value and compliance.",
+    "ar": "منح قيادات القطاع الصحي منهجية عاملة لاختيار المبادرات الرقمية والذكاء الاصطناعي وتصنيفها وحوكمتها بقيمة قابلة للقياس وامتثال."
+   },
+   "context": {
+    "en": "Hospitals hold more initiative lists than capacity to deliver. Executives need portfolio discipline that links technology choices to patient flow, revenue cycle and regulation.",
+    "ar": "تمتلك المستشفيات قوائم مبادرات تفوق قدرتها على التسليم. ويحتاج القادة إلى انضباط محافظ يربط الخيارات التقنية بتدفق المريض ودورة الإيراد والتنظيم."
+   },
+   "mode": {
+    "en": "In-person executive intensive",
+    "ar": "مكثّف حضوري بنظام تنفيذي"
+   },
+   "location": {
+    "en": "Riyadh — B.I.Lab Majlis Rooms",
+    "ar": "الرياض — مجالس B.I.Lab"
+   },
+   "time": {
+    "en": "Sun–Thu, 9:00 am–4:00 pm",
+    "ar": "الأحد–الخميس، 9:00 صباحاً–4:00 مساءً"
+   },
+   "tuition": {
+    "en": "Paid executive seat, organisation-sponsored",
+    "ar": "مقعد تنفيذي مدفوع برعاية الجهة"
+   },
+   "audience": [
+    {
+     "en": "Hospital CEOs, COOs and medical directors",
+     "ar": "الرؤساء التنفيذيون ومديرو العمليات والشؤون الطبية"
+    },
+    {
+     "en": "Digital and IT directors",
+     "ar": "مديرو التحوّل الرقمي وتقنية المعلومات"
+    },
+    {
+     "en": "Ministry and health-cluster programme leads",
+     "ar": "قادة البرامج في الوزارة والتجمعات الصحية"
+    }
+   ],
+   "outcomes": [
+    {
+     "en": "Diagnose digital maturity across clinical and revenue flows",
+     "ar": "تشخيص النضج الرقمي في التدفقات السريرية والمالية"
+    },
+    {
+     "en": "Build a prioritised portfolio with value and risk scoring",
+     "ar": "بناء محفذة ذات أولويات بترقيم القيمة والمخاطرة"
+    },
+    {
+     "en": "Design governance: data ownership, safety gates, vendor accountability",
+     "ar": "تصميم الحوكمة: ملكية البيانات وحواجز السلامة ومسؤولية الموريد"
+    },
+    {
+     "en": "Draft an AI adoption roadmap with regulatory alignment",
+     "ar": "مسودة خارطة طريق للذكاء الاصطناعي متوافقة تنظيمياً"
+    },
+    {
+     "en": "Defend the roadmap before a clinical and finance review panel",
+     "ar": "دفاع عن الخارطة أمام لوحة مراجعة سريرية ومالية"
+    }
+   ],
+   "curriculum": [
+    {
+     "w": "D1",
+     "t": {
+      "en": "Where value leaks",
+      "ar": "أين تتسرب القيمة"
+     },
+     "d": {
+      "en": "Patient-flow and revenue-cycle mapping",
+      "ar": "خرائط تدفق المريض ودورة الإيراد"
+     }
+    },
+    {
+     "w": "D2",
+     "t": {
+      "en": "Technology that earns its keep",
+      "ar": "تقنية تستحق كلفتها"
+     },
+     "d": {
+      "en": "FHIR, AI, remote care and their honest limits",
+      "ar": "FHIR والذكاء الاصطناعي والرعاية عن بُعد وحدودها الصادقة"
+     }
+    },
+    {
+     "w": "D3",
+     "t": {
+      "en": "Portfolio and sequencing",
+      "ar": "المحفظة والتصنيف"
+     },
+     "d": {
+      "en": "Scoring, dependencies, quick wins",
+      "ar": "الترقيم والتبعيات والمكاسب السريعة"
+     }
+    },
+    {
+     "w": "D4",
+     "t": {
+      "en": "Governance and compliance",
+      "ar": "الحوكمة والامتثال"
+     },
+     "d": {
+      "en": "PDPL, exchange duties, risk acceptance",
+      "ar": "PDPL والتزامات التبادل وقبول المخاطرة"
+     }
+    },
+    {
+     "w": "D5",
+     "t": {
+      "en": "Roadmap defence",
+      "ar": "دفاع الخارطة"
+     },
+     "d": {
+      "en": "Pitch to a panel; commit to 90-day actions",
+      "ar": "عرض أمام لوحة والالتزام بإجراءات 90 يوماً"
+     }
+    }
+   ],
+   "schedule": {
+    "en": "5 consecutive days · 09:00–16:00 · three cohorts per year",
+    "ar": "5 أيام متتالية · 9:00–16:00 · ثلاث دفعات سنوياً"
+   },
+   "prereq": [
+    {
+     "en": "Director level or above in health or public sector",
+     "ar": "مستوى مدير فأعلى في القطاع الصحي أو العام"
+    }
+   ],
+   "projects": [
+    {
+     "t": {
+      "en": "Personal transformation roadmap",
+      "ar": "خارطة تحوّل شخصية"
+     },
+     "d": {
+      "en": "Each participant leaves with a scoped 12-month roadmap reviewed by mentors and a review panel.",
+      "ar": "يغادر كل مشارك بخارطة اثني عشر شهراً مراجعة من المرشدين ولوحة المراجعة."
+     },
+     "art": {
+      "en": "Artifact: signed roadmap",
+      "ar": "المخرج: خارطة موقعة"
+     }
+    }
+   ],
+   "facilities": [
+    {
+     "t": {
+      "en": "Majlis Rooms",
+      "ar": "قاعات المجالس"
+     },
+     "d": {
+      "en": "Roundtable format, no lecture rows",
+      "ar": "نظام مائدة مستديرة بلا صفوف محاضرة"
+     }
+    },
+    {
+     "t": {
+      "en": "ClinicSim Walkthrough",
+      "ar": "جولة المحاكاة السريرية"
+     },
+     "d": {
+      "en": "Executives walk a simulated ward to see friction first-hand",
+      "ar": "يمشي القادة في جناح محاكاة ليروا الاحتكاك مباشرة"
+     }
+    }
+   ],
+   "pathway": [
+    {
+     "t": {
+      "en": "Mobilise",
+      "ar": "التعبئة"
+     },
+     "d": {
+      "en": "Pre-survey of organisational maturity",
+      "ar": "مسح قبلي للنضج المؤسسي"
+     }
+    },
+    {
+     "t": {
+      "en": "Immerse",
+      "ar": "الانغماس"
+     },
+     "d": {
+      "en": "Five-day sprint with clinician guests",
+      "ar": "سبرنت خمسة أيام بضيافة سريرية"
+     }
+    },
+    {
+     "t": {
+      "en": "Certify",
+      "ar": "منح الشارة"
+     },
+     "d": {
+      "en": "Panel pass awards the Fellow credential",
+      "ar": "اجتياز اللوحة يمنح زميل المختبر"
+     }
+    },
+    {
+     "t": {
+      "en": "Scale",
+      "ar": "التوسيع"
+     },
+     "d": {
+      "en": "90-day follow-up clinic with mentors",
+      "ar": "عيادة متابعة بعد 90 يوماً مع المرشدين"
+     }
+    }
+   ]
+  }
+ ]
+}

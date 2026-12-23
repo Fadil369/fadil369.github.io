@@ -1,0 +1,11 @@
+/* Self-hosted brand fonts (OFL) from /ai/fonts */
+@font-face { font-family: 'Amiri'; font-weight: 400; font-display: swap; src: url('/ai/fonts/amiri-400-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Amiri'; font-weight: 700; font-display: swap; src: url('/ai/fonts/amiri-700-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Almarai'; font-weight: 300; font-display: swap; src: url('/ai/fonts/almarai-300-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Almarai'; font-weight: 400; font-display: swap; src: url('/ai/fonts/almarai-400-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Almarai'; font-weight: 700; font-display: swap; src: url('/ai/fonts/almarai-700-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 500; font-display: swap; src: url('/ai/fonts/spacegrotesk-500-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 600; font-display: swap; src: url('/ai/fonts/spacegrotesk-600-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 700; font-display: swap; src: url('/ai/fonts/spacegrotesk-700-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url('/ai/fonts/inter-400-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; font-display: swap; src: url('/ai/fonts/inter-600-latin.woff2') format('woff2'); }

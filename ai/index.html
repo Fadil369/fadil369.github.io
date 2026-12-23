@@ -300,6 +300,18 @@ html[lang="ar"] .pilot-card p{line-height:1.7;}
 html[lang="ar"] .workstreams h3{font-size:16px; font-weight:700;}
 .workstreams p{font-size:14px; color:var(--text-muted);}
 html[lang="ar"] .workstreams p{line-height:1.7;}
+.partner-metrics{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:20px;}
+@media(max-width:639px){ .partner-metrics{grid-template-columns:1fr;} }
+.partner-metric{background:rgba(6,13,31,.28); border:1px solid var(--glass-stroke); border-radius:var(--r-control); padding:12px 14px;}
+.partner-metric strong{display:block; font-family:var(--font-display); font-size:20px; color:var(--text-strong); line-height:1.15;}
+.partner-metric span{display:block; font-size:12px; color:var(--text-muted); margin-top:4px;}
+.partner-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;}
+.partner-link{display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:var(--r-pill); background:var(--glass-fill-strong); border:1px solid var(--glass-stroke); color:var(--text-strong); font-size:13px; font-weight:600; text-decoration:none; transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease);}
+.partner-link:hover{background:var(--glass-blue-strong); border-color:var(--glass-stroke-strong); color:var(--teal-200); text-decoration:none;}
+.partner-link-primary{background:var(--orange-500); border-color:var(--orange-500); color:var(--text-on-orange);}
+.partner-link-primary:hover{background:var(--orange-600); border-color:var(--orange-600); color:var(--text-on-orange);}
+.partner-note{margin-top:16px; padding-top:14px; border-top:1px solid var(--glass-stroke); font-size:12px; color:var(--text-muted); line-height:1.6;}
+.programs-cta{margin-top:36px; display:flex; flex-direction:column; gap:6px; align-items:center; text-align:center; padding:28px; border:1px dashed rgba(255,107,1,.45); border-radius:var(--r-card); background:var(--glass-orange);}
 .bilab-grid{display:grid; gap:24px; margin-top:48px;}
 @media(min-width:1024px){ .bilab-grid{grid-template-columns:repeat(3,1fr);} }
 
@@ -343,6 +355,17 @@ html[lang="ar"] .index-row .lbl{font-weight:700;}
 .index-row .val{flex:1; font-size:13px; color:var(--ink-muted); letter-spacing:.04em; font-feature-settings:"tnum"; direction:ltr; text-align:start;}
 html[lang="ar"] .index-row .val{font-weight:700; letter-spacing:0;}
 .index-row svg{flex:none; color:var(--blue-600);}
+.orcid-row{border-inline-start:3px solid #A6CE39;}
+a.orcid-row:hover{background:#F0F6DD; color:var(--ink-text);}
+.orcid-row .val{color:#4D6A17; font-weight:600;}
+.orcid-note{margin-inline-start:auto; font-size:12px; color:var(--ink-muted); flex:none;}
+@media(max-width:639px){ .orcid-note{display:none;} }
+.orcid-chip{display:inline-flex; align-items:center; gap:10px; margin-top:20px; padding:10px 18px; border-radius:var(--r-pill); background:#F0F6DD; border:1px solid #A6CE39; color:#3F5712; text-decoration:none; font-size:15px; font-weight:600; transition:box-shadow .15s var(--ease),transform .15s var(--ease);}
+.orcid-chip:hover{box-shadow:0 8px 24px rgba(166,206,57,.30); transform:translateY(-2px); color:#2F410D;}
+.orcid-chip code{direction:ltr; font-size:14px; font-weight:700; letter-spacing:.03em;}
+html[lang="ar"] .orcid-chip{font-weight:700;}
+.footer .orcid-link{display:flex; align-items:center; gap:8px;}
+.footer .orcid-link .orcid-num{direction:ltr; color:#A6CE39; font-weight:600; font-size:13px; letter-spacing:.03em;}
 
 /* ============ Footer ============ */
 .footer{background:var(--ink-950); border-top:1px solid var(--glass-stroke); border-radius:var(--r-panel) var(--r-panel) 0 0; padding:48px 24px 32px; margin-top:32px;}
@@ -579,9 +602,20 @@ body.motion-off .reveal{opacity:1 !important; transform:none !important;}
     <div class="partner-panel reveal">
       <div class="partner-inner">
         <div>
-          <span class="tag tag-planned"><span data-i18n="partner.badge">Proposed · 12–18 months</span></span>
+          <span class="tag tag-planned"><span data-i18n="partner.badge">Proposal · No agreement signed · 12–18 months</span></span>
           <h3 style="font-size:28px; letter-spacing:-.015em; margin-top:16px;" data-i18n="partner.title">Joint Health-AI Innovation Incubator — BrainSAIT × PNU</h3>
-          <p style="margin-top:12px; color:var(--text-body);" data-i18n="partner.desc">A proposed 12–18 month joint incubation program with Princess Nourah Bint Abdulrahman University for health-AI projects, from first idea to compliant, interoperable product.</p>
+          <p style="margin-top:12px; color:var(--text-body);" data-i18n="partner.desc">A proposed 12–18 month joint incubation program with Princess Nourah bint Abdulrahman University's Innovation &amp; Entrepreneurship Center, from first idea to compliant, interoperable product.</p>
+          <div class="partner-metrics">
+            <div class="partner-metric"><strong data-i18n="partner.m1v">8 courses</strong><span data-i18n="partner.m1l">3 bilingual tracks</span></div>
+            <div class="partner-metric"><strong data-i18n="partner.m2v">12–18 mo</strong><span data-i18n="partner.m2l">Foundation · Build · Launch</span></div>
+            <div class="partner-metric"><strong data-i18n="partner.m3v">75% / 25%</strong><span data-i18n="partner.m3l">Technical / commercial score</span></div>
+          </div>
+          <div class="partner-actions">
+            <a class="partner-link partner-link-primary" href="https://fadil369.github.io/pnu/" target="_blank" rel="noopener" data-i18n="partner.ctaHub">Open PNU Proposal Hub ↗</a>
+            <a class="partner-link" href="https://fadil369.github.io/pnu/partnership-summary.pdf" target="_blank" rel="noopener" data-i18n="partner.ctaSummary">Partnership Summary PDF</a>
+            <a class="partner-link" href="https://fadil369.github.io/pnu/training-portfolio.pdf" target="_blank" rel="noopener" data-i18n="partner.ctaTraining">Training Portfolio PDF</a>
+          </div>
+          <p class="partner-note" data-i18n="partner.note">Introductory proposal only; creates no obligation for the university, whose name is used for identification. Ethics approval is required before any patient data; interoperability tracks use synthetic FHIR R4 / NPHIES data.</p>
         </div>
         <ul class="workstreams">
           <li><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m14 15 2.5 2.5L20 14"/></svg></span><div><h3 data-i18n="partner.w1t">Bilingual product engineering</h3><p data-i18n="partner.w1d">Arabic-first and English-ready products engineered in parallel, for the Saudi market and beyond.</p></div></li>
@@ -609,6 +643,10 @@ body.motion-off .reveal{opacity:1 !important; transform:none !important;}
         <p class="small" style="margin-top:8px;" data-i18n="bilab.c3d">Interoperability and open-science track on public biomedical datasets.</p>
         <div class="layer-tags"><span class="tag tag-tech">FHIR R4</span><span class="tag tag-tech">Open Data</span></div>
       </article>
+    </div>
+    <div class="programs-cta reveal">
+      <a class="btn btn-primary" href="/bilab/programs/"><span data-i18n="bilab.cta">Explore all B.I.Lab programs</span><svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <p class="small" style="margin-top:12px;max-width:64ch;" data-i18n="bilab.ctaSub">Ten full program pages — purpose, outcomes, curriculum, schedule, projects, facilities and the implementation pathway for partner campuses.</p>
     </div>
   </div>
 </section>
@@ -655,6 +693,11 @@ body.motion-off .reveal{opacity:1 !important; transform:none !important;}
       <span class="eyebrow" data-i18n="research.eyebrow">Research &amp; Open Datasets</span>
       <h2 style="margin-top:12px;" data-i18n="research.h2">Open science, registered and reusable</h2>
       <p class="small" style="margin-top:12px; max-width:60ch;" data-i18n="research.lead">Publicly registered biomedical datasets and clinical AI software libraries — built for research reuse, citation, and audit.</p>
+      <a class="orcid-chip" href="https://orcid.org/0009-0003-7485-3575" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" role="img" aria-label="ORCID"><circle cx="12" cy="12" r="12" fill="#A6CE39"/><circle cx="8.7" cy="7.9" r="1.55" fill="#fff"/><path d="M7.5 10.4h2.4v6.1H7.5z" fill="#fff"/><path d="M11.7 10.4h2.7a4.05 4.05 0 0 1 0 8.1h-2.7z" fill="#fff"/><path d="M12.9 11.8h1.4a2.65 2.65 0 0 1 0 5.3H12.9z" fill="#A6CE39"/></svg>
+        <span data-i18n="research.orcidChip">ORCID iD — verified researcher</span>
+        <code dir="ltr">0009-0003-7485-3575</code>
+      </a>
       <div class="repo-grid">
         <article class="research-card">
           <span class="tag-research">brainsait-pybrain</span>
@@ -678,10 +721,53 @@ body.motion-off .reveal{opacity:1 !important; transform:none !important;}
           <span class="val">fadil369.github.io/bpr</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
-        <div class="index-row">
-          <span class="lbl" data-i18n="research.i3t">ORCID Works</span>
-          <span class="val" data-i18n="research.i3v">Research works &amp; publications record</span>
-        </div>
+        <a class="index-row" href="https://fadil369.github.io/bpr/nphies/" dir="ltr" target="_blank" rel="noopener">
+          <span class="lbl" style="direction:inherit;" data-i18n="research.i5t">NPHIES Rejection Desk</span>
+          <span class="val">fadil369.github.io/bpr/nphies/</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="index-row" href="https://fadil369.github.io/bpr/developers/" dir="ltr" target="_blank" rel="noopener">
+          <span class="lbl" style="direction:inherit;" data-i18n="research.i6t">FHIR R4 &amp; Registry API</span>
+          <span class="val">fadil369.github.io/bpr/developers/</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="index-row" href="https://fadil369.github.io/bpr/clinic/" dir="ltr" target="_blank" rel="noopener">
+          <span class="lbl" style="direction:inherit;" data-i18n="research.i7t">ClinicFlow &amp; Voice QA</span>
+          <span class="val">fadil369.github.io/bpr/clinic/</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="index-row" href="https://fadil369.github.io/bpr/ai/" dir="ltr" target="_blank" rel="noopener">
+          <span class="lbl" style="direction:inherit;" data-i18n="research.i8t">BOS &amp; Doctor OS</span>
+          <span class="val">fadil369.github.io/bpr/ai/</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="index-row" href="https://fadil369.github.io/incubator/" dir="ltr" target="_blank" rel="noopener">
+          <span class="lbl" style="direction:inherit;" data-i18n="research.i9t">Frontier Impact Incubator</span>
+          <span class="val">fadil369.github.io/incubator/</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="index-row" href="https://fadil369.github.io/trust/" dir="ltr" target="_blank" rel="noopener">
+          <span class="lbl" style="direction:inherit;" data-i18n="research.i10t">PKI Trust &amp; Governance</span>
+          <span class="val">fadil369.github.io/trust/</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="index-row" href="https://demo.emr.brainsait.de/" dir="ltr" target="_blank" rel="noopener">
+          <span class="lbl" style="direction:inherit;" data-i18n="research.i11t">Synthetic Demo EMR</span>
+          <span class="val">demo.emr.brainsait.de</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="index-row" href="https://fadil369.github.io/llms.txt" dir="ltr" target="_blank" rel="noopener">
+          <span class="lbl" style="direction:inherit;" data-i18n="research.i12t">Agent Index (llms.txt)</span>
+          <span class="val">fadil369.github.io/llms.txt</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="index-row orcid-row" href="https://orcid.org/0009-0003-7485-3575" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#A6CE39"/><circle cx="8.7" cy="7.9" r="1.55" fill="#fff"/><path d="M7.5 10.4h2.4v6.1H7.5z" fill="#fff"/><path d="M11.7 10.4h2.7a4.05 4.05 0 0 1 0 8.1h-2.7z" fill="#fff"/><path d="M12.9 11.8h1.4a2.65 2.65 0 0 1 0 5.3H12.9z" fill="#A6CE39"/></svg>
+          <span class="lbl" data-i18n="research.i3t">ORCID iD</span>
+          <span class="val">0009-0003-7485-3575</span>
+          <span class="orcid-note" data-i18n="research.i3v">Research works &amp; publications record</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
         <div class="index-row">
           <span class="lbl" data-i18n="research.i4t">Zenodo</span>
           <span class="val" data-i18n="research.i4v">DOI-registered biomedical datasets</span>
@@ -702,7 +788,7 @@ body.motion-off .reveal{opacity:1 !important; transform:none !important;}
           <span class="brand-word">BrainSAIT<span class="dot">.</span></span>
         </a>
         <p class="small" style="margin-top:14px; max-width:36ch;" data-i18n="footer.id">BrainSAIT Ltd — licensed health-tech incubator in Riyadh, bridging medicine, AI, and entrepreneurship for Saudi Arabia and MENA.</p>
-        <p class="small" style="margin-top:10px;" data-i18n="footer founder">Founded by Dr. Mohamed El Fadil</p>
+        <p class="small" style="margin-top:10px;" data-i18n="footer.founder">Founded by Dr. Mohamed El Fadil</p>
       </div>
       <div>
         <h4 data-i18n="footer.explore">Explore</h4>
@@ -719,6 +805,7 @@ body.motion-off .reveal{opacity:1 !important; transform:none !important;}
           <li><a href="https://huggingface.co/datasets/Fadil369/bpr-providers-registry" dir="ltr" target="_blank" rel="noopener">Hugging Face Dataset</a></li>
           <li><a href="https://fadil369.github.io/bpr/" dir="ltr" target="_blank" rel="noopener">BPR Showcase</a></li>
           <li><a href="#research" data-i18n="footer.datasets">Open Datasets</a></li>
+          <li><a class="orcid-link" href="https://orcid.org/0009-0003-7485-3575" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#A6CE39"/><circle cx="8.7" cy="7.9" r="1.55" fill="#fff"/><path d="M7.5 10.4h2.4v6.1H7.5z" fill="#fff"/><path d="M11.7 10.4h2.7a4.05 4.05 0 0 1 0 8.1h-2.7z" fill="#fff"/><path d="M12.9 11.8h1.4a2.65 2.65 0 0 1 0 5.3H12.9z" fill="#A6CE39"/></svg><span data-i18n="footer.orcid">ORCID iD</span> <span class="orcid-num">0009-0003-7485-3575</span></a></li>
         </ul>
       </div>
       <div>
@@ -788,15 +875,20 @@ var AR = {
   "pilots.p5role":"ذكاء تقييم الطلاب","pilots.p5partner":"وزارة التعليم","pilots.p5d":"ذكاء تقييم عربي للتعليم — أدوات تقييم تراعي اللهجات، طُوِّرت بالشراكة مع وزارة التعليم.",
   "partner.eyebrow":"مختبر الابتكار والشراكات",
   "partner.h2":"نُعدّ جيل الصحة والذكاء الاصطناعي مع جامعة الأميرة نورة",
-  "partner.badge":"مقترح · 12–18 شهرًا",
+  "partner.badge":"مقترح · لم يُبرم اتفاق · 12–18 شهرًا",
   "partner.title":"حاضنة الذكاء الاصطناعي الصحية المشتركة — BrainSAIT × جامعة الأميرة نورة بنت عبدالرحمن",
-  "partner.desc":"برنامج حضن مشترك مقترح لمدة 12–18 شهرًا مع جامعة الأميرة نورة بنت عبدالرحمن لمشاريع الصحة والذكاء الاصطناعي، من الفكرة الأولى إلى منتجٍ متوافقٍ وقادرٍ على التشغيل البيني.",
+  "partner.desc":"برنامج احتضان مشترك مقترح لمدة 12–18 شهرًا مع مركز الابتكار وريادة الأعمال في جامعة الأميرة نورة بنت عبدالرحمن لمشاريع الصحة والذكاء الاصطناعي، من الفكرة الأولى إلى منتجٍ متوافقٍ وقادرٍ على التشغيل البيني.",
+  "partner.m1v":"8 دورات","partner.m1l":"3 مسارات ثنائية اللغة",
+  "partner.m2v":"12–18 شهرًا","partner.m2l":"تأسيس · بناء · إطلاق",
+  "partner.m3v":"75% / 25%","partner.m3l":"معيار تقني / تجاري",
+  "partner.ctaHub":"افتح ملف مقترح PNU ↗","partner.ctaSummary":"ملخص الشراكة PDF","partner.ctaTraining":"الحقيبة التدريبية PDF",
+  "partner.note":"مقترح تعريفي فقط؛ لا يرتب التزامًا على الجامعة ويُذكر اسمها للتعريف. لا تُستخدم بيانات مرضى دون موافقة لجنة أخلاقيات البحث؛ تستخدم مسارات التشغيل البيني بيانات اصطناعية متوافقة مع FHIR R4 / NPHIES.",
   "partner.w1t":"هندسة منتجات مزدوجة اللغة","partner.w1d":"منتجات عربية أولًا وجاهزة للإنجليزية، تُهندس بالتوازي للسوق السعودية وما وراءها.",
   "partner.w2t":"التشغيل البيني FHIR R4 / NPHIES","partner.w2d":"كلُّ منتجٍ متخرَّج يتحدث لغة التبادل الوطني منذ اليوم الأول.",
   "partner.w3t":"دعم الامتثال","partner.w3d":"إرشادات PDPL وNPHIES وZATCA مدمجة في البرنامج، لا تُضاف لاحقًا.",
   "bilab.c1t":"تحدي الصحة والذكاء الاصطناعي","bilab.c1d":"تحديات بناء لأفكار الذكاء الاصطناعي السريري، بتوجيهٍ مختصٍّ من النموذج الأولي حتى التجربة الميدانية.",
   "bilab.c2t":"تحدي ArabicAI","bilab.c2d":"مسار معالجة اللغة العربية والتقييم، امتدادًا لعمل تجربة ArabicAI Lab.",
-  "bilab.c3t":"مسار البيانات المفتوحة وFHIR","bilab.c3d":"مسار التشغيل البيني والعلم المفتوح على مجموعات البيانات الطبية العامة.",
+  "bilab.cta":"استعرض جميع برامج B.I.Lab","bilab.ctaSub":"عشرة صفحات برامج كاملة — الغرض والمخرجات والمنهج والجدول والمشاريع والمرافق ومسار التنفيذ للجامعات الشريكة.","bilab.c3t":"مسار البيانات المفتوحة وFHIR","bilab.c3d":"مسار التشغيل البيني والعلم المفتوح على مجموعات البيانات الطبية العامة.",
   "strategy.eyebrow":"الاستراتيجية والمختبرات",
   "strategy.h2":"استراتيجية أعمالٍ… وصوت",
   "strategy.botT":"BRAINSAIT BOT — البناء · التشغيل · التسليم",
@@ -811,10 +903,11 @@ var AR = {
   "research.r1t":"مكتبة الذكاء الاصطناعي السريري — الدماغ","research.r1d":"مكتبة مفتوحة المصدر لأدوات العصب والعلوم المعرفية السريرية، منشورة لإعادة الاستخدام البحثي.",
   "research.r2t":"مكتبة الذكاء الاصطناعي السريري — القلب","research.r2d":"مكتبة مفتوحة المصدر لأدوات أمراض القلب والأوعية الدموية السريرية، منشورة لإعادة الاستخدام البحثي.",
   "research.i1t":"مجموعة بيانات Hugging Face","research.i2t":"عرض BPR المباشر",
-  "research.i3t":"أعمال ORCID","research.i3v":"سجل أعمال ونشر البحث العلمي",
+  "research.i5t":"مكتب رفض مطالبات NPHIES","research.i6t":"واجهة FHIR R4 وسجل BPR","research.i7t":"ClinicFlow واختبارات الصوت","research.i8t":"BOS ونظام تشغيل الطبيب","research.i9t":"حاضنة الأثر في مناطق الأزمات","research.i10t":"الثقة والتوقيع الرقمي PKI","research.i11t":"السجل الطبي التجريبي (بيانات اصطناعية)","research.i12t":"فهرس الوكلاء (llms.txt)",
+  "research.orcidChip":"ORCID iD — باحثٌ موثَّق","research.i3t":"معرّف ORCID","research.i3v":"سجل الأعمال والنشر العلمي","footer.orcid":"معرّف ORCID",
   "research.i4t":"Zenodo","research.i4v":"مجموعات بيانات طبية حيوية مسجَّلة برمز DOI",
   "footer.id":"BrainSAIT Ltd — حاضنة مرخَّصة للتكنولوجيا الصحية في الرياض، تربط بين الطبِّ والذكاء الاصطناعي وريادة الأعمال لمملكة العربية السعودية والشرق الأوسط وشمال أفريقيا.",
-  "footer founder":"أسَّسها الدكتور محمد عادل فاضل",
+  "footer.founder":"أسَّسها الدكتور محمد عادل فاضل",
   "footer.explore":"استكشف","footer.research":"البحث والعلم","footer.datasets":"مجموعات البيانات المفتوحة",
   "footer.licenseH":"الترخيص","footer.loc":"الرياض، المملكة العربية السعودية",
   "footer.copy":"© 2026 BrainSAIT Ltd. جميع الحقوق محفوظة.","footer.tag":"طبٌّ × ذكاء اصطناعي × ريادة أعمال"
