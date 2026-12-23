@@ -165,7 +165,7 @@
   }
 
   function showFallback(){
-    document.getElementById("fallback").classList.remove("hidden");
+    document.getElementById("fallback").hidden = false;
     var s = document.getElementById("status");
     s.classList.remove("ok");
     s.classList.add("error");
@@ -188,7 +188,7 @@
       document.getElementById("title").setAttribute("data-ar", "هذا الرابط غير صالح");
       document.getElementById("status").classList.add("error");
       document.getElementById("statusText").textContent = ar ? "لا يوجد في B.I.Lab ما يطابق هذا الرابط." : "Nothing in B.I.Lab matches this link.";
-      document.getElementById("fallback").classList.remove("hidden");
+      document.getElementById("fallback").hidden = false;
       document.getElementById("fallbackMsg").textContent = ar ? "تحقّق من الرابط أو ابدأ من صفحة البرامج." : "Check the link, or start from the programs page.";
       document.getElementById("retryBtn").classList.add("hidden");
       document.getElementById("downloadBtn").setAttribute("href", "/bilab/programs/");
@@ -197,7 +197,7 @@
   }
 
   document.getElementById("retryBtn").addEventListener("click", function(){
-    document.getElementById("fallback").classList.add("hidden");
+    document.getElementById("fallback").hidden = true;
     var s = document.getElementById("status");
     s.classList.remove("error");
     document.getElementById("statusText").textContent = root.getAttribute("lang") === "ar" ? "جارٍ التحويل إلى التطبيق…" : "Handing over to the app…";
