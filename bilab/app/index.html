@@ -72,14 +72,14 @@
     <div class="fallback" id="fallback" hidden>
       <p id="fallbackMsg" data-en="If nothing opened, the B.I.Lab app may not be installed yet, or your browser blocked the hand-off." data-ar="إذا لم يُفتح شيء، فقد لا يكون تطبيق B.I.Lab مثبّتًا بعد، أو منع المتصفح التحويل.">If nothing opened, the B.I.Lab app may not be installed yet, or your browser blocked the hand-off.</p>
       <div class="actions">
-        <a class="btn btn-p" id="downloadBtn" href="https://github.com/Fadil369/bilab-android/releases/download/v2.3.0/bilab-2.3.0.apk" rel="noopener"><span data-en="Download for Android" data-ar="حمّل لأندرويد">Download for Android</span></a>
+        <a class="btn btn-p" id="downloadBtn" href="https://github.com/Fadil369/bilab-android/releases/download/v2.4.0/bilab-2.4.0.apk" rel="noopener"><span data-en="Download for Android" data-ar="حمّل لأندرويد">Download for Android</span></a>
         <a class="btn btn-g" id="tgBtn" href="https://t.me/hack_369_bot?start=lab" target="_blank" rel="noopener"><span data-en="Continue in Telegram" data-ar="تابع عبر تليجرام">Continue in Telegram</span></a>
         <button class="btn btn-g" id="retryBtn" type="button"><span data-en="Try opening the app again" data-ar="حاول فتح التطبيق مجددًا">Try opening the app again</span></button>
       </div>
-      <p class="fine"><span data-en="Signed APK · Android 7.0+ · v2.3.0" data-ar="ملف APK موقّع · أندرويد 7.0+ · الإصدار 2.3.0">Signed APK · Android 7.0+ · v2.3.0</span> · <a href="/bilab/programs/" id="programsLink"><span data-en="Browse programs" data-ar="تصفّح البرامج">Browse programs</span></a></p>
+      <p class="fine"><span data-en="Signed APK · Android 7.0+ · v2.4.0" data-ar="ملف APK موقّع · أندرويد 7.0+ · الإصدار 2.4.0">Signed APK · Android 7.0+ · v2.4.0</span> · <a href="/bilab/programs/" id="programsLink"><span data-en="Browse programs" data-ar="تصفّح البرامج">Browse programs</span></a></p>
     </div>
     <noscript>
-      <p class="fine">JavaScript is off, so the app cannot be opened automatically. <a href="https://github.com/Fadil369/bilab-android/releases/download/v2.3.0/bilab-2.3.0.apk">Download B.I.Lab for Android</a>, <a href="https://t.me/hack_369_bot?start=lab">continue in Telegram</a> or <a href="/bilab/programs/">browse programs</a>.</p>
+      <p class="fine">JavaScript is off, so the app cannot be opened automatically. <a href="https://github.com/Fadil369/bilab-android/releases/download/v2.4.0/bilab-2.4.0.apk">Download B.I.Lab for Android</a>, <a href="https://t.me/hack_369_bot?start=lab">continue in Telegram</a> or <a href="/bilab/programs/">browse programs</a>.</p>
     </noscript>
   </section>
   <footer><a href="/bilab/privacy/">Privacy</a> · <a href="/bilab/programs/">B.I.Lab Programs</a></footer>
@@ -119,8 +119,16 @@
 
   var params = new URLSearchParams(location.search);
   var raw = (params.get("to") || "").replace(/^\/+|\/+$/g, "").trim();
+  var resumed = false;
+  if (!raw) {
+    try {
+      var last = localStorage.getItem("bilab-last");
+      if (last) { raw = last; resumed = true; }
+    } catch (e) {}
+  }
   if (!raw) { raw = "coach"; }
   var route = parse(raw);
+  if (route) { try { localStorage.setItem("bilab-last", raw); } catch (e) {} }
   var appPath = route ? route.path : "";
   var opened = false;
   document.getElementById("tgBtn").href = "https://t.me/hack_369_bot?start=" + tgStart();
