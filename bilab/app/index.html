@@ -72,13 +72,14 @@
     <div class="fallback" id="fallback" hidden>
       <p id="fallbackMsg" data-en="If nothing opened, the B.I.Lab app may not be installed yet, or your browser blocked the hand-off." data-ar="إذا لم يُفتح شيء، فقد لا يكون تطبيق B.I.Lab مثبّتًا بعد، أو منع المتصفح التحويل.">If nothing opened, the B.I.Lab app may not be installed yet, or your browser blocked the hand-off.</p>
       <div class="actions">
-        <a class="btn btn-p" id="downloadBtn" href="https://github.com/Fadil369/bilab-android/releases/download/v2.2.0/bilab-2.2.0.apk" rel="noopener"><span data-en="Download for Android" data-ar="حمّل لأندرويد">Download for Android</span></a>
+        <a class="btn btn-p" id="downloadBtn" href="https://github.com/Fadil369/bilab-android/releases/download/v2.3.0/bilab-2.3.0.apk" rel="noopener"><span data-en="Download for Android" data-ar="حمّل لأندرويد">Download for Android</span></a>
+        <a class="btn btn-g" id="tgBtn" href="https://t.me/hack_369_bot?start=lab" target="_blank" rel="noopener"><span data-en="Continue in Telegram" data-ar="تابع عبر تليجرام">Continue in Telegram</span></a>
         <button class="btn btn-g" id="retryBtn" type="button"><span data-en="Try opening the app again" data-ar="حاول فتح التطبيق مجددًا">Try opening the app again</span></button>
       </div>
-      <p class="fine"><span data-en="Signed APK · Android 7.0+ · v2.2.0" data-ar="ملف APK موقّع · أندرويد 7.0+ · الإصدار 2.2.0">Signed APK · Android 7.0+ · v2.2.0</span> · <a href="/bilab/programs/" id="programsLink"><span data-en="Browse programs" data-ar="تصفّح البرامج">Browse programs</span></a></p>
+      <p class="fine"><span data-en="Signed APK · Android 7.0+ · v2.3.0" data-ar="ملف APK موقّع · أندرويد 7.0+ · الإصدار 2.3.0">Signed APK · Android 7.0+ · v2.3.0</span> · <a href="/bilab/programs/" id="programsLink"><span data-en="Browse programs" data-ar="تصفّح البرامج">Browse programs</span></a></p>
     </div>
     <noscript>
-      <p class="fine">JavaScript is off, so the app cannot be opened automatically. <a href="https://github.com/Fadil369/bilab-android/releases/download/v2.2.0/bilab-2.2.0.apk">Download B.I.Lab for Android</a> or <a href="/bilab/programs/">browse programs</a>.</p>
+      <p class="fine">JavaScript is off, so the app cannot be opened automatically. <a href="https://github.com/Fadil369/bilab-android/releases/download/v2.3.0/bilab-2.3.0.apk">Download B.I.Lab for Android</a>, <a href="https://t.me/hack_369_bot?start=lab">continue in Telegram</a> or <a href="/bilab/programs/">browse programs</a>.</p>
     </noscript>
   </section>
   <footer><a href="/bilab/privacy/">Privacy</a> · <a href="/bilab/programs/">B.I.Lab Programs</a></footer>
@@ -122,8 +123,20 @@
   var route = parse(raw);
   var appPath = route ? route.path : "";
   var opened = false;
+  document.getElementById("tgBtn").href = "https://t.me/hack_369_bot?start=" + tgStart();
+
+  function trackRoute(id){
+    // `track/<id>` keeps the whole target inside the URL path, so the Android
+    // intent and the app both parse it; `challenges?track=x` broke both.
+    return { path: "track/" + id, kind: ["Track","مسار"], title: TRACKS[id] };
+  }
 
   function parse(value){
+    var legacy = value.match(/^(?:challenges|programs)(?:\?track=([A-Za-z0-9-]+))?$/i);
+    if (legacy) {
+      var lid = legacy[1] ? legacy[1].toLowerCase() : "";
+      return lid && TRACKS[lid] ? trackRoute(lid) : { path: "challenges", kind: ROUTES.challenges, title: ROUTES.challenges };
+    }
     if (!/^[A-Za-z0-9][A-Za-z0-9\/-]{0,59}$/.test(value)) return null;
     var seg = value.split("/").filter(Boolean).map(function(s){return s.toLowerCase();});
     var head = seg[0];
@@ -131,10 +144,20 @@
     if ((head === "challenge" || head === "program") && seg[1] && PROGRAMS[seg[1]] && seg.length === 2) {
       return { path: "challenge/" + seg[1], kind: ["Challenge","تحدٍّ"], title: PROGRAMS[seg[1]] };
     }
-    if (head === "track" && seg[1] && TRACKS[seg[1]] && seg.length === 2) {
-      return { path: "challenges?track=" + seg[1], kind: ["Track","مسار"], title: TRACKS[seg[1]] };
-    }
+    if (head === "track" && seg[1] && TRACKS[seg[1]] && seg.length === 2) return trackRoute(seg[1]);
     return null;
+  }
+
+  // The B.I.Lab Telegram assistant understands the same targets, so a visitor
+  // who cannot open the app can continue the very same context there.
+  function tgStart(){
+    if (!route) return "lab";
+    var p = route.path;
+    if (p === "coach") return "lab_coach";
+    if (p === "badges") return "lab_badges";
+    if (p.indexOf("challenge/") === 0) return "lab_challenge_" + p.slice("challenge/".length);
+    if (p.indexOf("track/") === 0) return "lab_track_" + p.slice("track/".length);
+    return "lab";
   }
 
   function isAndroid(){ return /Android/i.test(navigator.userAgent); }
@@ -177,6 +200,10 @@
   function render(){
     var ar = root.getAttribute("lang") === "ar";
     var i = ar ? 1 : 0;
+    var nodes = document.querySelectorAll("[data-en]");
+    for (var n = 0; n < nodes.length; n++) {
+      nodes[n].textContent = ar ? nodes[n].getAttribute("data-ar") : nodes[n].getAttribute("data-en");
+    }
     if (route) {
       document.getElementById("target").hidden = false;
       document.getElementById("targetKind").textContent = route.kind[i];
