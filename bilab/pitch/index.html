@@ -64,6 +64,27 @@ footer.contact a{color:var(--teal);text-decoration:none}
 .idcard .verified{color:var(--teal)}
 @media (max-width:900px){.cover{grid-template-columns:1fr;gap:38px}.idcard{justify-self:start;max-width:400px}
  .idcard .brand{margin-bottom:26px}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5vw;max-width:1040px}
+.col h3{font-size:clamp(22px,3vw,30px);margin-bottom:20px}
+.col h3 span{color:var(--mut);font-weight:500;font-size:.62em;display:block;margin-top:4px;letter-spacing:.04em}
+.col ul{list-style:none;display:grid;gap:18px;font-size:clamp(16px,2vw,20px);color:var(--mut);line-height:1.45}
+.col li{padding-left:24px;position:relative}
+.col li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.col li b{color:var(--ink)}
+.map{display:grid;gap:26px;max-width:1040px}
+.maprow{display:grid;grid-template-columns:150px 34px 1fr;gap:14px;align-items:start;
+ padding:24px 26px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.04)}
+.maprow .who{font-size:clamp(22px,3vw,30px);font-weight:800}
+.maprow .who span{display:block;color:var(--mut);font-size:14px;font-weight:500;margin-top:4px}
+.maprow .arrow{color:var(--gold);font-size:28px;font-weight:800;line-height:1.2;text-align:center}
+.maprow p{color:var(--mut);font-size:clamp(16px,2.1vw,20px);line-height:1.55}
+.maprow p b{color:var(--ink)}
+.shared{margin-top:30px;font-size:clamp(22px,3.4vw,34px);font-weight:800}
+.shared em{color:var(--gold)}
+h2.tight{margin-bottom:26px;font-size:clamp(32px,5.5vw,56px)}
+@media (max-width:760px){.cols{grid-template-columns:1fr;gap:26px}.col ul{gap:12px}
+ .maprow{grid-template-columns:1fr;padding:18px 20px;gap:8px}.maprow .arrow{display:none}
+ .slide{overflow-y:auto}}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;
  padding:18px 5vw calc(18px + env(safe-area-inset-bottom));z-index:5}
 nav .arrow{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line);
@@ -99,24 +120,50 @@ nav .arrow:disabled{opacity:.3;cursor:default}
  </div>
 </section>
 
-<section class="slide" aria-label="Problem">
- <p class="kicker">The problem</p>
- <h2>Doctors' credentials can't be verified <em>across borders.</em></h2>
- <ul class="lines">
-  <li><span>Paper certificates are easy to copy, hard to check.</span></li>
-  <li><span>Identity resets at every hospital, university, and border.</span></li>
-  <li><span>Patients and institutions have no quick way to trust.</span></li>
- </ul>
+<section class="slide" aria-label="The problem">
+ <p class="kicker">The problem · exactly</p>
+ <h2 class="tight">Two institutes. <em>Two clear gaps.</em></h2>
+ <div class="cols">
+  <div class="col">
+   <h3>PNU <span>Princess Nourah University · Riyadh</span></h3>
+   <ul>
+    <li><b>Research identity &amp; ranking pressure</b> — quality-of-life / community-health research, aligned with Vision 2030.</li>
+    <li><b>Research → product gap</b> — IP commercialization and revenue sustainability.</li>
+    <li><b>Collaboration need</b> — interdisciplinary and international partners.</li>
+   </ul>
+  </div>
+  <div class="col">
+   <h3>AHRI <span>Armauer Hansen Research Institute · Addis Ababa</span></h3>
+   <ul>
+    <li><b>Expanded mandate</b> — vaccines, diagnostics, devices, pharma; a new 40-lab complex that must become products &amp; policy.</li>
+    <li><b>Data gaps</b> — governance and interoperability still partial: CSV/Excel, limited APIs.</li>
+    <li><b>Research-to-policy gap</b> — limited financing, coordination, and workforce capacity.</li>
+   </ul>
+  </div>
+ </div>
 </section>
 
-<section class="slide" aria-label="Solution">
- <p class="kicker">The solution</p>
- <h2>One trust platform. <em>Three parts.</em></h2>
- <ul class="lines">
-  <li><b>MD.ID</b> <span>— one verifiable ID per doctor.</span></li>
-  <li><b>B.I.LAB</b> <span>— a lab that builds builders.</span></li>
-  <li><b>Idea-to-OID</b> <span>— ideas become ownable assets.</span></li>
- </ul>
+<section class="slide" aria-label="Exact solution mapping">
+ <p class="kicker">The solution · mapped</p>
+ <h2 class="tight">Each problem, <em>answered.</em></h2>
+ <div class="map">
+  <div class="maprow">
+   <div class="who">PNU<span>identity · IP · partners</span></div>
+   <div class="arrow" aria-hidden="true">→</div>
+   <p><b>B.I.LAB cohort challenge</b> inside PNU's community-health identity.
+    <b>MD.ID</b> for every participant. <b>Idea-to-OID</b> asset + IP-disclosure track.
+    90 days → prototype + co-publication draft + incubator gate.
+    The AHRI twin is the international collaboration.</p>
+  </div>
+  <div class="maprow">
+   <div class="who">AHRI<span>data · capacity · policy</span></div>
+   <div class="arrow" aria-hidden="true">→</div>
+   <p><b>Mirrored cohort</b> on governed, FHIR-ready data — synthetic first.
+    <b>MD.ID-verified</b> researchers. <b>OID-registered</b> outputs.
+    Knowledge translation built in: policy brief + co-publication.</p>
+  </div>
+ </div>
+ <p class="shared">One challenge. Two cohorts. <em>One registry.</em></p>
 </section>
 
 <section class="slide" aria-label="Live proof">
