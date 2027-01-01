@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Innovative Leaders Branch - B.I.Lab</title><style>body{margin:0;font-family:system-ui,sans-serif;background:#06281f;color:#eef5f0}main{max-width:1080px;margin:auto;padding:36px 24px 64px}.eyebrow{color:#c9a227;letter-spacing:.18em;font-weight:700;font-size:13px}h1{font-size:44px;line-height:1.1}.sub{color:#c7d8cd;font-size:18px;line-height:1.6;max-width:820px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin:24px 0}.card{background:#0a3529;border:1px solid #c9a22755;border-radius:18px;padding:22px}.meta{color:#c7d8cd;line-height:1.55}a{color:#ffd95e}.badge{border:1px solid #c9a227;border-radius:999px;padding:4px 12px;color:#ffd95e}.oid{color:#c9a227;font-family:monospace;word-break:break-all}</style></head><body><main>
+<div class="eyebrow">B.I.LAB BRANCH - INNOVATIVE LEADERS</div>
+<h1>Innovative Leaders Branch Hub.<br>We build together.</h1>
+<p class="sub">The focus team building B.I.Lab and PNU together, in Arabic, English and Amharic. Every leader carries a verifiable MD.ID identity under BrainSAIT PEN 61026. One team, one registry, real work.</p>
+<p><span class="badge" id="live">checking live registry...</span></p>
+<h2>Branch leadership - F Team of Excellence</h2><div class="grid" id="providers">Loading live directory...</div>
+<h2>Branch workstreams</h2><div class="grid">
+<div class="card"><h3>B.I.Lab Challenges</h3><p class="meta">Season 0 tracks: NPHIES validator, multilingual clinical NLP, PHI red team, accessible console, secure workflows, Doctors House. <a href="/bilab/">Enter B.I.Lab</a></p></div>
+<div class="card"><h3>PNU Partnership</h3><p class="meta">Joint incubator and training route, proposed status, built with PNU talent. <a href="/pnu/">PNU page</a></p></div>
+<div class="card"><h3>Doctors Ecosystem</h3><p class="meta">MD.ID identity, live directory, provider profiles, QR cards, FHIR. <a href="/bpr/">Ecosystem</a></p></div>
+<div class="card"><h3>Coordination</h3><p class="meta">Lark Innovative Leaders group, Slack reviewer alerts, Notion applications, Zapier automation. Human licence gate, always.</p></div>
+<div class="card"><h3>Join the branch</h3><p class="meta">Apply through the Doctors Unified Database, get reviewed, receive your SPID and unique OID leaf. <a href="/bpr/join/">Join</a></p></div>
+<div class="card"><h3>Branch rules</h3><p class="meta">Synthetic data only. Honest status labels. Never renumber an OID. Public fields only. Three languages, one team.</p></div></div>
+<p><a href="/bilab/">B.I.Lab</a> - <a href="/pnu/">PNU</a> - <a href="/bpr/">Doctors Ecosystem</a></p>
+</main><script>
+const API="https://md-id-verify.brainsait-fadil.workers.dev";
+fetch(API+"/providers").then(r=>r.json()).then(d=>{
+ document.getElementById("live").textContent="LIVE - "+d.count+" leaders in registry";
+ const order={"SA-PHY-000003":1,"SA-PHY-000004":2,"SA-PHY-000001":3};
+ d.providers.sort((a,b)=>(order[a.spid]||9)-(order[b.spid]||9));
+ document.getElementById("providers").innerHTML=d.providers.map(p=>'<div class="card"><h3>'+p.name_en+'</h3><p class="meta">'+(p.title_en||"")+'</p><p class="oid">'+p.spid+'<br>'+p.oid+'</p><a href="/bpr/profile/?spid='+p.spid+'">Profile</a></div>').join("");
+}).catch(()=>{document.getElementById("live").textContent="registry unreachable";});
+</script></body></html>
