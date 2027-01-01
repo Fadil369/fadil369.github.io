@@ -60,9 +60,9 @@ fetch(API+"/providers",{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).the
  const nm=document.getElementById('names');if(nm)nm.textContent=d.providers.map(p=>p.name_en+" ("+p.spid+", "+(p.verification_status||p.verification||"")+")").join(" · ")+" — 1 fully verified, 2 licence evidence pending. The registry shows its own status, live.";
 }).catch(()=>{for(const id of ['live1','count','names']){const e=document.getElementById(id);if(e)e.style.display="none";}});
 fetch(API+"/ideas",{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).then(d=>{
- const leaves=d.entries.filter(e=>e.oid.split('.').length>9);
+ const leaves=d.entries.filter(e=>e.oid.startsWith(d.root+"."));
  const e=document.getElementById('ideas');if(e)e.textContent=" · "+leaves.length+" accepted ideas already registered, live";
 }).catch(()=>{const e=document.getElementById('ideas');if(e)e.style.display="none";});
 function verify(){const v=document.getElementById('spid').value.trim();const o=document.getElementById('vout');o.textContent="checking registry...";
- fetch(API+"/verify/"+encodeURIComponent(v),{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).then(d=>{o.textContent=d.found?("✓ "+d.name_en+" - "+d.spid+" - "+d.oid+" - "+d.verification_status):"Not found in registry. That is the point: fakes fail.";}).catch(()=>o.textContent="could not reach the registry");}
+ fetch(API+"/verify/"+encodeURIComponent(v),{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).then(d=>{o.textContent=d.error?"Not found in registry. That is the point: fakes fail.":("✓ "+d.name_en+" - "+d.spid+" - "+d.oid+" - "+d.verification_status);}).catch(()=>o.textContent="could not reach the registry");}
 </script></body></html>

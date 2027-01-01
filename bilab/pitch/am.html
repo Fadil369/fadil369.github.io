@@ -60,9 +60,9 @@ fetch(API+"/providers",{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).the
  const nm=document.getElementById('names');if(nm)nm.textContent=d.providers.map(p=>p.name_en+" ("+p.spid+", "+(p.verification_status||p.verification||"")+")").join(" · ")+" — 1 ሙሉ በሙሉ የተረጋገጠ፣ 2 የፍቃድ ማስረጃ በመጠበቅ ላይ። ምዝገባው ሁኔታውን ራሱ በቀጥታ ያሳያል።";
 }).catch(()=>{for(const id of ['live1','count','names']){const e=document.getElementById(id);if(e)e.style.display="none";}});
 fetch(API+"/ideas",{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).then(d=>{
- const leaves=d.entries.filter(e=>e.oid.split('.').length>9);
+ const leaves=d.entries.filter(e=>e.oid.startsWith(d.root+"."));
  const e=document.getElementById('ideas');if(e)e.textContent=" · "+leaves.length+" ተቀባይነት ያገኙ ሀሳቦች አስቀድመው ተመዝግበዋል፣ በቀጥታ";
 }).catch(()=>{const e=document.getElementById('ideas');if(e)e.style.display="none";});
 function verify(){const v=document.getElementById('spid').value.trim();const o=document.getElementById('vout');o.textContent="ምዝገባውን በመመርመር ላይ...";
- fetch(API+"/verify/"+encodeURIComponent(v),{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).then(d=>{o.textContent=d.found?("✓ "+d.name_en+" - "+d.spid+" - "+d.oid+" - "+d.verification_status):"በምዝገባው ውስጥ አልተገኘም። ዋናው ነጥብ ይህ ነው፡ የውሸት ይወድቃል።";}).catch(()=>o.textContent="ምዝገባውን ማግኘት አልተቻለም");}
+ fetch(API+"/verify/"+encodeURIComponent(v),{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).then(d=>{o.textContent=d.error?"በምዝገባው ውስጥ አልተገኘም። ዋናው ነጥብ ይህ ነው፡ የውሸት ይወድቃል።":("✓ "+d.name_en+" - "+d.spid+" - "+d.oid+" - "+d.verification_status);}).catch(()=>o.textContent="ምዝገባውን ማግኘት አልተቻለም");}
 </script></body></html>
