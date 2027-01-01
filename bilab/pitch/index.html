@@ -1,118 +1,324 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrainSAIT — B.I.LAB Pitch for PNU and AHRI</title>
 <meta name="description" content="Brain Sovereign AI Technology, live. B.I.LAB: one lab, two nations, three languages — a BrainSAIT proposal bridging PNU (Saudi Arabia) and AHRI (Ethiopia), with MD.ID doctors registration identity on PEN 61026.">
 <style>
-:root{--bg:#04120c;--panel:#0a2418;--gold:#c9a227;--gold2:#ffd95e;--ink:#eef5f0;--mut:#b9cec0;--line:#c9a22755;--ok:#57d99a;--warn:#ffcf6e}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
-#bar{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:20;transition:width .3s}
-.slide{display:none;min-height:100vh;padding:7vh 8vw 12vh;background:radial-gradient(1100px 650px at 88% -5%,#0e6b47,#04120c 62%)}
-.slide.on{display:flex;flex-direction:column;justify-content:center;animation:rise .45s ease;overflow-y:auto}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.k{color:var(--gold2);letter-spacing:.28em;font-weight:800;text-transform:uppercase;font-size:13px}
-h1{font-size:clamp(40px,6.6vw,88px);line-height:1;margin:14px 0}
-h2{font-size:clamp(32px,4.6vw,58px);line-height:1.08;margin:12px 0}
-.tag{font-size:clamp(20px,3vw,34px);color:var(--gold2);font-weight:800}
-p,li{font-size:clamp(16px,2vw,23px);line-height:1.6;color:var(--mut)}
-p{max-width:980px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px;margin-top:22px}
-.card{background:#ffffff0d;border:1px solid var(--line);border-radius:20px;padding:20px}
-.card h3{margin:0 0 8px;font-size:23px}.card p{font-size:17px;margin:0}
-.big{font-size:clamp(48px,8vw,110px);font-weight:900;color:var(--gold2);line-height:1}
-.oid{font-family:ui-monospace,monospace;color:#9fd8bb;word-break:break-all;font-size:15px}
-.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:800;border:1px solid var(--line)}
-.badge.ok{color:var(--ok)}.badge.warn{color:var(--warn)}
-a{color:var(--gold2)} .btn{display:inline-block;background:var(--gold);color:#141003;font-weight:800;padding:13px 24px;border-radius:999px;text-decoration:none;margin:6px 8px 6px 0}
-.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
-.door{cursor:pointer;transition:.25s}.door:hover,.door.sel{transform:translateY(-4px);background:#ffffff1a;border-color:var(--gold2)}
-#doorOut{margin-top:18px}
-input{font-size:19px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:#ffffff12;color:var(--ink);min-width:min(340px,80vw)}
-#verifyOut{margin-top:14px;font-size:18px}
-button.nav{position:fixed;bottom:24px;background:var(--gold);border:0;border-radius:999px;padding:12px 24px;font-weight:800;cursor:pointer;z-index:20;font-size:16px}
-#prev{left:24px}#next{right:24px}
-#num{position:fixed;right:26px;bottom:78px;color:#8aa596;z-index:20}
-#brand{position:fixed;left:26px;top:18px;font-weight:900;letter-spacing:.14em;color:var(--gold2);z-index:20;font-size:14px}
-.note{font-size:16px;color:#93ab9b}
-table{border-collapse:collapse;margin-top:18px;width:100%;max-width:980px}
-td,th{border-bottom:1px solid #ffffff22;padding:12px 10px;text-align:left;font-size:clamp(15px,1.8vw,20px);color:var(--mut)}
-th{color:var(--ink)}
-.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;font-size:clamp(17px,2.2vw,25px);font-weight:800}
-.flow span{background:#ffffff0d;border:1px solid var(--line);border-radius:16px;padding:14px 18px}
-.flow i{color:var(--gold2);font-style:normal}
-@media(max-width:640px){.slide{padding:9vh 6vw 14vh}}
+:root{
+--bg:#03100a;--bg2:#062015;--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.08);
+--gold:#c9a227;--gold2:#ffd95e;--sand:#f3e5bb;--ink:#f2f7f3;--mut:#c2d6c8;--dim:#93ab9b;
+--line:rgba(201,162,39,.38);--line2:rgba(255,255,255,.14);--ok:#57d99a;--warn:#ffcf6e;
+--r:22px;--ease:cubic-bezier(.22,.9,.28,1);
+--pad-x:clamp(20px,7vw,110px);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Avenir Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold);color:#141003}
+a{color:var(--gold2)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:6px}
+
+/* ---------- ambient 3D scene ---------- */
+#scene{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:
+radial-gradient(900px 560px at 86% -8%,rgba(20,140,90,.55),transparent 62%),
+radial-gradient(760px 520px at -10% 108%,rgba(201,162,39,.20),transparent 60%),
+radial-gradient(620px 420px at 55% 115%,rgba(16,90,64,.5),transparent 65%);
+animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-1.5%,0,0) scale(1)}to{transform:translate3d(1.5%,-2%,0) scale(1.05)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:3px 3px;mix-blend-mode:overlay}
+
+/* ---------- chrome ---------- */
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2),#fff3c4);z-index:60;transition:width .55s var(--ease);box-shadow:0 0 14px rgba(255,217,94,.65)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:18px clamp(18px,4vw,44px);pointer-events:none}
+header>*{pointer-events:auto}
+#brand{font-weight:900;letter-spacing:.22em;font-size:13px;color:var(--gold2);white-space:nowrap}
+#brand small{display:block;letter-spacing:.34em;font-size:9px;color:var(--dim);font-weight:700;margin-top:3px}
+#chapter{margin-left:auto;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chipbtn{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:999px;padding:9px 16px;font:700 13px/1 inherit;cursor:pointer;backdrop-filter:blur(10px);transition:.25s}
+.chipbtn:hover{border-color:var(--gold);color:var(--gold2);transform:translateY(-1px)}
+#num{font-variant-numeric:tabular-nums;font-weight:800;color:var(--sand);font-size:14px;white-space:nowrap}
+#num span{color:var(--dim);font-weight:600}
+
+/* slide rail */
+#rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:7px}
+#rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;flex-direction:row-reverse;padding:3px 2px}
+#rail .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--dim);transition:.3s var(--ease);flex:none}
+#rail .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);opacity:0;transform:translateX(6px);transition:.3s;white-space:nowrap;background:rgba(3,16,10,.82);padding:4px 10px;border-radius:999px;border:1px solid var(--line2)}
+#rail button:hover .lbl,#rail button:focus-visible .lbl,#rail button.on .lbl{opacity:1;transform:none}
+#rail button.on .dot{background:var(--gold2);border-color:var(--gold2);transform:scale(1.45);box-shadow:0 0 12px rgba(255,217,94,.8)}
+#rail button.done .dot{background:var(--gold);border-color:var(--gold)}
+
+/* bottom nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,44px);pointer-events:none}
+nav>*{pointer-events:auto}
+.navbtn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171100;border:0;border-radius:999px;padding:14px 26px;font:800 15px/1 inherit;cursor:pointer;box-shadow:0 14px 34px rgba(201,162,39,.35);transition:.25s var(--ease)}
+.navbtn:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(201,162,39,.45)}
+.navbtn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line2);box-shadow:none;backdrop-filter:blur(10px)}
+.navbtn.ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.navbtn[disabled]{opacity:.35;pointer-events:none}
+#hint{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+
+/* ---------- deck / slides ---------- */
+main{position:fixed;inset:0;z-index:10;perspective:1600px;perspective-origin:50% 42%}
+.slide{position:absolute;inset:0;display:none;overflow-y:auto;overflow-x:hidden;padding:clamp(86px,13vh,130px) var(--pad-x) clamp(104px,15vh,140px);scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.slide.on{display:block}
+.slide .inner{max-width:1180px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;transform-style:preserve-3d}
+.slide.enter-r .inner{animation:inR .72s var(--ease) both}
+.slide.enter-l .inner{animation:inL .72s var(--ease) both}
+@keyframes inR{from{opacity:0;transform:rotateY(16deg) translateX(90px) translateZ(-160px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:rotateY(-16deg) translateX(-90px) translateZ(-160px)}to{opacity:1;transform:none}}
+.slide .inner>*{animation:rise .8s var(--ease) both}
+.slide .inner>*:nth-child(2){animation-delay:.07s}.slide .inner>*:nth-child(3){animation-delay:.14s}
+.slide .inner>*:nth-child(4){animation-delay:.21s}.slide .inner>*:nth-child(5){animation-delay:.28s}
+.slide .inner>*:nth-child(6){animation-delay:.35s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* ---------- typography ---------- */
+.k{display:flex;align-items:center;gap:14px;color:var(--gold2);letter-spacing:.32em;font-weight:800;text-transform:uppercase;font-size:clamp(11px,1.4vw,13px)}
+.k::before{content:"";width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.k .no{color:var(--dim);letter-spacing:.1em}
+h1{font-size:clamp(44px,7.4vw,104px);line-height:.98;letter-spacing:-.02em;margin:26px 0 8px;font-weight:900}
+h1 em{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;color:var(--gold2)}
+h2{font-size:clamp(34px,5vw,64px);line-height:1.04;letter-spacing:-.015em;margin:20px 0 14px;font-weight:900;max-width:16em}
+h2 em{font-family:Georgia,serif;font-style:italic;font-weight:600;color:var(--gold2)}
+.tag{font-size:clamp(21px,3.1vw,36px);color:var(--sand);font-weight:800;letter-spacing:.01em;margin:10px 0}
+p,li{font-size:clamp(16px,1.9vw,21px);line-height:1.65;color:var(--mut)}
+p{max-width:900px;margin:12px 0}
+.lead{font-size:clamp(18px,2.3vw,25px);color:var(--ink);max-width:860px}
+.note{font-size:15px;color:var(--dim);line-height:1.6}
+.oid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#9fd8bb;word-break:break-all;font-size:.88em;background:rgba(87,217,154,.08);padding:2px 8px;border-radius:8px}
+.big{font-size:clamp(72px,11vw,150px);font-weight:900;line-height:.95;margin:6px 0;background:linear-gradient(180deg,#fff3c4,var(--gold2) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 18px 34px rgba(201,162,39,.28))}
+
+/* ---------- cards / grids ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:clamp(14px,2vw,22px);margin-top:clamp(22px,4vh,38px)}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.card{position:relative;background:linear-gradient(160deg,var(--panel2),var(--panel) 55%);border:1px solid var(--line2);border-radius:var(--r);padding:clamp(20px,2.6vw,30px);transform-style:preserve-3d;will-change:transform;transition:border-color .3s,box-shadow .3s;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 260px at var(--mx,50%) var(--my,0%),rgba(255,217,94,.14),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover{border-color:var(--line);box-shadow:0 26px 54px rgba(0,0,0,.45)}
+.card:hover::after{opacity:1}
+.card h3{margin:0 0 10px;font-size:clamp(19px,2.2vw,24px);line-height:1.25;transform:translateZ(34px)}
+.card p{font-size:16px;margin:6px 0;transform:translateZ(22px)}
+.card .ic{font-size:30px;display:block;margin-bottom:14px;transform:translateZ(44px)}
+.card .step{font-size:12px;letter-spacing:.3em;color:var(--gold2);font-weight:800;text-transform:uppercase}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;font-size:13.5px;font-weight:800;border:1px solid var(--line);color:var(--sand);background:rgba(201,162,39,.08)}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.badge.ok{color:var(--ok);border-color:rgba(87,217,154,.45);background:rgba(87,217,154,.08)}
+.badge.warn{color:var(--warn);border-color:rgba(255,207,110,.45);background:rgba(255,207,110,.07)}
+.badge.live::before{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(87,217,154,.55)}50%{box-shadow:0 0 0 7px rgba(87,217,154,0)}}
+.badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171100;font-weight:800;padding:15px 28px;border-radius:999px;text-decoration:none;margin:8px 10px 8px 0;border:1px solid transparent;transition:.25s var(--ease);box-shadow:0 14px 32px rgba(201,162,39,.3);font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(201,162,39,.42)}
+.btn.ghost{background:var(--panel);color:var(--gold2);border-color:var(--line);box-shadow:none}
+.btn.ghost:hover{background:var(--panel2)}
 </style></head><body>
-<div id="bar"></div><div id="brand">BrainSAIT · B.I.LAB</div>
+<canvas id="scene" aria-hidden="true"></canvas><div class="aurora" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<div id="bar" aria-hidden="true"></div>
+<header>
+<div id="brand">BrainSAIT<small>B.I.LAB · PNU ⇄ AHRI</small></div>
+<div id="chapter" aria-hidden="true"></div>
+<button class="chipbtn" id="overviewBtn" type="button" aria-haspopup="dialog">▦ Overview</button>
+<div id="num" aria-hidden="true"></div>
+</header>
+<div id="rail" role="navigation" aria-label="Slide index"></div>
+<div id="announcer" class="sr" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+<main id="deck">
+<style>
+/* cover */
+.orbs{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
+.orb{position:absolute;border-radius:50%;filter:blur(2px)}
+.orb.a{width:340px;height:340px;right:4%;top:6%;background:radial-gradient(circle at 32% 30%,rgba(255,243,196,.85),rgba(201,162,39,.35) 42%,transparent 70%);transform:translateZ(-60px);animation:float 9s ease-in-out infinite alternate}
+.orb.b{width:200px;height:200px;right:24%;bottom:8%;background:radial-gradient(circle at 35% 30%,rgba(140,255,196,.7),rgba(20,140,90,.3) 45%,transparent 70%);transform:translateZ(30px);animation:float 7s ease-in-out infinite alternate-reverse}
+.orb.c{width:110px;height:110px;left:2%;top:16%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),rgba(201,162,39,.25) 48%,transparent 72%);transform:translateZ(70px);animation:float 6s ease-in-out infinite alternate}
+@keyframes float{from{translate:0 -14px}to{translate:0 16px}}
+.bridgeviz{margin-top:clamp(24px,4.5vh,44px);max-width:980px}
+.bridgeviz svg{width:100%;height:auto;display:block;overflow:visible}
+.bv-city{font:800 21px "Avenir Next",system-ui,sans-serif;fill:var(--ink)}
+.bv-sub{font:600 13px "Avenir Next",system-ui,sans-serif;fill:var(--mut);letter-spacing:.18em}
+.bv-arc{fill:none;stroke:url(#arcGrad);stroke-width:2.5;stroke-dasharray:7 9;animation:dash 3.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-160}}
+.bv-ring{fill:none;stroke:rgba(255,217,94,.5);stroke-width:1.5}
+.bv-core{fill:var(--gold2)}
+/* people */
+.person{padding:0}
+.person .ph{height:230px;overflow:hidden;position:relative}
+.person .ph img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;filter:saturate(1.05);transform:scale(1.02);transition:transform .6s var(--ease)}
+.person:hover .ph img{transform:scale(1.09)}
+.person .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(3,16,10,.88))}
+.person .order{position:absolute;left:18px;bottom:14px;z-index:2;font-size:12px;letter-spacing:.3em;font-weight:800;color:var(--gold2);text-transform:uppercase}
+.person .bd{padding:20px 24px 24px}
+.avatars{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px}
+.avatars figure{margin:0;text-align:center;width:118px}
+.avatars img{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--line);box-shadow:0 16px 34px rgba(0,0,0,.45);transition:.35s var(--ease)}
+.avatars figure:hover img{transform:translateY(-5px) scale(1.05);border-color:var(--gold2)}
+.avatars figcaption{margin-top:10px;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.35}
+.avatars figcaption span{display:block;font-weight:600;color:var(--dim);font-size:12px;margin-top:2px}
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-top:clamp(24px,4vh,40px)}
+.flow .node{flex:1 1 150px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:18px;padding:20px 18px;font-weight:800;font-size:17px;line-height:1.35;position:relative;transform-style:preserve-3d}
+.flow .node small{display:block;font-weight:600;color:var(--dim);font-size:13.5px;margin-top:6px;line-height:1.5}
+.flow .arr{align-self:center;color:var(--gold2);font-size:22px;font-weight:900;animation:nudge 2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+/* doors */
+.door{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.door.sel{border-color:var(--gold2);background:linear-gradient(160deg,rgba(201,162,39,.20),var(--panel))}
+#doorOut{margin-top:20px;border-left:4px solid var(--gold2)}
+/* table */
+.tblwrap{margin-top:clamp(22px,4vh,36px);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--panel);backdrop-filter:blur(8px)}
+table{border-collapse:collapse;width:100%}
+td,th{padding:17px 22px;text-align:left;font-size:clamp(15px,1.8vw,19px);color:var(--mut);line-height:1.55;vertical-align:top}
+th{color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;background:rgba(201,162,39,.09)}
+tr+tr td{border-top:1px solid rgba(255,255,255,.08)}
+td:first-child{color:var(--ink);font-weight:800;white-space:nowrap}
+/* verify */
+.verifybox{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:24px}
+input{font:700 19px ui-monospace,Menlo,monospace;padding:16px 24px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);min-width:min(360px,84vw);letter-spacing:.04em}
+input:focus{outline:3px solid var(--gold2);outline-offset:2px}
+#verifyOut{margin-top:20px;font-size:18px;line-height:1.65;color:var(--mut);max-width:900px}
+#verifyOut strong{color:var(--ink)}
+/* pilot stepper */
+.pilot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:clamp(14px,2vw,22px);margin-top:clamp(24px,4vh,40px);position:relative}
+.pilot::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:2px;background:linear-gradient(90deg,var(--gold),var(--ok));opacity:.4}
+.pilot .card{padding-top:56px}
+.pilot .pin{position:absolute;top:16px;left:24px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff3c4,var(--gold));color:#171100;font-weight:900;display:grid;place-items:center;box-shadow:0 10px 24px rgba(201,162,39,.45);transform:translateZ(50px)}
+/* overview */
+#overview{position:fixed;inset:0;z-index:80;background:rgba(2,10,6,.9);backdrop-filter:blur(16px);display:none;padding:clamp(70px,10vh,100px) clamp(18px,5vw,64px) 40px;overflow-y:auto}
+#overview.open{display:block;animation:rise .45s var(--ease) both}
+#overview h2{margin:0 0 6px;font-size:clamp(28px,4vw,44px)}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px;margin-top:28px}
+.ovtile{text-align:left;font:inherit;color:inherit;cursor:pointer;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:18px;padding:20px;transition:.3s var(--ease);transform-style:preserve-3d}
+.ovtile:hover{transform:translateY(-5px) rotateX(4deg);border-color:var(--gold)}
+.ovtile.on{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),0 22px 44px rgba(0,0,0,.5)}
+.ovtile .n{font-size:12px;letter-spacing:.3em;color:var(--gold2);font-weight:900}
+.ovtile .t{font-size:19px;font-weight:900;margin:10px 0 6px;line-height:1.3}
+.ovtile .s{font-size:13.5px;color:var(--dim);line-height:1.5}
+#ovClose{position:fixed;top:20px;right:clamp(18px,4vw,44px);z-index:81}
+/* responsive */
+@media(max-width:900px){#rail{display:none}#chapter{display:none}}
+@media(max-width:640px){
+.slide{padding:96px 20px 118px}
+#hint{display:none}
+td:first-child{white-space:normal}
+.person .ph{height:190px}
+.flow .arr{transform:rotate(90deg)}
+header{padding:14px 16px}nav{padding:14px 16px}
+.navbtn{padding:13px 20px;font-size:14px}
+.orb.a{width:200px;height:200px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+.aurora,.grain{display:none}
+}
+</style>
 
-<section class="slide on">
-<div class="k">For PNU · Saudi Arabia &nbsp;—&nbsp; For AHRI · Ethiopia</div>
-<h1>Brain Sovereign AI Technology, live.</h1>
+<section class="slide" data-title="Cover" data-sub="Brain Sovereign AI Technology, live.">
+<div class="orbs" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+<div class="inner">
+<div class="k"><span class="no">01</span> For PNU · Saudi Arabia — For AHRI · Ethiopia</div>
+<h1>Brain Sovereign<br>AI Technology, <em>live.</em></h1>
 <p class="tag">One lab. Two nations. Three languages.</p>
-<p>B.I.LAB is BrainSAIT's proposed innovation-lab bridge between Princess Nourah University (PNU) and the Armauer Hansen Research Institute (AHRI) — in Arabic, English, and Amharic, with identity you can verify live, right from this deck.</p>
-<p><span class="badge ok" id="liveProviders">Live registry: connecting…</span> <span class="badge" id="liveIdeas">Registered ideas: connecting…</span></p>
-<p class="note">Use ← → keys or the buttons. Everything labelled “live” is fetched from the real registry as you read.</p>
-</section>
-
-<section class="slide">
-<div class="k">Who we are</div><h2>BrainSAIT — Brain Sovereign AI Technology</h2>
-<p>A physician-led team building sovereign identity and innovation infrastructure for healthcare — starting with doctors, researchers, and the institutions that train them.</p>
-<div class="grid">
-<div class="card"><h3>First · Prof. Dr. Fadi Ghareeb</h3><p>Senior Neurosurgery Consultant · Board Chairman</p><p><span class="badge warn">MD.ID verification: partial</span></p></div>
-<div class="card"><h3>Second · Dr. Farroukh Raza</h3><p>Neurosurgery Consultant · Board and Strategy Director</p><p><span class="badge warn">MD.ID verification: partial</span></p></div>
-<div class="card"><h3>Third · Dr. Mohamed El Fadil</h3><p>Neurosurgery Physician · Founder and CEO</p><p><span class="badge ok">MD.ID verified · SA-PHY-000001</span></p></div>
+<p class="lead">B.I.LAB is BrainSAIT's proposed innovation-lab bridge between Princess Nourah University (PNU) and the Armauer Hansen Research Institute (AHRI) — in Arabic, English, and Amharic, with identity you can verify live, right from this deck.</p>
+<div class="bridgeviz" aria-hidden="true">
+<svg viewBox="0 0 980 190" role="img" aria-label="Bridge arc from PNU Riyadh to AHRI Addis Ababa">
+<defs><linearGradient id="arcGrad" x1="0" x2="1"><stop offset="0" stop-color="#57d99a"/><stop offset=".5" stop-color="#ffd95e"/><stop offset="1" stop-color="#c9a227"/></linearGradient></defs>
+<path id="arcPath" class="bv-arc" d="M90 150 Q490 -60 890 150"/>
+<circle class="bv-ring" cx="90" cy="150" r="17"/><circle class="bv-core" cx="90" cy="150" r="7"/>
+<circle class="bv-ring" cx="890" cy="150" r="17"/><circle class="bv-core" cx="890" cy="150" r="7"/>
+<circle r="6" fill="#fff3c4"><animateMotion dur="5s" repeatCount="indefinite" path="M90 150 Q490 -60 890 150"/></circle>
+<text class="bv-city" x="90" y="182" text-anchor="middle">🎓 PNU · Riyadh</text>
+<text class="bv-city" x="890" y="182" text-anchor="middle">🔬 AHRI · Addis Ababa</text>
+<text class="bv-sub" x="490" y="34" text-anchor="middle">B.I.LAB · UTC+3 ⇄ UTC+3</text>
+</svg></div>
+<div class="badges">
+<span class="badge ok live" id="liveProviders">Live registry: connecting…</span>
+<span class="badge live" id="liveIdeas">Registered ideas: connecting…</span>
 </div>
-<p class="note">The F Team of Excellence, registered in MD.ID on 1 January 2027 — with Dr. Ghazali (MedTech Director), Dr. Hajo (i.Labs Director), Basma (B.I.Lab General Coordinator), and the Innovative Leaders focus team.</p>
-</section>
+<p class="note" style="margin-top:22px">Navigate with ← → keys, swipe, the slide rail, or ▦ Overview. Everything labelled “live” is fetched from the real registry as you read.</p>
+</div></section>
 
-<section class="slide">
-<div class="k">About · Mission · Vision</div><h2>Trust you can check, not just claim</h2>
-<div class="grid">
-<div class="card"><h3>About</h3><p>BrainSAIT builds on its own IANA Private Enterprise Number, PEN 61026 — a sovereign namespace where every doctor, idea, and pilot gets a permanent, unique address.</p></div>
-<div class="card"><h3>Mission</h3><p>Give doctors and research teams a verifiable identity and a shared lab, so collaboration across borders starts from trust.</p></div>
-<div class="card"><h3>Vision</h3><p>A Saudi–Ethiopian innovation corridor where a student in Riyadh and a researcher in Addis Ababa build, publish, and incubate together — in Arabic, English, and Amharic.</p></div>
+<section class="slide" data-title="Who We Are" data-sub="The F Team of Excellence">
+<div class="inner">
+<div class="k"><span class="no">02</span> Who we are</div>
+<h2>BrainSAIT — Brain Sovereign <em>AI Technology</em></h2>
+<p class="lead">A physician-led team building sovereign identity and innovation infrastructure for healthcare — starting with doctors, researchers, and the institutions that train them.</p>
+<div class="grid c3">
+<div class="card person tilt"><div class="ph"><img src="img/fadi.jpg" alt="Prof. Dr. Fadi Ghareeb" loading="lazy"><span class="order">First</span></div><div class="bd"><h3>Prof. Dr. Fadi Ghareeb</h3><p>Senior Neurosurgery Consultant · Board Chairman</p><p><span class="badge warn">MD.ID verification: partial</span></p></div></div>
+<div class="card person tilt"><div class="ph"><img src="img/farrukh.jpg" alt="Dr. Farroukh Raza" loading="lazy"><span class="order">Second</span></div><div class="bd"><h3>Dr. Farroukh Raza</h3><p>Neurosurgery Consultant · Board and Strategy Director</p><p><span class="badge warn">MD.ID verification: partial</span></p></div></div>
+<div class="card person tilt"><div class="ph"><img src="img/mohamed.jpg" alt="Dr. Mohamed El Fadil" loading="lazy"><span class="order">Third</span></div><div class="bd"><h3>Dr. Mohamed El Fadil</h3><p>Neurosurgery Physician · Founder and CEO</p><p><span class="badge ok">MD.ID verified · SA-PHY-000001</span></p></div></div>
 </div>
-</section>
+<p class="note" style="margin-top:24px">The F Team of Excellence, registered in MD.ID on 1 January 2027 — with Dr. Ghazali (MedTech Director), Dr. Hajo (i.Labs Director), Basma (B.I.Lab General Coordinator), and the Innovative Leaders focus team.</p>
+</div></section>
 
-<section class="slide">
-<div class="k">Services</div><h2>What BrainSAIT brings</h2>
-<div class="grid">
-<div class="card"><h3>Innovation lab &amp; incubation</h3><p>B.I.LAB challenge arena, cohorts, mentoring, and a path from idea to incubator gate.</p></div>
-<div class="card"><h3>Doctors registration identity</h3><p>MD.ID: a unique OID leaf per provider on PEN 61026, public verification, gated registration.</p></div>
-<div class="card"><h3>Automation &amp; integration</h3><p>Intake, review, and announcement workflows with a human gate — no auto-activation, ever.</p></div>
-<div class="card"><h3>Capacity building</h3><p>Trilingual training and joint publishing routes for students and young researchers.</p></div>
+<section class="slide" data-title="Mission &amp; Vision" data-sub="Trust you can check">
+<div class="inner">
+<div class="k"><span class="no">03</span> About · Mission · Vision</div>
+<h2>Trust you can check, <em>not just claim</em></h2>
+<div class="grid c3">
+<div class="card tilt"><span class="ic">🧬</span><h3>About</h3><p>BrainSAIT builds on its own IANA Private Enterprise Number, PEN 61026 — a sovereign namespace where every doctor, idea, and pilot gets a permanent, unique address.</p></div>
+<div class="card tilt"><span class="ic">🎯</span><h3>Mission</h3><p>Give doctors and research teams a verifiable identity and a shared lab, so collaboration across borders starts from trust.</p></div>
+<div class="card tilt"><span class="ic">🌉</span><h3>Vision</h3><p>A Saudi–Ethiopian innovation corridor where a student in Riyadh and a researcher in Addis Ababa build, publish, and incubate together — in Arabic, English, and Amharic.</p></div>
 </div>
-</section>
+<p style="margin-top:30px">Our root address: <span class="oid">1.3.6.1.4.1.61026</span> — held by BrainSAIT, allocated by us, answerable to no platform.</p>
+</div></section>
 
-<section class="slide">
-<div class="k">Flagship</div><h2>B.I.LAB — the bridge</h2>
+<section class="slide" data-title="Services" data-sub="What BrainSAIT brings">
+<div class="inner">
+<div class="k"><span class="no">04</span> Services</div>
+<h2>What BrainSAIT <em>brings</em></h2>
+<div class="grid">
+<div class="card tilt"><span class="ic">🧪</span><h3>Innovation lab &amp; incubation</h3><p>B.I.LAB challenge arena, cohorts, mentoring, and a path from idea to incubator gate.</p></div>
+<div class="card tilt"><span class="ic">🪪</span><h3>Doctors registration identity</h3><p>MD.ID: a unique OID leaf per provider on PEN 61026, public verification, gated registration.</p></div>
+<div class="card tilt"><span class="ic">⚙️</span><h3>Automation &amp; integration</h3><p>Intake, review, and announcement workflows with a human gate — no auto-activation, ever.</p></div>
+<div class="card tilt"><span class="ic">🎓</span><h3>Capacity building</h3><p>Trilingual training and joint publishing routes for students and young researchers.</p></div>
+</div>
+</div></section>
+
+<section class="slide" data-title="Flagship B.I.LAB" data-sub="The PNU ⇄ AHRI bridge">
+<div class="inner">
+<div class="k"><span class="no">05</span> Flagship</div>
+<h2>B.I.LAB — <em>the bridge</em></h2>
 <p class="tag">PNU Riyadh ⇄ B.I.LAB ⇄ AHRI Addis Ababa</p>
-<p>Shared challenges, shared cohorts, shared identity. Both cities sit on UTC+3, so a joint lab day is a real working day — no time-zone tax.</p>
+<p class="lead">Shared challenges, shared cohorts, shared identity. Both cities sit on UTC+3, so a joint lab day is a real working day — no time-zone tax.</p>
 <div class="grid">
-<div class="card door" data-door="pnu" tabindex="0"><h3>🎓 The PNU door</h3><p>Innovation lab and business incubation at PNU, twinned with AHRI. Tap to open.</p></div>
-<div class="card door" data-door="ahri" tabindex="0"><h3>🔬 The AHRI door</h3><p>Research capacity, data infrastructure, and a trilingual platform. Tap to open.</p></div>
+<button type="button" class="card door tilt" data-door="pnu" aria-expanded="false"><span class="ic">🎓</span><h3>The PNU door</h3><p>Innovation lab and business incubation at PNU, twinned with AHRI. Tap to open.</p></button>
+<button type="button" class="card door tilt" data-door="ahri" aria-expanded="false"><span class="ic">🔬</span><h3>The AHRI door</h3><p>Research capacity, data infrastructure, and a trilingual platform. Tap to open.</p></button>
 </div>
 <div id="doorOut" class="card" hidden></div>
-</section>
+</div></section>
 
-<section class="slide">
-<div class="k">About the system</div><h2>How the bridge is built</h2>
-<div class="flow"><span>PNU cohort</span><i>→</i><span>B.I.LAB challenges</span><i>→</i><span>Idea-to-OID registry</span><i>→</i><span>F Team review</span><i>→</i><span>Incubator gate</span></div>
-<p>Every accepted idea receives a permanent OID leaf under <span class="oid">1.3.6.1.4.1.61026.16.4</span>; the bridge itself is registered as <span class="oid">61026.16.4.2 bilab-bridge</span>, with the PNU–AHRI pilot arc at <span class="oid">61026.16.4.2.1</span>. Nothing gets an OID until the F Team accepts it.</p>
-</section>
-
-<section class="slide">
-<div class="k">Services &amp; included units</div><h2>Already built, already live</h2>
-<div class="grid">
-<div class="card"><h3>Challenge arena</h3><p>Trilingual B.I.Lab challenges for Innovative Leaders.</p><p><a href="https://fadil369.github.io/bilab/">fadil369.github.io/bilab</a></p></div>
-<div class="card"><h3>Join the bridge</h3><p>PNU, AHRI, Doctor, and Other routes — Arabic, English, Amharic.</p><p><a href="https://fadil369.github.io/bilab/join/">/bilab/join</a></p></div>
-<div class="card"><h3>Ideas board</h3><p>Registered ideas, public and countable.</p><p><a href="https://fadil369.github.io/bilab/ideas/">/bilab/ideas</a></p></div>
-<div class="card"><h3>Bridge page</h3><p>The PNU ⇄ AHRI story in one place.</p><p><a href="https://fadil369.github.io/bilab/bridge/">/bilab/bridge</a></p></div>
-<div class="card"><h3>Doctors Ecosystem</h3><p>Live directory and provider profiles from the MD.ID registry.</p><p><a href="https://fadil369.github.io/bpr/">/bpr</a></p></div>
-<div class="card"><h3>Android app</h3><p>B.I.Lab app live on GitHub Releases; Bridge Edition in build.</p></div>
+<section class="slide" data-title="About the System" data-sub="How the bridge is built">
+<div class="inner">
+<div class="k"><span class="no">06</span> About the system</div>
+<h2>How the bridge <em>is built</em></h2>
+<div class="flow">
+<div class="node tilt">PNU cohort<small>Students &amp; researchers join trilingually</small></div><span class="arr" aria-hidden="true">→</span>
+<div class="node tilt">B.I.LAB challenges<small>Shared tracks, both nations</small></div><span class="arr" aria-hidden="true">→</span>
+<div class="node tilt">Idea-to-OID registry<small>Accepted ideas get a permanent address</small></div><span class="arr" aria-hidden="true">→</span>
+<div class="node tilt">F Team review<small>Human gate — nothing auto-activates</small></div><span class="arr" aria-hidden="true">→</span>
+<div class="node tilt">Incubator gate<small>Evidence first, then ventures</small></div>
 </div>
-</section>
+<p style="margin-top:30px">Every accepted idea receives a permanent OID leaf under <span class="oid">1.3.6.1.4.1.61026.16.4</span>; the bridge itself is registered as <span class="oid">61026.16.4.2 bilab-bridge</span>, with the PNU–AHRI pilot arc at <span class="oid">61026.16.4.2.1</span>. Nothing gets an OID until the F Team accepts it.</p>
+</div></section>
 
-<section class="slide">
-<div class="k">System properties</div><h2>Designed for trust</h2>
-<table>
+<section class="slide" data-title="Included Units" data-sub="Already built, already live">
+<div class="inner">
+<div class="k"><span class="no">07</span> Services &amp; included units</div>
+<h2>Already built, <em>already live</em></h2>
+<div class="grid">
+<div class="card tilt"><span class="ic">🏟️</span><h3>Challenge arena</h3><p>Trilingual B.I.Lab challenges for Innovative Leaders.</p><p><a href="https://fadil369.github.io/bilab/">fadil369.github.io/bilab</a></p></div>
+<div class="card tilt"><span class="ic">🚪</span><h3>Join the bridge</h3><p>PNU, AHRI, Doctor, and Other routes — Arabic, English, Amharic.</p><p><a href="https://fadil369.github.io/bilab/join/">/bilab/join</a></p></div>
+<div class="card tilt"><span class="ic">💡</span><h3>Ideas board</h3><p>Registered ideas, public and countable.</p><p><a href="https://fadil369.github.io/bilab/ideas/">/bilab/ideas</a></p></div>
+<div class="card tilt"><span class="ic">🌉</span><h3>Bridge page</h3><p>The PNU ⇄ AHRI story in one place.</p><p><a href="https://fadil369.github.io/bilab/bridge/">/bilab/bridge</a></p></div>
+<div class="card tilt"><span class="ic">🩺</span><h3>Doctors Ecosystem</h3><p>Live directory and provider profiles from the MD.ID registry.</p><p><a href="https://fadil369.github.io/bpr/">/bpr</a></p></div>
+<div class="card tilt"><span class="ic">📱</span><h3>Android app</h3><p>B.I.Lab app live on GitHub Releases; Bridge Edition in build.</p></div>
+</div>
+</div></section>
+
+<section class="slide" data-title="System Properties" data-sub="Designed for trust">
+<div class="inner">
+<div class="k"><span class="no">08</span> System properties</div>
+<h2>Designed <em>for trust</em></h2>
+<div class="tblwrap"><table>
 <tr><th>Property</th><th>How it works</th></tr>
 <tr><td>Sovereign namespace</td><td>IANA PEN 61026, held by BrainSAIT since 2023</td></tr>
 <tr><td>Unique identity</td><td>One canonical OID leaf per provider; retired leaves never reused</td></tr>
@@ -120,124 +326,338 @@ th{color:var(--ink)}
 <tr><td>Gated registration</td><td>Registration is private; a human licence check gates activation</td></tr>
 <tr><td>Privacy</td><td>Licence details are never shown publicly</td></tr>
 <tr><td>Trilingual</td><td>Arabic, English, and Amharic throughout</td></tr>
-</table>
-</section>
+</table></div>
+</div></section>
 
-<section class="slide">
-<div class="k">Integration scope</div><h2>Connects to what you already use</h2>
+<section class="slide" data-title="Integration Scope" data-sub="Connects to what you use">
+<div class="inner">
+<div class="k"><span class="no">09</span> Integration scope</div>
+<h2>Connects to what <em>you already use</em></h2>
 <div class="grid">
-<div class="card"><h3>Identity</h3><p>ORCID-linked provider profiles and FHIR Practitioner JSON with OID extension. We are interested in FHIR/NPHIES alignment as the pilot matures — we claim no certification today.</p></div>
-<div class="card"><h3>Workflow</h3><p>Zapier intake with human review alerts; Lark and Slack coordination for the Innovative Leaders.</p></div>
-<div class="card"><h3>Platform</h3><p>Cloudflare Workers and D1 registry, GitHub Pages front ends, public read-only verify API.</p></div>
-<div class="card"><h3>Publishing</h3><p>Joint publication routes and open, citable outputs from day one of the pilot.</p></div>
+<div class="card tilt"><span class="ic">🪪</span><h3>Identity</h3><p>ORCID-linked provider profiles and FHIR Practitioner JSON with OID extension. We are interested in FHIR/NPHIES alignment as the pilot matures — we claim no certification today.</p></div>
+<div class="card tilt"><span class="ic">🔁</span><h3>Workflow</h3><p>Zapier intake with human review alerts; Lark and Slack coordination for the Innovative Leaders.</p></div>
+<div class="card tilt"><span class="ic">☁️</span><h3>Platform</h3><p>Cloudflare Workers and D1 registry, GitHub Pages front ends, public read-only verify API.</p></div>
+<div class="card tilt"><span class="ic">📚</span><h3>Publishing</h3><p>Joint publication routes and open, citable outputs from day one of the pilot.</p></div>
 </div>
-</section>
+</div></section>
 
-<section class="slide">
-<div class="k">Module · MD.ID</div><h2>Doctors registration identity, live</h2>
-<p>Try it now — enter a provider ID and verify against the real registry:</p>
-<p><input id="spid" value="SA-PHY-000001" aria-label="Provider ID"> <button class="btn" id="verifyBtn" type="button">Verify live</button></p>
-<div id="verifyOut">3 registered F Team builders, live — 1 fully verified, 2 with licence evidence pending.</div>
-<p class="note">Direct links: <a href="https://md-id-verify.brainsait-fadil.workers.dev/verify/SA-PHY-000001">SA-PHY-000001</a> · <a href="https://md-id-verify.brainsait-fadil.workers.dev/verify/SA-PHY-000003">SA-PHY-000003</a> · <a href="https://md-id-verify.brainsait-fadil.workers.dev/verify/SA-PHY-000004">SA-PHY-000004</a></p>
-</section>
+<section class="slide" data-title="Module · MD.ID" data-sub="Verify a doctor, live">
+<div class="inner">
+<div class="k"><span class="no">10</span> Module · MD.ID</div>
+<h2>Doctors registration identity, <em>live</em></h2>
+<p class="lead">Try it now — enter a provider ID and verify against the real registry:</p>
+<form class="verifybox" id="verifyForm">
+<label class="sr" for="spid" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Provider ID</label>
+<input id="spid" value="SA-PHY-000001" autocomplete="off" spellcheck="false">
+<button class="btn" id="verifyBtn" type="submit">Verify live →</button>
+</form>
+<div id="verifyOut" aria-live="polite">3 registered F Team builders, live — 1 fully verified, 2 with licence evidence pending.</div>
+<p class="note" style="margin-top:22px">Direct links: <a href="https://md-id-verify.brainsait-fadil.workers.dev/verify/SA-PHY-000001">SA-PHY-000001</a> · <a href="https://md-id-verify.brainsait-fadil.workers.dev/verify/SA-PHY-000003">SA-PHY-000003</a> · <a href="https://md-id-verify.brainsait-fadil.workers.dev/verify/SA-PHY-000004">SA-PHY-000004</a></p>
+</div></section>
 
-<section class="slide">
-<div class="k">Module · Idea-to-OID</div><h2>Ideas become permanent assets</h2>
+<section class="slide" data-title="Module · Idea-to-OID" data-sub="Ideas become assets">
+<div class="inner">
+<div class="k"><span class="no">11</span> Module · Idea-to-OID</div>
+<h2>Ideas become <em>permanent assets</em></h2>
 <p class="big" id="ideaCount">—</p>
-<p>registered ideas under <span class="oid">61026.16.4.1 bilab-ideas</span>, counted live from the registry. A student's idea in Riyadh or Addis Ababa, once accepted by the F Team, carries a permanent address anyone can resolve.</p>
-<p><a class="btn ghost" href="https://md-id-verify.brainsait-fadil.workers.dev/ideas">See the live ideas registry</a></p>
-</section>
+<p class="lead">registered ideas under <span class="oid">61026.16.4.1 bilab-ideas</span>, counted live from the registry.</p>
+<p>A student's idea in Riyadh or Addis Ababa, once accepted by the F Team, carries a permanent address anyone can resolve — citable, ownable, and impossible to quietly rewrite.</p>
+<p><a class="btn ghost" href="https://md-id-verify.brainsait-fadil.workers.dev/ideas">See the live ideas registry →</a></p>
+</div></section>
 
-<section class="slide">
-<div class="k">Module · Innovative Leaders</div><h2>The people who build it</h2>
-<p>Innovative Leaders are the focus team building B.I.LAB and the PNU route together — challenges, branch hub, join flow, and simulation, all trilingual.</p>
-<div class="grid">
-<div class="card"><h3>Branch hub</h3><p>“We build together.”</p><p><a href="https://fadil369.github.io/bilab/branch/">/bilab/branch</a></p></div>
-<div class="card"><h3>Simulation</h3><p>Onboarding rehearsal with synthetic personas — no real identities allocated.</p><p><a href="https://fadil369.github.io/bilab/simulate/">/bilab/simulate</a></p></div>
-<div class="card"><h3>PNU route</h3><p>A dedicated proposal page for PNU.</p><p><a href="https://fadil369.github.io/pnu/">fadil369.github.io/pnu</a></p></div>
+<section class="slide" data-title="Innovative Leaders" data-sub="The people who build it">
+<div class="inner">
+<div class="k"><span class="no">12</span> Module · Innovative Leaders</div>
+<h2>The people <em>who build it</em></h2>
+<p class="lead">Innovative Leaders are the focus team building B.I.LAB and the PNU route together — challenges, branch hub, join flow, and simulation, all trilingual.</p>
+<div class="avatars">
+<figure><img src="img/ghazali.jpg" alt="Dr. Ghazali" loading="lazy"><figcaption>Dr. Ghazali<span>MedTech Director</span></figcaption></figure>
+<figure><img src="img/hajo.jpg" alt="Dr. Hajo" loading="lazy"><figcaption>Dr. Hajo<span>i.Labs Director</span></figcaption></figure>
+<figure><img src="img/basma.svg" alt="Basma" loading="lazy"><figcaption>Basma<span>B.I.Lab General Coordinator</span></figcaption></figure>
+<figure><img src="img/tigist.png" alt="Tigist" loading="lazy"><figcaption>Tigist<span>Innovative Leaders</span></figcaption></figure>
 </div>
-</section>
-
-<section class="slide">
-<div class="k">The proposal</div><h2>A 90-day pilot — our proposal to you</h2>
-<div class="grid">
-<div class="card"><h3>Days 1–30 · Design</h3><p>PNU names a unit and cohort; AHRI names a dataset and cohort; BrainSAIT brings platform, lab, identity, automation.</p></div>
-<div class="card"><h3>Days 31–60 · Cohort</h3><p>Joint trilingual challenges, MD.ID registration for participating doctors, Idea-to-OID for accepted ideas.</p></div>
-<div class="card"><h3>Days 61–90 · Evaluate</h3><p>Evaluation, co-publication draft, and an incubator gate decision — together.</p></div>
+<div class="grid c3">
+<div class="card tilt"><h3>Branch hub</h3><p>“We build together.”</p><p><a href="https://fadil369.github.io/bilab/branch/">/bilab/branch</a></p></div>
+<div class="card tilt"><h3>Simulation</h3><p>Onboarding rehearsal with synthetic personas — no real identities allocated.</p><p><a href="https://fadil369.github.io/bilab/simulate/">/bilab/simulate</a></p></div>
+<div class="card tilt"><h3>PNU route</h3><p>A dedicated proposal page for PNU.</p><p><a href="https://fadil369.github.io/pnu/">fadil369.github.io/pnu</a></p></div>
 </div>
-<p class="note">This pilot is BrainSAIT's proposal, not yet a partner agreement. That honesty is the point: we build in the open.</p>
-</section>
+</div></section>
 
-<section class="slide">
-<div class="k">Who has engaged with us</div><h2>Real conversations, honestly labelled</h2>
-<div class="grid">
-<div class="card"><h3>PNU</h3><p>Meeting with the Deanship of Scientific Research and Libraries, 22 December 2026 — B.I.LAB, incubation, and AHRI twinning. Leadership meeting proposed for Monday 4 January 2027, awaiting confirmation.</p></div>
-<div class="card"><h3>AHRI</h3><p>Positive reply from AHRI leadership to our partnership inquiry on a trilingual platform, data infrastructure, and capacity building. Meeting proposed for Monday 4 January 2027, awaiting confirmation.</p></div>
-<div class="card"><h3>F Team of Excellence</h3><p>Three senior neurosurgery leaders registered in MD.ID with public OID leaves — verifiable in this deck, slide 10.</p></div>
+<section class="slide" data-title="90-Day Pilot" data-sub="Our proposal to you">
+<div class="inner">
+<div class="k"><span class="no">13</span> The proposal</div>
+<h2>A 90-day pilot — <em>our proposal to you</em></h2>
+<div class="pilot">
+<div class="card tilt"><span class="pin">1</span><p class="step">Days 1–30 · Design</p><h3>Name the pieces</h3><p>PNU names a unit and cohort; AHRI names a dataset and cohort; BrainSAIT brings platform, lab, identity, automation.</p></div>
+<div class="card tilt"><span class="pin">2</span><p class="step">Days 31–60 · Cohort</p><h3>Build together</h3><p>Joint trilingual challenges, MD.ID registration for participating doctors, Idea-to-OID for accepted ideas.</p></div>
+<div class="card tilt"><span class="pin">3</span><p class="step">Days 61–90 · Evaluate</p><h3>Decide together</h3><p>Evaluation, co-publication draft, and an incubator gate decision — together.</p></div>
 </div>
-</section>
+<p class="note" style="margin-top:26px">This pilot is BrainSAIT's proposal, not yet a partner agreement. That honesty is the point: we build in the open.</p>
+</div></section>
 
-<section class="slide">
-<div class="k">Honest status</div><h2>Where things stand today</h2>
-<table>
+<section class="slide" data-title="Engagement" data-sub="Real conversations, labelled">
+<div class="inner">
+<div class="k"><span class="no">14</span> Who has engaged with us</div>
+<h2>Real conversations, <em>honestly labelled</em></h2>
+<div class="grid c3">
+<div class="card tilt"><span class="ic">🎓</span><h3>PNU</h3><p>Meeting with the Deanship of Scientific Research and Libraries, 22 December 2026 — B.I.LAB, incubation, and AHRI twinning.</p><p><span class="badge warn">Leadership meeting Mon 4 Jan 2027 · awaiting confirmation</span></p></div>
+<div class="card tilt"><span class="ic">🔬</span><h3>AHRI</h3><p>Positive reply from AHRI leadership to our partnership inquiry on a trilingual platform, data infrastructure, and capacity building.</p><p><span class="badge warn">Meeting Mon 4 Jan 2027 · awaiting confirmation</span></p></div>
+<div class="card tilt"><span class="ic">🏆</span><h3>F Team of Excellence</h3><p>Three senior neurosurgery leaders registered in MD.ID with public OID leaves — verifiable in this deck, slide 10.</p><p><a href="#10">Jump to live verification →</a></p></div>
+</div>
+</div></section>
+
+<section class="slide" data-title="Honest Status" data-sub="Where things stand today">
+<div class="inner">
+<div class="k"><span class="no">15</span> Honest status</div>
+<h2>Where things <em>stand today</em></h2>
+<div class="tblwrap"><table>
 <tr><th>Item</th><th>Status</th></tr>
-<tr><td>MD.ID registry &amp; public verification</td><td><span class="badge ok">Live</span></td></tr>
+<tr><td>MD.ID registry &amp; public verification</td><td><span class="badge ok live">Live</span></td></tr>
 <tr><td>F Team verification</td><td>1 verified · 2 partial, licence evidence pending</td></tr>
 <tr><td>oid-base.com listing of 61026.16.1 md-id</td><td>Submitted &amp; accepted by registrant · administrator validation pending</td></tr>
 <tr><td>PNU &amp; AHRI meetings, Mon 4 Jan 2027</td><td>Proposed · awaiting partner confirmation</td></tr>
 <tr><td>90-day pilot</td><td>BrainSAIT proposal · not yet an agreement</td></tr>
-</table>
-</section>
+</table></div>
+<p class="note" style="margin-top:22px">No inflated claims, no borrowed logos. What is live, you can touch. What is proposed, we label proposed.</p>
+</div></section>
 
-<section class="slide">
-<div class="k">Contact · The ask</div><h2>Let's open the bridge</h2>
-<p><strong>PNU:</strong> name a unit and a cohort. <strong>AHRI:</strong> name a dataset and a cohort. <strong>BrainSAIT</strong> brings the platform, the lab, the identity, and the automation.</p>
-<p>
-<a class="btn" href="https://fadil369.github.io/bilab/join/">Join the bridge</a>
+<section class="slide" data-title="Contact · The Ask" data-sub="Let's open the bridge">
+<div class="inner">
+<div class="k"><span class="no">16</span> Contact · The ask</div>
+<h2>Let's open <em>the bridge</em></h2>
+<div class="grid c3">
+<div class="card tilt"><span class="ic">🎓</span><h3>PNU</h3><p>Name a unit and a cohort.</p></div>
+<div class="card tilt"><span class="ic">🔬</span><h3>AHRI</h3><p>Name a dataset and a cohort.</p></div>
+<div class="card tilt"><span class="ic">🧠</span><h3>BrainSAIT</h3><p>Brings the platform, the lab, the identity, and the automation.</p></div>
+</div>
+<p style="margin-top:30px">
+<a class="btn" href="https://fadil369.github.io/bilab/join/">Join the bridge →</a>
 <a class="btn ghost" href="https://fadil369.github.io/bilab/bridge/">The bridge page</a>
 <a class="btn ghost" href="https://md-id-verify.brainsait-fadil.workers.dev/verify/SA-PHY-000001">Verify Dr. Mohamed El Fadil</a>
 </p>
-<p class="note">Dr. Mohamed El Fadil · Neurosurgery Physician · BrainSAIT Founder and CEO · ORCID 0009-0003-7485-3575 · MD.ID SA-PHY-000001 · OID 1.3.6.1.4.1.61026.16.2.2.3.1</p>
+<p class="note">Dr. Mohamed El Fadil · Neurosurgery Physician · BrainSAIT Founder and CEO · ORCID 0009-0003-7485-3575 · MD.ID SA-PHY-000001 · OID <span class="oid">1.3.6.1.4.1.61026.16.2.2.3.1</span></p>
 <p class="tag">Brain Sovereign AI Technology, live.</p>
-</section>
+</div></section>
+</main>
 
-<button class="nav" id="prev" type="button">← Back</button>
-<button class="nav" id="next" type="button">Next →</button>
-<div id="num"></div>
+<nav aria-label="Deck navigation">
+<button class="navbtn ghost" id="prev" type="button">← Back</button>
+<span id="hint">← → · Space · Esc overview</span>
+<button class="navbtn" id="next" type="button">Next →</button>
+</nav>
+
+<div id="overview" role="dialog" aria-modal="true" aria-label="Slide overview">
+<button class="chipbtn" id="ovClose" type="button">✕ Close</button>
+<div class="k">Overview</div>
+<h2>Every slide, <em>one jump away</em></h2>
+<p class="note">Tap any tile to go straight there. Deep links work too — add #1 … #16 to the address.</p>
+<div class="ovgrid" id="ovGrid"></div>
+</div>
 <script>
-const slides=[...document.querySelectorAll('.slide')];let i=0;
-const bar=document.getElementById('bar'),num=document.getElementById('num');
-function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,j)=>s.classList.toggle('on',j===i));
-bar.style.width=((i+1)/slides.length*100)+'%';num.textContent=(i+1)+' / '+slides.length;
-document.getElementById('prev').style.visibility=i?'visible':'hidden';
-document.getElementById('next').textContent=i===slides.length-1?'↺ Start again':'Next →';}
-document.getElementById('next').onclick=()=>show(i===slides.length-1?0:i+1);
-document.getElementById('prev').onclick=()=>show(i-1);
-addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
-let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(d<-50)show(i+1);if(d>50)show(i-1);tx=null;},{passive:true});
-show(0);
+(function(){
+"use strict";
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const slides=[...document.querySelectorAll('.slide')];
+const N=slides.length;
+const bar=document.getElementById('bar'),num=document.getElementById('num'),
+chapter=document.getElementById('chapter'),rail=document.getElementById('rail'),
+prev=document.getElementById('prev'),next=document.getElementById('next'),
+announcer=document.getElementById('announcer');
+let i=0;
+
+/* build rail + overview */
+const railBtns=slides.map((s,j)=>{
+  const b=document.createElement('button');b.type='button';
+  b.setAttribute('aria-label','Go to slide '+(j+1)+': '+s.dataset.title);
+  b.innerHTML='<span class="dot"></span><span class="lbl">'+(j+1)+' · '+s.dataset.title+'</span>';
+  b.onclick=()=>show(j);rail.appendChild(b);return b;
+});
+const ov=document.getElementById('overview'),ovGrid=document.getElementById('ovGrid');
+const ovTiles=slides.map((s,j)=>{
+  const t=document.createElement('button');t.type='button';t.className='ovtile';
+  t.innerHTML='<div class="n">'+String(j+1).padStart(2,'0')+' / '+N+'</div><div class="t">'+s.dataset.title+'</div><div class="s">'+(s.dataset.sub||'')+'</div>';
+  t.onclick=()=>{closeOv();show(j);};ovGrid.appendChild(t);return t;
+});
+function openOv(){ov.classList.add('open');ovTiles.forEach((t,j)=>t.classList.toggle('on',j===i));
+  document.getElementById('ovClose').focus();}
+function closeOv(){ov.classList.remove('open');}
+document.getElementById('overviewBtn').onclick=openOv;
+document.getElementById('ovClose').onclick=closeOv;
+ov.addEventListener('click',e=>{if(e.target===ov)closeOv();});
+
+function fromHash(){const m=location.hash.match(/^#(\d{1,2})$/);if(!m)return 0;
+  return Math.max(0,Math.min(N-1,parseInt(m[1],10)-1));}
+
+function show(n,dir){
+  n=Math.max(0,Math.min(N-1,n));
+  dir=dir!==undefined?dir:(n>i?1:n<i?-1:0);
+  i=n;
+  slides.forEach((s,j)=>{
+    const on=j===i;
+    s.classList.toggle('on',on);
+    s.classList.remove('enter-r','enter-l');
+    s.setAttribute('aria-hidden',on?'false':'true');
+    if(on){void s.offsetWidth;s.classList.add(dir<0?'enter-l':'enter-r');s.scrollTop=0;}
+  });
+  bar.style.width=((i+1)/N*100)+'%';
+  num.innerHTML=(i+1)+' <span>/ '+N+'</span>';
+  chapter.textContent=slides[i].dataset.title;
+  prev.disabled=i===0;
+  next.innerHTML=i===N-1?'↺ Start again':'Next →';
+  railBtns.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);
+    if(j===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  announcer.textContent='Slide '+(i+1)+' of '+N+': '+slides[i].dataset.title;
+  const h='#'+(i+1);
+  if(location.hash!==h)history.replaceState(null,'',h);
+  if(i===10)countUpIdeas();
+}
+next.onclick=()=>show(i===N-1?0:i+1,1);
+prev.onclick=()=>show(i-1,-1);
+addEventListener('hashchange',()=>{const n=fromHash();if(n!==i)show(n);});
+
+addEventListener('keydown',e=>{
+  const tag=(e.target&&e.target.tagName)||'';
+  if(tag==='INPUT'||tag==='TEXTAREA')return;
+  if(e.key==='Escape'){ov.classList.contains('open')?closeOv():openOv();return;}
+  if(ov.classList.contains('open'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&tag!=='BUTTON')){e.preventDefault();show(i+1,1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1,-1);}
+  else if(e.key==='Home')show(0,-1);
+  else if(e.key==='End')show(N-1,1);
+  else if(e.key.toLowerCase()==='o')openOv();
+});
+
+/* swipe */
+let tx=null,ty=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+addEventListener('touchend',e=>{
+  if(tx===null||ov.classList.contains('open'))return;
+  const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6)show(i+(dx<0?1:-1),dx<0?1:-1);
+  tx=ty=null;
+},{passive:true});
+
+/* 3D tilt cards + pointer parallax */
+if(!reduced&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.querySelectorAll('.tilt').forEach(el=>{
+    el.addEventListener('pointermove',e=>{
+      const r=el.getBoundingClientRect();
+      const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      el.style.setProperty('--mx',(px*100)+'%');el.style.setProperty('--my',(py*100)+'%');
+      el.style.transform='perspective(900px) rotateY('+((px-.5)*11)+'deg) rotateX('+((.5-py)*11)+'deg) translateY(-4px)';
+    });
+    el.addEventListener('pointerleave',()=>{el.style.transform='';});
+  });
+  const orbs=document.querySelector('.orbs');
+  addEventListener('pointermove',e=>{
+    if(i!==0||!orbs)return;
+    const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+    orbs.style.transform='translate3d('+(x*-26)+'px,'+(y*-20)+'px,0)';
+  },{passive:true});
+}
+
+/* OID constellation canvas */
+const cv=document.getElementById('scene'),ctx=cv.getContext('2d');
+let W,H,nodes=[],raf=null;
+function sizeCanvas(){
+  const dpr=Math.min(devicePixelRatio||1,2);
+  W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
+  cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(64,Math.max(26,Math.floor(W/24)));
+  nodes=Array.from({length:count},()=>({
+    x:Math.random()*W,y:Math.random()*H,
+    vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,
+    r:Math.random()*1.9+.7,gold:Math.random()<.3,ph:Math.random()*6.28}));
+}
+function drawScene(t){
+  ctx.clearRect(0,0,W,H);
+  const LINK=150;
+  for(let a=0;a<nodes.length;a++)for(let b=a+1;b<nodes.length;b++){
+    const A=nodes[a],B=nodes[b],dx=A.x-B.x,dy=A.y-B.y,d=dx*dx+dy*dy;
+    if(d<LINK*LINK){ctx.strokeStyle='rgba(201,162,39,'+(0.16*(1-d/(LINK*LINK)))+')';
+      ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();}
+  }
+  nodes.forEach(n=>{
+    const tw=.55+.45*Math.sin(t/900+n.ph);
+    ctx.fillStyle=n.gold?'rgba(255,217,94,'+(.85*tw)+')':'rgba(159,216,187,'+(.6*tw)+')';
+    ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,6.283);ctx.fill();
+    n.x+=n.vx;n.y+=n.vy;
+    if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;
+  });
+  /* bridge arc */
+  ctx.strokeStyle='rgba(255,217,94,.13)';ctx.lineWidth=2;ctx.setLineDash([6,10]);
+  ctx.lineDashOffset=-t/40;
+  ctx.beginPath();ctx.moveTo(W*.06,H*.86);ctx.quadraticCurveTo(W*.5,H*.18,W*.94,H*.86);ctx.stroke();
+  ctx.setLineDash([]);
+}
+function loop(t){drawScene(t);raf=requestAnimationFrame(loop);}
+sizeCanvas();
+if(reduced){drawScene(0);}else{raf=requestAnimationFrame(loop);}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{sizeCanvas();if(reduced)drawScene(0);},160);});
+document.addEventListener('visibilitychange',()=>{
+  if(reduced)return;
+  if(document.hidden){cancelAnimationFrame(raf);raf=null;}
+  else if(!raf)raf=requestAnimationFrame(loop);
+});
+
+/* live registry */
 const API='https://md-id-verify.brainsait-fadil.workers.dev';
-async function getJSON(p){const r=await fetch(API+p,{signal:AbortSignal.timeout(7000)});if(!r.ok)throw new Error(r.status);return r.json();}
+async function getJSON(p){const r=await fetch(API+p,{signal:AbortSignal.timeout(7000)});
+  if(!r.ok)throw new Error(r.status);return r.json();}
 getJSON('/providers').then(d=>{const c=d.count??(d.providers||[]).length;
-document.getElementById('liveProviders').textContent='Live registry: '+c+' registered providers';})
+  document.getElementById('liveProviders').textContent='● Live registry: '+c+' registered providers';})
 .catch(()=>{document.getElementById('liveProviders').textContent='Live registry: 3 registered providers';});
+
+let ideaTotal=null,counted=false;
 getJSON('/ideas').then(d=>{let n=null;
-if(Array.isArray(d))n=d.length;else if(typeof d.count==='number')n=d.count;
-else if(Array.isArray(d.ideas))n=d.ideas.length;
-if(n!==null){document.getElementById('liveIdeas').textContent='Registered ideas: '+n;
-document.getElementById('ideaCount').textContent=n;}})
+  if(Array.isArray(d))n=d.length;else if(typeof d.count==='number')n=d.count;
+  else if(Array.isArray(d.ideas))n=d.ideas.length;
+  if(n!==null){ideaTotal=n;
+    document.getElementById('liveIdeas').textContent='● Registered ideas: '+n;
+    if(i===10)countUpIdeas();else document.getElementById('ideaCount').textContent=n;}})
 .catch(()=>{document.getElementById('liveIdeas').textContent='Registered ideas: see live registry';});
-const doors={pnu:'<h3>🎓 For PNU</h3><p>An innovation lab and business incubation route at PNU, twinned with AHRI: your students join trilingual challenges, register ideas with permanent OIDs, and meet Ethiopian researchers as peers. First step we propose: name a unit and a cohort for the 90-day pilot.</p>',
+
+function countUpIdeas(){
+  const el=document.getElementById('ideaCount');
+  if(ideaTotal===null||counted||reduced){if(ideaTotal!==null)el.textContent=ideaTotal;return;}
+  counted=true;const t0=performance.now(),dur=1100;
+  (function tick(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(ideaTotal*e);
+    if(p<1)requestAnimationFrame(tick);})(t0);
+}
+
+/* doors */
+const doors={
+pnu:'<h3>🎓 For PNU</h3><p>An innovation lab and business incubation route at PNU, twinned with AHRI: your students join trilingual challenges, register ideas with permanent OIDs, and meet Ethiopian researchers as peers. First step we propose: name a unit and a cohort for the 90-day pilot.</p>',
 ahri:'<h3>🔬 For AHRI</h3><p>A trilingual (Arabic · English · Amharic) platform, identity for your doctors and researchers, and capacity building with PNU as twin. First step we propose: name a dataset and a cohort for the 90-day pilot.</p>'};
-document.querySelectorAll('.door').forEach(el=>{const open=()=>{document.querySelectorAll('.door').forEach(d=>d.classList.remove('sel'));
-el.classList.add('sel');const out=document.getElementById('doorOut');out.innerHTML=doors[el.dataset.door];out.hidden=false;};
-el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter')open();});});
-document.getElementById('verifyBtn').onclick=async()=>{const v=document.getElementById('spid').value.trim();
-const out=document.getElementById('verifyOut');out.textContent='Checking the live registry…';
-try{const d=await getJSON('/verify/'+encodeURIComponent(v));
-if(d.error||d.found===false){out.textContent='No provider found for “'+v+'”. Try SA-PHY-000001.';return;}
-const p=d.provider||d;out.innerHTML='<strong>'+(p.name_en||v)+'</strong> · '+(p.title_en||'')+
-'<br><span class="oid">'+(p.oid||'')+'</span> · verification: <strong>'+(p.verification_status||'unknown')+'</strong>';}
-catch(e){out.innerHTML='Registry unreachable from here — verify directly: <a href="'+API+'/verify/'+encodeURIComponent(v)+'">'+API+'/verify/'+encodeURIComponent(v)+'</a>';}};
+document.querySelectorAll('.door').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.door').forEach(d=>{d.classList.remove('sel');d.setAttribute('aria-expanded','false');});
+    el.classList.add('sel');el.setAttribute('aria-expanded','true');
+    const out=document.getElementById('doorOut');
+    out.innerHTML=doors[el.dataset.door];out.hidden=false;
+    out.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+  });
+});
+
+/* verify */
+document.getElementById('verifyForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=document.getElementById('spid').value.trim();
+  const out=document.getElementById('verifyOut');
+  if(!v){out.textContent='Enter a provider ID, e.g. SA-PHY-000001.';return;}
+  out.textContent='Checking the live registry…';
+  try{
+    const d=await getJSON('/verify/'+encodeURIComponent(v));
+    if(d.error||d.found===false){out.textContent='No provider found for “'+v+'”. Try SA-PHY-000001.';return;}
+    const p=d.provider||d;
+    out.innerHTML='<strong>'+(p.name_en||v)+'</strong> · '+(p.title_en||'')+
+      '<br><span class="oid">'+(p.oid||'')+'</span> · verification: <strong>'+(p.verification_status||'unknown')+'</strong>';
+  }catch(err){
+    out.innerHTML='Registry unreachable from here — verify directly: <a href="'+API+'/verify/'+encodeURIComponent(v)+'">'+API+'/verify/'+encodeURIComponent(v)+'</a>';
+  }
+});
+
+show(fromHash(),0);
+})();
 </script></body></html>
