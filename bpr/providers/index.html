@@ -1,86 +1,49 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
-  <head>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ui7XUfbR+P+DEsWCdfEfKIqyl1qyvbCVOvQnWe7XNpE=' 'sha256-76B3uuAmLKf9DWTLb2/ECQJIf8xohMh5xxTqgEbRoWU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://registry.brainsait.de https://api.brainsait.de https://api.kfmc.med.sa https://open.data.gov.sa https://fadil369-clinic-flow.hf.space https://fonts.googleapis.com https://fonts.gstatic.com; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <meta name="description" content="Listed providers with every trust dimension shown separately." />
-    <meta name="author" content="Dr. Mohamed El Fadil" />
-    <meta name="google-site-verification" content="IEcCC9-RV2DFTkwj_zkaOtiYtPBl7lnZPjfyAb13gAU" />
-    <meta name="theme-color" content="#090a08" />
-    <link rel="canonical" href="https://fadil369.github.io/bpr/providers/" />
-    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="alternate" type="text/plain" title="Summary for AI agents" href="/llms.txt" />
-
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23090a08'/%3E%3Ctext x='50' y='62' font-family='Arial,sans-serif' font-size='36' fill='%23edf34a' text-anchor='middle'%3EEF%3C/text%3E%3C/svg%3E" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@300;400;700;800&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <!-- Analytics (GTM, Meta Pixel, GA; shared with store.brainsait.de) load everywhere except the
-         BPR registry pages (/bpr and /ar/bpr), where the URL carries the SPID someone is checking. -->
-    <script>
-      (function (w, d) {
-        if (/^\/(ar\/)?bpr(\/|$)/.test(w.location.pathname)) return;
-        function load(src) { var j = d.createElement('script'); j.async = true; j.src = src; d.head.appendChild(j); }
-        w.dataLayer = w.dataLayer || [];
-        w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        load('https://www.googletagmanager.com/gtm.js?id=GTM-TP24GSTF');
-        var n = (w.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); });
-        if (!w._fbq) w._fbq = n;
-        n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
-        load('https://connect.facebook.net/en_US/fbevents.js');
-        n.disablePushState = true; // landing page view only; in-app navigation is not sent to Meta
-        w.fbq('init', '850048551165707');
-        w.fbq('track', 'PageView');
-        load('https://www.googletagmanager.com/gtag/js?id=G-75ZCDM8R74');
-        w.gtag = function () { w.dataLayer.push(arguments); };
-        w.gtag('js', new Date());
-        w.gtag('config', 'G-75ZCDM8R74');
-        // GA's per-property kill switch, set from the destination URL before GA sees the change.
-        var guard = function (url) { w['ga-disable-G-75ZCDM8R74'] = /^\/(ar\/)?bpr(\/|$)/.test(new URL(url || w.location.href, w.location.href).pathname); };
-        ['pushState', 'replaceState'].forEach(function (k) {
-          var orig = history[k];
-          history[k] = function (state, title, url) { guard(url); return orig.apply(this, arguments); };
-        });
-        w.addEventListener('popstate', function () { guard(); });
-      })(window, document);
-    </script>
-    <script>
-      /* Set theme before first paint to avoid flash — dark is the default luxury mode */
-      (function () {
-        try {
-          var t = localStorage.getItem('bs-theme');
-          if (t !== 'light' && t !== 'dark') t = 'dark';
-          document.documentElement.setAttribute('data-theme', t);
-          // Language is the URL (/ar/... = Arabic). A visitor who chose Arabic and opens an English
-          // URL goes to its Arabic twin; crawlers carry no preference, so their URLs stay stable.
-          var p = location.pathname, isAr = /^\/ar(\/|$)/.test(p);
-          if (!isAr && localStorage.getItem('bs-lang') === 'ar' && !/^\/(assets|bpr\/embed)\//.test(p)) {
-            location.replace('/ar' + (p === '/' ? '/' : p) + location.search + location.hash);
-          }
-          if (isAr) { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
-      })();
-    </script>
-    <script type="module" crossorigin src="/assets/index-CRGDeMY5.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-B6jBxVJH.css">
-      <title>Provider directory — BPR</title>
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="BrainSAIT" />
-    <meta property="og:title" content="Provider directory — BPR" />
-    <meta property="og:description" content="Listed providers with every trust dimension shown separately." />
-    <meta property="og:url" content="https://fadil369.github.io/bpr/providers/" />
-    <meta property="og:image" content="https://fadil369.github.io/assets/og/bpr.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Provider directory — BPR" />
-    <meta name="twitter:description" content="Listed providers with every trust dimension shown separately." />
-    <meta name="twitter:image" content="https://fadil369.github.io/assets/og/bpr.png" />
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doctors Ecosystem - BrainSAIT MD.ID</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#06281f;color:#eef5f0}
+header,main,footer{max-width:1080px;margin:auto;padding:24px}
+.eyebrow{color:#c9a227;letter-spacing:.18em;font-weight:700;font-size:13px}
+h1{font-size:44px;line-height:1.08}.sub{color:#c7d8cd;font-size:18px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:24px 0}
+.card{background:#0a3529;border:1px solid #c9a22755;border-radius:18px;padding:22px}
+.role{color:#7fe3aa;font-weight:700;font-size:13px;letter-spacing:.08em}
+.meta{color:#c7d8cd;line-height:1.55}.oid{color:#c9a227;font-family:monospace;font-size:14px;word-break:break-all}
+a{color:#ffd95e}.badge{border:1px solid #c9a227;border-radius:999px;padding:4px 12px;color:#ffd95e}
+input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #c9a227;background:#041b14;color:#fff;font-size:16px}
+button{margin-top:10px;padding:12px 20px;border:0;border-radius:12px;background:#c9a227;color:#06281f;font-weight:800;cursor:pointer}
+pre{background:#041b14;border-radius:14px;padding:16px;overflow:auto;color:#bff0d2}
+footer{color:#9db8a8;font-size:14px}
+</style></head><body>
+<header><div class="eyebrow">BRAINSAIT - MD.ID - OID 1.3.6.1.4.1.61026.16.1</div>
+<h1>One trusted doctor identity.<br>Anyone can check it - live.</h1>
+<p class="sub">The Doctors Ecosystem: every provider holds a unique OID leaf under BrainSAIT IANA Private Enterprise Number 61026, resolvable publicly in real time. No snapshots. No accounts. Signature, licence and membership shown separately.</p>
+<p><span class="badge" id="live">checking live registry...</span></p></header>
+<main><p><a href="/bpr/">Overview</a> · <a href="/bpr/providers/">Directory</a> · <a href="/bpr/verify/">Verify</a> · <a href="/bpr/join/">Join</a> · <a href="/bpr/ecosystem/">Ecosystem</a></p><h2>F Team of Excellence</h2><div class="grid" id="providers">Loading live directory...</div>
+<h2>Verify any provider</h2>
+<div class="card"><input id="q" placeholder="SPID (SA-PHY-000001) or OID (1.3.6.1.4.1.61026.16.2.2.3.1)">
+<button onclick="verify()">Verify live</button><pre id="out">Result appears here.</pre></div>
+<h2>The ecosystem</h2><div class="grid">
+<div class="card"><h3>Identity</h3><p class="meta">MD.ID lifecycle: applied, identity-checked, licence-verified, active. Human licence gate, never auto-activated.</p></div>
+<div class="card"><h3>Trust</h3><p class="meta">Public verification, QR credential cards, W3C verifiable credentials, revocation status under 61026.16.1.</p></div>
+<div class="card"><h3>Directory</h3><p class="meta">Live provider directory driven by the registry API - the cards above are fetched now, not copied.</p></div>
+<div class="card"><h3>Practice</h3><p class="meta">Provider workspace, clinic reception and hospital slots, reconnected to the same MD.ID identity.</p></div>
+<div class="card"><h3>Integration</h3><p class="meta">FHIR R4 Practitioner with OID extension, NPHIES reference, SCFHS checking, Zapier intake automations.</p></div>
+<div class="card"><h3>Excellence</h3><p class="meta">F Team of Excellence at 61026.16.3.1 - Directory, Intelligent Advisory and Executive of Excellence.</p></div>
+</div></main>
+<footer>2027 BrainSAIT - MD.ID Doctors Registration Identity - PEN 61026 - Public fields only.</footer>
+<script>
+const API="https://md-id-verify.brainsait-fadil.workers.dev";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch(API+"/providers").then(r=>r.json()).then(d=>{
+ document.getElementById("live").textContent="LIVE - "+d.count+" providers in registry";
+ const order={"SA-PHY-000003":1,"SA-PHY-000004":2,"SA-PHY-000001":3};
+ const labels={1:"FIRST - DIRECTORY OF EXCELLENCE",2:"SECOND - INTELLIGENT ADVISORY OF EXCELLENCE",3:"THIRD - EXECUTIVE OF EXCELLENCE"};
+ d.providers.sort((a,b)=>(order[a.spid]||9)-(order[b.spid]||9));
+ document.getElementById("providers").innerHTML=d.providers.map(p=>'<div class="card"><div class="role">'+esc(labels[order[p.spid]]||"PROVIDER")+'</div><h3>'+esc(p.name_en)+'</h3><p class="meta">'+esc(p.title_en||"")+'<br>'+esc(p.specialty||"")+' - '+esc(p.registration_status)+' - verification: '+esc(p.verification_status)+(p.orcid?'<br>ORCID '+esc(p.orcid):"")+'</p><p class="oid">'+esc(p.spid)+'<br>'+esc(p.oid)+'</p><a href="'+API+'/verify/'+esc(p.spid)+'">Public verification record</a></div>').join("");
+}).catch(e=>{document.getElementById("live").textContent="registry unreachable";});
+async function verify(){const q=document.getElementById("q").value.trim();if(!q)return;
+ const url=q.includes(".")?API+"/oid/"+encodeURIComponent(q):API+"/verify/"+encodeURIComponent(q.toUpperCase());
+ const r=await fetch(url);document.getElementById("out").textContent=JSON.stringify(await r.json(),null,2);}
+</script></body></html>
