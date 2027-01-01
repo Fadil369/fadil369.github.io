@@ -11,7 +11,7 @@ import { useEffect, useState } from 'react';
 // registry.brainsait.de/verify); the registry's /vc/verify is only a fallback for
 // browsers without Ed25519.
 
-export const REGISTRY = 'https://registry.brainsait.de';
+export const REGISTRY = 'https://md-id-verify.brainsait-fadil.workers.dev';
 export const SNAPSHOT = '/assets/bpr-data';
 export const SPID_RE = /^SA-[A-Z]{2,4}-\d{6}$/;
 
