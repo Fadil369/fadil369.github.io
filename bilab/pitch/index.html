@@ -41,7 +41,7 @@ fetch(API+"/providers").then(r=>r.json()).then(d=>{
  d.providers.sort((a,b)=>(order[a.spid]||9)-(order[b.spid]||9));
  document.getElementById('names').textContent=d.providers.map(p=>p.name_en+" ("+p.spid+", "+(p.verification_status||p.verification||"")+")").join(" · ")+" — 1 fully verified, 2 licence evidence pending. The registry shows its own status, live.";
  document.getElementById('team').innerHTML=d.providers.map(p=>'<div class="card"><h3>'+p.name_en+'</h3><p>'+(p.title_en||"")+'</p><p class="oid">'+p.spid+'<br>'+p.oid+'</p></div>').join("");
-}).catch(()=>{document.getElementById('live1').textContent="registry unreachable - honesty is our brand";});
+}).catch(()=>{document.getElementById('live1').textContent="registry unreachable";});
 fetch(API+"/ideas").then(r=>r.json()).then(d=>{
  const leaves=d.entries.filter(e=>e.oid.split('.').length>9);
  document.getElementById('ideas').textContent=leaves.length;
