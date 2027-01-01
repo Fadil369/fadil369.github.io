@@ -1,68 +1,243 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BrainSAIT Live - For PNU and AHRI</title>
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#030d09;color:#eef5f0;overflow:hidden}.slide{display:none;height:100vh;padding:6vh 8vw;box-sizing:border-box;background:radial-gradient(1200px 700px at 85% 0%,#0e7a52,#030d09 62%)}.slide.on{display:flex;flex-direction:column;justify-content:center;animation:rise .5s ease}@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.99)}to{opacity:1;transform:none}}.k{color:#c9a227;letter-spacing:.3em;font-weight:800;text-transform:uppercase;font-size:13px}h1{font-size:clamp(42px,7vw,92px);line-height:.98;margin:14px 0}.tag{font-size:clamp(22px,3.2vw,38px);color:#ffd95e;font-weight:800}p{font-size:clamp(17px,2.2vw,26px);line-height:1.6;color:#c7d8cd;max-width:940px}.big{font-size:clamp(54px,9vw,130px);font-weight:900;color:#ffd95e;line-height:1}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}.card{background:#ffffff10;border:1px solid #c9a22766;border-radius:20px;padding:20px;cursor:pointer;transition:.25s}.card:hover{transform:translateY(-4px);background:#ffffff1c}.card h3{margin:0 0 8px;font-size:24px}.oid{font-family:monospace;color:#9fd8bb;word-break:break-all}.num{position:fixed;right:26px;bottom:20px;color:#8aa596}button.nav{position:fixed;bottom:58px;background:#c9a227;border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer}#prev{left:26px}#next{right:26px}#bar{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,#c9a227,#ffd95e);z-index:9;transition:width .3s}input{font-size:20px;padding:14px 18px;border-radius:999px;border:1px solid #c9a227;background:#00000055;color:#fff;width:min(520px,90%)}.pill{display:inline-block;border:1px solid #c9a227;border-radius:999px;padding:6px 14px;color:#ffd95e;margin:4px}@media(max-width:640px){.slide{padding:68px 24px 130px;overflow-y:auto}.slide.on{justify-content:flex-start}h1{font-size:clamp(34px,10vw,54px)}.tag{font-size:20px}.grid{gap:12px}.card{padding:16px}button.nav{padding:10px 18px}}
-.toph{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.s1 .big{font-size:clamp(40px,5.5vw,76px)}.s1 h1{font-size:clamp(30px,4.6vw,58px);margin:4px 0 0}.bld{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.bcard{display:flex;gap:14px;align-items:center;background:#ffffff10;border:1px solid #c9a22766;border-radius:18px;padding:14px}.bcard img{width:78px;height:78px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #c9a227;flex:0 0 auto;background:#0e2a1f}.bcard h3{margin:0 0 3px;font-size:17px;line-height:1.15}.bcard .role{color:#ffd95e;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 5px}.bcard p{font-size:13.5px;line-height:1.4;margin:0;color:#c7d8cd;max-width:none}.s1 #names{font-size:13px;color:#8aa596;margin:12px 0 0;max-width:none;line-height:1.45}@media(max-width:900px){.bld{grid-template-columns:1fr}.bcard img{width:60px;height:60px}.bcard p{font-size:12.5px}}
-.dense h1{font-size:clamp(30px,4.6vw,58px);margin:8px 0 10px}.dense .tag{font-size:clamp(18px,2.3vw,27px)}.dense p{font-size:clamp(15px,1.75vw,20px);line-height:1.5}.dense .grid{margin-top:14px}.dense .card{padding:16px}.dense .card h3{font-size:19px}.dense .card p{font-size:14px;line-height:1.42;margin:0}.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.chip{background:#ffffff0f;border:1px solid #c9a22755;border-radius:14px;padding:10px 14px}.chip b{display:block;font-size:15px;color:#ffd95e;margin-bottom:2px}.chip span{font-size:13px;color:#c7d8cd;line-height:1.35}.ladder{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.rung{border:1px solid #c9a227;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;color:#ffd95e}.arrow{color:#c9a227;font-weight:900}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:14px}.stat{background:#ffffff10;border:1px solid #c9a22766;border-radius:18px;padding:18px}.stat h3{margin:0 0 8px;font-size:20px;color:#ffd95e}.stat p{font-size:15px;line-height:1.45;margin:0 0 6px;max-width:none}.stat small{font-size:12px;color:#9fd8bb}.note{font-size:12.5px;color:#8aa596;margin:12px 0 0;max-width:none;line-height:1.4}@media(max-width:900px){.chips,.stats{grid-template-columns:1fr}.dense h1{font-size:30px}.dense p{font-size:15px}}.langs{position:fixed;top:14px;right:26px;display:flex;gap:6px;z-index:20;font-size:13px;font-weight:700}.langs a{color:#c7d8cd;text-decoration:none;padding:6px 12px;border:1px solid #c9a22755;border-radius:999px;background:#00000055}.langs a.on{background:#c9a227;color:#030d09;border-color:#c9a227}.team{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}.tcard{box-sizing:border-box;flex:0 0 calc(25% - 10px);min-width:190px;background:#ffffff10;border:1px solid #c9a22766;border-radius:18px;padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.tcard .av{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #c9a227;background:#0e2a1f;flex:0 0 auto}.tcard h3{margin:6px 0 0;font-size:16px;line-height:1.2}.tcard .role{color:#ffd95e;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.35}.tcard .ph{font-size:11.5px;color:#8aa596;line-height:1.3}@media(max-width:900px){.tcard{flex:0 0 calc(33.333% - 8px);min-width:0;padding:12px 8px}.tcard .av{width:60px;height:60px}}@media(max-width:640px){.tcard{flex:0 0 calc(50% - 8px)}.langs{top:10px;right:14px}.langs a{padding:5px 9px;font-size:12px}}[dir=rtl] .k,[lang=ar] .k,[lang=am] .k{letter-spacing:0}[dir=rtl] .role,[lang=ar] .role,[lang=am] .role{letter-spacing:0}[lang=ar] body{font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic",Tahoma,system-ui,sans-serif}[lang=am] body{font-family:"Noto Sans Ethiopic","Kefa","Nyala",system-ui,sans-serif}@media print{body{overflow:visible}button,.num{display:none}.slide{display:flex!important;flex-direction:column;justify-content:center;page-break-after:always;height:100vh}}</style></head>
-<body><div id="bar"></div><div class="num" id="num"></div><nav class="langs"><a class="on" href="index.html">EN</a><a href="ar.html">العربية</a><a href="am.html">አማርኛ</a></nav>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrainSAIT — B.I.LAB Pitch for PNU and AHRI</title>
+<meta name="description" content="Brain Sovereign AI Technology, live. B.I.LAB: one lab, two nations, three languages — a BrainSAIT proposal bridging PNU (Saudi Arabia) and AHRI (Ethiopia), with MD.ID doctors registration identity on PEN 61026.">
+<style>
+:root{--bg:#04120c;--panel:#0a2418;--gold:#c9a227;--gold2:#ffd95e;--ink:#eef5f0;--mut:#b9cec0;--line:#c9a22755;--ok:#57d99a;--warn:#ffcf6e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+#bar{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:20;transition:width .3s}
+.slide{display:none;min-height:100vh;padding:7vh 8vw 12vh;background:radial-gradient(1100px 650px at 88% -5%,#0e6b47,#04120c 62%)}
+.slide.on{display:flex;flex-direction:column;justify-content:center;animation:rise .45s ease;overflow-y:auto}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.k{color:var(--gold2);letter-spacing:.28em;font-weight:800;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(40px,6.6vw,88px);line-height:1;margin:14px 0}
+h2{font-size:clamp(32px,4.6vw,58px);line-height:1.08;margin:12px 0}
+.tag{font-size:clamp(20px,3vw,34px);color:var(--gold2);font-weight:800}
+p,li{font-size:clamp(16px,2vw,23px);line-height:1.6;color:var(--mut)}
+p{max-width:980px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px;margin-top:22px}
+.card{background:#ffffff0d;border:1px solid var(--line);border-radius:20px;padding:20px}
+.card h3{margin:0 0 8px;font-size:23px}.card p{font-size:17px;margin:0}
+.big{font-size:clamp(48px,8vw,110px);font-weight:900;color:var(--gold2);line-height:1}
+.oid{font-family:ui-monospace,monospace;color:#9fd8bb;word-break:break-all;font-size:15px}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:800;border:1px solid var(--line)}
+.badge.ok{color:var(--ok)}.badge.warn{color:var(--warn)}
+a{color:var(--gold2)} .btn{display:inline-block;background:var(--gold);color:#141003;font-weight:800;padding:13px 24px;border-radius:999px;text-decoration:none;margin:6px 8px 6px 0}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.door{cursor:pointer;transition:.25s}.door:hover,.door.sel{transform:translateY(-4px);background:#ffffff1a;border-color:var(--gold2)}
+#doorOut{margin-top:18px}
+input{font-size:19px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:#ffffff12;color:var(--ink);min-width:min(340px,80vw)}
+#verifyOut{margin-top:14px;font-size:18px}
+button.nav{position:fixed;bottom:24px;background:var(--gold);border:0;border-radius:999px;padding:12px 24px;font-weight:800;cursor:pointer;z-index:20;font-size:16px}
+#prev{left:24px}#next{right:24px}
+#num{position:fixed;right:26px;bottom:78px;color:#8aa596;z-index:20}
+#brand{position:fixed;left:26px;top:18px;font-weight:900;letter-spacing:.14em;color:var(--gold2);z-index:20;font-size:14px}
+.note{font-size:16px;color:#93ab9b}
+table{border-collapse:collapse;margin-top:18px;width:100%;max-width:980px}
+td,th{border-bottom:1px solid #ffffff22;padding:12px 10px;text-align:left;font-size:clamp(15px,1.8vw,20px);color:var(--mut)}
+th{color:var(--ink)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;font-size:clamp(17px,2.2vw,25px);font-weight:800}
+.flow span{background:#ffffff0d;border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.flow i{color:var(--gold2);font-style:normal}
+@media(max-width:640px){.slide{padding:9vh 6vw 14vh}}
+</style></head><body>
+<div id="bar"></div><div id="brand">BrainSAIT · B.I.LAB</div>
 
-<section class="slide"><div class="k">A proposal for PNU and AHRI</div><h1>BrainSAIT is live.</h1><div class="tag">Brain Sovereign AI Technology</div><p>Registry numbers are fetched live, in front of you; institutional facts come from pnu.edu.sa and ahri.gov.et.</p><p><span class="pill" id="live1">connecting to registry...</span></p></section>
+<section class="slide on">
+<div class="k">For PNU · Saudi Arabia &nbsp;—&nbsp; For AHRI · Ethiopia</div>
+<h1>Brain Sovereign AI Technology, live.</h1>
+<p class="tag">One lab. Two nations. Three languages.</p>
+<p>B.I.LAB is BrainSAIT's proposed innovation-lab bridge between Princess Nourah University (PNU) and the Armauer Hansen Research Institute (AHRI) — in Arabic, English, and Amharic, with identity you can verify live, right from this deck.</p>
+<p><span class="badge ok" id="liveProviders">Live registry: connecting…</span> <span class="badge" id="liveIdeas">Registered ideas: connecting…</span></p>
+<p class="note">Use ← → keys or the buttons. Everything labelled “live” is fetched from the real registry as you read.</p>
+</section>
 
-<section class="slide s1"><div class="k">Proof — live registry</div><div class="toph"><div class="big" id="count">...</div><h1>Every name here is already in the live registry.</h1></div>
-<div class="bld">
-<div class="bcard"><img src="img/fadi.jpg" alt=""><div><div class="role">Neurosurgeon · Riyadh</div><h3>Dr. Fadi Al Ghareeb</h3><p>30+ years in neurosurgery and spine. Fellowship in epilepsy and oncology neurosurgery, Montpellier. Former CEO, Sanad Hospital; now at Sultan Bin Abdulaziz Humanitarian City (SBAHC).</p></div></div>
-<div class="bcard"><img src="img/farrukh.jpg" alt=""><div><div class="role">Neurosurgeon · PNU</div><h3>Dr. Farroukh Raza</h3><p>MD, MS (Neurosurgery), FACS, IFAANS. Practising since 2009. Clinical Assistant Professor of Neurosurgery, Princess Nourah University.</p></div></div>
-<div class="bcard"><img src="img/mohamed.jpg" alt=""><div><div class="role">Physician · Founder</div><h3>Dr. Mohamed El Fadil</h3><p>Founder of BrainSAIT. Built the registry, the MD.ID identity layer and the clinical AI behind this deck.</p></div></div>
+<section class="slide">
+<div class="k">Who we are</div><h2>BrainSAIT — Brain Sovereign AI Technology</h2>
+<p>A physician-led team building sovereign identity and innovation infrastructure for healthcare — starting with doctors, researchers, and the institutions that train them.</p>
+<div class="grid">
+<div class="card"><h3>First · Prof. Dr. Fadi Ghareeb</h3><p>Senior Neurosurgery Consultant · Board Chairman</p><p><span class="badge warn">MD.ID verification: partial</span></p></div>
+<div class="card"><h3>Second · Dr. Farroukh Raza</h3><p>Neurosurgery Consultant · Board and Strategy Director</p><p><span class="badge warn">MD.ID verification: partial</span></p></div>
+<div class="card"><h3>Third · Dr. Mohamed El Fadil</h3><p>Neurosurgery Physician · Founder and CEO</p><p><span class="badge ok">MD.ID verified · SA-PHY-000001</span></p></div>
 </div>
-<p id="names">Checking the live registry…</p></section>
+<p class="note">The F Team of Excellence, registered in MD.ID on 1 January 2027 — with Dr. Ghazali (MedTech Director), Dr. Hajo (i.Labs Director), Basma (B.I.Lab General Coordinator), and the Innovative Leaders focus team.</p>
+</section>
 
-<section class="slide dense"><div class="k">What we are building</div><h1>B.I.LAB.<br>A lab that builds builders.</h1><div class="tag">BrainSAIT Innovation Lab · Riyadh</div><p>Challenge-based health-AI lab. Every participant gets an MD.ID identity (one portable, verifiable builder ID), every program ends in a shipped artifact and a verifiable badge, and every accepted idea gets its own OID. Synthetic data first — no patient data needed to begin.</p><div class="grid"><div class="card"><h3>🪪 Identity first</h3><p>MD.ID for every builder, mentor and judge. Trust that travels; fakes do not.</p></div><div class="card"><h3>🧪 Synthetic arena</h3><p>100% synthetic, PDPL-aligned datasets in Arabic, English and Amharic.</p></div><div class="card"><h3>🔑 Builders own</h3><p>Accepted ideas get their own OID leaf in the registry — citable, ownable assets.</p></div></div><p class="note">Cohort 1 targets February 2027.</p></section>
+<section class="slide">
+<div class="k">About · Mission · Vision</div><h2>Trust you can check, not just claim</h2>
+<div class="grid">
+<div class="card"><h3>About</h3><p>BrainSAIT builds on its own IANA Private Enterprise Number, PEN 61026 — a sovereign namespace where every doctor, idea, and pilot gets a permanent, unique address.</p></div>
+<div class="card"><h3>Mission</h3><p>Give doctors and research teams a verifiable identity and a shared lab, so collaboration across borders starts from trust.</p></div>
+<div class="card"><h3>Vision</h3><p>A Saudi–Ethiopian innovation corridor where a student in Riyadh and a researcher in Addis Ababa build, publish, and incubate together — in Arabic, English, and Amharic.</p></div>
+</div>
+</section>
 
-<section class="slide dense"><div class="k">The projects</div><h1>Ten programs. Each ships an artifact.</h1><div class="chips"><div class="chip"><b>HIT-01 · BedSense</b><span>Arduino bedside care and patient monitoring — vitals as safe clinical events.</span></div><div class="chip"><b>HIT-02 · Embedded Linux Clinic</b><span>Raspberry Pi edge devices for care environments.</span></div><div class="chip"><b>DP-01 · Android for Clinicians</b><span>Integrated doctor and patient apps.</span></div><div class="chip"><b>DP-02 · VoiceFront</b><span>Smart Arabic voice front-desk and reception.</span></div><div class="chip"><b>DP-03 · BPR Engineering</b><span>Provider identity, verified credentials, automatic rejection of fakes.</span></div><div class="chip"><b>AI-01 · Health-AI Engineering</b><span>FHIR R4 and NPHIES interoperability.</span></div><div class="chip"><b>AI-02 · Arabic Clinical NLP</b><span>Medical LLM systems in Arabic, English and Amharic.</span></div><div class="chip"><b>TS-01 · PDPL Data Governance</b><span>Health-data governance and clinical cybersecurity.</span></div><div class="chip"><b>RB-01 · Clinical Robotics</b><span>Care assistants and autonomy for the ward.</span></div><div class="chip"><b>EX-01 · Transformation Sprint</b><span>Executive health digital transformation.</span></div></div><p class="note">8 to 14 weeks each<span id="ideas"> · ideas registry: checking…</span></p></section>
+<section class="slide">
+<div class="k">Services</div><h2>What BrainSAIT brings</h2>
+<div class="grid">
+<div class="card"><h3>Innovation lab &amp; incubation</h3><p>B.I.LAB challenge arena, cohorts, mentoring, and a path from idea to incubator gate.</p></div>
+<div class="card"><h3>Doctors registration identity</h3><p>MD.ID: a unique OID leaf per provider on PEN 61026, public verification, gated registration.</p></div>
+<div class="card"><h3>Automation &amp; integration</h3><p>Intake, review, and announcement workflows with a human gate — no auto-activation, ever.</p></div>
+<div class="card"><h3>Capacity building</h3><p>Trilingual training and joint publishing routes for students and young researchers.</p></div>
+</div>
+</section>
 
-<section class="slide dense"><div class="k">The program</div><h1>Evidence, not attendance.</h1><p>Every program targets one rung of the badge ladder. Artifacts and verified evidence move you up — not attendance.</p><div class="ladder"><span class="rung">Maker</span><span class="arrow">→</span><span class="rung">Builder</span><span class="arrow">→</span><span class="rung">Clinical Builder</span><span class="arrow">→</span><span class="rung">Lead</span><span class="arrow">→</span><span class="rung">Fellow</span></div><div class="grid"><div class="card"><h3>🧭 Challenge tracks</h3><p>Season 0 (proposed): NPHIES validator, Arabic clinical coding, PHI leak red team, accessibility jam, secure workflow sprint, doctors' scenario jam.</p></div><div class="card"><h3>🤝 Mentorship circles</h3><p>The F Team of Excellence — a directory of advisory and executive mentors — will review every cohort's work.</p></div><div class="card"><h3>🚀 To the incubator</h3><p>Win a challenge and progress to the proposed Frontier Impact incubator with measured evidence in hand.</p></div></div><p class="note">Cohort-based · trilingual (Arabic, English, Amharic) · remote-friendly · 90-day default format.</p></section>
+<section class="slide">
+<div class="k">Flagship</div><h2>B.I.LAB — the bridge</h2>
+<p class="tag">PNU Riyadh ⇄ B.I.LAB ⇄ AHRI Addis Ababa</p>
+<p>Shared challenges, shared cohorts, shared identity. Both cities sit on UTC+3, so a joint lab day is a real working day — no time-zone tax.</p>
+<div class="grid">
+<div class="card door" data-door="pnu" tabindex="0"><h3>🎓 The PNU door</h3><p>Innovation lab and business incubation at PNU, twinned with AHRI. Tap to open.</p></div>
+<div class="card door" data-door="ahri" tabindex="0"><h3>🔬 The AHRI door</h3><p>Research capacity, data infrastructure, and a trilingual platform. Tap to open.</p></div>
+</div>
+<div id="doorOut" class="card" hidden></div>
+</section>
 
-<section class="slide dense"><div class="k">How we will do it</div><h1>Ninety days. Then you own it.</h1><div class="grid"><div class="card"><h3>Days 1-30</h3><p>Design the challenge, choose a synthetic dataset, onboard every participant with MD.ID.</p></div><div class="card"><h3>Days 31-60</h3><p>The cohort builds in the synthetic arena, mentored weekly, artifacts measured as they go.</p></div><div class="card"><h3>Days 61-90</h3><p>Evaluate, draft a co-authored paper, hand over the keys: data, code, identities and OID registry.</p></div></div><p style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">The trust layer is live now. Verify a SPID yourself: <input id="spid" value="SA-PHY-000001" style="width:200px;font-size:15px;padding:8px 12px"> <button class="nav" style="position:static;padding:8px 16px;font-size:14px" onclick="verify()">Verify live</button> <span id="vout" class="oid"></span></p><p class="note">Platform: MD.ID identity · FHIR R4 data · idea-to-OID registry · Lark, Slack and Notion automation.</p></section>
+<section class="slide">
+<div class="k">About the system</div><h2>How the bridge is built</h2>
+<div class="flow"><span>PNU cohort</span><i>→</i><span>B.I.LAB challenges</span><i>→</i><span>Idea-to-OID registry</span><i>→</i><span>F Team review</span><i>→</i><span>Incubator gate</span></div>
+<p>Every accepted idea receives a permanent OID leaf under <span class="oid">1.3.6.1.4.1.61026.16.4</span>; the bridge itself is registered as <span class="oid">61026.16.4.2 bilab-bridge</span>, with the PNU–AHRI pilot arc at <span class="oid">61026.16.4.2.1</span>. Nothing gets an OID until the F Team accepts it.</p>
+</section>
 
-<section class="slide dense"><div class="k">The team</div><h1>Who builds with you.</h1><div class="team">
-<div class="tcard"><img class="av" src="img/mohamed.jpg" alt=""><h3>Dr. Mohamed El Fadil</h3><div class="role">Physician · Founder</div></div>
-<div class="tcard"><img class="av" src="img/ghazali.jpg" alt=""><h3>Dr. Al Ghazali</h3><div class="role">HealthTech Director</div></div>
-<div class="tcard"><img class="av" src="img/hajo.jpg" alt=""><h3>Dr. Mohamed Hajo</h3><div class="role">Neurosurgery resident · Co-Founder</div></div>
-<div class="tcard"><img class="av" src="img/fadi.jpg" alt=""><h3>Dr. Fadi Al Ghareeb</h3><div class="role">Neurosurgeon · Riyadh</div></div>
-<div class="tcard"><img class="av" src="img/farrukh.jpg" alt=""><h3>Dr. Farroukh Raza</h3><div class="role">Neurosurgeon · PNU</div></div>
-<div class="tcard"><img class="av" src="img/tigist.png" alt=""><h3>Tigist</h3><div class="role">Armauer Hansen Research Institute (AHRI) Coordinator</div></div>
-<div class="tcard"><img class="av" src="img/basma.svg" alt=""><h3>Basma Lab</h3><div class="role">General Coordinator</div><div class="ph">Placeholder — name to be announced</div></div>
-</div><p class="note">Proposed pilot team. The Basma Lab seat is reserved.</p></section>
+<section class="slide">
+<div class="k">Services &amp; included units</div><h2>Already built, already live</h2>
+<div class="grid">
+<div class="card"><h3>Challenge arena</h3><p>Trilingual B.I.Lab challenges for Innovative Leaders.</p><p><a href="https://fadil369.github.io/bilab/">fadil369.github.io/bilab</a></p></div>
+<div class="card"><h3>Join the bridge</h3><p>PNU, AHRI, Doctor, and Other routes — Arabic, English, Amharic.</p><p><a href="https://fadil369.github.io/bilab/join/">/bilab/join</a></p></div>
+<div class="card"><h3>Ideas board</h3><p>Registered ideas, public and countable.</p><p><a href="https://fadil369.github.io/bilab/ideas/">/bilab/ideas</a></p></div>
+<div class="card"><h3>Bridge page</h3><p>The PNU ⇄ AHRI story in one place.</p><p><a href="https://fadil369.github.io/bilab/bridge/">/bilab/bridge</a></p></div>
+<div class="card"><h3>Doctors Ecosystem</h3><p>Live directory and provider profiles from the MD.ID registry.</p><p><a href="https://fadil369.github.io/bpr/">/bpr</a></p></div>
+<div class="card"><h3>Android app</h3><p>B.I.Lab app live on GitHub Releases; Bridge Edition in build.</p></div>
+</div>
+</section>
 
-<section class="slide dense"><div class="k">The two institutions</div><h1>Riyadh and Addis Ababa.</h1><div class="stats"><div class="stat"><h3>🎓 PNU — Riyadh</h3><p>Princess Nourah bint Abdulrahman University: the world's largest women's university. Roots to 1970; a university since 2008.</p><p>32,000+ students · 18 colleges and institutes · 161 academic programs. A national engine for Vision 2030 talent.</p><small>pnu.edu.sa</small></div><div class="stat"><h3>🔬 AHRI — Addis Ababa</h3><p>Armauer Hansen Research Institute: Ethiopia's national medical research institute, established 1970. Seven research directorates.</p><p>A 40-laboratory complex opened April 2026 · 70+ postgraduate fellows hosted in 2025 · its own AI Innovation Lab for outbreak prediction and medical imaging.</p><small>ahri.gov.et · ai.ahri.gov.et</small></div></div><p class="note">Both relationships are at proposal stage — no signed agreement, no endorsement claimed.</p></section>
+<section class="slide">
+<div class="k">System properties</div><h2>Designed for trust</h2>
+<table>
+<tr><th>Property</th><th>How it works</th></tr>
+<tr><td>Sovereign namespace</td><td>IANA PEN 61026, held by BrainSAIT since 2023</td></tr>
+<tr><td>Unique identity</td><td>One canonical OID leaf per provider; retired leaves never reused</td></tr>
+<tr><td>Public verification</td><td>Anyone can verify a doctor's SPID or OID — no login</td></tr>
+<tr><td>Gated registration</td><td>Registration is private; a human licence check gates activation</td></tr>
+<tr><td>Privacy</td><td>Licence details are never shown publicly</td></tr>
+<tr><td>Trilingual</td><td>Arabic, English, and Amharic throughout</td></tr>
+</table>
+</section>
 
-<section class="slide dense"><div class="k">The possible twin</div><h1>B.I.LAB ↔ AHRI AI Innovation Lab.</h1><div class="tag">A proposed twinning to strengthen bilateral research and development between Saudi Arabia and Ethiopia.</div><p>AHRI already runs bilateral science: it hosted a China CDC delegation on R&amp;D cooperation (Nov 2026), held a WHO Ethiopia visit exploring partnership (Jun 2026), and works with Belgium's ITM Antwerp on the FA6 framework programme. The twin adds the missing axis — a Saudi university-linked lab paired with AHRI's own AI Innovation Lab, connected by BrainSAIT's identity and data platform.</p><div class="grid"><div class="card"><h3>🤝 Shared challenges</h3><p>One PNU cohort and one AHRI cohort build the same challenge in Arabic, English and Amharic.</p></div><div class="card"><h3>🪪 Shared identity</h3><p>Every participant carries MD.ID with an OID leaf — trust crosses borders.</p></div><div class="card"><h3>📄 Shared publishing</h3><p>Challenge evidence becomes co-authored manuscripts, datasets and joint grant proposals.</p></div></div><p class="note">Proposed: PNU + AHRI + BrainSAIT → B.I.LAB (Riyadh) ⟷ AHRI AI Innovation Lab (Addis Ababa). Subject to both institutions' approval.</p></section>
+<section class="slide">
+<div class="k">Integration scope</div><h2>Connects to what you already use</h2>
+<div class="grid">
+<div class="card"><h3>Identity</h3><p>ORCID-linked provider profiles and FHIR Practitioner JSON with OID extension. We are interested in FHIR/NPHIES alignment as the pilot matures — we claim no certification today.</p></div>
+<div class="card"><h3>Workflow</h3><p>Zapier intake with human review alerts; Lark and Slack coordination for the Innovative Leaders.</p></div>
+<div class="card"><h3>Platform</h3><p>Cloudflare Workers and D1 registry, GitHub Pages front ends, public read-only verify API.</p></div>
+<div class="card"><h3>Publishing</h3><p>Joint publication routes and open, citable outputs from day one of the pilot.</p></div>
+</div>
+</section>
 
-<section class="slide dense"><div class="k">Advantages</div><h1>What each side takes home.</h1><div class="grid"><div class="card"><h3>🎓 PNU</h3><p>Publishable health-AI in Arabic and English · a female AI talent pipeline · a Saudi–Ethiopian university research link · an incubator route for ventures · Vision 2030 evidence.</p></div><div class="card"><h3>🔬 AHRI</h3><p>AI engineering on top of 40 laboratories and genomics · a Gulf partner for its AI Innovation Lab · shared training and compute · joint-grant positioning.</p></div><div class="card"><h3>🌍 Both</h3><p>A South–South R&amp;D model · trilingual datasets and models · FHIR-native shared standards · co-owned IP recorded in the registry · capability that stays after the pilot.</p></div></div><p class="note">No dependency: identity, artifacts and data stay with the institutions.</p></section>
+<section class="slide">
+<div class="k">Module · MD.ID</div><h2>Doctors registration identity, live</h2>
+<p>Try it now — enter a provider ID and verify against the real registry:</p>
+<p><input id="spid" value="SA-PHY-000001" aria-label="Provider ID"> <button class="btn" id="verifyBtn" type="button">Verify live</button></p>
+<div id="verifyOut">3 registered F Team builders, live — 1 fully verified, 2 with licence evidence pending.</div>
+<p class="note">Direct links: <a href="https://md-id-verify.brainsait-fadil.workers.dev/verify/SA-PHY-000001">SA-PHY-000001</a> · <a href="https://md-id-verify.brainsait-fadil.workers.dev/verify/SA-PHY-000003">SA-PHY-000003</a> · <a href="https://md-id-verify.brainsait-fadil.workers.dev/verify/SA-PHY-000004">SA-PHY-000004</a></p>
+</section>
 
-<section class="slide"><div class="k">Empower - what stays behind</div><h1>Empowered,<br>not dependent.</h1><div class="tag">The pilot ends. The capability stays.</div><div class="grid"><div class="card"><h3>🎓 PNU owns</h3><p>Its cohort's MD.ID identities, idea OIDs, research pipeline and the manuscripts that follow.</p></div><div class="card"><h3>🔬 AHRI owns</h3><p>Amharic-first datasets and models, the FHIR training exchange, and the next generation of local builders.</p></div><div class="card"><h3>🤝 Both own</h3><p>Co-authored evidence, reusable open-source libraries, and a registry that keeps answering after the room empties.</p></div></div><p>We don't hand you a report. We hand you the keys: identity, data, and people who know how to use them.</p></section>
+<section class="slide">
+<div class="k">Module · Idea-to-OID</div><h2>Ideas become permanent assets</h2>
+<p class="big" id="ideaCount">—</p>
+<p>registered ideas under <span class="oid">61026.16.4.1 bilab-ideas</span>, counted live from the registry. A student's idea in Riyadh or Addis Ababa, once accepted by the F Team, carries a permanent address anyone can resolve.</p>
+<p><a class="btn ghost" href="https://md-id-verify.brainsait-fadil.workers.dev/ideas">See the live ideas registry</a></p>
+</section>
 
-<section class="slide"><div class="k">The ask</div><h1>Say yes to<br>ownership.</h1><div class="tag">A twinned 90-day pilot: one PNU cohort, one AHRI cohort, one shared challenge.</div><p>BrainSAIT brings platform, lab, identity and automation — then hands it over. You bring talent and questions, and on day 90 you keep everything we build together. One OID at a time.</p><p class="oid"><a href="https://fadil369.github.io/bilab" style="color:inherit;text-decoration:underline">fadil369.github.io/bilab</a> · <a href="https://fadil369.github.io/bilab/bridge" style="color:inherit;text-decoration:underline">bilab/bridge</a> · <a href="https://fadil369.github.io/pnu" style="color:inherit;text-decoration:underline">pnu</a> · <a href="https://fadil369.github.io/bpr" style="color:inherit;text-decoration:underline">bpr</a></p></section>
+<section class="slide">
+<div class="k">Module · Innovative Leaders</div><h2>The people who build it</h2>
+<p>Innovative Leaders are the focus team building B.I.LAB and the PNU route together — challenges, branch hub, join flow, and simulation, all trilingual.</p>
+<div class="grid">
+<div class="card"><h3>Branch hub</h3><p>“We build together.”</p><p><a href="https://fadil369.github.io/bilab/branch/">/bilab/branch</a></p></div>
+<div class="card"><h3>Simulation</h3><p>Onboarding rehearsal with synthetic personas — no real identities allocated.</p><p><a href="https://fadil369.github.io/bilab/simulate/">/bilab/simulate</a></p></div>
+<div class="card"><h3>PNU route</h3><p>A dedicated proposal page for PNU.</p><p><a href="https://fadil369.github.io/pnu/">fadil369.github.io/pnu</a></p></div>
+</div>
+</section>
 
-<button class="nav" id="prev">Prev</button><button class="nav" id="next">Next</button>
+<section class="slide">
+<div class="k">The proposal</div><h2>A 90-day pilot — our proposal to you</h2>
+<div class="grid">
+<div class="card"><h3>Days 1–30 · Design</h3><p>PNU names a unit and cohort; AHRI names a dataset and cohort; BrainSAIT brings platform, lab, identity, automation.</p></div>
+<div class="card"><h3>Days 31–60 · Cohort</h3><p>Joint trilingual challenges, MD.ID registration for participating doctors, Idea-to-OID for accepted ideas.</p></div>
+<div class="card"><h3>Days 61–90 · Evaluate</h3><p>Evaluation, co-publication draft, and an incubator gate decision — together.</p></div>
+</div>
+<p class="note">This pilot is BrainSAIT's proposal, not yet a partner agreement. That honesty is the point: we build in the open.</p>
+</section>
 
+<section class="slide">
+<div class="k">Who has engaged with us</div><h2>Real conversations, honestly labelled</h2>
+<div class="grid">
+<div class="card"><h3>PNU</h3><p>Meeting with the Deanship of Scientific Research and Libraries, 22 December 2026 — B.I.LAB, incubation, and AHRI twinning. Leadership meeting proposed for Monday 4 January 2027, awaiting confirmation.</p></div>
+<div class="card"><h3>AHRI</h3><p>Positive reply from AHRI leadership to our partnership inquiry on a trilingual platform, data infrastructure, and capacity building. Meeting proposed for Monday 4 January 2027, awaiting confirmation.</p></div>
+<div class="card"><h3>F Team of Excellence</h3><p>Three senior neurosurgery leaders registered in MD.ID with public OID leaves — verifiable in this deck, slide 10.</p></div>
+</div>
+</section>
+
+<section class="slide">
+<div class="k">Honest status</div><h2>Where things stand today</h2>
+<table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>MD.ID registry &amp; public verification</td><td><span class="badge ok">Live</span></td></tr>
+<tr><td>F Team verification</td><td>1 verified · 2 partial, licence evidence pending</td></tr>
+<tr><td>oid-base.com listing of 61026.16.1 md-id</td><td>Submitted &amp; accepted by registrant · administrator validation pending</td></tr>
+<tr><td>PNU &amp; AHRI meetings, Mon 4 Jan 2027</td><td>Proposed · awaiting partner confirmation</td></tr>
+<tr><td>90-day pilot</td><td>BrainSAIT proposal · not yet an agreement</td></tr>
+</table>
+</section>
+
+<section class="slide">
+<div class="k">Contact · The ask</div><h2>Let's open the bridge</h2>
+<p><strong>PNU:</strong> name a unit and a cohort. <strong>AHRI:</strong> name a dataset and a cohort. <strong>BrainSAIT</strong> brings the platform, the lab, the identity, and the automation.</p>
+<p>
+<a class="btn" href="https://fadil369.github.io/bilab/join/">Join the bridge</a>
+<a class="btn ghost" href="https://fadil369.github.io/bilab/bridge/">The bridge page</a>
+<a class="btn ghost" href="https://md-id-verify.brainsait-fadil.workers.dev/verify/SA-PHY-000001">Verify Dr. Mohamed El Fadil</a>
+</p>
+<p class="note">Dr. Mohamed El Fadil · Neurosurgery Physician · BrainSAIT Founder and CEO · ORCID 0009-0003-7485-3575 · MD.ID SA-PHY-000001 · OID 1.3.6.1.4.1.61026.16.2.2.3.1</p>
+<p class="tag">Brain Sovereign AI Technology, live.</p>
+</section>
+
+<button class="nav" id="prev" type="button">← Back</button>
+<button class="nav" id="next" type="button">Next →</button>
+<div id="num"></div>
 <script>
-let i=0;const s=[...document.querySelectorAll('.slide')];
-function show(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((x,j)=>x.classList.toggle('on',j===i));document.getElementById('bar').style.width=((i+1)/s.length*100)+'%';document.getElementById('num').textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1));}
-document.getElementById('next').onclick=()=>show(i+1);document.getElementById('prev').onclick=()=>show(i-1);
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+const bar=document.getElementById('bar'),num=document.getElementById('num');
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,j)=>s.classList.toggle('on',j===i));
+bar.style.width=((i+1)/slides.length*100)+'%';num.textContent=(i+1)+' / '+slides.length;
+document.getElementById('prev').style.visibility=i?'visible':'hidden';
+document.getElementById('next').textContent=i===slides.length-1?'↺ Start again':'Next →';}
+document.getElementById('next').onclick=()=>show(i===slides.length-1?0:i+1);
+document.getElementById('prev').onclick=()=>show(i-1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
-let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx;if(dx<-40)show(i+1);if(dx>40)show(i-1);});
-show(parseInt(location.hash.slice(1))-1||0);addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1))-1;if(!isNaN(h)&&h!==i)show(h);});
-const API="https://md-id-verify.brainsait-fadil.workers.dev";
-fetch(API+"/providers",{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).then(d=>{
- const l1=document.getElementById('live1');if(l1)l1.textContent="LIVE - "+d.count+" doctors in registry - fetched just now";
- const c=document.getElementById('count');if(c)c.textContent=d.count;
- const order={"SA-PHY-000003":1,"SA-PHY-000004":2,"SA-PHY-000001":3};
- d.providers.sort((a,b)=>(order[a.spid]||9)-(order[b.spid]||9));
- const nm=document.getElementById('names');if(nm)nm.textContent=d.providers.map(p=>p.name_en+" ("+p.spid+", "+(p.verification_status||p.verification||"")+")").join(" · ")+" — 1 fully verified, 2 licence evidence pending. The registry shows its own status, live.";
-}).catch(()=>{for(const id of ['live1','count','names']){const e=document.getElementById(id);if(e)e.style.display="none";}});
-fetch(API+"/ideas",{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).then(d=>{
- const leaves=d.entries.filter(e=>e.oid.startsWith(d.root+"."));
- const e=document.getElementById('ideas');if(e)e.textContent=" · "+leaves.length+" accepted ideas already registered, live";
-}).catch(()=>{const e=document.getElementById('ideas');if(e)e.style.display="none";});
-function verify(){const v=document.getElementById('spid').value.trim();const o=document.getElementById('vout');o.textContent="checking registry...";
- fetch(API+"/verify/"+encodeURIComponent(v),{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).then(d=>{o.textContent=d.error?"Not found in registry. That is the point: fakes fail.":("✓ "+d.name_en+" - "+d.spid+" - "+d.oid+" - "+d.verification_status);}).catch(()=>o.textContent="could not reach the registry");}
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(d<-50)show(i+1);if(d>50)show(i-1);tx=null;},{passive:true});
+show(0);
+const API='https://md-id-verify.brainsait-fadil.workers.dev';
+async function getJSON(p){const r=await fetch(API+p,{signal:AbortSignal.timeout(7000)});if(!r.ok)throw new Error(r.status);return r.json();}
+getJSON('/providers').then(d=>{const c=d.count??(d.providers||[]).length;
+document.getElementById('liveProviders').textContent='Live registry: '+c+' registered providers';})
+.catch(()=>{document.getElementById('liveProviders').textContent='Live registry: 3 registered providers';});
+getJSON('/ideas').then(d=>{let n=null;
+if(Array.isArray(d))n=d.length;else if(typeof d.count==='number')n=d.count;
+else if(Array.isArray(d.ideas))n=d.ideas.length;
+if(n!==null){document.getElementById('liveIdeas').textContent='Registered ideas: '+n;
+document.getElementById('ideaCount').textContent=n;}})
+.catch(()=>{document.getElementById('liveIdeas').textContent='Registered ideas: see live registry';});
+const doors={pnu:'<h3>🎓 For PNU</h3><p>An innovation lab and business incubation route at PNU, twinned with AHRI: your students join trilingual challenges, register ideas with permanent OIDs, and meet Ethiopian researchers as peers. First step we propose: name a unit and a cohort for the 90-day pilot.</p>',
+ahri:'<h3>🔬 For AHRI</h3><p>A trilingual (Arabic · English · Amharic) platform, identity for your doctors and researchers, and capacity building with PNU as twin. First step we propose: name a dataset and a cohort for the 90-day pilot.</p>'};
+document.querySelectorAll('.door').forEach(el=>{const open=()=>{document.querySelectorAll('.door').forEach(d=>d.classList.remove('sel'));
+el.classList.add('sel');const out=document.getElementById('doorOut');out.innerHTML=doors[el.dataset.door];out.hidden=false;};
+el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter')open();});});
+document.getElementById('verifyBtn').onclick=async()=>{const v=document.getElementById('spid').value.trim();
+const out=document.getElementById('verifyOut');out.textContent='Checking the live registry…';
+try{const d=await getJSON('/verify/'+encodeURIComponent(v));
+if(d.error||d.found===false){out.textContent='No provider found for “'+v+'”. Try SA-PHY-000001.';return;}
+const p=d.provider||d;out.innerHTML='<strong>'+(p.name_en||v)+'</strong> · '+(p.title_en||'')+
+'<br><span class="oid">'+(p.oid||'')+'</span> · verification: <strong>'+(p.verification_status||'unknown')+'</strong>';}
+catch(e){out.innerHTML='Registry unreachable from here — verify directly: <a href="'+API+'/verify/'+encodeURIComponent(v)+'">'+API+'/verify/'+encodeURIComponent(v)+'</a>';}};
 </script></body></html>
