@@ -4,7 +4,7 @@
 
 <section class="slide"><div class="k">Do not read this deck. Touch it.</div><h1>BrainSAIT is live.</h1><div class="tag">Brain Sovereign AI Technology</div><p>For Princess Nourah University and Armauer Hansen Research Institute. Every number in this presentation is fetched live from our registry, right now, in front of you.</p><p><span class="pill" id="live1">connecting to registry...</span></p></section>
 
-<section class="slide"><div class="k">Hook 1 - Proof</div><div class="big" id="count">...</div><h1>verified builders, live</h1><p id="names">Loading F Team from the registry...</p></section>
+<section class="slide"><div class="k">Hook 1 - Proof</div><div class="big" id="count">...</div><h1>registered F Team builders, live</h1><p id="names">Loading F Team from the registry...</p></section>
 
 <section class="slide"><div class="k">Hook 2 - Try it</div><h1>Verify a doctor.<br>Here. Now.</h1><p>Type a SPID and watch the registry answer. Try SA-PHY-000001</p><p><input id="spid" value="SA-PHY-000001"> <button class="nav" style="position:static" onclick="verify()">Verify live</button></p><p id="vout" class="oid"></p></section>
 
@@ -36,7 +36,7 @@ fetch(API+"/providers").then(r=>r.json()).then(d=>{
  document.getElementById('count').textContent=d.count;
  const order={"SA-PHY-000003":1,"SA-PHY-000004":2,"SA-PHY-000001":3};
  d.providers.sort((a,b)=>(order[a.spid]||9)-(order[b.spid]||9));
- document.getElementById('names').textContent=d.providers.map(p=>p.name_en+" ("+p.spid+")").join(" · ");
+ document.getElementById('names').textContent=d.providers.map(p=>p.name_en+" ("+p.spid+", "+(p.verification_status||p.verification||"")+")").join(" · ")+" — 1 fully verified, 2 licence evidence pending. The registry shows its own status, live.";
  document.getElementById('team').innerHTML=d.providers.map(p=>'<div class="card"><h3>'+p.name_en+'</h3><p>'+(p.title_en||"")+'</p><p class="oid">'+p.spid+'<br>'+p.oid+'</p></div>').join("");
 }).catch(()=>{document.getElementById('live1').textContent="registry unreachable - honesty is our brand";});
 fetch(API+"/ideas").then(r=>r.json()).then(d=>{
