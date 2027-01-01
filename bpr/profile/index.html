@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Provider Profile - BrainSAIT MD.ID</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#06281f;color:#eef5f0}
+main{max-width:900px;margin:auto;padding:32px 24px 64px}
+.eyebrow{color:#c9a227;letter-spacing:.18em;font-weight:700;font-size:13px}
+h1{font-size:42px;margin:10px 0}.meta{color:#c7d8cd;font-size:18px;line-height:1.6}
+.card{background:#0a3529;border:1px solid #c9a22755;border-radius:18px;padding:24px;margin:20px 0}
+.oid{color:#c9a227;font-family:monospace;word-break:break-all}
+a{color:#ffd95e}button{padding:12px 18px;border:0;border-radius:12px;background:#c9a227;color:#06281f;font-weight:800;cursor:pointer;margin:6px 6px 0 0}
+pre{background:#041b14;border-radius:14px;padding:16px;overflow:auto;color:#bff0d2}
+.badge{border:1px solid #c9a227;border-radius:999px;padding:4px 12px;color:#ffd95e}
+</style></head><body><main>
+<div class="eyebrow">BRAINSAIT - MD.ID PROVIDER PROFILE - PEN 61026</div>
+<div id="profile">Loading live profile...</div>
+<div class="card"><h3>Doctor experience tools</h3>
+<p class="meta">Share this profile, download a contact card, copy an embeddable verification badge for your website or email signature, or fetch the FHIR Practitioner representation.</p>
+<button onclick="shareProfile()">Share profile</button>
+<button onclick="downloadVCard()">Download vCard</button>
+<button onclick="copyBadge()">Copy verification badge</button>
+<button onclick="showFhir()">FHIR Practitioner JSON</button>
+<pre id="out"></pre></div>
+<p><a href="/bpr/">Ecosystem</a> - <a href="/bpr/providers/">Directory</a> - <a href="/bpr/verify/">Verify</a> - <a href="/bpr/join/">Join</a></p>
+</main><script>
+const API="https://md-id-verify.brainsait-fadil.workers.dev";
+const spid=(new URLSearchParams(location.search).get("spid")||"SA-PHY-000001").toUpperCase();
+let P=null;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch(API+"/verify/"+spid).then(r=>r.json()).then(p=>{P=p;
+ document.title=p.name_en+" - MD.ID "+p.spid;
+ document.getElementById("profile").innerHTML="<h1>"+esc(p.name_en)+"</h1><p><span class='badge'>"+esc(p.registration_status)+" - verification: "+esc(p.verification_status)+"</span></p><p class='meta'>"+esc(p.title_en||"")+"<br>"+esc(p.specialty||"")+(p.subspecialty?" - "+esc(p.subspecialty):"")+(p.orcid?"<br>ORCID <a href='https://orcid.org/"+esc(p.orcid)+"'>"+esc(p.orcid)+"</a>":"")+"</p><div class='card'><p class='oid'>"+esc(p.spid)+"<br>"+esc(p.oid)+"<br>"+esc(p.did)+"</p><p class='meta'>Unique OID leaf under IANA PEN 61026. Public fields only.</p></div>";
+}).catch(e=>{document.getElementById("profile").textContent="Profile not found.";});
+function shareProfile(){const url=location.href;if(navigator.share)navigator.share({title:document.title,url});else{navigator.clipboard.writeText(url);out("Profile link copied: "+url);}}
+function downloadVCard(){if(!P)return;const v=["BEGIN:VCARD","VERSION:3.0","FN:"+P.name_en,"TITLE:"+(P.title_en||""),"ORG:BrainSAIT","NOTE:MD.ID "+P.spid+" OID "+P.oid,"URL:"+location.href,"END:VCARD"].join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v],{type:"text/vcard"}));a.download=P.spid+".vcf";a.click();}
+function copyBadge(){if(!P)return;const b='<a href="'+API+'/verify/'+P.spid+'">MD.ID Verified - '+P.spid+' - OID '+P.oid+'</a>';
+ navigator.clipboard.writeText(b);out("Badge HTML copied:\n"+b);}
+function showFhir(){if(!P)return;out(JSON.stringify({resourceType:"Practitioner",id:P.spid,active:P.registration_status==="active",
+ identifier:[{system:"urn:oid:1.3.6.1.4.1.61026.16.1",value:P.spid},{system:"urn:ietf:rfc:3986",value:"urn:oid:"+P.oid}],
+ name:[{text:P.name_en}],qualification:[{code:{text:P.specialty}}],
+ extension:[{url:"https://fhir.brainsait.org/StructureDefinition/practitioner-oid",valueString:P.oid}]},null,2));}
+function out(t){document.getElementById("out").textContent=t;}
+</script></body></html>
