@@ -1,292 +1,446 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BrainSAIT — Brain Sovereign AI Technology, live.</title>
-<meta name="description" content="Verifiable identity for doctors. MD.ID on PEN 61026, B.I.LAB trilingual innovation lab, Idea-to-OID. One lab. Two nations. Three languages.">
+<meta name="description" content="Verifiable identity for doctors — and the lab that builds with them. MD.ID on PEN 61026, B.I.LAB, Idea-to-OID. One lab. Two nations. Three languages.">
+<meta property="og:title" content="BrainSAIT — Brain Sovereign AI Technology, live.">
+<meta property="og:description" content="Verifiable identity for doctors — and the lab that builds with them. One challenge. Two cohorts. One registry.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fadil369.github.io/bilab/pitch/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d1a'/%3E%3Cpath d='M10 46 A30 30 0 0 1 54 46' fill='none' stroke='%23e8b34b' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='5' fill='%2337d0c4'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#070d1a;--ink:#f4f6fb;--mut:#aeb9cf;--gold:#e8b34b;--teal:#37d0c4;--line:rgba(255,255,255,.14)}
 html,body{height:100%}
 body{background:linear-gradient(160deg,#0b1526 0%,var(--bg) 52%,#060b16 100%);color:var(--ink);
  font:400 20px/1.55 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
-/* one fine gold arc — quiet architectural depth, no particles */
 body::before{content:"";position:fixed;right:-38vmax;top:-52vmax;width:92vmax;height:92vmax;
  border:1px solid rgba(232,179,75,.22);border-radius:50%;pointer-events:none}
 body::after{content:"";position:fixed;right:-30vmax;top:-44vmax;width:76vmax;height:76vmax;
  border:1px solid rgba(244,246,251,.07);border-radius:50%;pointer-events:none}
+[dir="rtl"] body::before{right:auto;left:-38vmax}
 main{position:relative;height:100dvh}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
- padding:8vh 7vw 14vh;max-width:1100px;margin:0 auto;opacity:0;visibility:hidden;
- transform:perspective(1200px) rotateY(4deg) translateX(30px);transition:opacity .55s ease,transform .55s ease,visibility .55s}
+ padding:9vh 7vw 15vh;max-width:1140px;margin:0 auto;opacity:0;visibility:hidden;overflow-y:auto;
+ transform:translateX(28px);transition:opacity .5s ease,transform .5s ease,visibility .5s;scrollbar-width:none}
+.slide::-webkit-scrollbar{display:none}
 .slide.on{opacity:1;visibility:visible;transform:none}
-.slide.back{transform:perspective(1200px) rotateY(-4deg) translateX(-30px)}
-.kicker{color:var(--gold);font-size:15px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:22px}
-h1{font-size:clamp(44px,8.5vw,96px);line-height:1.04;font-weight:800;letter-spacing:-.02em}
-h2{font-size:clamp(36px,6.5vw,68px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:34px}
+.slide.back{transform:translateX(-28px)}
+.kicker{color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:20px}
+h1{font-size:clamp(42px,8vw,88px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(34px,6vw,62px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin-bottom:32px}
 em{color:var(--gold);font-style:normal}
-.lead{font-size:clamp(22px,3.4vw,32px);color:var(--mut);margin-top:26px;max-width:22em}
-.lines{list-style:none;display:grid;gap:26px;font-size:clamp(21px,3.2vw,30px);max-width:26em}
-.lines b{color:var(--ink)} .lines span{color:var(--mut)}
+.lead{font-size:clamp(21px,3.2vw,30px);color:var(--mut);margin-top:24px;max-width:24em}
+.lines{list-style:none;display:grid;gap:24px;font-size:clamp(20px,3vw,28px);max-width:28em}
+.lines span{color:var(--mut)}
 .lines li{padding-left:26px;position:relative}
+[dir="rtl"] .lines li{padding-left:0;padding-right:26px}
 .lines li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
-.live{margin-top:44px;color:var(--teal);font-size:16px;font-weight:600;display:flex;gap:28px;flex-wrap:wrap}
-.note{margin-top:34px;color:var(--mut);font-size:17px;max-width:34em}
-form.verify{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-form.verify input{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;
- color:var(--ink);font-size:19px;padding:16px 20px;min-width:min(320px,80vw);outline:none}
-form.verify input:focus{border-color:var(--gold)}
-button,.btn{background:var(--gold);color:#14100a;border:0;border-radius:14px;font-size:18px;font-weight:700;
- padding:16px 26px;cursor:pointer;text-decoration:none;display:inline-block}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
-#verifyOut{margin-top:24px;font-size:19px;color:var(--mut);min-height:1.6em}
-#verifyOut strong{color:var(--ink)} .oid{font-family:ui-monospace,Menlo,monospace;font-size:.85em;color:var(--teal)}
-.team{display:flex;gap:34px;flex-wrap:wrap;margin-bottom:40px}
-.person{text-align:left;max-width:220px}
-.person img{width:118px;height:118px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);margin-bottom:14px}
-.person h3{font-size:20px;line-height:1.3}
-.person p{color:var(--mut);font-size:16px;margin-top:4px}
-.ask{font-size:clamp(22px,3.4vw,32px);max-width:24em}
-.bridge{font-size:clamp(24px,4vw,38px);color:var(--mut);margin:8px 0 30px}
-.bridge b{color:var(--ink)}
-footer.contact{margin-top:48px;padding-top:26px;border-top:1px solid var(--line);
- color:var(--mut);font-size:16px;display:flex;gap:14px 30px;flex-wrap:wrap}
-footer.contact a{color:var(--teal);text-decoration:none}
+[dir="rtl"] .lines li::before{left:auto;right:0}
+.live{margin-top:40px;color:var(--teal);font-size:16px;font-weight:600;display:flex;gap:14px 30px;flex-wrap:wrap}
+.note{margin-top:30px;color:var(--mut);font-size:17px;max-width:36em}
+.small{font-size:13px;color:var(--mut);opacity:.75;margin-top:26px}
+a{color:var(--teal)}
+/* cover */
 .cover{display:grid;grid-template-columns:1.25fr .85fr;gap:6vw;align-items:center}
-.idcard{background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
- border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:34px 34px 30px;
- box-shadow:0 34px 80px rgba(0,0,0,.45);backdrop-filter:blur(10px);max-width:420px;justify-self:end;width:100%}
-.idcard .brand{display:flex;justify-content:space-between;align-items:center;color:var(--mut);
- font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:44px}
-.idcard .brand b{color:var(--gold)}
-.idcard h3{font-size:27px;line-height:1.25;font-weight:750}
-.idcard .role{color:var(--mut);font-size:16px;margin:6px 0 30px}
-.idcard .row{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-top:1px solid var(--line);font-size:15px}
-.idcard .row span{color:var(--mut)} .idcard .row b{font-weight:650;text-align:right}
-.idcard .verified{color:var(--teal)}
-@media (max-width:900px){.cover{grid-template-columns:1fr;gap:38px}.idcard{justify-self:start;max-width:400px}
- .idcard .brand{margin-bottom:26px}}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:5vw;max-width:1040px}
-.col h3{font-size:clamp(22px,3vw,30px);margin-bottom:20px}
-.col h3 span{color:var(--mut);font-weight:500;font-size:.62em;display:block;margin-top:4px;letter-spacing:.04em}
-.col ul{list-style:none;display:grid;gap:18px;font-size:clamp(16px,2vw,20px);color:var(--mut);line-height:1.45}
-.col li{padding-left:24px;position:relative}
-.col li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--gold)}
-.col li b{color:var(--ink)}
-.map{display:grid;gap:26px;max-width:1040px}
-.maprow{display:grid;grid-template-columns:150px 34px 1fr;gap:14px;align-items:start;
- padding:24px 26px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.04)}
-.maprow .who{font-size:clamp(22px,3vw,30px);font-weight:800}
-.maprow .who span{display:block;color:var(--mut);font-size:14px;font-weight:500;margin-top:4px}
-.maprow .arrow{color:var(--gold);font-size:28px;font-weight:800;line-height:1.2;text-align:center}
-.maprow p{color:var(--mut);font-size:clamp(16px,2.1vw,20px);line-height:1.55}
-.maprow p b{color:var(--ink)}
-.shared{margin-top:30px;font-size:clamp(22px,3.4vw,34px);font-weight:800}
-.shared em{color:var(--gold)}
-h2.tight{margin-bottom:26px;font-size:clamp(32px,5.5vw,56px)}
-@media (max-width:760px){.cols{grid-template-columns:1fr;gap:26px}.col ul{gap:12px}
- .maprow{grid-template-columns:1fr;padding:18px 20px;gap:8px}.maprow .arrow{display:none}
- .slide{overflow-y:auto}}
+.idcard{background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+ border:1px solid var(--line);border-radius:24px;padding:34px;backdrop-filter:blur(8px);
+ box-shadow:0 30px 70px rgba(0,0,0,.45);transform-style:preserve-3d;will-change:transform}
+.idcard .brand{color:var(--gold);font-weight:800;letter-spacing:.18em;font-size:14px;text-transform:uppercase}
+.idcard .name{font-size:30px;font-weight:800;margin:26px 0 4px;line-height:1.2}
+.idcard .role{color:var(--mut);font-size:16px}
+.idcard dl{margin-top:28px;display:grid;gap:14px;font-size:15px}
+.idcard dt{color:var(--mut);text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+.idcard dd{font-weight:600;word-break:break-all}
+.badge{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-weight:700;margin-top:26px}
+.badge::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal)}
+/* mapping */
+.map{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+.map h3{font-size:22px;margin-bottom:18px}
+.map h3 small{display:block;color:var(--mut);font-weight:400;font-size:15px;margin-top:4px}
+.map ul{list-style:none;display:grid;gap:18px;font-size:18px}
+.map li{color:var(--mut)}
+.map li b{color:var(--ink);display:block;font-size:19px}
+.map .arr{color:var(--gold);font-weight:800}
+.close-line{margin-top:38px;font-size:clamp(22px,3.4vw,32px);font-weight:800}
+/* proof */
+form.verify{display:flex;gap:12px;flex-wrap:wrap}
+form.verify input{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;
+ color:var(--ink);font-size:19px;padding:15px 20px;min-width:min(320px,80vw);outline:none}
+form.verify input:focus{border-color:var(--gold)}
+button,.btn{background:var(--gold);color:#14100a;border:0;border-radius:14px;font-size:17px;font-weight:700;
+ padding:15px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;padding:12px 18px;font-size:16px}
+#verifyOut{margin-top:22px;font-size:18px;color:var(--mut);min-height:1.6em;max-width:38em}
+#verifyOut b{color:var(--ink)}
+.surfaces{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.honest{margin-top:30px;padding:16px 20px;border:1px solid var(--line);border-radius:16px;color:var(--mut);font-size:16px;max-width:42em}
+.honest b{color:var(--gold)}
+/* model / roadmap */
+.rows{display:grid;gap:0;max-width:52em}
+.row{display:grid;grid-template-columns:1.1fr 1.3fr auto;gap:24px;align-items:baseline;
+ padding:22px 0;border-bottom:1px solid var(--line);font-size:19px}
+.row:first-child{border-top:1px solid var(--line)}
+.row b{font-size:22px}
+.row span{color:var(--mut)}
+.stage{color:var(--teal);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.stage.prop{color:var(--gold)}
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:900px}
+.person img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+.person b{display:block;margin-top:14px;font-size:20px;line-height:1.3}
+.person span{color:var(--mut);font-size:15px}
+.crew{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px;color:var(--mut);font-size:16px}
+.crew b{color:var(--ink)}
+.ask{margin-top:34px;font-size:clamp(20px,3vw,26px);max-width:34em}
+.ask b{color:var(--gold)}
+/* nav */
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;
  padding:18px 5vw calc(18px + env(safe-area-inset-bottom));z-index:5}
-nav .arrow{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line);
+.navbtn{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);
  width:52px;height:52px;border-radius:50%;font-size:22px;padding:0}
-nav .arrow:disabled{opacity:.3;cursor:default}
+.navbtn:disabled{opacity:.3;cursor:default}
 .dots{display:flex;gap:10px;align-items:center}
-.dots button{width:10px;height:10px;border-radius:50%;padding:0;background:rgba(255,255,255,.28)}
-.dots button.on{background:var(--gold);transform:scale(1.35)}
-#count{color:var(--mut);font-size:15px;min-width:52px;text-align:center}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);padding:0;border:0;cursor:pointer}
+.dot.on{background:var(--gold);transform:scale(1.35)}
+#counter{color:var(--mut);font-size:14px;min-width:52px;text-align:center}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--gold);z-index:6;transition:width .4s ease}
+#lang{position:fixed;top:18px;right:5vw;z-index:6;background:rgba(255,255,255,.06);
+ border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:15px;font-weight:600}
+[dir="rtl"] #lang{right:auto;left:5vw}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.tilt{transition:transform .25s ease;transform-style:preserve-3d}
-@media (max-width:640px){body{font-size:18px}.slide{padding:7vh 7vw 16vh}.team{gap:22px}.person img{width:88px;height:88px}}
-@media (prefers-reduced-motion:reduce){.slide{transition:none;transform:none}.tilt{transition:none}}
-</style></head><body>
-<main id="deck" aria-roledescription="carousel" aria-label="BrainSAIT pitch deck">
+.tri{font-size:clamp(20px,3vw,27px);color:var(--mut);margin-top:18px;display:grid;gap:6px}
+footer.contact{margin-top:38px;color:var(--mut);font-size:16px;display:flex;gap:12px 26px;flex-wrap:wrap}
+@media(max-width:900px){
+ .cover{grid-template-columns:1fr;gap:40px}
+ .map{grid-template-columns:1fr;gap:36px}
+ .team{grid-template-columns:1fr 1fr}
+ .slide{justify-content:flex-start;padding-top:11vh}
+ .row{grid-template-columns:1fr;gap:6px}
+}
+@media(max-width:560px){.team{grid-template-columns:1fr}.dots{display:none}}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important;animation:none!important}
+ .slide{transform:none}
+}
+@media print{
+ body{overflow:visible;background:#fff;color:#111}
+ body::before,body::after,nav,#lang,#progress{display:none!important}
+ main{height:auto}
+ .slide{position:static;opacity:1;visibility:visible;transform:none;overflow:visible;
+  page-break-after:always;padding:40px 30px;min-height:90vh}
+ .lead,.lines span,.note,.small,.map li,.row span,.person span,.crew,.honest,#verifyOut{color:#333}
+ .kicker,em,.map .arr,.ask b,.honest b{color:#8a6200}
+ a{color:#0b6e66}
+}
+</style></head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<button id="lang" type="button" aria-label="Switch language to Arabic">العربية</button>
+<main id="deck">
 
+<!-- 1 Cover -->
 <section class="slide" aria-label="Cover">
  <div class="cover">
   <div>
-   <p class="kicker">BrainSAIT</p>
-   <h1>Brain Sovereign<br>AI Technology, <em>live.</em></h1>
-   <p class="lead">Verifiable identity for doctors.</p>
-   <p class="live"><span id="liveProviders">● Live registry</span><span id="liveIdeas">● Registered ideas</span></p>
+   <p class="kicker">BrainSAIT · MD.ID · B.I.LAB</p>
+   <h1 data-i18n="coverH">Brain Sovereign AI Technology, <em>live.</em></h1>
+   <p class="lead" data-i18n="coverLead">Verifiable identity for doctors — and the lab that builds with them.</p>
+   <div class="live" aria-live="polite">
+    <span id="countProviders">Checking the live registry…</span>
+    <span id="countIdeas"></span>
+   </div>
   </div>
-  <div class="idcard tilt" aria-label="MD.ID identity card example">
-   <div class="brand"><span><b>MD.ID</b></span><span>Doctors Registration Identity</span></div>
-   <h3>Dr. Mohamed El Fadil</h3>
+  <div class="idcard" id="idcard" aria-label="MD.ID identity card">
+   <p class="brand">MD.ID · Doctors Registration Identity</p>
+   <p class="name">Dr. Mohamed El Fadil</p>
    <p class="role">Neurosurgery Physician · Founder &amp; CEO, BrainSAIT</p>
-   <div class="row"><span>Provider ID</span><b>SA-PHY-000001</b></div>
-   <div class="row"><span>OID</span><b class="oid">1.3.6.1.4.1.61026.16.2.2.3.1</b></div>
-   <div class="row"><span>Status</span><b class="verified">● Verified</b></div>
+   <dl>
+    <div><dt>Provider ID</dt><dd>SA-PHY-000001</dd></div>
+    <div><dt>OID</dt><dd>1.3.6.1.4.1.61026.16.2.2.3.1</dd></div>
+   </dl>
+   <p class="badge">Verified</p>
   </div>
  </div>
 </section>
 
+<!-- 2 Problem -->
 <section class="slide" aria-label="The problem">
- <p class="kicker">The problem · exactly</p>
- <h2 class="tight">Two institutes. <em>Two clear gaps.</em></h2>
- <div class="cols">
-  <div class="col">
-   <h3>PNU <span>Princess Nourah University · Riyadh</span></h3>
-   <ul>
-    <li><b>Research identity &amp; ranking pressure</b> — quality-of-life / community-health research, aligned with Vision 2030.</li>
-    <li><b>Research → product gap</b> — IP commercialization and revenue sustainability.</li>
-    <li><b>Collaboration need</b> — interdisciplinary and international partners.</li>
-   </ul>
-  </div>
-  <div class="col">
-   <h3>AHRI <span>Armauer Hansen Research Institute · Addis Ababa</span></h3>
-   <ul>
-    <li><b>Expanded mandate</b> — vaccines, diagnostics, devices, pharma; a new 40-lab complex that must become products &amp; policy.</li>
-    <li><b>Data gaps</b> — governance and interoperability still partial: CSV/Excel, limited APIs.</li>
-    <li><b>Research-to-policy gap</b> — limited financing, coordination, and workforce capacity.</li>
-   </ul>
-  </div>
- </div>
+ <p class="kicker" data-i18n="kProblem">The problem</p>
+ <h2 data-i18n="probH">A doctor's credentials stop at the border.</h2>
+ <ul class="lines">
+  <li><b>Unverifiable providers.</b> <span>Patients and hospitals cannot check who is real.</span></li>
+  <li><b>Fragmented identity.</b> <span>Credentials break across countries and languages.</span></li>
+  <li><b>Ideas with no address.</b> <span>Research has no ownable, citable identity.</span></li>
+ </ul>
+ <p class="note" data-i18n="probClose">Two institutes feel this first: <b>PNU</b> and <b>AHRI</b>.</p>
 </section>
 
-<section class="slide" aria-label="Exact solution mapping">
- <p class="kicker">The solution · mapped</p>
- <h2 class="tight">Each problem, <em>answered.</em></h2>
+<!-- 3 Exact mapping -->
+<section class="slide" aria-label="The solution, mapped">
+ <p class="kicker" data-i18n="kSolution">The solution · mapped</p>
+ <h2 data-i18n="solH">Their published priorities. Our exact answer.</h2>
  <div class="map">
-  <div class="maprow">
-   <div class="who">PNU<span>identity · IP · partners</span></div>
-   <div class="arrow" aria-hidden="true">→</div>
-   <p><b>B.I.LAB cohort challenge</b> inside PNU's community-health identity.
-    <b>MD.ID</b> for every participant. <b>Idea-to-OID</b> asset + IP-disclosure track.
-    90 days → prototype + co-publication draft + incubator gate.
-    The AHRI twin is the international collaboration.</p>
+  <div>
+   <h3>PNU <small>Princess Nourah University, Riyadh</small></h3>
+   <ul>
+    <li><b>Community-health research identity, Vision 2030</b> <span class="arr">→</span> B.I.LAB cohort challenge + co-publication draft</li>
+    <li><b>IP commercialization</b> <span class="arr">→</span> Idea-to-OID asset + IP-disclosure track + incubator gate</li>
+    <li><b>International collaboration</b> <span class="arr">→</span> the AHRI twin cohort, building together</li>
+   </ul>
   </div>
-  <div class="maprow">
-   <div class="who">AHRI<span>data · capacity · policy</span></div>
-   <div class="arrow" aria-hidden="true">→</div>
-   <p><b>Mirrored cohort</b> on governed, FHIR-ready data — synthetic first.
-    <b>MD.ID-verified</b> researchers. <b>OID-registered</b> outputs.
-    Knowledge translation built in: policy brief + co-publication.</p>
+  <div>
+   <h3>AHRI <small>Armauer Hansen Research Institute, Addis Ababa</small></h3>
+   <ul>
+    <li><b>Expanded mandate, 40-lab complex</b> <span class="arr">→</span> pilot outputs: products and policy, not reports</li>
+    <li><b>Data governance &amp; interoperability</b> <span class="arr">→</span> governed, FHIR-ready data — synthetic first. Alignment, no certification claim</li>
+    <li><b>Research to policy</b> <span class="arr">→</span> policy brief + co-publication, built into the pilot</li>
+   </ul>
   </div>
  </div>
- <p class="shared">One challenge. Two cohorts. <em>One registry.</em></p>
+ <p class="close-line" data-i18n="solClose">One challenge. Two cohorts. <em>One registry.</em></p>
+ <p class="small">Priorities as published: pnu.edu.sa · ahri.gov.et · WHO Ethiopia.</p>
 </section>
 
+<!-- 4 Live proof -->
 <section class="slide" aria-label="Live proof">
- <p class="kicker">Live proof</p>
- <h2>Don't take our word. <em>Verify it.</em></h2>
+ <p class="kicker" data-i18n="kProof">Live proof</p>
+ <h2 data-i18n="proofH">Don't trust the deck. <em>Check the registry.</em></h2>
  <form class="verify" id="verifyForm">
-  <input id="spid" value="SA-PHY-000001" aria-label="Provider ID" autocomplete="off">
-  <button type="submit">Verify live →</button>
+  <label class="small" for="spid" style="width:100%;margin:0">Enter a Provider ID (SPID)</label>
+  <input id="spid" name="spid" value="SA-PHY-000001" autocomplete="off" spellcheck="false">
+  <button type="submit" data-i18n="verifyBtn">Verify live</button>
  </form>
- <p id="verifyOut" aria-live="polite">Registry is live. F Team registered — 1 fully verified, 2 licence evidence pending.</p>
-</section>
-
-<section class="slide" aria-label="Moat">
- <p class="kicker">The moat</p>
- <h2>We own the <em>namespace.</em></h2>
- <ul class="lines">
-  <li><b>PEN 61026</b> <span>— our own sovereign OID tree, held since 2023.</span></li>
-  <li><b>Trilingual</b> <span>— Arabic · English · Amharic, from day one.</span></li>
-  <li><b>Human licence gate</b> <span>— no one becomes active without proof.</span></li>
- </ul>
-</section>
-
-<section class="slide" aria-label="Business model">
- <p class="kicker">Business model · proposed</p>
- <h2>Trust, <em>as a service.</em></h2>
- <ul class="lines">
-  <li><b>Registration</b> <span>— doctors and institutions join MD.ID.</span></li>
-  <li><b>Verification API</b> <span>— hospitals check identity in one call.</span></li>
-  <li><b>Lab cohorts</b> <span>— B.I.LAB programs and incubation.</span></li>
- </ul>
- <p class="note">Each line attaches to something already live.</p>
-</section>
-
-<section class="slide" aria-label="Team and ask">
- <p class="kicker">Team · The ask</p>
- <div class="team">
-  <div class="person tilt"><img src="img/fadi.jpg" alt="Prof. Dr. Fadi Ghareeb"><h3>Prof. Dr. Fadi Ghareeb</h3><p>Board Chairman</p></div>
-  <div class="person tilt"><img src="img/farrukh.jpg" alt="Dr. Farroukh Raza"><h3>Dr. Farroukh Raza</h3><p>Board &amp; Strategy Director</p></div>
-  <div class="person tilt"><img src="img/mohamed.jpg" alt="Dr. Mohamed El Fadil"><h3>Dr. Mohamed El Fadil</h3><p>Founder &amp; CEO</p></div>
+ <div id="verifyOut" aria-live="polite"></div>
+ <div class="surfaces">
+  <a class="btn ghost" href="https://md-id-verify.brainsait-fadil.workers.dev/providers">Verify API</a>
+  <a class="btn ghost" href="https://fadil369.github.io/bpr/providers/">Providers directory</a>
+  <a class="btn ghost" href="https://doctors-ecosystem.brainsait-fadil.workers.dev">Doctors Ecosystem</a>
+  <a class="btn ghost" href="https://fadil369.github.io/bilab/join/">Join B.I.LAB</a>
  </div>
- <p class="ask">We seek <em>pilot partners</em> and an <em>investment conversation.</em></p>
+ <p class="honest"><b>Honest status:</b> 1 fully verified · 2 licence evidence pending · oid-base validation pending (check 5 Jan).</p>
 </section>
 
+<!-- 5 Moat -->
+<section class="slide" aria-label="Moat">
+ <p class="kicker" data-i18n="kMoat">Moat</p>
+ <h2 data-i18n="moatH">Why this is hard to copy.</h2>
+ <ul class="lines">
+  <li><b>Our own namespace.</b> <span>IANA PEN 61026 — a sovereign OID tree, held since 2023.</span></li>
+  <li><b>Human licence gate.</b> <span>No one becomes active without licence verification. No auto-activation.</span></li>
+  <li><b>Trilingual by design.</b> <span>Arabic, English and Amharic — together.</span></li>
+  <li><b>Physician-led.</b> <span>Built by the F Team of Excellence, inside the registry.</span></li>
+ </ul>
+</section>
+
+<!-- 6 Business model -->
+<section class="slide" aria-label="Business model">
+ <p class="kicker" data-i18n="kModel">Business model</p>
+ <h2 data-i18n="modelH">Who pays. What stage.</h2>
+ <div class="rows">
+  <div class="row"><b>Registration &amp; credentialing</b><span>Institutions and doctors pay for verified MD.ID identity.</span><span class="stage">Gated · live</span></div>
+  <div class="row"><b>Verification API</b><span>Hospitals and platforms pay to check a provider in one call.</span><span class="stage">Live · pricing proposed</span></div>
+  <div class="row"><b>Lab cohorts &amp; incubation</b><span>Universities and institutes pay for B.I.LAB cohorts and the incubator route.</span><span class="stage prop">Proposed pilot</span></div>
+ </div>
+ <p class="note">No invented numbers. Stages are labelled as they are.</p>
+</section>
+
+<!-- 7 Roadmap -->
+<section class="slide" aria-label="Roadmap">
+ <p class="kicker" data-i18n="kRoad">Roadmap</p>
+ <h2 data-i18n="roadH">Four gates. In order.</h2>
+ <div class="rows">
+  <div class="row"><b>5 Jan 2027</b><span>oid-base validation check for 61026.16.1 — then submit remaining arcs, parent-first.</span><span class="stage">Next gate</span></div>
+  <div class="row"><b>Licence evidence</b><span>Complete verification for the full F Team.</span><span class="stage">In progress</span></div>
+  <div class="row"><b>90-day pilot</b><span>One PNU cohort, one AHRI cohort, one shared challenge.</span><span class="stage prop">Proposed</span></div>
+  <div class="row"><b>Android 3.0 · API partners</b><span>Bridge Edition release and first verification-API partners.</span><span class="stage prop">Planned</span></div>
+ </div>
+</section>
+
+<!-- 8 Team + Ask -->
+<section class="slide" aria-label="Team and ask">
+ <p class="kicker" data-i18n="kTeam">Team · The ask</p>
+ <h2 data-i18n="teamH">Physicians build this.</h2>
+ <div class="team">
+  <div class="person"><img src="img/fadi.jpg" alt="Prof. Dr. Fadi Ghareeb"><b>Prof. Dr. Fadi Ghareeb</b><span>Senior Neurosurgery Consultant · Board Chairman</span></div>
+  <div class="person"><img src="img/farrukh.jpg" alt="Dr. Farroukh Raza"><b>Dr. Farroukh Raza</b><span>Neurosurgery Consultant · Board &amp; Strategy Director</span></div>
+  <div class="person"><img src="img/mohamed.jpg" alt="Dr. Mohamed El Fadil"><b>Dr. Mohamed El Fadil</b><span>Neurosurgery Physician · Founder &amp; CEO</span></div>
+ </div>
+ <p class="crew"><span><b>Dr. Ghazali</b> · MedTech Director</span><span><b>Dr. Hajo</b> · i.Labs Director</span><span><b>Basma</b> · B.I.Lab General Coordinator</span></p>
+ <p class="ask"><b>The ask:</b> two pilot partners — one unit and cohort each — and a seed investment conversation, to complete verification, deliver the pilot, and productise the API. <b>Next step: a 30-minute call this week.</b></p>
+ <p class="note"><a href="https://dr.elfadil.com">dr.elfadil.com</a> · ORCID 0009-0003-7485-3575</p>
+</section>
+
+<!-- 9 Labs bridging (last) -->
 <section class="slide" aria-label="Labs bridging">
- <p class="kicker">Labs bridging</p>
- <h2>One lab. Two nations.<br><em>Three languages.</em></h2>
- <p class="bridge"><b>PNU</b> Riyadh ⇄ <b>B.I.LAB</b> ⇄ <b>AHRI</b> Addis Ababa</p>
- <p class="note">A proposed 90-day pilot: one cohort each side, one shared challenge.
-  Meetings offered for Monday 4 January 2027 — awaiting confirmation. This is our proposal, not yet an agreement.</p>
+ <p class="kicker" data-i18n="kBridge">Labs bridging</p>
+ <h2 data-i18n="bridgeH">One lab. Two nations. <em>Three languages.</em></h2>
+ <div class="tri" aria-hidden="true">
+  <span lang="ar" dir="rtl" style="text-align:left">مختبر واحد. بلدان. ثلاث لغات.</span>
+  <span lang="am">አንድ ላብ። ሁለት አገሮች። ሦስት ቋንቋዎች።</span>
+ </div>
+ <p class="lead">PNU Riyadh ⇄ B.I.LAB ⇄ AHRI Addis Ababa. A 90-day pilot: design, cohort, evaluation, co-publication, incubator gate.</p>
+ <p class="honest"><b>Proposal, not agreement.</b> Meetings offered for Monday 4 January 2027 — awaiting confirmation (as of 2 Jan 2027).</p>
  <footer class="contact">
-  <span>Dr. Mohamed El Fadil · MD.ID SA-PHY-000001 · ORCID 0009-0003-7485-3575</span>
-  <a href="https://md-id-verify.brainsait-fadil.workers.dev/verify/SA-PHY-000001">Verify</a>
-  <a href="https://fadil369.github.io/bilab/join/">Join</a>
-  <a href="https://fadil369.github.io/bilab/bridge/">Bridge</a>
+  <a href="https://fadil369.github.io/bilab/bridge/">bilab/bridge</a>
+  <a href="https://fadil369.github.io/bilab/join/">bilab/join</a>
+  <a href="https://md-id-verify.brainsait-fadil.workers.dev/verify/SA-PHY-000001">Verify SA-PHY-000001</a>
+  <a href="https://dr.elfadil.com">dr.elfadil.com</a>
  </footer>
 </section>
 </main>
 
 <nav aria-label="Deck navigation">
- <button class="arrow" id="prev" aria-label="Previous slide">←</button>
- <div class="dots" id="dots" role="tablist" aria-label="Slides"></div>
- <span id="count" aria-live="polite">1 / 8</span>
- <button class="arrow" id="next" aria-label="Next slide">→</button>
+ <button class="navbtn" id="prev" type="button" aria-label="Previous slide">‹</button>
+ <div class="dots" id="dots"></div>
+ <span id="counter" aria-live="polite"></span>
+ <button class="navbtn" id="next" type="button" aria-label="Next slide">›</button>
 </nav>
 
 <script>
-(()=>{const slides=[...document.querySelectorAll('.slide')],dotsEl=document.getElementById('dots');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0;
-slides.forEach((s,n)=>{const d=document.createElement('button');d.setAttribute('aria-label','Slide '+(n+1)+': '+s.getAttribute('aria-label'));
- d.onclick=()=>show(n);dotsEl.appendChild(d);});
-const dots=[...dotsEl.children];
-function show(n,dir){i=Math.max(0,Math.min(slides.length-1,n));
- slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('back',k<i);
-  s.setAttribute('aria-hidden',k!==i);});
- dots.forEach((d,k)=>d.classList.toggle('on',k===i));
- document.getElementById('count').textContent=(i+1)+' / '+slides.length;
- document.getElementById('prev').disabled=i===0;
- document.getElementById('next').disabled=i===slides.length-1;
- history.replaceState(null,'','#'+(i+1));}
-document.getElementById('prev').onclick=()=>show(i-1);
-document.getElementById('next').onclick=()=>show(i+1);
-addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
- if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(i+1);}
- if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1);}
- if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
-let tx=null;
-addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
- if(Math.abs(dx)>50)show(i+(dx<0?1:-1));tx=null;},{passive:true});
-const fromHash=()=>{const n=parseInt(location.hash.slice(1),10);return isNaN(n)?0:n-1;};
-addEventListener('hashchange',()=>show(fromHash()));
+(function(){
+"use strict";
+var API="https://md-id-verify.brainsait-fadil.workers.dev";
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var dotsBox=document.getElementById("dots"),counter=document.getElementById("counter"),
+    prev=document.getElementById("prev"),next=document.getElementById("next"),
+    progress=document.getElementById("progress");
+var cur=0;
+slides.forEach(function(_,i){
+ var d=document.createElement("button");d.type="button";d.className="dot";
+ d.setAttribute("aria-label","Go to slide "+(i+1));
+ d.addEventListener("click",function(){go(i);});
+ dotsBox.appendChild(d);
+});
+var dots=[].slice.call(dotsBox.children);
+function go(i,fromHash){
+ cur=Math.max(0,Math.min(slides.length-1,i));
+ slides.forEach(function(s,j){
+  var on=j===cur;
+  s.classList.toggle("on",on);
+  s.classList.toggle("back",j<cur);
+  s.setAttribute("aria-hidden",on?"false":"true");
+  if("inert" in s){s.inert=!on;}
+  else{s.querySelectorAll("a,button,input").forEach(function(el){el.tabIndex=on?0:-1;});}
+  if(on)s.scrollTop=0;
+ });
+ dots.forEach(function(d,j){
+  d.classList.toggle("on",j===cur);
+  if(j===cur)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current");
+ });
+ counter.textContent=(cur+1)+" / "+slides.length;
+ prev.disabled=cur===0;next.disabled=cur===slides.length-1;
+ progress.style.width=((cur+1)/slides.length*100)+"%";
+ if(!fromHash&&location.hash!=="#"+(cur+1))history.replaceState(null,"","#"+(cur+1));
+}
+prev.addEventListener("click",function(){go(cur-1);});
+next.addEventListener("click",function(){go(cur+1);});
+document.addEventListener("keydown",function(e){
+ if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();go(cur+1);}
+ else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1);}
+ else if(e.key==="Home")go(0);else if(e.key==="End")go(slides.length-1);
+});
+var tx=null;
+document.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;},{passive:true});
+document.addEventListener("touchend",function(e){
+ if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;
+ if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));
+},{passive:true});
+window.addEventListener("hashchange",function(){
+ var n=parseInt(location.hash.slice(1),10);
+ if(n>=1&&n<=slides.length)go(n-1,true);
+});
+var start=parseInt(location.hash.slice(1),10);
+go(start>=1&&start<=slides.length?start-1:0,true);
 
-/* gentle tilt */
-if(!reduced&&matchMedia('(pointer:fine)').matches)
- document.querySelectorAll('.tilt').forEach(el=>{
-  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
-   const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-   el.style.transform=`perspective(700px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`;});
-  el.addEventListener('pointerleave',()=>el.style.transform='');});
+/* gentle tilt on the identity card only */
+var card=document.getElementById("idcard");
+if(card&&window.matchMedia("(hover:hover)").matches&&
+   !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+ card.addEventListener("pointermove",function(e){
+  var r=card.getBoundingClientRect(),
+      x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  card.style.transform="perspective(900px) rotateY("+(x*6)+"deg) rotateX("+(-y*6)+"deg)";
+ });
+ card.addEventListener("pointerleave",function(){card.style.transform="";});
+}
 
-/* live registry */
-const API='https://md-id-verify.brainsait-fadil.workers.dev';
-async function getJSON(p){const r=await fetch(API+p,{signal:AbortSignal.timeout(7000)});
- if(!r.ok)throw new Error(r.status);return r.json();}
-getJSON('/providers').then(d=>{const c=d.count??(d.providers||[]).length;
- document.getElementById('liveProviders').textContent='● Live registry: '+c+' registered providers';})
- .catch(()=>document.getElementById('liveProviders').textContent='● Live registry: 3 registered providers');
-getJSON('/ideas').then(d=>{let n=null;
- if(Array.isArray(d))n=d.length;else if(typeof d.count==='number')n=d.count;
- else if(Array.isArray(d.ideas))n=d.ideas.length;
- if(n!==null)document.getElementById('liveIdeas').textContent='● Registered ideas: '+n;})
- .catch(()=>document.getElementById('liveIdeas').textContent='● Registered ideas: see live registry');
-document.getElementById('verifyForm').addEventListener('submit',async e=>{
- e.preventDefault();const v=document.getElementById('spid').value.trim();
- const out=document.getElementById('verifyOut');
- if(!v){out.textContent='Enter a provider ID, e.g. SA-PHY-000001.';return;}
- out.textContent='Checking the live registry…';
- try{const d=await getJSON('/verify/'+encodeURIComponent(v));
-  if(d.error||d.found===false){out.textContent='No provider found for “'+v+'”. Try SA-PHY-000001.';return;}
-  const p=d.provider||d;
-  out.innerHTML='<strong>'+(p.name_en||v)+'</strong> · '+(p.title_en||'')+
-   '<br><span class="oid">'+(p.oid||'')+'</span> · verification: <strong>'+(p.verification_status||'unknown')+'</strong>';
- }catch(err){out.innerHTML='Registry unreachable from here — verify directly: <a style="color:var(--teal)" href="'+API+'/verify/'+encodeURIComponent(v)+'">'+API+'/verify/'+encodeURIComponent(v)+'</a>';}});
-show(fromHash());
+/* live counters — honest failure states, corrected ideas count */
+var cp=document.getElementById("countProviders"),ci=document.getElementById("countIdeas");
+fetch(API+"/providers").then(function(r){if(!r.ok)throw 0;return r.json();})
+ .then(function(d){
+  var n=(d.providers&&d.providers.length)||d.count;
+  cp.textContent=n?("Live registry: "+n+" registered providers"):"Live registry: reachable";
+ }).catch(function(){cp.textContent="Registry unreachable right now — counters unavailable.";});
+fetch(API+"/ideas").then(function(r){if(!r.ok)throw 0;return r.json();})
+ .then(function(d){
+  var leaves=(d.entries||[]).filter(function(e){
+   return e.oid&&e.oid.indexOf("1.3.6.1.4.1.61026.16.4.1.")===0;});
+  if(leaves.length)ci.textContent="Registered ideas: "+leaves.length;
+ }).catch(function(){ci.textContent="";});
+
+/* live verify — textContent only, plain-language status */
+var form=document.getElementById("verifyForm"),out=document.getElementById("verifyOut");
+function plainStatus(s){
+ if(s==="verified")return "Verified";
+ if(s==="partial")return "Registered — licence evidence pending";
+ if(s==="active")return "Active";
+ return s?("Status: "+s):"";
+}
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+ var v=document.getElementById("spid").value.trim().toUpperCase();
+ out.textContent="Checking the live registry…";
+ fetch(API+"/verify/"+encodeURIComponent(v))
+  .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
+  .then(function(res){
+   var d=res.d||{},p=d.provider||d;
+   out.textContent="";
+   if(!res.ok||!(p.name_en||p.name||p.spid)){
+    out.textContent="No provider found for "+v+" in the live registry.";return;
+   }
+   var b=document.createElement("b");b.textContent=p.name_en||p.name||v;
+   out.appendChild(b);
+   var bits=[p.spid||v,p.oid,plainStatus(p.verification_status||p.status)].filter(Boolean);
+   out.appendChild(document.createTextNode(" — "+bits.join(" · ")+". "));
+   var a=document.createElement("a");
+   a.href=API+"/verify/"+encodeURIComponent(v);a.textContent="Open full record";
+   out.appendChild(a);
+  })
+  .catch(function(){out.textContent="Registry unreachable right now — please try again shortly.";});
+});
+
+/* EN / AR toggle for headlines and key lines */
+var AR={
+ coverH:"تقنية الدماغ السيادية للذكاء الاصطناعي، <em>مباشرة.</em>",
+ coverLead:"هوية قابلة للتحقق للأطباء — والمختبر الذي يبني معهم.",
+ kProblem:"المشكلة",probH:"شهادات الطبيب تتوقف عند الحدود.",
+ probClose:"معهدان يشعران بهذا أولاً: <b>جامعة الأميرة نورة</b> و<b>معهد أرماور هانسن</b>.",
+ kSolution:"الحل · بدقة",solH:"أولوياتهم المنشورة. إجابتنا الدقيقة.",
+ solClose:"تحدٍّ واحد. مجموعتان. <em>سجل واحد.</em>",
+ kProof:"الدليل الحي",proofH:"لا تثق بالعرض. <em>تحقق من السجل.</em>",verifyBtn:"تحقق الآن",
+ kMoat:"الميزة",moatH:"لماذا يصعب تقليد هذا؟",
+ kModel:"نموذج العمل",modelH:"من يدفع. وفي أي مرحلة.",
+ kRoad:"خارطة الطريق",roadH:"أربع بوابات. بالترتيب.",
+ kTeam:"الفريق · الطلب",teamH:"الأطباء يبنون هذا.",
+ kBridge:"جسر المختبرات",bridgeH:"مختبر واحد. بلدان. <em>ثلاث لغات.</em>"
+};
+var EN={};
+document.querySelectorAll("[data-i18n]").forEach(function(el){EN[el.dataset.i18n]=el.innerHTML;});
+var langBtn=document.getElementById("lang"),isAR=false;
+langBtn.addEventListener("click",function(){
+ isAR=!isAR;
+ document.documentElement.lang=isAR?"ar":"en";
+ document.documentElement.dir=isAR?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(function(el){
+  var k=el.dataset.i18n;
+  el.innerHTML=isAR&&AR[k]?AR[k]:EN[k];
+ });
+ langBtn.textContent=isAR?"English":"العربية";
+ langBtn.setAttribute("aria-label",isAR?"Switch language to English":"Switch language to Arabic");
+});
 })();
-</script></body></html>
+</script>
+</body></html>
