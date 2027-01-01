@@ -48,12 +48,12 @@ fetch(API+"/providers").then(r=>r.json()).then(d=>{
  d.providers.sort((a,b)=>(order[a.spid]||9)-(order[b.spid]||9));
  document.getElementById('names').textContent=d.providers.map(p=>p.name_en+" ("+p.spid+", "+(p.verification_status||p.verification||"")+")").join(" · ")+" — 1 fully verified, 2 licence evidence pending. The registry shows its own status, live.";
  document.getElementById('team').innerHTML=d.providers.map(p=>'<div class="card"><h3>'+p.name_en+'</h3><p>'+(p.title_en||"")+'</p><p class="oid">'+p.spid+'<br>'+p.oid+'</p></div>').join("");
-}).catch(()=>{document.getElementById('live1').textContent="registry unreachable";document.getElementById('count').textContent="—";document.getElementById('names').textContent="registry unreachable";});
+}).catch(()=>{document.getElementById('live1').style.display="none";document.getElementById('count').style.display="none";document.getElementById('names').style.display="none";});
 fetch(API+"/ideas").then(r=>r.json()).then(d=>{
  const leaves=d.entries.filter(e=>e.oid.split('.').length>9);
  document.getElementById('ideas').textContent=leaves.length;
  document.getElementById('idealist').textContent=leaves.map(e=>e.name).join(" · ");
 });
 function verify(){const v=document.getElementById('spid').value.trim();const o=document.getElementById('vout');o.textContent="checking registry...";
- fetch(API+"/verify/"+encodeURIComponent(v)).then(r=>r.json()).then(d=>{o.textContent=d.found?("✓ "+d.name_en+" - "+d.spid+" - "+d.oid+" - "+d.verification_status):"Not found in registry. That is the point: fakes fail.";}).catch(()=>o.textContent="registry unreachable");}
+ fetch(API+"/verify/"+encodeURIComponent(v)).then(r=>r.json()).then(d=>{o.textContent=d.found?("✓ "+d.name_en+" - "+d.spid+" - "+d.oid+" - "+d.verification_status):"Not found in registry. That is the point: fakes fail.";}).catch(()=>o.textContent="could not reach the registry");}
 </script></body></html>
