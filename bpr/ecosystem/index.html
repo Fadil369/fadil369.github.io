@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doctors Ecosystem - BrainSAIT MD.ID</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#06281f;color:#eef5f0}
+header,main,footer{max-width:1080px;margin:auto;padding:24px}
+.eyebrow{color:#c9a227;letter-spacing:.18em;font-weight:700;font-size:13px}
+h1{font-size:44px;line-height:1.08}.sub{color:#c7d8cd;font-size:18px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:24px 0}
+.card{background:#0a3529;border:1px solid #c9a22755;border-radius:18px;padding:22px}
+.role{color:#7fe3aa;font-weight:700;font-size:13px;letter-spacing:.08em}
+.meta{color:#c7d8cd;line-height:1.55}.oid{color:#c9a227;font-family:monospace;font-size:14px;word-break:break-all}
+a{color:#ffd95e}.badge{border:1px solid #c9a227;border-radius:999px;padding:4px 12px;color:#ffd95e}
+input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #c9a227;background:#041b14;color:#fff;font-size:16px}
+button{margin-top:10px;padding:12px 20px;border:0;border-radius:12px;background:#c9a227;color:#06281f;font-weight:800;cursor:pointer}
+pre{background:#041b14;border-radius:14px;padding:16px;overflow:auto;color:#bff0d2}
+footer{color:#9db8a8;font-size:14px}
+</style></head><body>
+<header><div class="eyebrow">BRAINSAIT - MD.ID - OID 1.3.6.1.4.1.61026.16.1</div>
+<h1>One trusted doctor identity.<br>Anyone can check it - live.</h1>
+<p class="sub">The Doctors Ecosystem: every provider holds a unique OID leaf under BrainSAIT IANA Private Enterprise Number 61026, resolvable publicly in real time. No snapshots. No accounts. Signature, licence and membership shown separately.</p>
+<p><span class="badge" id="live">checking live registry...</span></p></header>
+<main><h2>F Team of Excellence</h2><div class="grid" id="providers">Loading live directory...</div>
+<h2>Verify any provider</h2>
+<div class="card"><input id="q" placeholder="SPID (SA-PHY-000001) or OID (1.3.6.1.4.1.61026.16.2.2.3.1)">
+<button onclick="verify()">Verify live</button><pre id="out">Result appears here.</pre></div>
+<h2>The ecosystem</h2><div class="grid">
+<div class="card"><h3>Identity</h3><p class="meta">MD.ID lifecycle: applied, identity-checked, licence-verified, active. Human licence gate, never auto-activated.</p></div>
+<div class="card"><h3>Trust</h3><p class="meta">Public verification, QR credential cards, W3C verifiable credentials, revocation status under 61026.16.1.</p></div>
+<div class="card"><h3>Directory</h3><p class="meta">Live provider directory driven by the registry API - the cards above are fetched now, not copied.</p></div>
+<div class="card"><h3>Practice</h3><p class="meta">Provider workspace, clinic reception and hospital slots, reconnected to the same MD.ID identity.</p></div>
+<div class="card"><h3>Integration</h3><p class="meta">FHIR R4 Practitioner with OID extension, NPHIES reference, SCFHS checking, Zapier intake automations.</p></div>
+<div class="card"><h3>Excellence</h3><p class="meta">F Team of Excellence at 61026.16.3.1 - Directory, Intelligent Advisory and Executive of Excellence.</p></div>
+</div></main>
+<footer>2027 BrainSAIT - MD.ID Doctors Registration Identity - PEN 61026 - Public fields only.</footer>
+<script>
+const API="https://md-id-verify.brainsait-fadil.workers.dev";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch(API+"/providers").then(r=>r.json()).then(d=>{
+ document.getElementById("live").textContent="LIVE - "+d.count+" providers in registry";
+ const order={"SA-PHY-000003":1,"SA-PHY-000004":2,"SA-PHY-000001":3};
+ const labels={1:"FIRST - DIRECTORY OF EXCELLENCE",2:"SECOND - INTELLIGENT ADVISORY OF EXCELLENCE",3:"THIRD - EXECUTIVE OF EXCELLENCE"};
+ d.providers.sort((a,b)=>(order[a.spid]||9)-(order[b.spid]||9));
+ document.getElementById("providers").innerHTML=d.providers.map(p=>'<div class="card"><div class="role">'+esc(labels[order[p.spid]]||"PROVIDER")+'</div><h3>'+esc(p.name_en)+'</h3><p class="meta">'+esc(p.title_en||"")+'<br>'+esc(p.specialty||"")+' - '+esc(p.registration_status)+' - verification: '+esc(p.verification_status)+(p.orcid?'<br>ORCID '+esc(p.orcid):"")+'</p><p class="oid">'+esc(p.spid)+'<br>'+esc(p.oid)+'</p><a href="'+API+'/verify/'+esc(p.spid)+'">Public verification record</a></div>').join("");
+}).catch(e=>{document.getElementById("live").textContent="registry unreachable";});
+async function verify(){const q=document.getElementById("q").value.trim();if(!q)return;
+ const url=q.includes(".")?API+"/oid/"+encodeURIComponent(q):API+"/verify/"+encodeURIComponent(q.toUpperCase());
+ const r=await fetch(url);document.getElementById("out").textContent=JSON.stringify(await r.json(),null,2);}
+</script></body></html>
