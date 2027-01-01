@@ -42,17 +42,17 @@ addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if
 let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx;if(dx<-40)show(i+1);if(dx>40)show(i-1);});
 show(parseInt(location.hash.slice(1))-1||0);addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1))-1;if(!isNaN(h)&&h!==i)show(h);});
 const API="https://md-id-verify.brainsait-fadil.workers.dev";
-fetch(API+"/providers").then(r=>r.json()).then(d=>{
+fetch(API+"/providers",{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).then(d=>{
  const l1=document.getElementById('live1');if(l1)l1.textContent="LIVE - "+d.count+" doctors in registry - fetched just now";
  const c=document.getElementById('count');if(c)c.textContent=d.count;
  const order={"SA-PHY-000003":1,"SA-PHY-000004":2,"SA-PHY-000001":3};
  d.providers.sort((a,b)=>(order[a.spid]||9)-(order[b.spid]||9));
  const nm=document.getElementById('names');if(nm)nm.textContent=d.providers.map(p=>p.name_en+" ("+p.spid+", "+(p.verification_status||p.verification||"")+")").join(" · ")+" — 1 fully verified, 2 licence evidence pending. The registry shows its own status, live.";
 }).catch(()=>{for(const id of ['live1','count','names']){const e=document.getElementById(id);if(e)e.style.display="none";}});
-fetch(API+"/ideas").then(r=>r.json()).then(d=>{
+fetch(API+"/ideas",{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).then(d=>{
  const leaves=d.entries.filter(e=>e.oid.split('.').length>9);
  const e=document.getElementById('ideas');if(e)e.textContent=" · "+leaves.length+" accepted ideas already registered, live";
 }).catch(()=>{const e=document.getElementById('ideas');if(e)e.style.display="none";});
 function verify(){const v=document.getElementById('spid').value.trim();const o=document.getElementById('vout');o.textContent="checking registry...";
- fetch(API+"/verify/"+encodeURIComponent(v)).then(r=>r.json()).then(d=>{o.textContent=d.found?("✓ "+d.name_en+" - "+d.spid+" - "+d.oid+" - "+d.verification_status):"Not found in registry. That is the point: fakes fail.";}).catch(()=>o.textContent="could not reach the registry");}
+ fetch(API+"/verify/"+encodeURIComponent(v),{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).then(d=>{o.textContent=d.found?("✓ "+d.name_en+" - "+d.spid+" - "+d.oid+" - "+d.verification_status):"Not found in registry. That is the point: fakes fail.";}).catch(()=>o.textContent="could not reach the registry");}
 </script></body></html>
