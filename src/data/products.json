@@ -29,6 +29,14 @@
     "legacy_handle": "brainsait-learn-digital-access-library-membership",
     "total_products": 40,
     "pdf_url": "https://f.io/dcOtN3Lf",
+    "frame_io": {
+      "checked": "2027-01-02",
+      "note": "Verified Frame.io share links. f.io short URLs resolve (HTTP 200) to next.frame.io/share/<id>. Master = 42 assets = 14 dev + 17 biz + 11 hc.",
+      "master": {"title": "LEARN تعلم — full library", "url": "https://f.io/dcOtN3Lf", "share": "https://next.frame.io/share/62cc941a-8149-4057-9775-efc507e20c7e", "assets": 42, "size_mb": 671.21},
+      "dev": {"title": "LEARN DEV PKG", "url": "https://f.io/JfIbQINC", "share": "https://next.frame.io/share/b8998666-52a3-4688-abdb-7e963c93da02", "assets": 14, "size_mb": 194.12},
+      "biz": {"title": "LEARN BIZ PKG", "url": "https://f.io/IIoCV_wm", "share": "https://next.frame.io/share/02bd5c5f-718a-41ee-bc86-1ee6067660d0", "assets": 17, "size_mb": 262.62},
+      "hc": {"title": "LEARN HC PKG", "url": "https://f.io/cYVl-_lQ", "share": "https://next.frame.io/share/020b152d-7a83-4131-b210-d0c878700e50", "assets": 11, "size_mb": 174.13}
+    },
     "one_time_products": [
       {"handle": "digital-income-strategy-your-three-pathways", "url": "https://store.brainsait.de/products/digital-income-strategy-your-three-pathways", "sku": "BSP-DIGITAL-INCOME-STRATEGY", "price": 182},
       {"handle": "digital-organization-handbook", "url": "https://store.brainsait.de/products/digital-organization-handbook", "sku": "BSP-NB-DIGITAL-ORG", "price": 182},
