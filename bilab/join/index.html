@@ -6,7 +6,7 @@
 <div class="langs"><button class="lang on" onclick="setLang('en',this)">English</button><button class="lang" onclick="setLang('ar',this)">العربية</button><button class="lang" onclick="setLang('am',this)">አማርኛ</button></div>
 <div class="card">
 <label id="l-name">Full name</label><input id="name">
-<label id="l-org">Institution</label><select id="org"><option>PNU</option><option>AHRI</option><option>Doctor / Practitioner</option><option>Other</option></select>
+<label id="l-org">Institution</label><select id="org"><option>PNU</option><option>Doctor / Practitioner</option><option>Other</option></select>
 <label id="l-track">Challenge track</label><select id="track"><option>Trilingual clinical NLP</option><option>FHIR / NPHIES interoperability</option><option>Laboratory data science</option><option>PHI red team</option><option>Accessible clinical console</option></select>
 <label id="l-idea">Your idea in one line</label><input id="idea">
 <button class="go" id="go" onclick="submitForm()">Apply</button>
@@ -14,9 +14,9 @@
 </div>
 <p class="note">Human review by F Team. Accepted participants receive MD.ID identity and a unique OID leaf. Synthetic data only.</p>
 </main><script>
-const T={en:{title:"Join the bridge.",name:"Full name",org:"Institution",track:"Challenge track",idea:"Your idea in one line",go:"Apply",done:"Application packet ready. Reviewers will be alerted via Slack; Basma coordinates PNU, Dr. Hajo coordinates AHRI."},
+const T={en:{title:"Join the bridge.",name:"Full name",org:"Institution",track:"Challenge track",idea:"Your idea in one line",go:"Apply",done:"Application packet ready. Reviewers will be alerted via Slack; Basma coordinates the PNU cohort."},
 ar:{title:"انضم إلى الجسر.",name:"الاسم الكامل",org:"الجهة",track:"مسار التحدي",idea:"فكرتك في سطر واحد",go:"قدّم الآن",done:"تم تجهيز طلبك. سيصل تنبيه للمراجعين، وبسمة تنسق مع جامعة الأميرة نورة."},
-am:{title:"ወደ ድልድዩ ይቀላቀሉ።",name:"ሙሉ ስም",org:"ተቋም",track:"የውድድር መስመር",idea:"ሃሳብዎ በአንድ መስመር",go:"አመልክት",done:"ማመልከቻዎ ዝግጁ ነው። ዶ/ር ሃጆ ለAHRI ያስተባብራሉ።"}};
+am:{title:"ወደ ድልድዩ ይቀላቀሉ።",name:"ሙሉ ስም",org:"ተቋም",track:"የውድድር መስመር",idea:"ሃሳብዎ በአንድ መስመር",go:"አመልክት",done:"ማመልከቻዎ ዝግጁ ነው።"}};
 let lang='en';
 function setLang(l,btn){lang=l;document.querySelectorAll('.lang').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
 document.getElementById('title').textContent=T[l].title;document.getElementById('l-name').textContent=T[l].name;
