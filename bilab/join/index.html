@@ -1,13 +1,13 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Join B.I.LAB Bridge - Arabic English Amharic</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Join B.I.LAB Bridge - Arabic English</title>
 <style>body{margin:0;font-family:system-ui,sans-serif;background:#030d09;color:#eef5f0}main{max-width:860px;margin:auto;padding:42px 22px 70px}.k{color:#c9a227;letter-spacing:.28em;font-weight:800;text-transform:uppercase;font-size:13px}h1{font-size:clamp(36px,5.5vw,62px);line-height:1.05}.langs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}button.lang{background:#ffffff10;color:#fff;border:1px solid #c9a227;border-radius:999px;padding:10px 18px;cursor:pointer;font-size:16px}button.lang.on{background:#c9a227;color:#000;font-weight:800}.card{background:#ffffff0d;border:1px solid #c9a22744;border-radius:20px;padding:24px}label{display:block;margin:14px 0 6px;color:#c7d8cd}input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #c9a22766;background:#00000055;color:#fff;font-size:16px;box-sizing:border-box}.go{background:#c9a227;border:0;border-radius:999px;padding:14px 28px;font-weight:800;cursor:pointer;margin-top:20px;font-size:16px}.note{color:#9fd8bb;margin-top:16px;line-height:1.6}</style></head>
 <body><main>
 <div class="k">B.I.LAB Bridge - Join</div>
 <h1 id="title">Join the bridge.</h1>
-<div class="langs"><button class="lang on" onclick="setLang('en',this)">English</button><button class="lang" onclick="setLang('ar',this)">العربية</button><button class="lang" onclick="setLang('am',this)">አማርኛ</button></div>
+<div class="langs"><button class="lang on" onclick="setLang('en',this)">English</button><button class="lang" onclick="setLang('ar',this)">العربية</button></div>
 <div class="card">
 <label id="l-name">Full name</label><input id="name">
 <label id="l-org">Institution</label><select id="org"><option>PNU</option><option>Doctor / Practitioner</option><option>Other</option></select>
-<label id="l-track">Challenge track</label><select id="track"><option>Trilingual clinical NLP</option><option>FHIR / NPHIES interoperability</option><option>Laboratory data science</option><option>PHI red team</option><option>Accessible clinical console</option></select>
+<label id="l-track">Challenge track</label><select id="track"><option>Clinical coding (Arabic/English)</option><option>FHIR / NPHIES interoperability</option><option>Laboratory data science</option><option>PHI red team</option><option>Accessible clinical console</option></select>
 <label id="l-idea">Your idea in one line</label><input id="idea">
 <button class="go" id="go" onclick="submitForm()">Apply</button>
 <p class="note" id="out"></p>
@@ -15,8 +15,7 @@
 <p class="note">Human review by F Team. Accepted participants receive MD.ID identity and a unique OID leaf. Synthetic data only.</p>
 </main><script>
 const T={en:{title:"Join the bridge.",name:"Full name",org:"Institution",track:"Challenge track",idea:"Your idea in one line",go:"Apply",done:"Application packet ready. Reviewers will be alerted via Slack; Basma coordinates the PNU cohort."},
-ar:{title:"انضم إلى الجسر.",name:"الاسم الكامل",org:"الجهة",track:"مسار التحدي",idea:"فكرتك في سطر واحد",go:"قدّم الآن",done:"تم تجهيز طلبك. سيصل تنبيه للمراجعين، وبسمة تنسق مع جامعة الأميرة نورة."},
-am:{title:"ወደ ድልድዩ ይቀላቀሉ።",name:"ሙሉ ስም",org:"ተቋም",track:"የውድድር መስመር",idea:"ሃሳብዎ በአንድ መስመር",go:"አመልክት",done:"ማመልከቻዎ ዝግጁ ነው።"}};
+ar:{title:"انضم إلى الجسر.",name:"الاسم الكامل",org:"الجهة",track:"مسار التحدي",idea:"فكرتك في سطر واحد",go:"قدّم الآن",done:"تم تجهيز طلبك. سيصل تنبيه للمراجعين، وبسمة تنسق مع جامعة الأميرة نورة."}};
 let lang='en';
 function setLang(l,btn){lang=l;document.querySelectorAll('.lang').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
 document.getElementById('title').textContent=T[l].title;document.getElementById('l-name').textContent=T[l].name;
