@@ -106,9 +106,12 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justi
 .dot.on{background:var(--gold);transform:scale(1.35)}
 #counter{color:var(--mut);font-size:14px;min-width:52px;text-align:center}
 #progress{position:fixed;top:0;left:0;height:3px;background:var(--gold);z-index:6;transition:width .4s ease}
-#lang{position:fixed;top:18px;right:5vw;z-index:6;background:rgba(255,255,255,.06);
- border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:15px;font-weight:600}
+#lang{position:fixed;top:18px;right:5vw;z-index:6;display:flex;gap:4px;background:rgba(255,255,255,.06);
+ border:1px solid var(--line);border-radius:999px;padding:4px}
 [dir="rtl"] #lang{right:auto;left:5vw}
+#lang button{background:transparent;color:var(--mut);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:600}
+#lang button.on{background:var(--gold);color:#14100a}
+.downloads{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .tri{font-size:clamp(20px,3vw,27px);color:var(--mut);margin-top:18px;display:grid;gap:6px}
 footer.contact{margin-top:38px;color:var(--mut);font-size:16px;display:flex;gap:12px 26px;flex-wrap:wrap}
@@ -126,10 +129,12 @@ footer.contact{margin-top:38px;color:var(--mut);font-size:16px;display:flex;gap:
 }
 @media print{
  body{overflow:visible;background:#fff;color:#111}
- body::before,body::after,nav,#lang,#progress{display:none!important}
+ @page{size:A4 landscape;margin:0}
+ body::before,body::after,nav,#lang,#progress,.downloads{display:none!important}
  main{height:auto}
  .slide{position:static;opacity:1;visibility:visible;transform:none;overflow:visible;
-  page-break-after:always;padding:40px 30px;min-height:90vh}
+  page-break-after:always;padding:40px 30px;min-height:96vh}
+ .slide:last-child{page-break-after:auto}
  .lead,.lines span,.note,.small,.map li,.row span,.person span,.crew,.honest,#verifyOut{color:#333}
  .kicker,em,.map .arr,.ask b,.honest b{color:#8a6200}
  a{color:#0b6e66}
@@ -137,7 +142,11 @@ footer.contact{margin-top:38px;color:var(--mut);font-size:16px;display:flex;gap:
 </style></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
-<button id="lang" type="button" aria-label="Switch language to Arabic">العربية</button>
+<div id="lang" role="group" aria-label="Language">
+ <button type="button" data-lang="en" class="on">English</button>
+ <button type="button" data-lang="ar" lang="ar">العربية</button>
+ <button type="button" data-lang="am" lang="am">አማርኛ</button>
+</div>
 <main id="deck">
 
 <!-- 1 Cover -->
@@ -150,6 +159,10 @@ footer.contact{margin-top:38px;color:var(--mut);font-size:16px;display:flex;gap:
    <div class="live" aria-live="polite">
     <span id="countProviders">Checking the live registry…</span>
     <span id="countIdeas"></span>
+   </div>
+   <div class="downloads">
+    <a class="btn ghost" href="BrainSAIT-BILab-Pitch.pdf" download>Download PDF</a>
+    <a class="btn ghost" href="BrainSAIT-BILab-Pitch.pptx" download>Download PPTX</a>
    </div>
   </div>
   <div class="idcard" id="idcard" aria-label="MD.ID identity card">
@@ -369,78 +382,91 @@ if(card&&window.matchMedia("(hover:hover)").matches&&
 
 /* live counters — honest failure states, corrected ideas count */
 var cp=document.getElementById("countProviders"),ci=document.getElementById("countIdeas");
+var provState="checking",provN=null,ideasN=null;
+function renderCounters(){
+ cp.textContent=provState==="ok"?(provN?L("providers",{n:provN}):L("reachable"))
+   :provState==="err"?L("unreachable"):L("checking");
+ ci.textContent=ideasN?L("ideas",{n:ideasN}):"";
+}
 fetch(API+"/providers").then(function(r){if(!r.ok)throw 0;return r.json();})
- .then(function(d){
-  var n=(d.providers&&d.providers.length)||d.count;
-  cp.textContent=n?("Live registry: "+n+" registered providers"):"Live registry: reachable";
- }).catch(function(){cp.textContent="Registry unreachable right now — counters unavailable.";});
+ .then(function(d){provN=(d.providers&&d.providers.length)||d.count;provState="ok";renderCounters();})
+ .catch(function(){provState="err";renderCounters();});
 fetch(API+"/ideas").then(function(r){if(!r.ok)throw 0;return r.json();})
  .then(function(d){
   var leaves=(d.entries||[]).filter(function(e){
    return e.oid&&e.oid.indexOf("1.3.6.1.4.1.61026.16.4.1.")===0;});
-  if(leaves.length)ci.textContent="Registered ideas: "+leaves.length;
- }).catch(function(){ci.textContent="";});
+  if(leaves.length){ideasN=leaves.length;renderCounters();}
+ }).catch(function(){});
 
 /* live verify — textContent only, plain-language status */
 var form=document.getElementById("verifyForm"),out=document.getElementById("verifyOut");
 function plainStatus(s){
- if(s==="verified")return "Verified";
- if(s==="partial")return "Registered — licence evidence pending";
- if(s==="active")return "Active";
- return s?("Status: "+s):"";
+ if(s==="verified")return L("verified");
+ if(s==="partial")return L("partial");
+ if(s==="active")return L("active");
+ return s?L("status",{s:s}):"";
 }
 form.addEventListener("submit",function(e){
  e.preventDefault();
  var v=document.getElementById("spid").value.trim().toUpperCase();
- out.textContent="Checking the live registry…";
+ out.textContent=L("vchecking");
  fetch(API+"/verify/"+encodeURIComponent(v))
   .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
   .then(function(res){
    var d=res.d||{},p=d.provider||d;
    out.textContent="";
    if(!res.ok||!(p.name_en||p.name||p.spid)){
-    out.textContent="No provider found for "+v+" in the live registry.";return;
+    out.textContent=L("vnone",{v:v});return;
    }
    var b=document.createElement("b");b.textContent=p.name_en||p.name||v;
    out.appendChild(b);
    var bits=[p.spid||v,p.oid,plainStatus(p.verification_status||p.status)].filter(Boolean);
    out.appendChild(document.createTextNode(" — "+bits.join(" · ")+". "));
    var a=document.createElement("a");
-   a.href=API+"/verify/"+encodeURIComponent(v);a.textContent="Open full record";
+   a.href=API+"/verify/"+encodeURIComponent(v);a.textContent=L("vfull");
    out.appendChild(a);
   })
-  .catch(function(){out.textContent="Registry unreachable right now — please try again shortly.";});
+  .catch(function(){out.textContent=L("vunreach");});
 });
 
-/* EN / AR toggle for headlines and key lines */
-var AR={
- coverH:"تقنية الدماغ السيادية للذكاء الاصطناعي، <em>مباشرة.</em>",
- coverLead:"هوية قابلة للتحقق للأطباء — والمختبر الذي يبني معهم.",
- kProblem:"المشكلة",probH:"شهادات الطبيب تتوقف عند الحدود.",
- probClose:"معهدان يشعران بهذا أولاً: <b>جامعة الأميرة نورة</b> و<b>معهد أرماور هانسن</b>.",
- kSolution:"الحل · بدقة",solH:"أولوياتهم المنشورة. إجابتنا الدقيقة.",
- solClose:"تحدٍّ واحد. مجموعتان. <em>سجل واحد.</em>",
- kProof:"الدليل الحي",proofH:"لا تثق بالعرض. <em>تحقق من السجل.</em>",verifyBtn:"تحقق الآن",
- kMoat:"الميزة",moatH:"لماذا يصعب تقليد هذا؟",
- kModel:"نموذج العمل",modelH:"من يدفع. وفي أي مرحلة.",
- kRoad:"خارطة الطريق",roadH:"أربع بوابات. بالترتيب.",
- kTeam:"الفريق · الطلب",teamH:"الأطباء يبنون هذا.",
- kBridge:"جسر المختبرات",bridgeH:"مختبر واحد. بلدان. <em>ثلاث لغات.</em>"
-};
-var EN={};
-document.querySelectorAll("[data-i18n]").forEach(function(el){EN[el.dataset.i18n]=el.innerHTML;});
-var langBtn=document.getElementById("lang"),isAR=false;
-langBtn.addEventListener("click",function(){
- isAR=!isAR;
- document.documentElement.lang=isAR?"ar":"en";
- document.documentElement.dir=isAR?"rtl":"ltr";
- document.querySelectorAll("[data-i18n]").forEach(function(el){
-  var k=el.dataset.i18n;
-  el.innerHTML=isAR&&AR[k]?AR[k]:EN[k];
+/* Full trilingual: English / Arabic (RTL) / Amharic — every text node */
+var T={ar:{"Brain Sovereign AI Technology,": "تقنية الدماغ السيادية للذكاء الاصطناعي،", "live.": "مباشرة.", "Verifiable identity for doctors — and the lab that builds with them.": "هوية قابلة للتحقق للأطباء — والمختبر الذي يبني معهم.", "Checking the live registry…": "جارٍ التحقق من السجل الحي…", "MD.ID · Doctors Registration Identity": "MD.ID · هوية تسجيل الأطباء", "Neurosurgery Physician · Founder & CEO, BrainSAIT": "طبيب جراحة الأعصاب · المؤسس والرئيس التنفيذي، BrainSAIT", "Provider ID": "رقم المزود", "Verified": "موثّق", "Download PDF": "تنزيل PDF", "Download PPTX": "تنزيل PPTX", "The problem": "المشكلة", "A doctor's credentials stop at the border.": "شهادات الطبيب تتوقف عند الحدود.", "Unverifiable providers.": "مزودون لا يمكن التحقق منهم.", "Patients and hospitals cannot check who is real.": "المرضى والمستشفيات لا يستطيعون التحقق ممن هو حقيقي.", "Fragmented identity.": "هوية مجزأة.", "Credentials break across countries and languages.": "الشهادات تنقطع عبر البلدان واللغات.", "Ideas with no address.": "أفكار بلا عنوان.", "Research has no ownable, citable identity.": "البحث بلا هوية قابلة للملكية والاستشهاد.", "Two institutes feel this first:": "معهدان يشعران بهذا أولاً:", "and": "و", "The solution · mapped": "الحل · بدقة", "Their published priorities. Our exact answer.": "أولوياتهم المنشورة. إجابتنا الدقيقة.", "Princess Nourah University, Riyadh": "جامعة الأميرة نورة، الرياض", "Community-health research identity, Vision 2030": "هوية بحثية في صحة المجتمع، رؤية 2030", "B.I.LAB cohort challenge + co-publication draft": "تحدي مجموعة B.I.LAB + مسودة نشر مشترك", "IP commercialization": "تسويق الملكية الفكرية", "Idea-to-OID asset + IP-disclosure track + incubator gate": "أصل Idea-to-OID + مسار إفصاح الملكية الفكرية + بوابة الحاضنة", "International collaboration": "التعاون الدولي", "the AHRI twin cohort, building together": "المجموعة التوأم في AHRI، نبني معاً", "Armauer Hansen Research Institute, Addis Ababa": "معهد أرماور هانسن للبحوث، أديس أبابا", "Expanded mandate, 40-lab complex": "مهام موسعة، مجمع من 40 مختبراً", "pilot outputs: products and policy, not reports": "مخرجات التجربة: منتجات وسياسات، لا تقارير", "Data governance & interoperability": "حوكمة البيانات وقابلية التشغيل البيني", "governed, FHIR-ready data — synthetic first. Alignment, no certification claim": "بيانات محكومة وجاهزة لـ FHIR — اصطناعية أولاً. توافق، دون ادعاء شهادة", "Research to policy": "من البحث إلى السياسة", "policy brief + co-publication, built into the pilot": "موجز سياسات + نشر مشترك، ضمن التجربة", "One challenge. Two cohorts.": "تحدٍّ واحد. مجموعتان.", "One registry.": "سجل واحد.", "Priorities as published: pnu.edu.sa · ahri.gov.et · WHO Ethiopia.": "الأولويات كما نُشرت: pnu.edu.sa · ahri.gov.et · منظمة الصحة العالمية، إثيوبيا.", "Live proof": "الدليل الحي", "Don't trust the deck.": "لا تثق بالعرض.", "Check the registry.": "تحقق من السجل.", "Enter a Provider ID (SPID)": "أدخل رقم المزود (SPID)", "Verify live": "تحقق الآن", "Verify API": "واجهة التحقق", "Providers directory": "دليل المزودين", "Doctors Ecosystem": "منظومة الأطباء", "Join B.I.LAB": "انضم إلى B.I.LAB", "Honest status:": "الحالة بصدق:", "1 fully verified · 2 licence evidence pending · oid-base validation pending (check 5 Jan).": "1 موثّق بالكامل · 2 بانتظار أدلة الترخيص · تحقق oid-base معلّق (الفحص 5 يناير).", "Moat": "الميزة", "Why this is hard to copy.": "لماذا يصعب تقليد هذا؟", "Our own namespace.": "مساحة أسماء خاصة بنا.", "IANA PEN 61026 — a sovereign OID tree, held since 2023.": "IANA PEN 61026 — شجرة OID سيادية، منذ 2023.", "Human licence gate.": "بوابة ترخيص بشرية.", "No one becomes active without licence verification. No auto-activation.": "لا أحد يصبح نشطاً دون التحقق من الترخيص. لا تفعيل تلقائي.", "Trilingual by design.": "ثلاثي اللغة بالتصميم.", "Arabic, English and Amharic — together.": "العربية والإنجليزية والأمهرية — معاً.", "Physician-led.": "بقيادة أطباء.", "Built by the F Team of Excellence, inside the registry.": "بناه فريق F للتميز، داخل السجل.", "Business model": "نموذج العمل", "Who pays. What stage.": "من يدفع. وفي أي مرحلة.", "Registration & credentialing": "التسجيل والاعتماد", "Institutions and doctors pay for verified MD.ID identity.": "المؤسسات والأطباء يدفعون مقابل هوية MD.ID موثقة.", "Gated · live": "مقيّد · حي", "Verification API": "واجهة التحقق", "Hospitals and platforms pay to check a provider in one call.": "المستشفيات والمنصات تدفع للتحقق من مزود بمكالمة واحدة.", "Live · pricing proposed": "حي · التسعير مقترح", "Lab cohorts & incubation": "مجموعات المختبر والحضانة", "Universities and institutes pay for B.I.LAB cohorts and the incubator route.": "الجامعات والمعاهد تدفع مقابل مجموعات B.I.LAB ومسار الحاضنة.", "Proposed pilot": "تجربة مقترحة", "No invented numbers. Stages are labelled as they are.": "لا أرقام مخترعة. المراحل موصوفة كما هي.", "Roadmap": "خارطة الطريق", "Four gates. In order.": "أربع بوابات. بالترتيب.", "5 Jan 2027": "5 يناير 2027", "oid-base validation check for 61026.16.1 — then submit remaining arcs, parent-first.": "فحص تحقق oid-base لـ 61026.16.1 — ثم تقديم بقية الفروع، الأب أولاً.", "Next gate": "البوابة التالية", "Licence evidence": "أدلة الترخيص", "Complete verification for the full F Team.": "إكمال التحقق لفريق F بالكامل.", "In progress": "جارٍ العمل", "90-day pilot": "تجربة 90 يوماً", "One PNU cohort, one AHRI cohort, one shared challenge.": "مجموعة من جامعة الأميرة نورة، ومجموعة من AHRI، وتحدٍّ مشترك واحد.", "Proposed": "مقترح", "Android 3.0 · API partners": "Android 3.0 · شركاء الواجهة", "Bridge Edition release and first verification-API partners.": "إصدار نسخة الجسر وأول شركاء واجهة التحقق.", "Planned": "مخطط", "Team · The ask": "الفريق · الطلب", "Physicians build this.": "الأطباء يبنون هذا.", "Senior Neurosurgery Consultant · Board Chairman": "استشاري أول جراحة الأعصاب · رئيس مجلس الإدارة", "Neurosurgery Consultant · Board & Strategy Director": "استشاري جراحة الأعصاب · مدير المجلس والاستراتيجية", "Neurosurgery Physician · Founder & CEO": "طبيب جراحة الأعصاب · المؤسس والرئيس التنفيذي", "· MedTech Director": "· مدير التقنية الطبية", "· i.Labs Director": "· مدير i.Labs", "· B.I.Lab General Coordinator": "· المنسقة العامة لـ B.I.Lab", "The ask:": "الطلب:", "two pilot partners — one unit and cohort each — and a seed investment conversation, to complete verification, deliver the pilot, and productise the API.": "شريكان للتجربة — وحدة ومجموعة لكل منهما — وحوار استثمار أولي، لإكمال التحقق وتنفيذ التجربة وتحويل الواجهة إلى منتج.", "Next step: a 30-minute call this week.": "الخطوة التالية: مكالمة 30 دقيقة هذا الأسبوع.", "Labs bridging": "جسر المختبرات", "One lab. Two nations.": "مختبر واحد. بلدان.", "Three languages.": "ثلاث لغات.", "PNU Riyadh ⇄ B.I.LAB ⇄ AHRI Addis Ababa. A 90-day pilot: design, cohort, evaluation, co-publication, incubator gate.": "جامعة الأميرة نورة، الرياض ⇄ B.I.LAB ⇄ AHRI، أديس أبابا. تجربة 90 يوماً: تصميم، مجموعة، تقييم، نشر مشترك، بوابة حاضنة.", "Proposal, not agreement.": "مقترح، لا اتفاق.", "Meetings offered for Monday 4 January 2027 — awaiting confirmation (as of 2 Jan 2027).": "اجتماعات مقترحة ليوم الاثنين 4 يناير 2027 — بانتظار التأكيد (حتى 2 يناير 2027).", "Verify SA-PHY-000001": "تحقق من SA-PHY-000001"},am:{"Brain Sovereign AI Technology,": "የአንጎል ሉዓላዊ AI ቴክኖሎጂ፣", "live.": "በቀጥታ።", "Verifiable identity for doctors — and the lab that builds with them.": "ለሐኪሞች የሚረጋገጥ ማንነት — እና ከእነሱ ጋር የሚገነባው ላብ።", "Checking the live registry…": "የቀጥታ መዝገቡን በመፈተሽ ላይ…", "MD.ID · Doctors Registration Identity": "MD.ID · የሐኪሞች ምዝገባ ማንነት", "Neurosurgery Physician · Founder & CEO, BrainSAIT": "የነርቭ ቀዶ ሕክምና ሐኪም · መሥራች እና ዋና ሥራ አስፈጻሚ፣ BrainSAIT", "Provider ID": "የአቅራቢ መለያ", "Verified": "ተረጋግጧል", "Download PDF": "PDF አውርድ", "Download PPTX": "PPTX አውርድ", "The problem": "ችግሩ", "A doctor's credentials stop at the border.": "የሐኪም ማስረጃዎች በድንበር ላይ ይቆማሉ።", "Unverifiable providers.": "የማይረጋገጡ አቅራቢዎች።", "Patients and hospitals cannot check who is real.": "ታካሚዎች እና ሆስፒታሎች ማን እውነተኛ እንደሆነ ማረጋገጥ አይችሉም።", "Fragmented identity.": "የተከፋፈለ ማንነት።", "Credentials break across countries and languages.": "ማስረጃዎች በአገሮች እና በቋንቋዎች መካከል ይሰበራሉ።", "Ideas with no address.": "አድራሻ የሌላቸው ሃሳቦች።", "Research has no ownable, citable identity.": "ምርምር የሚይዘው እና የሚጠቀሰው ማንነት የለውም።", "Two institutes feel this first:": "ሁለት ተቋማት ይህን በመጀመሪያ ይሰማቸዋል፦", "and": "እና", "The solution · mapped": "መፍትሄው · በዝርዝር", "Their published priorities. Our exact answer.": "የታተሙ ቅድሚያዎቻቸው። ትክክለኛ መልሳችን።", "Princess Nourah University, Riyadh": "ፕሪንሰስ ኑራ ዩኒቨርሲቲ፣ ሪያድ", "Community-health research identity, Vision 2030": "የማህበረሰብ ጤና ምርምር ማንነት፣ ራዕይ 2030", "B.I.LAB cohort challenge + co-publication draft": "የB.I.LAB ቡድን ፈተና + የጋራ ህትመት ረቂቅ", "IP commercialization": "የአእምሮ ንብረት ንግድ", "Idea-to-OID asset + IP-disclosure track + incubator gate": "Idea-to-OID ንብረት + የአእምሮ ንብረት ይፋ መንገድ + የኢንኩቤተር በር", "International collaboration": "ዓለም አቀፍ ትብብር", "the AHRI twin cohort, building together": "የAHRI መንታ ቡድን፣ አብረን እንገነባለን", "Armauer Hansen Research Institute, Addis Ababa": "አርማወር ሃንሰን የምርምር ተቋም፣ አዲስ አበባ", "Expanded mandate, 40-lab complex": "የተስፋፋ ተልእኮ፣ የ40 ላቦች ሕንፃ", "pilot outputs: products and policy, not reports": "የሙከራ ውጤቶች፦ ምርቶች እና ፖሊሲ፣ ሪፖርቶች አይደሉም", "Data governance & interoperability": "የውሂብ አስተዳደር እና አብሮ መሥራት", "governed, FHIR-ready data — synthetic first. Alignment, no certification claim": "የሚተዳደር፣ ለFHIR ዝግጁ ውሂብ — ሰው ሠራሽ በመጀመሪያ። ተስማምቷል፣ የምስክር ወረቀት ጥያቄ የለም", "Research to policy": "ከምርምር ወደ ፖሊሲ", "policy brief + co-publication, built into the pilot": "የፖሊሲ አጭር መግለጫ + የጋራ ህትመት፣ በሙከራው ውስጥ ተገንብቷል", "One challenge. Two cohorts.": "አንድ ፈተና። ሁለት ቡድኖች።", "One registry.": "አንድ መዝገብ።", "Priorities as published: pnu.edu.sa · ahri.gov.et · WHO Ethiopia.": "ቅድሚያዎች እንደታተሙ፦ pnu.edu.sa · ahri.gov.et · የዓለም ጤና ድርጅት ኢትዮጵያ።", "Live proof": "የቀጥታ ማስረጃ", "Don't trust the deck.": "አቀራረቡን አትመን።", "Check the registry.": "መዝገቡን ፈትሽ።", "Enter a Provider ID (SPID)": "የአቅራቢ መለያ (SPID) አስገባ", "Verify live": "አሁን አረጋግጥ", "Verify API": "የማረጋገጫ API", "Providers directory": "የአቅራቢዎች ማውጫ", "Doctors Ecosystem": "የሐኪሞች ሥነ-ምህዳር", "Join B.I.LAB": "B.I.LABን ተቀላቀል", "Honest status:": "ትክክለኛ ሁኔታ፦", "1 fully verified · 2 licence evidence pending · oid-base validation pending (check 5 Jan).": "1 ሙሉ በሙሉ ተረጋግጧል · 2 የፈቃድ ማስረጃ በመጠባበቅ ላይ · የoid-base ማረጋገጫ በመጠባበቅ ላይ (ፍተሻ ጥር 5)።", "Moat": "ጥንካሬ", "Why this is hard to copy.": "ይህ ለምን ለመቅዳት ከባድ ነው።", "Our own namespace.": "የራሳችን የስም ቦታ።", "IANA PEN 61026 — a sovereign OID tree, held since 2023.": "IANA PEN 61026 — ሉዓላዊ የOID ዛፍ፣ ከ2023 ጀምሮ።", "Human licence gate.": "የሰው የፈቃድ በር።", "No one becomes active without licence verification. No auto-activation.": "ያለ ፈቃድ ማረጋገጫ ማንም ንቁ አይሆንም። ራስ-ሰር ማንቃት የለም።", "Trilingual by design.": "በንድፍ ሦስት ቋንቋ።", "Arabic, English and Amharic — together.": "አረብኛ፣ እንግሊዝኛ እና አማርኛ — አብረው።", "Physician-led.": "በሐኪሞች የሚመራ።", "Built by the F Team of Excellence, inside the registry.": "በF የላቀ ቡድን፣ በመዝገቡ ውስጥ ተገንብቷል።", "Business model": "የንግድ ሞዴል", "Who pays. What stage.": "ማን ይከፍላል። በምን ደረጃ።", "Registration & credentialing": "ምዝገባ እና ማረጋገጫ", "Institutions and doctors pay for verified MD.ID identity.": "ተቋማት እና ሐኪሞች ለተረጋገጠ MD.ID ማንነት ይከፍላሉ።", "Gated · live": "የተገደበ · በቀጥታ", "Verification API": "የማረጋገጫ API", "Hospitals and platforms pay to check a provider in one call.": "ሆስፒታሎች እና መድረኮች በአንድ ጥሪ አቅራቢን ለመፈተሽ ይከፍላሉ።", "Live · pricing proposed": "በቀጥታ · ዋጋ ተጠቁሟል", "Lab cohorts & incubation": "የላብ ቡድኖች እና ኢንኩቤሽን", "Universities and institutes pay for B.I.LAB cohorts and the incubator route.": "ዩኒቨርሲቲዎች እና ተቋማት ለB.I.LAB ቡድኖች እና ለኢንኩቤተር መንገድ ይከፍላሉ።", "Proposed pilot": "የታቀደ ሙከራ", "No invented numbers. Stages are labelled as they are.": "የተፈጠሩ ቁጥሮች የሉም። ደረጃዎች እንዳሉ ተሰይመዋል።", "Roadmap": "የመንገድ ካርታ", "Four gates. In order.": "አራት በሮች። በቅደም ተከተል።", "5 Jan 2027": "ጥር 5፣ 2027", "oid-base validation check for 61026.16.1 — then submit remaining arcs, parent-first.": "ለ61026.16.1 የoid-base ማረጋገጫ ፍተሻ — ከዚያ የቀሩትን ቅርንጫፎች ወላጅ በመጀመሪያ አስገባ።", "Next gate": "ቀጣይ በር", "Licence evidence": "የፈቃድ ማስረጃ", "Complete verification for the full F Team.": "ለሙሉ F ቡድን ማረጋገጫን አጠናቅቅ።", "In progress": "በሂደት ላይ", "90-day pilot": "የ90 ቀን ሙከራ", "One PNU cohort, one AHRI cohort, one shared challenge.": "አንድ የPNU ቡድን፣ አንድ የAHRI ቡድን፣ አንድ የጋራ ፈተና።", "Proposed": "ታቅዷል", "Android 3.0 · API partners": "Android 3.0 · የAPI አጋሮች", "Bridge Edition release and first verification-API partners.": "የድልድይ እትም መውጣት እና የመጀመሪያ የማረጋገጫ API አጋሮች።", "Planned": "ታቅዷል", "Team · The ask": "ቡድን · ጥያቄው", "Physicians build this.": "ሐኪሞች ይህን ይገነባሉ።", "Senior Neurosurgery Consultant · Board Chairman": "ከፍተኛ የነርቭ ቀዶ ሕክምና አማካሪ · የቦርድ ሊቀ መንበር", "Neurosurgery Consultant · Board & Strategy Director": "የነርቭ ቀዶ ሕክምና አማካሪ · የቦርድ እና ስትራቴጂ ዳይሬክተር", "Neurosurgery Physician · Founder & CEO": "የነርቭ ቀዶ ሕክምና ሐኪም · መሥራች እና ዋና ሥራ አስፈጻሚ", "· MedTech Director": "· የMedTech ዳይሬክተር", "· i.Labs Director": "· የi.Labs ዳይሬክተር", "· B.I.Lab General Coordinator": "· የB.I.Lab አጠቃላይ አስተባባሪ", "The ask:": "ጥያቄው፦", "two pilot partners — one unit and cohort each — and a seed investment conversation, to complete verification, deliver the pilot, and productise the API.": "ሁለት የሙከራ አጋሮች — ለእያንዳንዳቸው አንድ ክፍል እና ቡድን — እና የመጀመሪያ ኢንቨስትመንት ውይይት፣ ማረጋገጫን ለማጠናቀቅ፣ ሙከራውን ለማድረስ እና APIን ወደ ምርት ለመቀየር።", "Next step: a 30-minute call this week.": "ቀጣይ እርምጃ፦ በዚህ ሳምንት የ30 ደቂቃ ጥሪ።", "Labs bridging": "የላቦች ድልድይ", "One lab. Two nations.": "አንድ ላብ። ሁለት አገሮች።", "Three languages.": "ሦስት ቋንቋዎች።", "PNU Riyadh ⇄ B.I.LAB ⇄ AHRI Addis Ababa. A 90-day pilot: design, cohort, evaluation, co-publication, incubator gate.": "PNU ሪያድ ⇄ B.I.LAB ⇄ AHRI አዲስ አበባ። የ90 ቀን ሙከራ፦ ንድፍ፣ ቡድን፣ ግምገማ፣ የጋራ ህትመት፣ የኢንኩቤተር በር።", "Proposal, not agreement.": "ሀሳብ ነው፣ ስምምነት አይደለም።", "Meetings offered for Monday 4 January 2027 — awaiting confirmation (as of 2 Jan 2027).": "ለሰኞ ጥር 4፣ 2027 ስብሰባዎች ታቅደዋል — ማረጋገጫ በመጠባበቅ ላይ (እስከ ጥር 2፣ 2027)።", "Verify SA-PHY-000001": "SA-PHY-000001ን አረጋግጥ"}};
+var DYN={"en": {"checking": "Checking the live registry…", "providers": "Live registry: {n} registered providers", "reachable": "Live registry: reachable", "unreachable": "Registry unreachable right now — counters unavailable.", "ideas": "Registered ideas: {n}", "vchecking": "Checking the live registry…", "vnone": "No provider found for {v} in the live registry.", "vfull": "Open full record", "vunreach": "Registry unreachable right now — please try again shortly.", "verified": "Verified", "partial": "Registered — licence evidence pending", "active": "Active", "status": "Status: {s}", "prev": "Previous slide", "next": "Next slide", "goto": "Go to slide {n}"}, "ar": {"checking": "جارٍ التحقق من السجل الحي…", "providers": "السجل الحي: {n} مزودين مسجلين", "reachable": "السجل الحي: متاح", "unreachable": "السجل غير متاح الآن — العدادات غير متوفرة.", "ideas": "الأفكار المسجلة: {n}", "vchecking": "جارٍ التحقق من السجل الحي…", "vnone": "لا يوجد مزود لـ {v} في السجل الحي.", "vfull": "افتح السجل الكامل", "vunreach": "السجل غير متاح الآن — حاول مرة أخرى قريباً.", "verified": "موثّق", "partial": "مسجل — بانتظار أدلة الترخيص", "active": "نشط", "status": "الحالة: {s}", "prev": "الشريحة السابقة", "next": "الشريحة التالية", "goto": "اذهب إلى الشريحة {n}"}, "am": {"checking": "የቀጥታ መዝገቡን በመፈተሽ ላይ…", "providers": "የቀጥታ መዝገብ፦ {n} የተመዘገቡ አቅራቢዎች", "reachable": "የቀጥታ መዝገብ፦ ይገኛል", "unreachable": "መዝገቡ አሁን አይገኝም — ቆጣሪዎች የሉም።", "ideas": "የተመዘገቡ ሃሳቦች፦ {n}", "vchecking": "የቀጥታ መዝገቡን በመፈተሽ ላይ…", "vnone": "ለ{v} በመዝገቡ ውስጥ አቅራቢ አልተገኘም።", "vfull": "ሙሉ መዝገብ ክፈት", "vunreach": "መዝገቡ አሁን አይገኝም — እባክዎ በቅርቡ እንደገና ይሞክሩ።", "verified": "ተረጋግጧል", "partial": "ተመዝግቧል — የፈቃድ ማስረጃ በመጠባበቅ ላይ", "active": "ንቁ", "status": "ሁኔታ፦ {s}", "prev": "ቀዳሚ ስላይድ", "next": "ቀጣይ ስላይድ", "goto": "ወደ ስላይድ {n} ሂድ"}};
+var lang="en";
+try{var saved=localStorage.getItem("bilab-lang");if(saved==="ar"||saved==="am"||saved==="en")lang=saved;}catch(e){}
+function L(k,vars){var s=(DYN[lang]&&DYN[lang][k])||DYN.en[k]||k;
+ if(vars)for(var v in vars)s=s.split("{"+v+"}").join(vars[v]);return s;}
+var textNodes=[];
+(function collect(node){
+ node.childNodes.forEach(function(n){
+  if(n.nodeType===3){if(n.nodeValue.trim())textNodes.push({n:n,orig:n.nodeValue});}
+  else if(n.nodeType===1&&n.id!=="lang"&&n.tagName!=="SCRIPT")collect(n);
  });
- langBtn.textContent=isAR?"English":"العربية";
- langBtn.setAttribute("aria-label",isAR?"Switch language to English":"Switch language to Arabic");
+})(document.querySelector("main"));
+function applyLang(l){
+ lang=l;
+ document.documentElement.lang=l;
+ document.documentElement.dir=(l==="ar")?"rtl":"ltr";
+ textNodes.forEach(function(t){
+  var key=t.orig.trim(),dict=T[l];
+  if(dict&&dict[key]){
+   var lead=t.orig.match(/^\s*/)[0],tail=t.orig.match(/\s*$/)[0];
+   t.n.nodeValue=lead+dict[key]+tail;
+  }else t.n.nodeValue=t.orig;
+ });
+ document.querySelectorAll("#lang button").forEach(function(b){
+  b.classList.toggle("on",b.dataset.lang===l);
+  b.setAttribute("aria-pressed",b.dataset.lang===l?"true":"false");
+ });
+ prev.setAttribute("aria-label",L("prev"));next.setAttribute("aria-label",L("next"));
+ dots.forEach(function(d,j){d.setAttribute("aria-label",L("goto",{n:j+1}));});
+ try{localStorage.setItem("bilab-lang",l);}catch(e){}
+ renderCounters();
+}
+document.querySelectorAll("#lang button").forEach(function(b){
+ b.addEventListener("click",function(){applyLang(b.dataset.lang);});
 });
+applyLang(lang);
 })();
 </script>
 </body></html>
